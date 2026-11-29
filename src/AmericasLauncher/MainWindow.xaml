@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Americas Launcher"
         Icon="/assets/americas-logo.ico"
-        Width="1280"
-        Height="720"
+        Width="1600"
+        Height="900"
         MinWidth="1024"
         MinHeight="620"
         WindowStartupLocation="CenterScreen"
@@ -210,6 +210,111 @@
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
                                 <Setter Property="Content" Value="N/A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Collapsible card: the header (title + description) is always shown, the content opens on click -->
+        <Style x:Key="CardExpanderStyle" TargetType="Expander">
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <DockPanel>
+                            <ToggleButton x:Name="HeaderToggle"
+                                          DockPanel.Dock="Top"
+                                          Content="{TemplateBinding Header}"
+                                          IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Cursor="Hand"
+                                          Focusable="False"
+                                          FocusVisualStyle="{x:Null}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Grid Background="Transparent">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ContentPresenter Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                            <Border x:Name="ChevronBox" Grid.Column="1" Width="30" Height="30" CornerRadius="15"
+                                                    Background="#2A3448" Margin="14,0,0,0" VerticalAlignment="Top">
+                                                <Path x:Name="Chevron" Data="M0,0 L5,5 L10,0" Stroke="#CBD5E1" StrokeThickness="2"
+                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
+                                            </Border>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ChevronBox" Property="Background" Value="#33405A"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Chevron" Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <RotateTransform Angle="180"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ExpandSite" Visibility="Collapsed" Margin="0,16,0,0"/>
+                        </DockPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Every CheckBox is a sliding switch: green when on, gray when off -->
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Grid Width="42" Height="22" VerticalAlignment="Center">
+                                <Border x:Name="Track" CornerRadius="11" Background="#475569"/>
+                                <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#FFFFFF" HorizontalAlignment="Left" Margin="3,0,0,0">
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform x:Name="KnobShift" X="0"/>
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+                            </Grid>
+                            <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#22C55E"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="KnobShift" Storyboard.TargetProperty="X" To="20" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="KnobShift" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Track" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -943,7 +1048,10 @@
                 <!-- VIEW: NVIDIA - VICTORY BASED (a sub-page of Launch; victory.exe runs here and logs to its own log) -->
                 <ScrollViewer x:Name="NvidiaView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="Nvidia - VIctory Based" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock VerticalAlignment="Center">
+                            <Run Text="Nvidia - VIctory Based" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <Run Text="  by TrustNo1-Coder" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
+                        </TextBlock>
                         <TextBlock Text="Best with Nvidia. Install downloads the newest victory.exe from the runner's releases; Play with Framegen starts it and shows its log below."
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
@@ -973,7 +1081,7 @@
                         </Border>
 
                         <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
-                            <Expander x:Name="NvSettingsExpander" IsExpanded="False" Foreground="#F8FAFC" Expanded="NvSettingsExpander_Expanded">
+                            <Expander x:Name="NvSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Expanded="NvSettingsExpander_Expanded">
                                 <Expander.Header>
                                     <TextBlock Text="3. DLSS settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 </Expander.Header>
@@ -991,6 +1099,7 @@
                                             <ComboBoxItem Tag="quality" Content="Quality"/>
                                             <ComboBoxItem Tag="balanced" Content="Balanced"/>
                                             <ComboBoxItem Tag="performance" Content="Performance"/>
+                                            <ComboBoxItem Tag="ultraperformance" Content="Ultra Performance"/>
                                             <ComboBoxItem Tag="dlaa" Content="DLAA (native)"/>
                                             <ComboBoxItem Tag="off" Content="Off"/>
                                         </ComboBox>
@@ -1012,6 +1121,7 @@
                                             <ComboBoxItem Tag="auto" Content="Auto"/>
                                             <ComboBoxItem Tag="dlss" Content="DLSS"/>
                                             <ComboBoxItem Tag="fsr" Content="FSR 3 (older cards)"/>
+                                            <ComboBoxItem Tag="fsr4" Content="FSR 4 (experimental)"/>
                                         </ComboBox>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
@@ -1045,12 +1155,14 @@
                                             <ComboBoxItem Tag="720" Content="1280x720 (Quality)"/>
                                             <ComboBoxItem Tag="626" Content="1113x626 (Balanced)"/>
                                             <ComboBoxItem Tag="540" Content="960x540 (Performance)"/>
+                                            <ComboBoxItem Tag="360" Content="640x360 (Ultra Performance, fastest)"/>
                                         </ComboBox>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="DLSS MODEL" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="NvModelBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
                                             <ComboBoxItem Tag="" Content="Default"/>
+                                            <ComboBoxItem Tag="auto" Content="Auto (by mode)"/>
                                             <ComboBoxItem Tag="k" Content="K"/>
                                             <ComboBoxItem Tag="j" Content="J"/>
                                             <ComboBoxItem Tag="m" Content="M"/>
@@ -1077,6 +1189,18 @@
                                     <CheckBox x:Name="NvPreloadCheck" Content="Preload shaders (next start only)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
                                               ToolTip="Makes every shader before the game starts: takes a while, maybe a long time. Done once, at the next Play with Framegen." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
                                 </WrapPanel>
+                                <Border Background="#182030" BorderBrush="#2B364D" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,8,0,14">
+                                    <Expander x:Name="NvOtherExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                                        <Expander.Header>
+                                            <StackPanel>
+                                                <TextBlock Text="Other settings" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                                <TextBlock Text="The rest of the game's F1 menu: picture tweaks, controls and performance switches. Saved with the same Save button."
+                                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </Expander.Header>
+                                        <StackPanel x:Name="NvOtherPanel"/>
+                                    </Expander>
+                                </Border>
                                 <WrapPanel Margin="0,6,0,0">
                                     <Button x:Name="NvSaveSettingsButton" Style="{StaticResource PatriotBlueButton}" Content="Save settings"
                                             Margin="0,0,12,0" Click="NvSaveSettings_Click"/>
@@ -1495,18 +1619,23 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Launch Options: per-runner environment variables and extra arguments, saved automatically -->
-                        <!-- Custom Runners 1-3: GitHub URL without .git -->
+<!-- Custom Runners 1-3: GitHub URL without .git (collapsed until clicked) -->
                         <Border x:Name="CustomRunnerCard"
                                 Background="#212838"
                                 BorderBrush="#2E3A52"
                                 BorderThickness="1"
                                 CornerRadius="12"
+                                Padding="20,16,20,18"
                                 Margin="0,0,0,16">
-                            <StackPanel Margin="20,16,20,20">
-                                <TextBlock Text="Custom Runners" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory"
-                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,14"/>
+                            <Expander x:Name="CustomRunnersExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                                <Expander.Header>
+                                    <StackPanel>
+                                        <TextBlock Text="Custom Runners" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory"
+                                                   FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Expander.Header>
+                                <StackPanel>
                                 <TextBlock Text="1. Custom Runner 1" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,0"/>
                                 <Grid Margin="0,8,0,0">
                                     <Grid.ColumnDefinitions>
@@ -1588,63 +1717,45 @@
                                            FontSize="12"
                                            Foreground="#94A3B8"
                                            Margin="0,6,0,0"/>
-                            </StackPanel>
+                                </StackPanel>
+                            </Expander>
                         </Border>
 
-                        <!-- Recommended settings: what each runner's own project recommends, per graphics card -->
-                        <Border Background="#212838"
-                                BorderBrush="#2E3A52"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Margin="0,0,0,16">
-                            <StackPanel Margin="20,16,20,20">
-                                <TextBlock Text="Recommended Settings" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Each runner's own project recommends settings for how to run the game. They are applied every time you launch. Your own Launch Options below win over them. Choose your graphics card with the GPU button on the Launch screen."
-                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
-                                <ToggleButton x:Name="UseRecommendedToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Recommended settings: ON"
-                                              HorizontalAlignment="Left"
-                                              Height="34" Padding="14,0"
-                                              Checked="UseRecommended_Changed"
-                                              Unchecked="UseRecommended_Changed"/>
-                                <TextBlock x:Name="RecommendedTitleText" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,14,0,6"/>
-                                <TextBox x:Name="RecommendedBodyText"
-                                         IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11.5"
-                                         Foreground="#CBD5E1" Background="#131823" BorderBrush="#2E3A52"
-                                         Padding="10,8" MaxHeight="260" VerticalScrollBarVisibility="Auto"/>
-                            </StackPanel>
-                        </Border>
 
+<!-- Recommended settings + Launch options in one collapsible card -->
                         <Border x:Name="LaunchOptionsCard"
                                 Background="#212838"
                                 BorderBrush="#2E3A52"
                                 BorderThickness="1"
                                 CornerRadius="12"
+                                Padding="20,16,20,18"
                                 Margin="0,0,0,16">
-                            <StackPanel>
-                                <!-- American flag accent, as under the title bar -->
-                                <Border Height="3" CornerRadius="12,12,0,0">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                            <GradientStop Color="#B91C1C" Offset="0.0"/>
-                                            <GradientStop Color="#F8FAFC" Offset="0.5"/>
-                                            <GradientStop Color="#1D4ED8" Offset="1.0"/>
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                </Border>
+                            <Expander x:Name="RunnerSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                                <Expander.Header>
+                                    <StackPanel>
+                                        <TextBlock Text="Recommended Settings &amp; Launch Options" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones."
+                                                   FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Expander.Header>
+                                <StackPanel>
+                                    <TextBlock Text="Recommended settings" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,8"/>
+                                    <ToggleButton x:Name="UseRecommendedToggle"
+                                                  Style="{StaticResource SwitchToggleStyle}"
+                                                  Content="Recommended settings: ON"
+                                                  HorizontalAlignment="Left"
+                                                  Height="34" Padding="14,0"
+                                                  Checked="UseRecommended_Changed"
+                                                  Unchecked="UseRecommended_Changed"/>
+                                    <TextBlock x:Name="RecommendedTitleText" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,14,0,6"/>
+                                    <TextBox x:Name="RecommendedBodyText"
+                                             IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11.5"
+                                             Foreground="#CBD5E1" Background="#131823" BorderBrush="#2E3A52"
+                                             Padding="10,8" MaxHeight="260" VerticalScrollBarVisibility="Auto"/>
 
-                                <StackPanel Margin="20,16,20,20">
-                                    <TextBlock Text="Launch Options"
-                                               FontSize="15"
-                                               FontWeight="Bold"
-                                               Foreground="#F8FAFC"/>
-                                    <TextBlock Text="Extra settings for each runner. Used every time it starts. Saved automatically."
-                                               FontSize="12"
-                                               Foreground="#94A3B8"
-                                               TextWrapping="Wrap"
-                                               Margin="0,4,0,16"/>
+                                    <Border Height="1" Background="#2E3A52" Margin="0,18,0,16"/>
 
+                                    <TextBlock Text="Launch options" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
                                     <TextBlock Text="RUNNER" Style="{StaticResource FieldLabel}"/>
                                     <ComboBox x:Name="LaunchOptionsRunnerBox"
                                               Style="{StaticResource ModernComboBox}"
@@ -1759,41 +1870,38 @@
                                                Foreground="#94A3B8"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
-                            </StackPanel>
+                            </Expander>
                         </Border>
 
-                        <!-- Storage: Runners & Pipeline Cache -->
+
+<!-- Storage: Runners & Pipeline Cache (collapsed until clicked) -->
                         <Border Background="#212838"
                                 BorderBrush="#2E3A52"
                                 BorderThickness="1"
                                 CornerRadius="12"
-                                Padding="20"
+                                Padding="20,16,20,18"
                                 Margin="0,0,0,16">
-                            <StackPanel>
-                                <Grid Margin="0,0,0,12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0"
-                                               Text="Storage &amp; Cache"
-                                               FontSize="15"
-                                               FontWeight="Bold"
-                                               Foreground="#F8FAFC"
-                                               VerticalAlignment="Center"/>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <Button Style="{StaticResource PatriotRedButton}"
-                                                Content="Cool Start (Reset)"
-                                                Padding="12,6"
-                                                Margin="0,0,8,0"
-                                                ToolTip="Delete all runners, cache, and Americas Launcher local files to start fresh"
-                                                Click="CoolStart_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}"
-                                                Content="Refresh Sizes"
-                                                Padding="12,6"
-                                                Click="RefreshStorage_Click"/>
+                            <Expander x:Name="StorageExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                                <Expander.Header>
+                                    <StackPanel>
+                                        <TextBlock Text="Storage &amp; Cache" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything."
+                                                   FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                     </StackPanel>
-                                </Grid>
+                                </Expander.Header>
+                                <StackPanel>
+                                <WrapPanel Margin="0,0,0,12">
+                                    <Button Style="{StaticResource PatriotRedButton}"
+                                            Content="Cool Start (Reset)"
+                                            Padding="12,6"
+                                            Margin="0,0,8,0"
+                                            ToolTip="Delete all runners, cache, and Americas Launcher local files to start fresh"
+                                            Click="CoolStart_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Content="Refresh Sizes"
+                                            Padding="12,6"
+                                            Click="RefreshStorage_Click"/>
+                                </WrapPanel>
 
                                 <!-- Custom Directories -->
                                 <Border Background="#182030"
@@ -1911,8 +2019,10 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                            </StackPanel>
+                                </StackPanel>
+                            </Expander>
                         </Border>
+
 
                         <!-- Runner Builds: optional review step between downloading and building a runner -->
                         <Border Background="#212838"
