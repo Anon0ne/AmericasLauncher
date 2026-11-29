@@ -12,7 +12,7 @@ public sealed class AppConfig
     /// <summary>Custom Runner id -> the name the user gave it (Launch page, pencil on the card).</summary>
     public Dictionary<string, string> CustomRunnerNames { get; set; } = new();
 
-    /// <summary>Home > 1-Click-Play: the runner of the finished setup ("" = no setup).</summary>
+    /// <summary>Home > Quick Play: the runner of the finished setup ("" = no setup).</summary>
     public string OneClickRunnerId { get; set; } = "";
 
     public string GameFolder { get; set; } = "";

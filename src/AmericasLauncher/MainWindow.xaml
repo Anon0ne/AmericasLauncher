@@ -385,7 +385,7 @@
             <Setter Property="Height" Value="20"/>
             <Setter Property="HorizontalAlignment" Value="Right"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
-            <Setter Property="Margin" Value="0,-5,-6,0"/>
+            <Setter Property="Margin" Value="0,-5,5,0"/>
             <Setter Property="Visibility" Value="Collapsed"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -656,9 +656,12 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Background picture: slightly transparent, behind everything -->
+            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.30" IsHitTestVisible="False"/>
+
             <!-- LEFT SIDEBAR -->
             <Border Grid.Column="0"
-                    Background="#141822"
+                    Background="#EB141822"
                     BorderBrush="#252E42"
                     BorderThickness="0,0,1,0"
                     Padding="18,20">
@@ -700,6 +703,7 @@
                         <!-- Home -->
                         <RadioButton x:Name="HomeNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
+                                     IsChecked="True"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🏠" Margin="0,0,10,0" VerticalAlignment="Center"/>
@@ -709,7 +713,6 @@
 
                         <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     IsChecked="True"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🚀" Margin="0,0,10,0" VerticalAlignment="Center"/>
@@ -811,7 +814,7 @@
             <Grid Grid.Column="1" Margin="24,20">
 
                 <!-- VIEW 1: LAUNCH -->
-                <Grid x:Name="LaunchView" Visibility="Visible">
+                <Grid x:Name="LaunchView" Visibility="Collapsed">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="300"/>
                         <RowDefinition Height="Auto"/>
@@ -1092,54 +1095,65 @@
                 </Grid>
 
                 <!-- VIEW: HOME -->
-                <ScrollViewer x:Name="HomeView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="HomeView" Visibility="Visible" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock Text="Welcome to Americas Launcher" FontSize="36" FontWeight="Bold" Foreground="#F8FAFC"
                                    TextWrapping="Wrap" Margin="0,6,0,8"/>
                         <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                    FontSize="13.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,20"/>
-                        <!-- 1-Click-Play: set up once, then check for updates, build and play -->
-                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="1-Click-Play" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                    <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
-                                    <WrapPanel>
-                                        <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
-                                        <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
-                                        <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
-                                        <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
-                                    </WrapPanel>
-                                    <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap"/>
-                                </StackPanel>
-                                <Button x:Name="OneClickGearButton" Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
-                                        Padding="10,4" ToolTip="1-Click-Play settings" Click="OneClickGear_Click">
-                                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
-                                </Button>
-                                <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
-                                       HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                    <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
-                                        <StackPanel MinWidth="180">
-                                            <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
-                                            <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
-                                            <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <!-- Quick Play: set up once, then check for updates, build and play -->
+                                <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Quick Play" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                                            <WrapPanel>
+                                                <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
+                                                <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
+                                                <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
+                                                <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </Border>
-                                </Popup>
-                            </Grid>
-                        </Border>
-                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="14,8">
-                            <Expander x:Name="ReleaseNotesExpander" IsExpanded="False" Foreground="#F8FAFC">
-                                <Expander.Header>
-                                    <TextBlock Text="Release Notes" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                </Expander.Header>
-                                <StackPanel x:Name="ReleaseNotesPanel" Margin="0,12,0,4"/>
-                            </Expander>
-                        </Border>
+                                        <Button x:Name="OneClickGearButton" Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
+                                                Padding="10,4" ToolTip="Quick Play settings" Click="OneClickGear_Click">
+                                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                                        </Button>
+                                        <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
+                                               HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                            <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                                <StackPanel MinWidth="180">
+                                                    <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
+                                                    <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
+                                                    <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Popup>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="14,8">
+                                    <Expander x:Name="ReleaseNotesExpander" IsExpanded="True" Foreground="#F8FAFC">
+                                        <Expander.Header>
+                                            <TextBlock Text="Release Notes" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        </Expander.Header>
+                                        <StackPanel x:Name="ReleaseNotesPanel" Margin="0,12,0,4"/>
+                                    </Expander>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
                     </StackPanel>
                 </ScrollViewer>
 
@@ -1153,7 +1167,7 @@
                         <TextBlock Text="Best with Nvidia. Install downloads the newest victory.exe from the runner's releases; Play with Framegen starts it and shows its log below."
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
-                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <StackPanel>
                                 <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock x:Name="NvidiaStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
@@ -1166,7 +1180,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <StackPanel>
                                 <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <WrapPanel Margin="0,8,0,0">
@@ -1178,7 +1192,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <Expander x:Name="NvSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Expanded="NvSettingsExpander_Expanded">
                                 <Expander.Header>
                                     <TextBlock Text="3. DLSS settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>

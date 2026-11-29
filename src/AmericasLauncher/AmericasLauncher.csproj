@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>AmericasLauncher</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
-    <Version>1.9.7</Version>
+    <Version>1.9.9</Version>
     <ApplicationIcon>assets\americas-logo.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -19,6 +19,7 @@
     <!-- Every release note is shown in Home > Release Notes. -->
     <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
     <Resource Include="assets\logo.png" />
+    <Resource Include="assets\background.jpg" />
     <Resource Include="assets\americas-logo.ico" />
   </ItemGroup>
 

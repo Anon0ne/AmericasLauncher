@@ -101,6 +101,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
         }
 
+        Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); };   // the launcher opens on Home
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
@@ -1128,7 +1129,7 @@ public partial class MainWindow : Window
         var installed = _launchProfiles.Where(p => _runners.IsInstalled(p)).ToList();
         var requested = _launchOptionsTarget;
         _launchOptionsTarget = null;
-        // 1-Click-Play sets a runner up before it is installed: it is listed anyway.
+        // Quick Play sets a runner up before it is installed: it is listed anyway.
         if (requested != null && installed.All(p => p.Id != requested.Id) && _launchProfiles.Any(p => p.Id == requested.Id))
             installed.Add(requested);
         var target = installed.FirstOrDefault(p => p.Id == requested?.Id)

@@ -82,7 +82,7 @@ public partial class MainWindow
         return grid;
     }
 
-    // ---- Home > 1-Click-Play --------------------------------------------------------------------------------------
+    // ---- Home > Quick Play --------------------------------------------------------------------------------------
 
     private bool _oneClickUpdateReady;   // the button says "Update" (a check found something)
 
@@ -114,7 +114,7 @@ public partial class MainWindow
     {
         OneClickMenu.IsOpen = false;
         if (OneClickProfile == null) return;
-        if (MessageBox.Show("Delete the 1-Click-Play setup? Installed runners and their settings are kept.", "Delete Setup",
+        if (MessageBox.Show("Delete the Quick Play setup? Installed runners and their settings are kept.", "Delete Setup",
                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         _config.OneClickRunnerId = "";
         _configService.Save(_config);
@@ -148,7 +148,7 @@ public partial class MainWindow
         next.Click += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
         cancel.Click += (_, _) => win.Close();
         list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
-        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for 1-Click-Play:", 14, "#F8FAFC"), list }, next, cancel);
+        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cancel);
         win.ShowDialog();
         if (picked != null) ShowRunnerSettingsPopup(picked, finishSetup: true);
     }
