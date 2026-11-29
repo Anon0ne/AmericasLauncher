@@ -192,7 +192,7 @@ public static class ProcessRunner
         // curl's bar looks like "######      45.3%": shown as "download: 45.3%".
         static string Tidy(string text)
         {
-            text = text.Trim();
+            text = TerminalText.StripControlSequences(text).Trim();
             var m = System.Text.RegularExpressions.Regex.Match(text, @"^#+\s*([0-9.]+)%$");
             return m.Success ? $"download: {m.Groups[1].Value}%" : text;
         }
