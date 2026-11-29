@@ -190,27 +190,28 @@ public static class ProcessRunner
         var pendingCr = false;
 
         // curl's bar looks like "######      45.3%": shown as "download: 45.3%".
-        static string Tidy(string text)
+        static string Tidy(string text, out string plain)
         {
             text = text.Trim();
-            var m = System.Text.RegularExpressions.Regex.Match(text, @"^#+\s*([0-9.]+)%$");
+            plain = TerminalText.StripControlSequences(text).Trim();
+            var m = System.Text.RegularExpressions.Regex.Match(plain, @"^#+\s*([0-9.]+)%$");
             return m.Success ? $"download: {m.Groups[1].Value}%" : text;
         }
 
         void Progress()
         {
-            var text = Tidy(line.ToString());
+            var text = Tidy(line.ToString(), out var plain);
             line.Clear();
-            if (text.Length == 0 || text == lastShown) return;
+            if (plain.Length == 0 || plain == lastShown) return;
             if (DateTime.UtcNow - lastProgress < TimeSpan.FromSeconds(1)) return;
             lastProgress = DateTime.UtcNow;
-            lastShown = text;
+            lastShown = plain;
             log("    " + text);
         }
 
         void EndLine()
         {
-            log(Tidy(line.ToString()));
+            log(Tidy(line.ToString(), out _));
             line.Clear();
             lastShown = "";
         }
@@ -234,7 +235,7 @@ public static class ProcessRunner
                     else line.Append(c);
                 }
             }
-            if (line.Length > 0) log(Tidy(line.ToString()));
+            if (line.Length > 0) log(Tidy(line.ToString(), out _));
         }
         catch { /* the process ended */ }
     }

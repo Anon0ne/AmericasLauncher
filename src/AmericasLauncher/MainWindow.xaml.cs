@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Navigation;
 using System.Windows.Threading;
+using AmericasLauncher.Controls;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 using Microsoft.Win32;
@@ -135,41 +137,33 @@ public partial class MainWindow : Window
 
     private RunnerProfile? Selected => RunnerBox.SelectedItem as RunnerProfile;
 
-    // Safe to call from any thread.
-    // Messages are queued and written to the box in batches on a timer, so a chatty process can never
-    // block on the UI thread, and the box stays small enough to remain fast.
-    private readonly System.Collections.Concurrent.ConcurrentQueue<string> _logQueue = new();
-    private System.Windows.Threading.DispatcherTimer? _logTimer;
-    private const int MaxLogChars = 200_000;
+    // Queue both logs so runner output can be received independently of UI rendering.
+    private readonly ConcurrentQueue<string> _logQueue = new();
+    private readonly ConcurrentQueue<string> _nvidiaLogQueue = new();
+    private DispatcherTimer? _logTimer;
 
-    private void Log(string msg)
-    {
-        _logQueue.Enqueue(msg);
-        if (_logTimer == null) Dispatcher.BeginInvoke(new Action(EnsureLogTimer));
-    }
+    private void Log(string msg) => _logQueue.Enqueue(msg);
 
     private void EnsureLogTimer()
     {
         if (_logTimer != null) return;
-        _logTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-        _logTimer.Tick += (_, _) => FlushLog();
+        _logTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
+        _logTimer.Tick += (_, _) =>
+        {
+            FlushLog(_logQueue, LogBox);
+            FlushLog(_nvidiaLogQueue, NvidiaLogBox);
+        };
         _logTimer.Start();
+        Closed += (_, _) => _logTimer!.Stop();
     }
 
-    private void FlushLog()
+    private static void FlushLog(ConcurrentQueue<string> queue, AnsiLogBox log)
     {
-        if (_logQueue.IsEmpty) return;
-        var sb = new System.Text.StringBuilder();
-        var n = 0;
-        while (n < 2000 && _logQueue.TryDequeue(out var line)) { sb.AppendLine(line); n++; }
-        LogBox.AppendText(sb.ToString());
-        if (LogBox.Text.Length > MaxLogChars)
-        {
-            var text = LogBox.Text;
-            var cut = text.IndexOf('\n', text.Length - MaxLogChars / 2);
-            LogBox.Text = cut >= 0 ? text[(cut + 1)..] : text[^(MaxLogChars / 2)..];
-        }
-        LogBox.ScrollToEnd();
+        if (queue.IsEmpty) return;
+        var lines = new List<string>();
+        while (lines.Count < 80 && queue.TryDequeue(out var line))
+            lines.Add(line);
+        log.AppendLines(lines);
     }
 
     private int _refreshCounter;
@@ -516,21 +510,7 @@ public partial class MainWindow : Window
         NvidiaStopButton.IsEnabled = _nvidiaRunning;
     }
 
-    /// <summary>Writes to the Nvidia page's own log (never to the launcher log).</summary>
-    private void NvidiaLog(string msg)
-    {
-        Dispatcher.BeginInvoke(new Action(() =>
-        {
-            NvidiaLogBox.AppendText(msg + Environment.NewLine);
-            if (NvidiaLogBox.Text.Length > MaxLogChars)
-            {
-                var text = NvidiaLogBox.Text;
-                var cut = text.IndexOf('\n', text.Length - MaxLogChars / 2);
-                NvidiaLogBox.Text = cut >= 0 ? text[(cut + 1)..] : text[^(MaxLogChars / 2)..];
-            }
-            NvidiaLogBox.ScrollToEnd();
-        }));
-    }
+    private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
 
     private static async Task<string> GetLatestNvidiaTagAsync()
     {
