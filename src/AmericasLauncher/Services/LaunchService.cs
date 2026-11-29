@@ -139,11 +139,7 @@ public sealed class LaunchService
             while (true)
             {
                 var line = await reader.ReadLineAsync();
-                if (line != null)
-                {
-                    log(TerminalText.StripControlSequences(line));
-                    continue;
-                }
+                if (line != null) { log(line); continue; }
                 if (stop.IsCancellationRequested) break;
                 try { await Task.Delay(250, stop); } catch (OperationCanceledException) { }
             }
