@@ -40,12 +40,12 @@ public partial class MainWindow
         var box = new TextBox
         {
             Text = initial, Background = Hex("#131823"), Foreground = Hex("#F8FAFC"), CaretBrush = Hex("#F8FAFC"),
-            BorderBrush = Hex("#2E3A52"), Padding = new Thickness(10, 8), FontSize = 13, MaxLength = 40
+            BorderBrush = Hex("#2E3A52"), Padding = new Thickness(10, 8, 10, 8), FontSize = 13, MaxLength = 40
         };
         string? result = null;
         var win = NewDialog(title, 420, 190);
-        var ok = new Button { Content = "OK", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
-        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8), IsCancel = true };
+        var ok = new Button { Content = "OK", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         ok.Click += (_, _) => { result = box.Text; win.Close(); };
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[] { Txt(label), box }, ok, cancel);
@@ -143,8 +143,8 @@ public partial class MainWindow
         };
         RunnerProfile? picked = null;
         var win = NewDialog("New Setup", 460, 440);
-        var next = new Button { Content = "Next", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
-        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8), IsCancel = true };
+        var next = new Button { Content = "Next", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         next.Click += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
         cancel.Click += (_, _) => win.Close();
         list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
@@ -187,9 +187,9 @@ public partial class MainWindow
         var save = new Button
         {
             Content = finishSetup ? "Save and finish setup" : "Save and close", Style = (Style)FindResource("PatriotBlueButton"),
-            Padding = new Thickness(22, 8), Margin = new Thickness(0, 0, 8, 0)
+            Padding = new Thickness(22, 8, 22, 8), Margin = new Thickness(0, 0, 8, 0)
         };
-        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8), IsCancel = true };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         var win = NewDialog(title, 940, 760);
         win.MinWidth = 700;
         var grid = new Grid { Margin = new Thickness(20) };
