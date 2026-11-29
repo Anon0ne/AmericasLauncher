@@ -733,23 +733,17 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Save and Mods: not available yet -->
-                        <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" IsEnabled="False" Opacity="0.6">
+                        <!-- Save and Mods (Nvidia - VIctory based runners) -->
+                        <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="💾" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Save" VerticalAlignment="Center"/>
-                                <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Soon" FontSize="10" Foreground="#94A3B8" FontWeight="SemiBold"/>
-                                </Border>
                             </StackPanel>
                         </RadioButton>
-                        <RadioButton x:Name="ModsNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" IsEnabled="False" Opacity="0.6">
+                        <RadioButton x:Name="ModsNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🧩" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mods" VerticalAlignment="Center"/>
-                                <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Soon" FontSize="10" Foreground="#94A3B8" FontWeight="SemiBold"/>
-                                </Border>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -1622,6 +1616,60 @@
                     </ScrollViewer>
                 </Grid>
 
+                <!-- VIEW: SAVE (Nvidia - VIctory based runners only; the folder is shown and can be opened, never changed) -->
+                <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
+                        <TextBlock Text="Save" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock Text="Only Victory-based runners support this page (Nvidia - VIctory)."
+                                   FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,6,0,12"/>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
+                            <StackPanel>
+                                <TextBlock Text="Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <TextBox x:Name="SavePathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <WrapPanel Margin="0,0,0,12">
+                                    <Button x:Name="SaveOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="SaveOpen_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="SaveRefresh_Click"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="SaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
+                                    <TextBox x:Name="SaveListBox" IsReadOnly="True" Height="300" Background="Transparent" BorderThickness="0"
+                                             Foreground="#E2E8F0" FontFamily="Consolas" FontSize="12.5" TextWrapping="NoWrap"
+                                             HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- VIEW: MODS (Nvidia - VIctory based runner only; the folder is shown and can be opened, never changed) -->
+                <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
+                        <TextBlock Text="Only works with the Nvidia - VIctory based runner."
+                                   FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <TextBlock Text="Mods" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
+                            <StackPanel>
+                                <TextBlock Text="Mods folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <TextBox x:Name="ModsPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <WrapPanel Margin="0,0,0,12">
+                                    <Button x:Name="ModsOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="ModsRefresh_Click"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="ModsInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
+                                    <TextBox x:Name="ModsListBox" IsReadOnly="True" Height="220" Background="Transparent" BorderThickness="0"
+                                             Foreground="#E2E8F0" FontFamily="Consolas" FontSize="12.5" TextWrapping="NoWrap"
+                                             HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
                 <!-- VIEW 3: SETTINGS -->
                 <ScrollViewer x:Name="SettingsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
@@ -2170,48 +2218,5 @@
 
             </Grid>
         </Grid>
-
-        <!-- Release Notes Toast -->
-        <Border x:Name="ReleaseNoteToast"
-                Background="#1E293B"
-                BorderBrush="#3B82F6"
-                BorderThickness="1"
-                CornerRadius="12"
-                Padding="16,12"
-                Margin="0,0,16,16"
-                Visibility="Collapsed"
-                MaxWidth="400"
-                VerticalAlignment="Bottom"
-                HorizontalAlignment="Right"
-                Grid.Row="2"
-                Panel.ZIndex="99">
-            <StackPanel>
-                <Grid Margin="0,0,0,8">
-                    <TextBlock x:Name="ToastVersionText"
-                               FontSize="13"
-                               FontWeight="Bold"
-                               Foreground="#F8FAFC"/>
-                    <Button HorizontalAlignment="Right"
-                            Background="Transparent"
-                            BorderThickness="0"
-                            Foreground="#94A3B8"
-                            Content="✕"
-                            Click="ToastClose_Click"
-                            Cursor="Hand"/>
-                </Grid>
-                <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto">
-                    <TextBlock x:Name="ToastNotesText"
-                               FontSize="12"
-                               Foreground="#CBD5E1"
-                               TextWrapping="Wrap"/>
-                </ScrollViewer>
-                <TextBlock x:Name="ToastCountdownText"
-                           FontSize="11"
-                           Foreground="#64748B"
-                           HorizontalAlignment="Right"
-                           Margin="0,8,0,0"
-                           Text="Closes in 15s"/>
-            </StackPanel>
-        </Border>
     </Grid>
 </Window>

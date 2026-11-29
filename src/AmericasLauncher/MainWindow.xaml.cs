@@ -27,10 +27,7 @@ public partial class MainWindow : Window
     private string? _latestReleaseUrl;
     private string? _latestDownloadUrl;
     private string? _latestVersion;
-    private string? _latestReleaseNotes;
-    private const int ToastSeconds = 15;
 
-    private DispatcherTimer? _toastTimer;
     private Process? _runningProcess;
     private Task<bool>? _gitAvailability;
     private bool _reportedMissingGit;
@@ -93,13 +90,6 @@ public partial class MainWindow : Window
         UpdateCustomDirBoxes();
         EnsureLogTimer();
 
-        if (!string.IsNullOrWhiteSpace(_config.PendingUpdateNotes))
-        {
-            ShowReleaseNoteToast(_config.PendingUpdateVersion ?? "New Version", _config.PendingUpdateNotes);
-            _config.PendingUpdateNotes = null;
-            _config.PendingUpdateVersion = null;
-            _configService.Save(_config);
-        }
 
         Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); };   // the launcher opens on Home
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
@@ -1085,10 +1075,14 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || HomeView == null) return;
+        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
+        SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (SaveNavButton.IsChecked == true) RefreshSavePage();
+        ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (ModsNavButton.IsChecked == true) RefreshModsPage();
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         NvidiaView.Visibility = NvidiaNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
@@ -1535,7 +1529,6 @@ public partial class MainWindow : Window
             _latestReleaseUrl = res.ReleaseUrl;
             _latestDownloadUrl = res.DownloadUrl;
             _latestVersion = res.LatestVersion;
-            _latestReleaseNotes = res.ReleaseNotes;
             OpenReleaseButton.Content = !string.IsNullOrWhiteSpace(res.DownloadUrl) ? "Update Now" : "Open Release";
             OpenReleaseButton.Visibility = res.IsUpdateAvailable &&
                 (!string.IsNullOrWhiteSpace(res.DownloadUrl) || !string.IsNullOrWhiteSpace(res.ReleaseUrl))
@@ -1561,10 +1554,6 @@ public partial class MainWindow : Window
             OpenReleaseButton.IsEnabled = false;
             try
             {
-                _config.PendingUpdateNotes = _latestReleaseNotes;
-                _config.PendingUpdateVersion = _latestVersion;
-                _configService.Save(_config);
-
                 await _launcherUpdates.DownloadAndApplyUpdateAsync(
                     _latestDownloadUrl,
                     msg => Dispatcher.Invoke(() => LauncherUpdateStatusText.Text = msg));
@@ -1590,12 +1579,9 @@ public partial class MainWindow : Window
         {
             var res = await _launcherUpdates.CheckForUpdateAsync();
             SetUpdateIndicator(res.IsUpdateAvailable);
-            if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestDownloadUrl = res.DownloadUrl; _latestVersion = res.LatestVersion; _latestReleaseNotes = res.ReleaseNotes; }
+            if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestDownloadUrl = res.DownloadUrl; _latestVersion = res.LatestVersion; }
             if (_config.AutoUpdate && res.IsUpdateAvailable && !string.IsNullOrWhiteSpace(res.DownloadUrl))
             {
-                _config.PendingUpdateNotes = res.ReleaseNotes;
-                _config.PendingUpdateVersion = res.LatestVersion;
-                _configService.Save(_config);
                 await _launcherUpdates.DownloadAndApplyUpdateAsync(res.DownloadUrl, _ => { });
                 Application.Current.Shutdown();
             }
@@ -1659,25 +1645,6 @@ public partial class MainWindow : Window
             MessageBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
-
-    private void ShowReleaseNoteToast(string version, string notes)
-    {
-        ToastVersionText.Text = $"Updated to {version}";
-        ToastNotesText.Text = notes;
-        ReleaseNoteToast.Visibility = Visibility.Visible;
-        ToastCountdownText.Text = "";
-        _toastTimer?.Stop();
-        _toastTimer = null;
-    }
-
-    private void CloseToast()
-    {
-        _toastTimer?.Stop();
-        _toastTimer = null;
-        ReleaseNoteToast.Visibility = Visibility.Collapsed;
-    }
-
-    private void ToastClose_Click(object sender, RoutedEventArgs e) => CloseToast();
 
     /// <summary>
     /// Keeps a runner card in step with what is on disk after an install or delete (its colour and its
