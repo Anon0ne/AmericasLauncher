@@ -183,6 +183,55 @@ public sealed class DependencyService
         return null;
     }
 
+    /// <summary>
+    /// LIB and INCLUDE for the x64 MSVC toolset and the Windows SDK, built by hand from their folders. Used when vcvars64.bat
+    /// cannot be found (for example a Visual Studio 2026 install that has the compiler but not that file): without LIB
+    /// the linker stops with "LNK1104: cannot open file 'msvcrt.lib'". Null when the toolset or the SDK is not there.
+    /// </summary>
+    public static (string Lib, string Include)? FindMsvcEnvironment()
+    {
+        try
+        {
+            string? msvc = null;
+            foreach (var pf in new[]
+                     {
+                         Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                         Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86)
+                     })
+            {
+                var vs = Path.Combine(pf, "Microsoft Visual Studio");
+                if (!Directory.Exists(vs)) continue;
+                var found = Directory.EnumerateDirectories(vs)
+                    .SelectMany(Directory.EnumerateDirectories)                       // <version or year>\<edition>
+                    .Select(sku => Path.Combine(sku, "VC", "Tools", "MSVC"))
+                    .Where(d => Directory.Exists(d))
+                    .SelectMany(d => Directory.EnumerateDirectories(d))               // <toolset version>
+                    .Where(t => File.Exists(Path.Combine(t, "lib", "x64", "msvcrt.lib")))
+                    .OrderBy(t => t, StringComparer.OrdinalIgnoreCase)
+                    .LastOrDefault();
+                if (found != null) { msvc = found; break; }
+            }
+            if (msvc == null) return null;
+
+            var kits = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10");
+            var sdk = Directory.Exists(Path.Combine(kits, "Lib"))
+                ? Directory.EnumerateDirectories(Path.Combine(kits, "Lib"))
+                    .Where(v => File.Exists(Path.Combine(v, "um", "x64", "kernel32.lib")))
+                    .OrderBy(v => v, StringComparer.OrdinalIgnoreCase)
+                    .LastOrDefault()
+                : null;
+            if (sdk == null) return null;
+            var version = Path.GetFileName(sdk);
+
+            var lib = string.Join(';', Path.Combine(msvc, "lib", "x64"), Path.Combine(sdk, "ucrt", "x64"), Path.Combine(sdk, "um", "x64"));
+            var inc = string.Join(';', Path.Combine(msvc, "include"),
+                Path.Combine(kits, "Include", version, "ucrt"), Path.Combine(kits, "Include", version, "um"),
+                Path.Combine(kits, "Include", version, "shared"), Path.Combine(kits, "Include", version, "winrt"));
+            return (lib, inc);
+        }
+        catch { return null; }
+    }
+
     /// <summary>Installs the dependency with winget if it is missing. Returns true if it is available afterwards.</summary>
     public async Task<bool> EnsureAsync(Dependency d, Action<string> log, CancellationToken ct = default)
     {

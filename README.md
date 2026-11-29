@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
-**Windows Build:** ✅ Working &nbsp;·&nbsp; **Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; **Mac Build:** ⚫ Not planned
+**Windows Build:** ✅ Working &nbsp;·&nbsp; **Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; **Mac Build:** 🍎 Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
 # Americas Launcher
 

@@ -365,7 +365,12 @@ public sealed class RunnerService
         log($"=== Building {after} from the local source (this can take several minutes) ===");
         var buildEnv = await AgilityService.BuildEnvironmentAsync(log, dir, ct);
         var vcvars = await DependencyService.FindVcvars64Async(ct) ?? FindVcvars64();
-        if (vcvars == null) log("[!!] vcvars64.bat was not found; the build may fail to find link.exe.");
+        // No vcvars64.bat (a Visual Studio layout that lacks it): LIB and INCLUDE are set from the MSVC and Windows SDK folders.
+        var manualEnv = vcvars == null ? DependencyService.FindMsvcEnvironment() : null;
+        if (vcvars == null && manualEnv == null)
+            log("[!!] vcvars64.bat was not found and the MSVC / Windows SDK folders could not be used: the build may fail to find link.exe or msvcrt.lib.");
+        else if (manualEnv != null)
+            log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
         foreach (var command in p.BuildCommands)
         {
@@ -378,6 +383,11 @@ public sealed class RunnerService
                 lines.Add("set \"VSCMD_SKIP_SENDTELEMETRY=1\"");
                 lines.Add($"call \"{vcvars}\" >NUL 2>&1");
                 lines.Add("if not defined LIB echo [!!] vcvars did not set LIB: the Windows SDK or C++ tools are not installed correctly.");
+            }
+            if (manualEnv is { } env)
+            {
+                lines.Add($"set \"LIB={env.Lib};%LIB%\"");
+                lines.Add($"set \"INCLUDE={env.Include};%INCLUDE%\"");
             }
             lines.Add(command);
             lines.Add("exit /b %ERRORLEVEL%");
