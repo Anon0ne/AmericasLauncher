@@ -73,7 +73,24 @@ public sealed class RunnerProfile : INotifyPropertyChanged
         _ => "#0F172A"                                  // Black (Not Installed)
     };
     [JsonPropertyName("id")] public string Id { get; set; } = "";
-    [JsonPropertyName("name")] public string Name { get; set; } = "";
+
+    private string _name = "";
+
+    [JsonPropertyName("name")]
+    public string Name
+    {
+        get => _name;
+        set
+        {
+            if (_name == value) return;
+            _name = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+        }
+    }
+
+    /// <summary>The three Custom Runner slots: their names can be changed on the Launch page.</summary>
+    [JsonIgnore]
+    public bool IsCustom => Id.StartsWith("custom", StringComparison.OrdinalIgnoreCase);
     [JsonPropertyName("gitUrl")] public string GitUrl { get; set; } = "";
     [JsonPropertyName("dependencies")] public List<Dependency> Dependencies { get; set; } = new();
 

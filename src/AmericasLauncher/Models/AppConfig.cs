@@ -9,6 +9,12 @@ public sealed class AppConfig
     /// <summary>Nvidia - VIctory page: the release tag of the victory.exe that was downloaded.</summary>
     public string NvidiaTag { get; set; } = "";
 
+    /// <summary>Custom Runner id -> the name the user gave it (Launch page, pencil on the card).</summary>
+    public Dictionary<string, string> CustomRunnerNames { get; set; } = new();
+
+    /// <summary>Home > 1-Click-Play: the runner of the finished setup ("" = no setup).</summary>
+    public string OneClickRunnerId { get; set; } = "";
+
     public string GameFolder { get; set; } = "";
     public string GameExe { get; set; } = "";
     public string SelectedRunnerId { get; set; } = "xcl";

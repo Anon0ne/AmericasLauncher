@@ -70,6 +70,7 @@ public partial class MainWindow : Window
         if (_launchStore.LoadProblem != null) Log("[!] " + _launchStore.LoadProblem);
 
         // Nvidia - VIctory Based has its own page (Launch > Nvidia - VIctory), not a card.
+        ApplyCustomRunnerNames();
         _launchProfiles = _profiles.Where(p => !IsNvidiaProfile(p)).ToList();
         RunnerBox.ItemsSource = _launchProfiles;
         if (RunnersDirectoryList != null)
@@ -297,9 +298,11 @@ public partial class MainWindow : Window
         _ => (CustomRunnerUrlBox, CustomRunnerUrlStatusText)
     };
 
-    private void CustomRunnerUrlSave_Click(object sender, RoutedEventArgs e)
+    private void CustomRunnerUrlSave_Click(object sender, RoutedEventArgs e) =>
+        SaveCustomUrl((sender as FrameworkElement)?.Tag as string ?? "custom");
+
+    private void SaveCustomUrl(string id)
     {
-        var id = (sender as FrameworkElement)?.Tag as string ?? "custom";
         var (box, status) = CustomUi(id);
         var url = (box?.Text ?? "").Trim().TrimEnd('/');
         if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
@@ -1084,7 +1087,7 @@ public partial class MainWindow : Window
         if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || HomeView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (HomeNavButton.IsChecked == true) LoadReleaseNotes();
+        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         NvidiaView.Visibility = NvidiaNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
@@ -1125,6 +1128,9 @@ public partial class MainWindow : Window
         var installed = _launchProfiles.Where(p => _runners.IsInstalled(p)).ToList();
         var requested = _launchOptionsTarget;
         _launchOptionsTarget = null;
+        // 1-Click-Play sets a runner up before it is installed: it is listed anyway.
+        if (requested != null && installed.All(p => p.Id != requested.Id) && _launchProfiles.Any(p => p.Id == requested.Id))
+            installed.Add(requested);
         var target = installed.FirstOrDefault(p => p.Id == requested?.Id)
                      ?? installed.FirstOrDefault(p => p.Id == _launchOptionsRunner?.Id)
                      ?? installed.FirstOrDefault(p => p.Id == Selected?.Id)
