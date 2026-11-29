@@ -75,13 +75,11 @@ public partial class MainWindow
         {
             SavePathBox.Text = Path.Combine(VictoryHome(), "data", "<TITLE_ID>", "saves");
             SaveInfoText.Text = "No save folder yet. Install the Nvidia - VIctory runner and run the game once; the folder is created automatically.";
-            SaveListBox.Text = "";
+            SaveInfoText.Visibility = Visibility.Visible;
             return;
         }
         SavePathBox.Text = _savesFolder;
-        var text = FileListText(_savesFolder, out var count, filesOnly: true);
-        SaveInfoText.Text = count == 0 ? "The save folder is empty." : $"Files in the save folder: {count}";
-        SaveListBox.Text = text;
+        SaveInfoText.Visibility = Visibility.Collapsed;
     }
 
     private void SaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshSavePage();

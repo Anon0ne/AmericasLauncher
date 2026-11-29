@@ -1575,21 +1575,49 @@ public partial class MainWindow : Window
 
     private async Task AutoCheckUpdateAsync()
     {
-        try
+        // Auto Update ON: the new version is downloaded and installed right away, no click needed.
+        // A failed check (no network yet, GitHub busy) is tried once more.
+        for (var attempt = 1; attempt <= 2; attempt++)
         {
-            var res = await _launcherUpdates.CheckForUpdateAsync();
-            SetUpdateIndicator(res.IsUpdateAvailable);
-            if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestDownloadUrl = res.DownloadUrl; _latestVersion = res.LatestVersion; }
-            if (_config.AutoUpdate && res.IsUpdateAvailable && !string.IsNullOrWhiteSpace(res.DownloadUrl))
+            try
             {
-                await _launcherUpdates.DownloadAndApplyUpdateAsync(res.DownloadUrl, _ => { });
-                Application.Current.Shutdown();
+                var res = await _launcherUpdates.CheckForUpdateAsync();
+                SetUpdateIndicator(res.IsUpdateAvailable);
+                if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestDownloadUrl = res.DownloadUrl; _latestVersion = res.LatestVersion; }
+                if (_config.AutoUpdate && res.IsUpdateAvailable)
+                {
+                    if (string.IsNullOrWhiteSpace(res.DownloadUrl))
+                    {
+                        LauncherUpdateStatusText.Text = $"Update {res.LatestVersion} found, but its download is not ready yet.";
+                        LauncherUpdateService.LogProblem($"auto update: {res.LatestVersion} has no zip asset yet");
+                        return;
+                    }
+                    AutoUpdateBannerText.Text = $"Updating to {res.LatestVersion}... the launcher restarts by itself.";
+                    AutoUpdateBanner.Visibility = Visibility.Visible;
+                    try
+                    {
+                        await _launcherUpdates.DownloadAndApplyUpdateAsync(res.DownloadUrl, msg => Dispatcher.Invoke(() =>
+                        {
+                            AutoUpdateBannerText.Text = $"Updating to {res.LatestVersion}: {msg}";
+                            LauncherUpdateStatusText.Text = msg;
+                        }));
+                    }
+                    catch
+                    {
+                        AutoUpdateBanner.Visibility = Visibility.Collapsed;
+                        throw;
+                    }
+                    Application.Current.Shutdown();
+                }
+                return;
             }
-        }
-        catch (Exception ex)
-        {
-            // Silent on startup, but written to %LocalAppData%\AmericasLauncher\update.log
-            LauncherUpdateService.LogProblem("startup update check failed: " + ex.Message);
+            catch (Exception ex)
+            {
+                // Silent on startup, but written to %LocalAppData%\AmericasLauncher\update.log
+                LauncherUpdateService.LogProblem($"startup update check failed (attempt {attempt}): " + ex.Message);
+                if (attempt == 2) { LauncherUpdateStatusText.Text = "Auto Update failed: " + ex.Message; return; }
+                await Task.Delay(TimeSpan.FromSeconds(3));
+            }
         }
     }
 

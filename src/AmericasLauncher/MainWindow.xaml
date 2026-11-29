@@ -1136,6 +1136,18 @@
                                         </Popup>
                                     </Grid>
                                 </Border>
+                                <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="With v2.0.0:" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,6"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,0,0,6"
+                                                   Text="•  A language option will be added to the launcher. More languages will be added over time."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,0,0,6"
+                                                   Text="•  The Whiplash and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Nvidia - VIctory based runner: you will be able to download any version you want. If the latest version is broken, you can download an earlier one and keep playing."/>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="14,8">
@@ -1628,16 +1640,11 @@
                                 <TextBlock Text="Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                 <TextBox x:Name="SavePathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
-                                <WrapPanel Margin="0,0,0,12">
+                                <WrapPanel Margin="0,0,0,8">
                                     <Button x:Name="SaveOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="SaveOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="SaveRefresh_Click"/>
                                 </WrapPanel>
-                                <TextBlock x:Name="SaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                                <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
-                                    <TextBox x:Name="SaveListBox" IsReadOnly="True" Height="300" Background="Transparent" BorderThickness="0"
-                                             Foreground="#E2E8F0" FontFamily="Consolas" FontSize="12.5" TextWrapping="NoWrap"
-                                             HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
-                                </Border>
+                                <TextBlock x:Name="SaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Visibility="Collapsed"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -2218,5 +2225,12 @@
 
             </Grid>
         </Grid>
+
+        <!-- Shown while Auto Update downloads a new version at startup -->
+        <Border x:Name="AutoUpdateBanner" Grid.Row="2" Visibility="Collapsed" Panel.ZIndex="99"
+                Background="#1E293B" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="12" Padding="18,12"
+                Margin="0,0,16,16" VerticalAlignment="Bottom" HorizontalAlignment="Right" MaxWidth="420">
+            <TextBlock x:Name="AutoUpdateBannerText" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC" TextWrapping="Wrap"/>
+        </Border>
     </Grid>
 </Window>
