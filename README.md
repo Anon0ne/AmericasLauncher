@@ -6,7 +6,7 @@
 
 **Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; 
 
-**Mac Build:** 🍎 Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
+**Mac Build:** ✅ Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
 # Americas Launcher
 
