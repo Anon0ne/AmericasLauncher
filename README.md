@@ -1,4 +1,5 @@
-☕ [Buy me a coffee](https://buymeacoffee.com/americaslauncher) — You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BUY ME A COFFEE</b></a></h1>
+<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
 
 **English** | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
@@ -18,7 +19,7 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 
 ## Features
 
-- **Modern 720p UI:** Clean dark navy & patriot-themed interface with custom window controls and 9 selectable runner cards.
+- **Modern 720p UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
 - **One-Click Install / Update:**
   - Automatically checks and installs missing dependencies via `winget` (Git, Visual Studio C++ Build Tools, Rust).
   - Clones and updates each runner's source repository with `git`, then compiles it locally.
@@ -27,14 +28,15 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - **Stop Game at any time:** The Launch button turns into **Stop Game** as soon as you click it. It closes the game and any leftover runner process (such as `victory.exe`) still running in the background.
 - **Xbox Series X / S selector:** A button in Runner Settings chooses the console per runner (VIctory forks: `--console series-x|series-s`; XCL: `XCL_DEVICE_TYPE`). Shows "N/A" for runners without the option. Some runners do not work with one of the two: if you get a black screen or a crash, try the other one.
 - **Nvidia - VIctory page:** **Nvidia - VIctory Based** has its own page under **Launch** in the sidebar instead of a runner card. **Install** asks for the folder with your game files and exe, then downloads the newest `victory.exe` from the runner's [releases](https://github.com/trustno1-coder/VIctory-NVIDIA/releases/latest) into it; **Check for updates** tells you if there is a newer one; **Play with Framegen** starts it and its output (and an input box) appear in the page's own log. Once you are in the game, press **F1** to open the game's own settings menu.
-- **Home:** a welcome page with a collapsible **Release Notes** section listing every release.
+- **Home:** the launcher opens on Home. **Quick Play** is on the left and the **Release Notes** (open by default, collapsible) are on the right, with a **Planned / Future Updates** list under Quick Play.
 - **Log input:** the Launch log and the Nvidia log always have an input box at the bottom to type to the running game.
 - **Quick Play (Home):** set a runner up once (its settings open in a pop-up), then use **Check Update / Update**, **Build** and **Play**. The gear has **Change Settings**, **New Setup** and **Delete Setup**.
-- **Custom Runners:** Custom Runner 1, 2 and 3 can be renamed on the Launch page (pencil on the card).
+- **Custom Runners:** **Settings > Custom Runners** lets you add up to three runners of your own (**Custom Runner 1, 2 and 3**): paste a GitHub repository URL (without `.git`) and the launcher clones, builds and launches it like any other runner. The repository must build like a VIctory fork (`cargo build --release`, `target\release\victory.exe`). Rename them on the Launch page with the pencil on the card.
+- **Save and Mods (Nvidia - VIctory only):** **Save** shows the game's save folder (`%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves`, found automatically) and **Mods** shows `%LOCALAPPDATA%\victory\mods` and what is in it. Both only open the folder; they cannot change it.
 - **GPU selector and recommended settings:** Choose **AMD** or **Nvidia** in Runner Settings. The launcher applies the settings each runner's own project recommends for that card (the same settings for both when the project names no difference, for example DexNom has separate AMD and Nvidia settings). **Settings > Recommended Settings** shows them and what they do; your own Launch Options win over them, and they can be switched off.
 - **Game output in a log file:** The game's output is written to `%LocalAppData%\AmericasLauncher\logs\game.log` and shown in the log box in batches, so the launcher can never block the game.
 - **Update notice:** On startup the launcher checks for updates and shows "- New Update available" by the title and a yellow dot next to Settings.
-- **Settings & Self-Update Check:** Configure your Game Folder and Game Exe paths, and check GitHub Releases for newer versions of Americas Launcher. An optional **Auto Update** switch installs new versions on startup, and the release notes are shown for 15 seconds after an update.
+- **Settings & Self-Update Check:** Configure your Game Folder and Game Exe paths, and check GitHub Releases for newer versions of Americas Launcher. An optional **Auto Update** switch installs new versions as soon as the launcher opens, without clicking anything.
 - **Live Port Status:** Built-in tracker powered by [Portwatch VI](https://portwatch-vi.xyz/).
 
 ## Supported Runners
@@ -50,8 +52,9 @@ Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/America
 | **hyphenn - VIctory Based** | VIctory fork | Unknown | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
 | **Nvidia - VIctory Based** | VIctory fork (based on AvatarManz) | Nvidia | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
 | **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
+| **Custom Runner 1 / 2 / 3** | Your own repository (builds like a VIctory fork) | Unknown | The GitHub URL you enter in **Settings > Custom Runners** |
 
-Runners are third-party projects that the launcher builds from source on your PC. Review a runner's code before you run it.
+Runners are third-party projects that the launcher builds from source on your PC. Review a runner's code before you run it. This includes Custom Runners: you choose the repository, so check its code first.
 
 ## Port Status
 

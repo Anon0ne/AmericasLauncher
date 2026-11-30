@@ -1,3 +1,6 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>INVÍTAME A UN CAFÉ</b></a></h1>
+<p align="center"><b>Puedes invitarme a un café para apoyar y desarrollar Americas Launcher. ¡Recuerda que el Launcher es gratuito y siempre lo será!</b></p>
+
 [English](README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | **Español** | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
 # Americas Launcher
@@ -10,12 +13,17 @@ Un lanzador moderno para Windows que configura, actualiza, compila y ejecuta aut
 
 ## Características
 
-- **Interfaz moderna 720p:** Interfaz oscura con 9 tarjetas de runners seleccionables.
+- **Interfaz moderna 720p:** Interfaz oscura con 8 tarjetas de runners seleccionables.
 - **Instalación / Actualización en un clic:** Verifica e instala dependencias faltantes con `winget` (Git, Visual Studio C++ Build Tools, Rust), clona y compila localmente cada runner.
 - **Consola integrada:** La salida del runner y los registros de compilación de shaders/pipelines se muestran directamente en el lanzador.
 - **Stop Game:** El botón de inicio cambia a **Stop Game** para detener el juego o la compilación en cualquier momento.
 - **Ajustes por runner:** Opciones individuales de **Pipeline**, **Xbox Series X/S** y **Resolución** (`540p`, `720p`, `1080p`, `2K`, `4K`).
 - **Estado del port en vivo:** Seguimiento en tiempo real con [Portwatch VI](https://portwatch-vi.xyz/).
+- **Custom Runners:** en **Settings > Custom Runners** puedes añadir hasta tres runners propios (Custom Runner 1, 2 y 3): pega la URL de un repositorio de GitHub (sin `.git`) y el launcher lo clona, compila e inicia como cualquier otro runner. El repositorio debe compilarse como un fork de VIctory (`cargo build --release`, `target\release\victory.exe`). Puedes renombrarlos en la página Launch con el lápiz de la tarjeta.
+- **Home:** el launcher se abre en Home, con **Quick Play** (configura un runner una vez y luego Check Update, Build y Play), las Release Notes y una lista de Planned / Future Updates.
+- **Página Nvidia - VIctory:** página propia dentro de Launch: Install / Check for updates, Play with Framegen, ajustes de DLSS, ratón y teclado, y su propio registro.
+- **Save y Mods (solo Nvidia - VIctory):** muestran la carpeta de partidas guardadas y la carpeta de mods (`%LOCALAPPDATA%\victory\mods`) y permiten abrirlas.
+- **Auto Update:** si está activado en Settings, las nuevas versiones del launcher se instalan al iniciar, sin hacer clic en nada.
 
 ## Runners compatibles
 
@@ -28,6 +36,9 @@ Un lanzador moderno para Windows que configura, actualiza, compila y ejecuta aut
 | **hyphenn - VIctory Based** | Fork de VIctory | Unknown | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
 | **Nvidia - VIctory Based** | Fork de VIctory (basado en AvatarManz) | Nvidia | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
 | **CGBJ - Victory Based** | Fork de VIctory | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
+| **Custom Runner 1 / 2 / 3** | Tu propio repositorio (se compila como un fork de VIctory) | Unknown | La URL que introduces en Settings > Custom Runners |
+
+_Los Custom Runners son proyectos de terceros que añades tú; revisa su código antes de ejecutarlos._
 
 ## Uso
 
