@@ -21,7 +21,7 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 
 ## Features
 
-- **Modern 720p UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
+- **Modern UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
 - **One-Click Install / Update:**
   - Automatically checks and installs missing dependencies via `winget` (Git, Visual Studio C++ Build Tools, Rust).
   - Clones and updates each runner's source repository with `git`, then compiles it locally.
