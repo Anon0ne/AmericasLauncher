@@ -9,6 +9,8 @@ Un lanzador moderno para Windows que configura, actualiza, compila y ejecuta aut
 
 > Este proyecto está destinado **únicamente a juegos que poseas legalmente**, descomprimidos en tu propia PC. Americas Launcher **no** incluye, descarga ni distribuye juegos, claves ni archivos SDK de consola.
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## Características

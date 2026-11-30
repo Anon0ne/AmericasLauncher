@@ -9,6 +9,8 @@
 
 > Этот проект предназначен **только для игр, которыми вы владеете на законных основаниях**, распакованных на вашем ПК. Americas Launcher **не** включает, не скачивает и не распространяет игры, ключи или файлы SDK консоли.
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## Возможности

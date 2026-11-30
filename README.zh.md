@@ -9,6 +9,8 @@
 
 > 本项目**仅适用于您合法拥有**且已解压到自己电脑上的游戏。Americas Launcher **不**包含、下载或分发任何游戏、密钥或主机 SDK 文件。
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## 功能特性

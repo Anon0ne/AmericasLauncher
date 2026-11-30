@@ -9,6 +9,8 @@ Windows üzerinde Xbox Series X|S (GDK) uyumluluk katmanlarını otomatik olarak
 
 > Bu proje **yalnızca yasal olarak sahip olduğunuz**, kendi PC'nize çıkarılmış oyunlar içindir. Americas Launcher oyun, anahtar veya konsol SDK dosyalarını **içermez, indirmez veya dağıtmaz**.
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## Özellikler

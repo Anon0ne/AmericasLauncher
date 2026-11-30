@@ -15,6 +15,8 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 
 > This project is intended **only for games you legally own**, unpacked on your own PC. Americas Launcher does **not** include, download, or distribute games, keys, or console SDK files..
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## Features
@@ -38,6 +40,10 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - **Update notice:** On startup the launcher checks for updates and shows "- New Update available" by the title and a yellow dot next to Settings.
 - **Settings & Self-Update Check:** Configure your Game Folder and Game Exe paths, and check GitHub Releases for newer versions of Americas Launcher. An optional **Auto Update** switch installs new versions as soon as the launcher opens, without clicking anything.
 - **Live Port Status:** Built-in tracker powered by [Portwatch VI](https://portwatch-vi.xyz/).
+
+The **Nvidia - VIctory** page (under **Launch**):
+
+![Americas Launcher - Nvidia - VIctory page](docs/images/nvidia-view.png)
 
 ## Supported Runners
 

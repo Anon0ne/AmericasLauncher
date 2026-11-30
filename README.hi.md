@@ -9,6 +9,8 @@
 
 > यह प्रोजेक्ट **केवल उन गेम्स के लिए है जिनके आप कानूनी मालिक हैं**, जो आपके अपने PC पर निकाले गए हैं। Americas Launcher कोई भी गेम, कीज़ या कंसोल SDK फ़ाइलें **शामिल, डाउनलोड या वितरित नहीं** करता है।
 
+![Americas Launcher - Home](docs/images/home-view.png)
+
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## मुख्य विशेषताएँ
