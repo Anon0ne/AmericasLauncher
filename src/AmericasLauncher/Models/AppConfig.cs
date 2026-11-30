@@ -22,6 +22,9 @@ public sealed class AppConfig
     public bool UseRecommended { get; set; } = true;
     public bool AutoUpdate { get; set; } = false;
 
+    /// <summary>Launcher language: "en" or "ru".</summary>
+    public string Language { get; set; } = "en";
+
     /// <summary>
     /// On (default): "Update Source" only downloads and "Build" only builds, so new runner code can be checked in between.
     /// Off: one "Install / Update" button downloads and builds a runner.

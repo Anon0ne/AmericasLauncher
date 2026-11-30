@@ -79,6 +79,12 @@ public partial class MainWindow : Window
         GameFolderBox.Text = _config.GameFolder;
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
+
+        // Launcher language (English / Russian).
+        _languageInit = true;
+        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : 0;
+        _languageInit = false;
+        Localizer.SetLanguage(_config.Language);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
         UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
@@ -91,7 +97,7 @@ public partial class MainWindow : Window
         EnsureLogTimer();
 
 
-        Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); };   // the launcher opens on Home
+        Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
@@ -326,7 +332,7 @@ public partial class MainWindow : Window
 
     private void BrowseCustomRunnersDir_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "Select Custom Runners Directory" };
+        var dlg = new OpenFolderDialog { Title = Localizer.T("Select Custom Runners Directory") };
         if (dlg.ShowDialog() == true)
         {
             _config.CustomRunnersDir = dlg.FolderName;
@@ -352,7 +358,7 @@ public partial class MainWindow : Window
 
     private void BrowseCustomCacheDir_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "Select Custom Pipeline / Shader Cache Directory" };
+        var dlg = new OpenFolderDialog { Title = Localizer.T("Select Custom Pipeline / Shader Cache Directory") };
         if (dlg.ShowDialog() == true)
         {
             _config.CustomCacheDir = dlg.FolderName;
@@ -374,7 +380,7 @@ public partial class MainWindow : Window
 
     private void CoolStart_Click(object sender, RoutedEventArgs e)
     {
-        var confirm = MessageBox.Show(
+        var confirm = LocBox.Show(
             "Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh?",
             "Cool Start (Clean Reset)",
             MessageBoxButton.YesNo,
@@ -410,11 +416,11 @@ public partial class MainWindow : Window
             RefreshStorage_Click(this, new RoutedEventArgs());
             _ = CheckAllRunnersHealthAsync();
             _ = RefreshVersionAsync();
-            MessageBox.Show("Cool Start complete. All runners and local files have been reset.", "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("Cool Start complete. All runners and local files have been reset.", "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Cool Start failed: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show("Cool Start failed: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -516,14 +522,14 @@ public partial class MainWindow : Window
 
     private async void NvidiaInstall_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show(
+        LocBox.Show(
             "victory.exe must be downloaded into the folder where your game files and the game's exe are " +
             "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
             "Nvidia - VIctory Based", MessageBoxButton.OK, MessageBoxImage.Information);
 
         var dlg = new OpenFolderDialog
         {
-            Title = "Choose the folder with your game files and exe",
+            Title = Localizer.T("Choose the folder with your game files and exe"),
             InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder
                 : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
         };
@@ -1089,6 +1095,7 @@ public partial class MainWindow : Window
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         RunnersView.Visibility = RunnersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsView.Visibility = SettingsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (Localizer.Language == Localizer.Russian) Localizer.ApplyAll();
 
         if (PortStatusNavButton.IsChecked == true && !_portLoadedOnce)
         {
@@ -1256,7 +1263,7 @@ public partial class MainWindow : Window
     private void RemoveAllEnvRows_Click(object sender, RoutedEventArgs e)
     {
         if (_launchOptionsRunner is not { } profile || _envRows.Count == 0) return;
-        var answer = MessageBox.Show(this, $"Remove all {_envRows.Count} environment variable(s) for {profile.Name}?",
+        var answer = LocBox.Show(this, $"Remove all {_envRows.Count} environment variable(s) for {profile.Name}?",
             "Remove all variables", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (answer != MessageBoxResult.Yes) return;
         ClearEnvRows();
@@ -1445,7 +1452,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Failed to delete pipeline cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show("Failed to delete pipeline cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1468,7 +1475,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Failed to delete {profile.Name}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show($"Failed to delete {profile.Name}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1621,6 +1628,16 @@ public partial class MainWindow : Window
         }
     }
 
+    private bool _languageInit;
+
+    private void Language_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (_languageInit || !IsLoaded || LanguageBox.SelectedItem is not System.Windows.Controls.ComboBoxItem { Tag: string language }) return;
+        _config.Language = language;
+        _configService.Save(_config);
+        Localizer.SetLanguage(language);
+    }
+
     private void AutoUpdate_Changed(object sender, RoutedEventArgs e)
     {
         var enabled = AutoUpdateToggle.IsChecked == true;
@@ -1659,7 +1676,7 @@ public partial class MainWindow : Window
         var url = (profile.GitUrl ?? "").Trim();
         if (string.IsNullOrWhiteSpace(url))
         {
-            MessageBox.Show("No GitHub URL is set for this runner yet.", "Runners", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("No GitHub URL is set for this runner yet.", "Runners", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
@@ -1670,7 +1687,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1911,7 +1928,7 @@ public partial class MainWindow : Window
 
     private void BrowseFolder_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = "Select the game folder" };
+        var dlg = new OpenFolderDialog { Title = Localizer.T("Select the game folder") };
         if (dlg.ShowDialog() == true)
         {
             GameFolderBox.Text = _config.GameFolder = dlg.FolderName;
@@ -1924,7 +1941,7 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFileDialog
         {
-            Title = "Select the game exe (Game.exe)",
+            Title = Localizer.T("Select the game exe (Game.exe)"),
             Filter = "Game executable (*.exe)|*.exe|All files|*.*"
         };
         if (!string.IsNullOrWhiteSpace(_config.GameFolder) && Directory.Exists(_config.GameFolder))
@@ -2036,7 +2053,7 @@ public partial class MainWindow : Window
         }
 
         // Tell the player what changed before the game starts; Cancel keeps the game from starting.
-        var notice = MessageBox.Show(
+        var notice = LocBox.Show(
             "Before the game starts:\n\n" +
             "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
             "By the second or third time you play, the pipelines are built.\n\n" +

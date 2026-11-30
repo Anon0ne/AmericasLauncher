@@ -12,6 +12,7 @@ public partial class KeybindsWindow : Window
     public KeybindsWindow(string settingsFolder)
     {
         InitializeComponent();
+        Loaded += (_, _) => AmericasLauncher.Services.Localizer.Apply(this);   // the launcher language
         KeyRows.ItemsSource = new KeybindRow[]
         {
             new("Sensitivity", new[] { "0.135" }),

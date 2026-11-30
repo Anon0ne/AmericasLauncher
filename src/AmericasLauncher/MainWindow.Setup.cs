@@ -61,11 +61,16 @@ public partial class MainWindow
         Text = text, FontSize = size, Foreground = Hex(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
     };
 
-    private Window NewDialog(string title, double width, double height) => new()
+    private Window NewDialog(string title, double width, double height)
     {
-        Title = title, Owner = this, Width = width, Height = height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-        Background = Hex("#191E29"), Foreground = Hex("#F8FAFC"), ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize
-    };
+        var win = new Window
+        {
+            Title = title, Owner = this, Width = width, Height = height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = Hex("#191E29"), Foreground = Hex("#F8FAFC"), ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize
+        };
+        win.Loaded += (_, _) => Localizer.Apply(win);   // the launcher language
+        return win;
+    }
 
     private static UIElement DialogLayout(IEnumerable<UIElement> body, params Button[] buttons)
     {
@@ -114,7 +119,7 @@ public partial class MainWindow
     {
         OneClickMenu.IsOpen = false;
         if (OneClickProfile == null) return;
-        if (MessageBox.Show("Delete the Quick Play setup? Installed runners and their settings are kept.", "Delete Setup",
+        if (LocBox.Show("Delete the Quick Play setup? Installed runners and their settings are kept.", "Delete Setup",
                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         _config.OneClickRunnerId = "";
         _configService.Save(_config);
@@ -133,7 +138,7 @@ public partial class MainWindow
     {
         OneClickMenu.IsOpen = false;
         if (OneClickProfile != null &&
-            MessageBox.Show("Start a new setup? It replaces the current one.", "New Setup", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
+            LocBox.Show("Start a new setup? It replaces the current one.", "New Setup", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
             return;
 
         var list = new ListBox
@@ -243,7 +248,7 @@ public partial class MainWindow
             var (box, _) = CustomUi(profile.Id);
             if (string.IsNullOrWhiteSpace(box?.Text))
             {
-                MessageBox.Show("Enter the GitHub URL of this Custom Runner first.", "Custom Runner", MessageBoxButton.OK, MessageBoxImage.Information);
+                LocBox.Show("Enter the GitHub URL of this Custom Runner first.", "Custom Runner", MessageBoxButton.OK, MessageBoxImage.Information);
                 return false;
             }
             SaveCustomUrl(profile.Id);
