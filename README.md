@@ -66,7 +66,6 @@ Runners are third-party projects that the launcher builds from source on your PC
 
 The **Port Status** tab fetches live data directly from **[Portwatch VI](https://portwatch-vi.xyz/)** ([`4lwayz/portwatch-vi`](https://github.com/4lwayz/portwatch-vi)):
 
-![Americas Launcher - Port Status](docs/images/port-status.jpg)
 
 - **Overall progress · closest effort to playable:** Shows the leading build, overall percentage score, top-3 average, milestone progress (`Groundwork` → `Exe runs` → `First frame` → `Main menu` → `In the world` → `Playable` → `Complete`), and the four quality tracks (`Story progress`, `Rendering`, `Performance`, `Stability`).
 - **What changed:** Displays the latest tracked updates and newly discovered community efforts.
