@@ -389,6 +389,11 @@ public sealed class RunnerService
                 lines.Add($"set \"LIB={env.Lib};%LIB%\"");
                 lines.Add($"set \"INCLUDE={env.Include};%INCLUDE%\"");
             }
+            // The build commands use "rustup" and "cargo +toolchain", which only rustup's proxies understand. Put
+            // rustup's bin folder first so another cargo on PATH (Chocolatey, MSYS2, a standalone Rust) is not used.
+            lines.Add("set \"AL_CARGO_BIN=%USERPROFILE%\\.cargo\\bin\"");
+            lines.Add("if defined CARGO_HOME set \"AL_CARGO_BIN=%CARGO_HOME%\\bin\"");
+            lines.Add("if exist \"%AL_CARGO_BIN%\\rustup.exe\" set \"PATH=%AL_CARGO_BIN%;%PATH%\"");
             lines.Add(command);
             lines.Add("exit /b %ERRORLEVEL%");
             await File.WriteAllLinesAsync(buildScript, lines, new System.Text.UTF8Encoding(false), ct);

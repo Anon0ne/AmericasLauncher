@@ -18,7 +18,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -49,7 +49,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -80,7 +80,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -111,7 +111,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -164,7 +164,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -200,7 +200,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -372,7 +372,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
@@ -442,7 +442,7 @@
       {
         "name": "Rust (rustup)",
         "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
+        "check": "command:rustup"
       }
     ],
     "buildCommands": [
