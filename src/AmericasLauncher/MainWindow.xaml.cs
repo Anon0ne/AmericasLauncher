@@ -71,7 +71,7 @@ public partial class MainWindow : Window
         _launchProfiles = _profiles.Where(p => !IsNvidiaProfile(p)).ToList();
         RunnerBox.ItemsSource = _launchProfiles;
         if (RunnersDirectoryList != null)
-            RunnersDirectoryList.ItemsSource = _launchProfiles;
+            RunnersDirectoryList.ItemsSource = _profiles;   // every runner, the Nvidia - VIctory one too
         RunnerService.CustomRunnersRoot = _config.CustomRunnersDir;
         RunnerService.CustomCacheRoot = _config.CustomCacheDir;
 
@@ -521,6 +521,37 @@ public partial class MainWindow : Window
     }
 
     private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
+
+    private void NvidiaGear_Click(object sender, RoutedEventArgs e) => NvidiaGearMenu.IsOpen = true;
+
+    /// <summary>Gear > Delete victory.exe in folder: removes the victory.exe of the folder chosen at Install.</summary>
+    private void NvidiaDeleteExe_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Stop the game before deleting victory.exe.", "Nvidia - VIctory Based", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var exe = NvidiaExe;
+        if (exe == "" || !File.Exists(exe))
+        {
+            LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", "Nvidia - VIctory Based", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        try
+        {
+            File.Delete(exe);
+            if (File.Exists(exe + ".part")) File.Delete(exe + ".part");
+            _config.NvidiaTag = "";
+            _configService.Save(_config);
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        UpdateNvidiaState();
+    }
 
     private async void NvidiaInstallLast_Click(object sender, RoutedEventArgs e)
     {

@@ -216,7 +216,7 @@ Click any runner to open its GitHub repository in your browser. ||| Нажмит
 Open GitHub ↗ ||| Открыть GitHub ↗
 Failed to load: {0} ||| Не удалось загрузить: {0}
 # ---- save and mods
-Only Victory-based runners support this page (Nvidia - VIctory). ||| Эту страницу поддерживают только раннеры на основе Victory (Nvidia - VIctory).
+All Victory-based runners support this page. ||| Эту страницу поддерживают все раннеры на основе Victory.
 Save folder ||| Папка сохранений
 Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID у каждого компьютера свой, поэтому лаунчер определяет его сам. Папку здесь изменить нельзя.
 Open save folder ||| Открыть папку сохранений
@@ -405,5 +405,13 @@ Controls and display ||| Управление и экран
 Frame generation ||| Генерация кадров
 Performance (advanced) ||| Производительность (расширенно)
 Picture ||| Картинка
+Hardware ray tracing ||| Аппаратная трассировка лучей
+The rays of the game on the ray tracing cores of the card. A trial: in place of Ray tracing above, not with it. The ray tracing shaders are translated again. ||| Лучи игры на RT-ядрах видеокарты. Эксперимент: вместо трассировки лучей выше, а не вместе с ней. Шейдеры трассировки лучей транслируются заново.
+More options ||| Дополнительные параметры
+Delete victory.exe in folder ||| Удалить victory.exe в папке
+Deletes the victory.exe in the folder you chose. ||| Удаляет victory.exe в выбранной вами папке.
+Stop the game before deleting victory.exe. ||| Остановите игру перед удалением victory.exe.
+There is no victory.exe to delete yet. Install the runner first. ||| Удалять пока нечего: victory.exe не скачан. Сначала установите раннер.
+Could not delete victory.exe: {0} ||| Не удалось удалить victory.exe: {0}
 """;
 }

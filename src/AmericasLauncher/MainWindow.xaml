@@ -1199,6 +1199,20 @@
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <Grid>
+                            <Button x:Name="NvidiaGearButton" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
+                                    Padding="10,4" ToolTip="More options" Click="NvidiaGear_Click" Panel.ZIndex="5">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                            </Button>
+                            <Popup x:Name="NvidiaGearMenu" PlacementTarget="{Binding ElementName=NvidiaGearButton}" Placement="Left"
+                                   HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <StackPanel MinWidth="200">
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Delete victory.exe in folder"
+                                                ToolTip="Deletes the victory.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Popup>
                             <StackPanel>
                                 <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock x:Name="NvidiaStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
@@ -1220,6 +1234,7 @@
                                             Margin="0,0,10,0" ToolTip="Checks whether the runner has a newer release." Click="NvidiaCheck_Click"/>
                                 </WrapPanel>
                             </StackPanel>
+                            </Grid>
                         </Border>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
@@ -1668,7 +1683,7 @@
                 <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
                         <TextBlock Text="Save" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <TextBlock Text="Only Victory-based runners support this page (Nvidia - VIctory)."
+                        <TextBlock Text="All Victory-based runners support this page."
                                    FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,6,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
                             <StackPanel>
