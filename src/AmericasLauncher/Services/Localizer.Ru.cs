@@ -80,10 +80,8 @@ Change Settings ||| Изменить настройки
 New Setup ||| Новая настройка
 Delete Setup ||| Удалить настройку
 Planned / Future Updates ||| Планируемые обновления
-With v2.0.0: ||| В версии v2.0.0:
 •  More launcher languages will be added over time (English and Russian are already available). ||| •  Со временем будут добавлены новые языки лаунчера (английский и русский уже доступны).
-•  The Whiplash and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Будут добавлены раннеры Whiplash и Kelvaroq. Оба ещё разрабатываются своими авторами и появятся здесь после публичного выпуска.
-•  Nvidia - VIctory based runner: you will be able to download any version you want. If the latest version is broken, you can download an earlier one and keep playing. ||| •  Раннер Nvidia - VIctory Based: можно будет скачать любую нужную версию. Если последняя версия сломана, вы сможете скачать более раннюю и продолжить играть.
+•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Будут добавлены раннеры Foxhound и Kelvaroq. Оба ещё разрабатываются своими авторами и появятся здесь после публичного выпуска.
 Release Notes ||| Примечания к выпуску
 Runner: {0}. Check Update, Build, then Play. ||| Раннер: {0}. Проверить обновления, Собрать, затем Играть.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Настройте один раз: выберите раннер и его настройки. Дальше остаётся: «Проверить обновления», «Собрать» и «Играть».
@@ -117,8 +115,19 @@ Start a new setup? It replaces the current one. ||| Начать новую на
   by TrustNo1-Coder |||   от TrustNo1-Coder
 Best with Nvidia. Install downloads the newest victory.exe from the runner's releases; Play with Framegen starts it and shows its log below. ||| Лучше всего для Nvidia. «Установить» скачивает свежий victory.exe из релизов раннера, «Играть с Framegen» запускает его и показывает его журнал ниже.
 1. Get the runner ||| 1. Получить раннер
-Install ||| Установить
-Downloads the newest victory.exe (asks where to save it). ||| Скачивает свежий victory.exe (спросит, куда сохранить).
+Install ▾ ||| Установить ▾
+Install last ||| Установить последнюю
+Install old ||| Установить старую
+Downloads the newest victory.exe. ||| Скачивает свежий victory.exe.
+Install last downloads the newest victory.exe. Install old lets you pick an earlier release. Both ask where to save it. ||| «Установить последнюю» скачивает свежий victory.exe, «Установить старую» позволяет выбрать более ранний релиз. В обоих случаях спросит, куда сохранить.
+Pick an earlier release of victory.exe, for when the newest one is broken. ||| Выберите более ранний релиз victory.exe — на случай, если последняя версия сломана.
+Install an older version ||| Установка старой версии
+Choose a release of victory.exe to download: ||| Выберите релиз victory.exe для скачивания:
+Loading releases... ||| Загрузка списка релизов...
+Could not load the releases: {0} ||| Не удалось загрузить список релизов: {0}
+No releases with a victory.exe were found. ||| Релизы с victory.exe не найдены.
+{0}  (installed) ||| {0}  (установлена)
+Install old ||| Установить старую
 Check for updates ||| Проверить обновления
 Checks whether the runner has a newer release. ||| Проверяет, есть ли у раннера более новый релиз.
 2. Play ||| 2. Игра

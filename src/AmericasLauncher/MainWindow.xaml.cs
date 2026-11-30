@@ -520,8 +520,24 @@ public partial class MainWindow : Window
         return doc.RootElement.TryGetProperty("tag_name", out var t) ? t.GetString() ?? "" : "";
     }
 
-    private async void NvidiaInstall_Click(object sender, RoutedEventArgs e)
+    private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
+
+    private async void NvidiaInstallLast_Click(object sender, RoutedEventArgs e)
     {
+        NvidiaInstallMenu.IsOpen = false;
+        await NvidiaInstallAsync(null, null);
+    }
+
+    private async void NvidiaInstallOld_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaInstallMenu.IsOpen = false;
+        await ShowNvidiaOldReleasesAsync();
+    }
+
+    /// <summary>Downloads victory.exe into a folder the user picks. No tag = the newest release; else that release's file.</summary>
+    private async Task NvidiaInstallAsync(string? releaseTag, string? downloadUrl)
+    {
+        if (_nvidiaBusy || _nvidiaRunning) return;
         LocBox.Show(
             "victory.exe must be downloaded into the folder where your game files and the game's exe are " +
             "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
@@ -541,13 +557,16 @@ public partial class MainWindow : Window
         _nvidiaBusy = true;
         UpdateNvidiaState();
         NvidiaStatusText.Text = "Downloading victory.exe...";
-        NvidiaLog($"Downloading the newest victory.exe from https://github.com/{NvidiaRepo}/releases/latest ...");
+        NvidiaLog(releaseTag == null
+            ? $"Downloading the newest victory.exe from https://github.com/{NvidiaRepo}/releases/latest ..."
+            : $"Downloading victory.exe of release {releaseTag} from https://github.com/{NvidiaRepo}/releases ...");
         try
         {
-            string tag = "";
-            try { tag = await GetLatestNvidiaTagAsync(); } catch { /* the tag is only informational */ }
+            var tag = releaseTag ?? "";
+            if (releaseTag == null)
+                try { tag = await GetLatestNvidiaTagAsync(); } catch { /* the tag is only informational */ }
 
-            using (var resp = await NvidiaHttp.GetAsync($"https://github.com/{NvidiaRepo}/releases/latest/download/victory.exe",
+            using (var resp = await NvidiaHttp.GetAsync(downloadUrl ?? $"https://github.com/{NvidiaRepo}/releases/latest/download/victory.exe",
                        System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
                 resp.EnsureSuccessStatusCode();
