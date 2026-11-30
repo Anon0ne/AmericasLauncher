@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Windows;
+using AmericasLauncher.Services;
 using System.Windows.Controls;
 
 namespace AmericasLauncher;
