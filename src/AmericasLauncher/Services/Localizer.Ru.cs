@@ -83,6 +83,7 @@ Planned / Future Updates ||| Планируемые обновления
 •  More launcher languages will be added over time (English and Russian are already available). ||| •  Со временем будут добавлены новые языки лаунчера (английский и русский уже доступны).
 •  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Будут добавлены раннеры Foxhound и Kelvaroq. Оба ещё разрабатываются своими авторами и появятся здесь после публичного выпуска.
 Release Notes ||| Примечания к выпуску
+Buy me a coffee ||| Угостите меня кофе
 Runner: {0}. Check Update, Build, then Play. ||| Раннер: {0}. Проверить обновления, Собрать, затем Играть.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Настройте один раз: выберите раннер и его настройки. Дальше остаётся: «Проверить обновления», «Собрать» и «Играть».
 Nvidia - VIctory has nothing to build: Update downloads victory.exe. ||| У Nvidia - VIctory нечего собирать: «Обновить» скачивает victory.exe.
