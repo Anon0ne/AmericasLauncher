@@ -733,6 +733,19 @@
                             </StackPanel>
                         </RadioButton>
 
+                        <!-- FoxHound: a sub-page of Launch (standalone program) -->
+                        <RadioButton x:Name="FoxHoundNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Margin="22,-2,0,4"
+                                     Height="38"
+                                     FontSize="13"
+                                     Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="FoxHound" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
                         <!-- Save and Mods (Nvidia - VIctory based runners) -->
                         <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
@@ -1678,6 +1691,123 @@
                         </ItemsControl>
                     </ScrollViewer>
                 </Grid>
+
+                <!-- VIEW: FOXHOUND (a sub-page of Launch; a standalone program with its own settings window) -->
+                <ScrollViewer x:Name="FoxHoundView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock VerticalAlignment="Center">
+                            <Run Text="FoxHound" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <Run Text="  by readmet3xt-lab" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
+                        </TextBlock>
+                        <TextBlock Text="Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."
+                                   FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="1. Get FoxHound" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock x:Name="FoxHoundStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                                <WrapPanel>
+                                    <Button x:Name="FoxHoundInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install"
+                                            Margin="0,0,10,0" ToolTip="Downloads foxhound-windows-x64.zip from the latest release and unpacks it." Click="FoxHoundInstall_Click"/>
+                                    <Button x:Name="FoxHoundCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates"
+                                            Margin="0,0,10,0" Click="FoxHoundCheck_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Releases page"
+                                            Margin="0,0,10,0" Click="FoxHoundReleases_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button x:Name="FoxHoundOpenButton" Style="{StaticResource PatriotRedButton}" Content="Open FoxHound"
+                                            Margin="0,0,10,0" ToolTip="Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." Click="FoxHoundOpen_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- FoxHound settings: the same values as its launcher window, written to launcher.ini -->
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="3. Settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock x:Name="FoxSettingsInfo" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                                <StackPanel>
+                                    <StackPanel Margin="0,0,0,12" Width="560">
+                                        <TextBlock Text="GAME EXE (game_scarlett_master.exe)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="12,6" Margin="8,0,0,0" Click="FoxBrowseExe_Click"/>
+                                            <TextBox x:Name="FoxGameExeBox" Style="{StaticResource ModernTextBox}"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,12" Width="560">
+                                        <TextBlock Text="STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="12,6" Margin="8,0,0,0" Click="FoxBrowseStreamline_Click"/>
+                                            <TextBox x:Name="FoxStreamlineBox" Style="{StaticResource ModernTextBox}"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="RESOLUTION" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxResBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="DLSS" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxDlssBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="FRAME GENERATION" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxFramegenBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="DISPLAY" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxDisplayBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="FRAME RATE" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxFpsBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="TEXTURE LOADING" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxTexBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="PROCESS PRIORITY" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxPriorityBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="PROFILE" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="FoxProfileBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="VRAM LIMIT (GB, or auto)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="FoxVramBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="DARK AREAS (number, e.g. 0.8)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="FoxAmbientBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="WATER (value from launcher.ini)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="FoxWaterBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left" ToolTip="Written as it is. Use the value your launcher.ini already has."/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="LOG (e.g. warn)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <TextBox x:Name="FoxLogBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel Margin="0,6,0,0">
+                                    <Button x:Name="FoxSaveButton" Style="{StaticResource PatriotBlueButton}" Content="Save settings"
+                                            Margin="0,0,12,0" Click="FoxSave_Click"/>
+                                    <TextBlock x:Name="FoxSettingsStatus" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
 
                 <!-- VIEW: SAVE (Nvidia - VIctory based runners only; the folder is shown and can be opened, never changed) -->
                 <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
