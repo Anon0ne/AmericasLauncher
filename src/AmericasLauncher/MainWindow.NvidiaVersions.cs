@@ -12,7 +12,7 @@ public partial class MainWindow
         el.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
 
     /// <summary>
-    /// Install old: lists the releases of the Nvidia - VIctory runner (github.com/trustno1-coder/VIctory-NVIDIA/releases) that
+    /// Install old: lists the releases of the Nvidia - VIctory runner (codeberg.org/TrustNo1-Coder/VIctory-NVIDIA/releases) that
     /// have a victory.exe, and downloads the one that is clicked into a folder the user picks.
     /// </summary>
     private async Task ShowNvidiaOldReleasesAsync()
@@ -25,7 +25,7 @@ public partial class MainWindow
         NvidiaStatusText.Text = "Loading releases...";
         try
         {
-            using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{NvidiaRepo}/releases?per_page=50");
+            using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/releases?limit=50");
             resp.EnsureSuccessStatusCode();
             using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
             foreach (var rel in doc.RootElement.EnumerateArray())

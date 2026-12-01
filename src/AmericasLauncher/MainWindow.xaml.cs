@@ -477,7 +477,8 @@ public partial class MainWindow : Window
 
     private static bool IsNvidiaProfile(RunnerProfile p) => string.Equals(p.Id, "nvidia", StringComparison.OrdinalIgnoreCase);
 
-    private const string NvidiaRepo = "trustno1-coder/VIctory-NVIDIA";
+    private const string NvidiaSite = "https://codeberg.org";
+    private const string NvidiaRepo = "TrustNo1-Coder/VIctory-NVIDIA";
     private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
 
     private static System.Net.Http.HttpClient CreateNvidiaHttp()
@@ -514,7 +515,7 @@ public partial class MainWindow : Window
 
     private static async Task<string> GetLatestNvidiaTagAsync()
     {
-        using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{NvidiaRepo}/releases/latest");
+        using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/releases/latest");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.TryGetProperty("tag_name", out var t) ? t.GetString() ?? "" : "";
@@ -589,15 +590,19 @@ public partial class MainWindow : Window
         UpdateNvidiaState();
         NvidiaStatusText.Text = "Downloading victory.exe...";
         NvidiaLog(releaseTag == null
-            ? $"Downloading the newest victory.exe from https://github.com/{NvidiaRepo}/releases/latest ..."
-            : $"Downloading victory.exe of release {releaseTag} from https://github.com/{NvidiaRepo}/releases ...");
+            ? $"Downloading the newest victory.exe from {NvidiaSite}/{NvidiaRepo}/releases ..."
+            : $"Downloading victory.exe of release {releaseTag} from {NvidiaSite}/{NvidiaRepo}/releases ...");
         try
         {
             var tag = releaseTag ?? "";
             if (releaseTag == null)
                 try { tag = await GetLatestNvidiaTagAsync(); } catch { /* the tag is only informational */ }
 
-            using (var resp = await NvidiaHttp.GetAsync(downloadUrl ?? $"https://github.com/{NvidiaRepo}/releases/latest/download/victory.exe",
+            // Only the victory.exe file of the release is downloaded (never a zip).
+            var exeUrl = downloadUrl ?? (tag.Length > 0
+                ? $"{NvidiaSite}/{NvidiaRepo}/releases/download/{tag}/victory.exe"
+                : $"{NvidiaSite}/{NvidiaRepo}/releases/latest/download/victory.exe");
+            using (var resp = await NvidiaHttp.GetAsync(exeUrl,
                        System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
                 resp.EnsureSuccessStatusCode();

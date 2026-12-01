@@ -131,7 +131,7 @@
   {
     "id": "nvidia",
     "name": "Nvidia - VIctory Based",
-    "gitUrl": "https://github.com/trustno1-coder/VIctory-NVIDIA.git",
+    "gitUrl": "https://codeberg.org/TrustNo1-Coder/VIctory-NVIDIA.git",
     "dependencies": [
       {
         "name": "Git",
