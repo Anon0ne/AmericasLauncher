@@ -1553,18 +1553,13 @@ public partial class MainWindow : Window
         try
         {
             var report = await _portStatus.FetchAsync();
+            var leader = report.Leader;
             PortUpdatedText.Text = string.IsNullOrWhiteSpace(report.UpdatedAt) ? "Updated" : $"Updated: {report.UpdatedAt}";
-            PortLeaderNameText.Text = report.LeaderName;
-            PortLeaderRepoText.Text = report.LeaderRepo;
-            PortOverallScoreText.Text = $"{report.LeaderScore:0.0}%";
-            PortTop3Text.Text = $"Top 3 avg: {report.Top3Average:0.0}% · Reached: {report.ReachedLabel}";
-            PortOverallProgressBar.Value = report.LeaderScore;
-            PortMilestonesList.ItemsSource = report.Milestones;
-            PortStoryText.Text = report.StoryLabel;
-            PortRenderText.Text = report.RenderLabel;
-            PortPerfText.Text = $"{report.Fps:0.#} FPS";
-            PortStabilityText.Text = report.StabilityLabel;
-            PortChangesList.ItemsSource = report.Changes;
+            PortLeaderNameText.Text = leader?.Name ?? "-";
+            PortOverallScoreText.Text = leader == null ? "--%" : leader.ScoreText;
+            PortOverallProgressBar.Value = leader?.Score ?? 0;
+            PortTop3Text.Text = $"Top 3 avg: {report.Top3Average:0.0}% · Reached: {leader?.Reached ?? "-"}";
+            PortRaceList.ItemsSource = report.Race;
         }
         catch (Exception ex)
         {
@@ -1574,6 +1569,19 @@ public partial class MainWindow : Window
         {
             PortRefreshButton.IsEnabled = true;
         }
+    }
+
+    private void PortReport_Click(object sender, RoutedEventArgs e) => OpenSite(PortStatusService.SiteUrl);
+
+    private void PortRepo_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button { Tag: string url } && url.Length > 0) OpenSite(url);
+    }
+
+    private static void OpenSite(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
     private async void CheckLauncherUpdate_Click(object sender, RoutedEventArgs e)

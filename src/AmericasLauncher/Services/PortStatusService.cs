@@ -4,31 +4,48 @@ using System.Text.Json;
 
 namespace AmericasLauncher.Services;
 
-public sealed record PortMilestone(string Key, string Label, double Threshold, bool Reached);
+/// <summary>One build of "The race" on portwatch-vi.xyz, as shown in the launcher.</summary>
+public sealed record RaceEntry(
+    int Rank,
+    string Name,
+    bool HasRepo,
+    string RepoUrl,
+    string ScoreText,
+    double Score,
+    string Reached,
+    string FpsText,
+    string RenderText,
+    string MemoryText,
+    string RtText,
+    string PlatformText,
+    string GpuText,
+    string Status);
 
-public sealed record PortChangeItem(string Date, string Kind, string Text);
+public sealed record PortStatusReport(string UpdatedAt, RaceEntry? Leader, double Top3Average, IReadOnlyList<RaceEntry> Race);
 
-public sealed record PortStatusReport(
-    string UpdatedAt,
-    string LeaderName,
-    string LeaderRepo,
-    double LeaderScore,
-    double Top3Average,
-    string ReachedLabel,
-    string StoryLabel,
-    string RenderLabel,
-    double Fps,
-    string StabilityLabel,
-    List<PortMilestone> Milestones,
-    List<PortChangeItem> Changes);
-
+/// <summary>
+/// Reads portwatch-vi.xyz/data/community.json (the site's main bar and race, from PortWatch Lab player tests).
+/// Rules, as on the site: status "testing" with a score; at least 10 reports with evidence; builds the site took
+/// down for a DMCA notice are not ranked. Ranked by score, then by number of testers.
+/// </summary>
 public sealed class PortStatusService
 {
-    private static readonly string[] TrackerUrls =
+    public const string SiteUrl = "https://portwatch-vi.xyz/";
+
+    private static readonly string[] CommunityUrls =
     [
-        "https://portwatch-vi.xyz/data/tracker.json",
-        "https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json"
+        "https://portwatch-vi.xyz/data/community.json",
+        "https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json"
     ];
+
+    /// <summary>Repositories the site disabled after a DMCA notice (its tracker note, 1 Dec 2026).</summary>
+    private static readonly HashSet<string> RetiredRepos = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "trustno1-coder/VIctory-NVIDIA",
+        "DexNom/VIctory"
+    };
+
+    private const int MinEvidence = 10;
 
     private static readonly HttpClient Http = CreateClient();
 
@@ -39,244 +56,109 @@ public sealed class PortStatusService
         return client;
     }
 
+    private sealed record Ranked(JsonElement Build, string Name, string Repo, double Score, int Testers, int Evidence,
+        string Reached, int Index);
+
     public async Task<PortStatusReport> FetchAsync(CancellationToken ct = default)
     {
         string? json = null;
         Exception? lastError = null;
-        foreach (var url in TrackerUrls)
+        foreach (var url in CommunityUrls)
         {
-            try
-            {
-                json = await Http.GetStringAsync(url, ct);
-                break;
-            }
-            catch (Exception ex)
-            {
-                lastError = ex;
-            }
+            try { json = await Http.GetStringAsync(url, ct); break; }
+            catch (Exception ex) { lastError = ex; }
         }
-
-        if (json == null)
-            throw lastError ?? new HttpRequestException("Failed to fetch Portwatch VI data.");
+        if (json == null) throw lastError ?? new HttpRequestException("Failed to fetch PortWatch VI data.");
 
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
+        var updated = Str(root, "updated", "");
 
-        var updated = root.TryGetProperty("updated", out var updEl) ? updEl.GetString() ?? "" : "";
-
-        // Score all non-nuked efforts using the same model as portwatch-vi/assets/js/scoring.js
-        var scored = new List<(string Name, string Repo, double Score, int Stars, string Reached, string Story, string Render, double Fps, string Stability)>();
-
-        if (root.TryGetProperty("efforts", out var effortsEl) && effortsEl.ValueKind == JsonValueKind.Array)
+        var ranked = new List<Ranked>();
+        if (root.TryGetProperty("builds", out var builds) && builds.ValueKind == JsonValueKind.Object)
         {
-            foreach (var eff in effortsEl.EnumerateArray())
+            foreach (var prop in builds.EnumerateObject())
             {
-                if (eff.TryGetProperty("nuked", out var nukedEl) && nukedEl.ValueKind == JsonValueKind.True)
-                    continue;
-
-                var name = eff.TryGetProperty("name", out var nEl) ? nEl.GetString() ?? "Unknown" : "Unknown";
-                var repo = eff.TryGetProperty("repo", out var rEl) && rEl.ValueKind == JsonValueKind.String
-                    ? rEl.GetString() ?? "Private build"
-                    : "Private build";
-                var stars = eff.TryGetProperty("stats", out var statsEl) && statsEl.TryGetProperty("stars", out var stEl) && stEl.TryGetInt32(out var sVal)
-                    ? sVal
-                    : 0;
-
-                var (score, reached, story, render, fps, stability) = ScoreEffort(eff);
-                scored.Add((name, repo, score, stars, reached, story, render, fps, stability));
+                var b = prop.Value;
+                if (!string.Equals(Str(b, "status", ""), "testing", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!b.TryGetProperty("lab", out var lab) || lab.ValueKind != JsonValueKind.Object) continue;
+                if (!lab.TryGetProperty("score", out var sc) || !sc.TryGetDouble(out var score)) continue;
+                var repo = Str(b, "repo", "");
+                if (repo.Length > 0 && RetiredRepos.Contains(repo)) continue;
+                var evidence = Int(b, "withEvidence");
+                if (evidence < MinEvidence) continue;
+                ranked.Add(new Ranked(b, Str(b, "name", prop.Name), repo, score, Int(b, "testers"), evidence,
+                    Str(lab, "reached", "groundwork"), ranked.Count));
             }
         }
 
-        scored.Sort((a, b) =>
-        {
-            var cmp = b.Score.CompareTo(a.Score);
-            return cmp != 0 ? cmp : b.Stars.CompareTo(a.Stars);
-        });
+        ranked.Sort((a, c) => { var x = c.Score.CompareTo(a.Score); return x != 0 ? x : c.Testers.CompareTo(a.Testers); });
 
-        var leader = scored.FirstOrDefault();
-        var top3 = scored.Count > 0
-            ? Math.Round(scored.Take(3).Average(x => x.Score), 1)
-            : 0;
-
-        var milestones = new List<PortMilestone>
-        {
-            new("groundwork", "Groundwork", 0, leader.Score >= 0),
-            new("loads", "Exe runs", 10, leader.Score >= 10),
-            new("boots", "First frame", 20, leader.Score >= 20),
-            new("menu", "Main menu", 30, leader.Score >= 30),
-            new("world", "In the world", 40, leader.Score >= 40),
-            new("playable", "Playable", 50, leader.Score >= 50),
-            new("complete", "Complete", 100, leader.Score >= 100)
-        };
-
-        var changes = new List<PortChangeItem>();
-        if (root.TryGetProperty("changes", out var changesEl) && changesEl.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var ch in changesEl.EnumerateArray().Take(25))
-            {
-                var date = ch.TryGetProperty("date", out var dEl) ? dEl.GetString() ?? "" : "";
-                var kind = ch.TryGetProperty("kind", out var kEl) ? kEl.GetString() ?? "update" : "update";
-                var text = ch.TryGetProperty("text", out var tEl) ? tEl.GetString() ?? "" : "";
-                if (!string.IsNullOrWhiteSpace(text))
-                    changes.Add(new PortChangeItem(date, kind.ToUpperInvariant(), text));
-            }
-        }
-
-        return new PortStatusReport(
-            UpdatedAt: updated,
-            LeaderName: string.IsNullOrEmpty(leader.Name) ? "-" : leader.Name,
-            LeaderRepo: string.IsNullOrEmpty(leader.Repo) ? "-" : leader.Repo,
-            LeaderScore: leader.Score,
-            Top3Average: top3,
-            ReachedLabel: string.IsNullOrEmpty(leader.Reached) ? "-" : leader.Reached,
-            StoryLabel: string.IsNullOrEmpty(leader.Story) ? "-" : leader.Story,
-            RenderLabel: string.IsNullOrEmpty(leader.Render) ? "-" : leader.Render,
-            Fps: leader.Fps,
-            StabilityLabel: string.IsNullOrEmpty(leader.Stability) ? "-" : leader.Stability,
-            Milestones: milestones,
-            Changes: changes);
+        var race = ranked.Take(7).Select((r, i) => ToEntry(r, i + 1)).ToList();
+        var top3 = ranked.Count > 0 ? Math.Round(ranked.Take(3).Average(x => x.Score), 1) : 0;
+        var leader = race.FirstOrDefault();
+        return new PortStatusReport(updated, leader, top3, race);
     }
 
-    private static (double Score, string Reached, string Story, string Render, double Fps, string Stability) ScoreEffort(JsonElement eff)
+    private static RaceEntry ToEntry(Ranked r, int rank)
     {
-        var gw = 0.0;
-        if (eff.TryGetProperty("groundwork", out var gwEl) && gwEl.ValueKind == JsonValueKind.Object)
-        {
-            gw += 0.20 * ReadClamp01(gwEl, "loader");
-            gw += 0.28 * ReadClamp01(gwEl, "shaders");
-            gw += 0.32 * ReadClamp01(gwEl, "graphics");
-            gw += 0.20 * ReadClamp01(gwEl, "proven");
-        }
+        var b = r.Build;
+        var gta = b.TryGetProperty("gta", out var g) && g.ValueKind == JsonValueKind.Object ? g : default;
+        var tracks = b.TryGetProperty("lab", out var lab) && lab.TryGetProperty("tracks", out var t) ? t : default;
 
-        var hasGta = eff.TryGetProperty("gta", out var gtaEl) && gtaEl.ValueKind == JsonValueKind.Object;
-        var ladder = new (string Key, string Label, double At)[]
-        {
-            ("loads", "Exe runs", 10),
-            ("boots", "First frame", 20),
-            ("menu", "Main menu", 30),
-            ("world", "In the world", 40),
-            ("playable", "Playable", 50)
-        };
+        var fps = Num(gta, "fps");
+        var fpsRange = b.TryGetProperty("fpsRange", out var fr) && fr.ValueKind == JsonValueKind.Array && fr.GetArrayLength() == 2
+            ? $" ({Num(fr[0]):0.#}–{Num(fr[1]):0.#})" : "";
+        var fpsText = fps > 0 ? $"{fps:0.#} FPS{fpsRange}" : "-";
 
-        var score = 10.0 * gw;
-        var reached = "Groundwork";
-        var prevTick = score;
+        var render = Num(tracks, "render");
+        var renderText = render > 0 ? $"{render * 100:0}%" : "-";
 
-        if (hasGta)
-        {
-            foreach (var step in ladder)
-            {
-                var v = ReadLadder(gtaEl, step.Key);
-                if (v >= 1.0)
-                {
-                    score = step.At;
-                    prevTick = score;
-                    reached = step.Label;
-                    continue;
-                }
-                if (v > 0.0)
-                    score = Math.Max(score, prevTick + v * (step.At - prevTick));
-                break;
-            }
-        }
+        var vram = Num(gta, "vramGb");
+        var ram = Num(gta, "ramGb");
+        var memText = vram > 0 || ram > 0
+            ? $"{(vram > 0 ? $"{vram:0.#} GB VRAM" : "")}{(vram > 0 && ram > 0 ? " · " : "")}{(ram > 0 ? $"{ram:0} GB RAM" : "")}"
+            : "-";
 
-        var storyVal = hasGta ? ReadClamp01(gtaEl, "story") : 0.0;
-        var renderVal = hasGta ? ReadClamp01(gtaEl, "render") : 0.0;
-        var fps = hasGta ? ReadDouble(gtaEl, "fps") : 0.0;
-        var perfVal = Math.Clamp(fps / 30.0, 0.0, 1.0);
-        var (stabVal, stabLabel) = hasGta ? ReadStability(gtaEl) : (0.0, "Unknown");
+        var rt = Str(b, "rt", "");
+        var rtText = rt switch { "on" => "RT on", "off" => "RT off", _ => "RT -" };
 
-        if (reached == "Playable")
-        {
-            var quality = 0.35 * storyVal + 0.25 * renderVal + 0.20 * perfVal + 0.20 * stabVal;
-            score = 50.0 + quality * 50.0;
-            if (quality >= 1.0) reached = "Complete";
-        }
+        var gpus = new List<string>();
+        if (b.TryGetProperty("byVendor", out var bv) && bv.ValueKind == JsonValueKind.Object)
+            foreach (var v in bv.EnumerateObject())
+                gpus.Add(v.Name.Equals("NVIDIA", StringComparison.OrdinalIgnoreCase) ? "Nvidia" :
+                         v.Name.Equals("AMD", StringComparison.OrdinalIgnoreCase) ? "AMD" : v.Name);
+        var gpuText = gpus.Count == 0 ? "-" : string.Join(" / ", gpus);
 
-        if (eff.TryGetProperty("manualScore", out var manEl) && manEl.TryGetDouble(out var manual))
-            score = Math.Clamp(manual, 0.0, 100.0);
-
-        return (
-            Math.Round(score, 1),
-            reached,
-            StoryLabel(storyVal),
-            RenderLabel(renderVal),
-            fps,
-            stabLabel);
+        var repo = r.Repo;
+        var hasRepo = repo.Contains('/');
+        var testers = Int(b, "testers");
+        return new RaceEntry(
+            rank, r.Name, hasRepo, hasRepo ? "https://github.com/" + repo : "",
+            $"{r.Score:0.0}%", r.Score, ReachedLabel(r.Reached),
+            fpsText, renderText, memText, rtText,
+            $"{testers} testers · {r.Evidence} with evidence", gpuText, "");
     }
 
-    private static double ReadDouble(JsonElement obj, string prop)
+    private static string ReachedLabel(string key) => key switch
     {
-        if (!obj.TryGetProperty(prop, out var el)) return 0.0;
-        return el.ValueKind == JsonValueKind.Number && el.TryGetDouble(out var v) ? v : 0.0;
-    }
-
-    private static double ReadClamp01(JsonElement obj, string prop) =>
-        Math.Clamp(ReadDouble(obj, prop), 0.0, 1.0);
-
-    private static double ReadLadder(JsonElement obj, string prop)
-    {
-        if (!obj.TryGetProperty(prop, out var el)) return 0.0;
-        return el.ValueKind switch
-        {
-            JsonValueKind.True => 1.0,
-            JsonValueKind.False => 0.0,
-            JsonValueKind.Number when el.TryGetDouble(out var v) => Math.Clamp(v, 0.0, 1.0),
-            _ => 0.0
-        };
-    }
-
-    private static (double Value, string Label) ReadStability(JsonElement gta)
-    {
-        if (!gta.TryGetProperty("stability", out var el)) return (0.0, "Unknown");
-        if (el.ValueKind == JsonValueKind.String)
-        {
-            return (el.GetString() ?? "") switch
-            {
-                "constant" => (0.0, "Crashes constantly"),
-                "often" => (0.25, "Crashes often"),
-                "sometimes" => (0.55, "Crashes sometimes"),
-                "rarely" => (0.8, "Rarely crashes"),
-                "stable" => (1.0, "Stable"),
-                _ => (0.0, "Unknown")
-            };
-        }
-
-        if (el.ValueKind == JsonValueKind.Number && el.TryGetDouble(out var num))
-        {
-            var v = Math.Clamp(num, 0.0, 1.0);
-            var options = new (double Val, string Label)[]
-            {
-                (0.0, "Crashes constantly"),
-                (0.25, "Crashes often"),
-                (0.55, "Crashes sometimes"),
-                (0.8, "Rarely crashes"),
-                (1.0, "Stable")
-            };
-            var best = options.OrderBy(o => Math.Abs(o.Val - v)).First();
-            return (v, best.Label);
-        }
-
-        return (0.0, "Unknown");
-    }
-
-    private static string StoryLabel(double v) => v switch
-    {
-        >= 1.0 => "100% completion",
-        >= 0.85 => "Main story to the credits",
-        >= 0.6 => "Half the story",
-        >= 0.4 => "First act",
-        >= 0.25 => "First missions",
-        >= 0.1 => "Prologue cleared",
-        _ => "Stuck in the opening"
+        "loads" => "Exe runs",
+        "boots" => "First frame",
+        "menu" => "Main menu",
+        "world" => "In the world",
+        "playable" => "Playable",
+        "complete" => "Complete",
+        _ => "Groundwork"
     };
 
-    private static string RenderLabel(double v) => v switch
-    {
-        >= 1.0 => "Matches the console",
-        >= 0.75 => "Close to the console, minor glitches",
-        >= 0.5 => "Lit, but major effects missing",
-        >= 0.25 => "Shapes drawn, mostly unlit or black",
-        _ => "Black or broken"
-    };
+    private static double Num(JsonElement obj, string prop) =>
+        obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(prop, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetDouble(out var v) ? v : 0.0;
+
+    private static double Num(JsonElement el) => el.ValueKind == JsonValueKind.Number && el.TryGetDouble(out var v) ? v : 0.0;
+
+    private static int Int(JsonElement obj, string prop) =>
+        obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(prop, out var el) && el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out var v) ? v : 0;
+
+    private static string Str(JsonElement obj, string prop, string fallback) =>
+        obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(prop, out var el) && el.ValueKind == JsonValueKind.String ? el.GetString() ?? fallback : fallback;
 }
