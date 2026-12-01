@@ -810,6 +810,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvXResBox, Get("VICTORY_MENU_RES", "1440"), "1440");
             NvSelectTag(NvSResBox, Get("VICTORY_MENU_S_RES", NvSizeForMode(dlss)), "720");
             NvSelectTag(NvModelBox, Get("VICTORY_DLSS_PRESET", ""), "");
+            NvSelectTag(NvTexQualityBox, Get("VICTORY_TEXTURE_QUALITY", "full"), "full");
             NvMfgCheck.IsChecked = Get("VICTORY_MFG_UNLOCKER", "") == "1";
             NvFpsLineCheck.IsChecked = Get("VICTORY_FPS_LINE", "1") != "0";
             NvPanelCheck.IsChecked = Get("VICTORY_PANEL", "0") == "1";
@@ -1028,7 +1029,8 @@ public partial class MainWindow : Window
                 ("VICTORY_MOUSE_CAPTURE", NvMouseCheck.IsChecked == true ? "1" : "", ""),
                 ("VICTORY_MNK", NvMnkCheck.IsChecked == true ? "1" : "", ""),
                 ("VICTORY_MENU_CONSOLE", series, "series-x"),
-                ("VICTORY_DLSS_PRESET", NvSelectedTag(NvModelBox), "")
+                ("VICTORY_DLSS_PRESET", NvSelectedTag(NvModelBox), ""),
+                ("VICTORY_TEXTURE_QUALITY", NvSelectedTag(NvTexQualityBox), "full")
             };
             if (series == "series-s")
                 wanted.Add(("VICTORY_MENU_S_RES", NvSelectedTag(NvSResBox), NvSizeForMode(dlss)));

@@ -1352,6 +1352,17 @@
                                             <ComboBoxItem Tag="l" Content="L"/>
                                         </ComboBox>
                                     </StackPanel>
+                                    <StackPanel Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="TEXTURE QUALITY (lower uses less video memory)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="NvTexQualityBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed"
+                                                  ToolTip="Needs a restart. Loading screens and menu art stay at full resolution on every setting.">
+                                            <ComboBoxItem Tag="full" Content="Full (default)"/>
+                                            <ComboBoxItem Tag="high" Content="High"/>
+                                            <ComboBoxItem Tag="medium" Content="Medium"/>
+                                            <ComboBoxItem Tag="half" Content="Half"/>
+                                            <ComboBoxItem Tag="low" Content="Low"/>
+                                        </ComboBox>
+                                    </StackPanel>
                                 </WrapPanel>
                                 <WrapPanel Margin="0,2,0,0">
                                     <CheckBox x:Name="NvMfgCheck" Content="MFG Unlocker (mod, RTX 20/30)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
