@@ -818,6 +818,7 @@
                                   HorizontalAlignment="Center" SelectedIndex="0" ToolTip="Language" SelectionChanged="Language_Changed">
                             <ComboBoxItem Tag="en" Content="English"/>
                             <ComboBoxItem Tag="ru" Content="Русский"/>
+                            <ComboBoxItem Tag="es" Content="Español"/>
                         </ComboBox>
                     </StackPanel>
                 </Grid>
@@ -1161,7 +1162,7 @@
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English and Russian are already available)."/>
+                                                       Text="•  More launcher languages will be added over time (English, Russian and Spanish are already available)."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published."/>
                                         </StackPanel>

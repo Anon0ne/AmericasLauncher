@@ -80,9 +80,9 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
 
-        // Launcher language (English / Russian).
+        // Launcher language (English / Russian / Spanish).
         _languageInit = true;
-        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : 0;
+        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : 0;
         _languageInit = false;
         Localizer.SetLanguage(_config.Language);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
@@ -1147,7 +1147,7 @@ public partial class MainWindow : Window
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         RunnersView.Visibility = RunnersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsView.Visibility = SettingsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (Localizer.Language == Localizer.Russian) Localizer.ApplyAll();
+        if (Localizer.Translating) Localizer.ApplyAll();
 
         if (PortStatusNavButton.IsChecked == true && !_portLoadedOnce)
         {

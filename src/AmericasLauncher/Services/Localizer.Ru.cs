@@ -80,7 +80,7 @@ Change Settings ||| Изменить настройки
 New Setup ||| Новая настройка
 Delete Setup ||| Удалить настройку
 Planned / Future Updates ||| Планируемые обновления
-•  More launcher languages will be added over time (English and Russian are already available). ||| •  Со временем будут добавлены новые языки лаунчера (английский и русский уже доступны).
+•  More launcher languages will be added over time (English, Russian and Spanish are already available). ||| •  Со временем будут добавлены новые языки лаунчера (английский, русский и испанский уже доступны).
 •  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Будут добавлены раннеры Foxhound и Kelvaroq. Оба ещё разрабатываются своими авторами и появятся здесь после публичного выпуска.
 Release Notes ||| Примечания к выпуску
 Buy me a coffee ||| Угостите меня кофе
