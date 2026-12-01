@@ -413,5 +413,74 @@ Deletes the victory.exe in the folder you chose. ||| Удаляет victory.exe 
 Stop the game before deleting victory.exe. ||| Остановите игру перед удалением victory.exe.
 There is no victory.exe to delete yet. Install the runner first. ||| Удалять пока нечего: victory.exe не скачан. Сначала установите раннер.
 Could not delete victory.exe: {0} ||| Не удалось удалить victory.exe: {0}
+1. Custom Runner 1 ||| 1. Пользовательский runner 1
+2. Custom Runner 2 ||| 2. Пользовательский runner 2
+3. Custom Runner 3 ||| 3. Пользовательский runner 3
+1. Get FoxHound ||| 1. Получить FoxHound
+1080p to 1440p ||| 1080p до 1440p
+1113x626 (Balanced) ||| 1113x626 (Сбалансированный)
+1280x720 (Quality) ||| 1280x720 (Качество)
+2. Game Settings ||| 2. Настройки игры
+3. Settings ||| 3. Настройки
+30 (the game) ||| 30 (игра)
+640x360 (Ultra Performance, fastest) ||| 640x360 (Ультрапроизводительность, самый быстрый)
+6x (most) ||| 6x (максимум)
+960x540 (Performance) ||| 960x540 (Производительность)
+Auto ||| Авто
+Auto (by mode) ||| Авто (по режиму)
+Balanced ||| Сбалансированный
+DARK AREAS (number, e.g. 0.8) ||| ТЁМНЫЕ ОБЛАСТИ (число, например 0.8)
+DISPLAY ||| ЭКРАН
+DLAA (native) ||| DLAA (нативный)
+Default ||| По умолчанию
+Downloads foxhound-windows-x64.zip from the latest release and unpacks it. ||| Скачивает foxhound-windows-x64.zip из последнего релиза и распаковывает его.
+FRAME RATE ||| ЧАСТОТА КАДРОВ
+FSR 3 (older cards) ||| FSR 3 (старые карты)
+Full (default) ||| Полная (по умолчанию)
+GAME EXE (game_scarlett_master.exe) ||| EXE ИГРЫ (game_scarlett_master.exe)
+Half ||| Половинная
+High ||| Высокая
+Install ||| Установить
+LOG (e.g. warn) ||| ЛОГ (например, warn)
+Launch Game ||| Запустить игру
+Low ||| Низкая
+Medium ||| Средняя
+Needs a restart. Loading screens and menu art stay at full resolution on every setting. ||| Требуется перезапуск. Экраны загрузки и графика меню остаются в полном разрешении при любой настройке.
+None ||| Нет
+Off ||| Выкл.
+Open FoxHound ||| Открыть FoxHound
+PROCESS PRIORITY ||| ПРИОРИТЕТ ПРОЦЕССА
+PROFILE ||| ПРОФИЛЬ
+Quality ||| Качество
+RESOLUTION ||| РАЗРЕШЕНИЕ
+Releases page ||| Страница релизов
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Работает автономно. Установить скачивает zip FoxHound и распаковывает его; Открыть FoxHound запускает Foxhound.exe, у которого есть своё окно настроек (в игре нажмите F1 для её настроек).
+STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| ПАПКА STREAMLINE (для DLSS; bin\x64 из SDK Streamline от NVIDIA)
+Series S (faster) ||| Series S (быстрее)
+Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Запускает Foxhound.exe. Его настройки (разрешение, DLSS, папки...) находятся в его собственном окне.
+TEXTURE LOADING ||| ЗАГРУЗКА ТЕКСТУР
+TEXTURE QUALITY (lower uses less video memory) ||| КАЧЕСТВО ТЕКСТУР (низкие значения используют меньше видеопамяти)
+Ultra Performance ||| Ультрапроизводительность
+VRAM LIMIT (GB, or auto) ||| ЛИМИТ VRAM (ГБ или авто)
+WATER (value from launcher.ini) ||| ВОДА (значение из launcher.ini)
+Written as it is. Use the value your launcher.ini already has. ||| Записывается как есть. Используйте значение, которое уже есть в launcher.ini.
+Americas Launcher crashed ||| Americas Launcher аварийно завершил работу
+Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. ||| Включите «Мышь и клавиатура» и сохраните. В игре нажмите F1 > Управление (мышь и клавиатура), чтобы изменить клавиши.
+Could not save: ||| Не удалось сохранить:
+Downloading FoxHound... ||| Скачивание FoxHound...
+Game exe (game_scarlett_master.exe) ||| EXE игры (game_scarlett_master.exe)
+Run Foxhound.exe once first: the settings file is created then. ||| Сначала запустите Foxhound.exe один раз: тогда создаётся файл настроек.
+Saved. FoxHound uses them the next time it starts. ||| Сохранено. FoxHound применит их при следующем запуске.
+Streamline folder (bin\x64) ||| Папка Streamline (bin\x64)
+Unpacking... ||| Распаковка...
+The mods folder could not be created: ||| Не удалось создать папку модов:
+Could not check: ||| Не удалось проверить:
+Custom Runner ||| Пользовательский runner
+Auto Update failed: ||| Автообновление не удалось:
+Could not check for updates: ||| Не удалось проверить обновления:
+Failed to load: ||| Не удалось загрузить:
+Install failed: ||| Установка не удалась:
+Loaded from ||| Загружено из
+Update failed: ||| Обновление не удалось:
 """;
 }
