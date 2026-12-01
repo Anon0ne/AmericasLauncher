@@ -25,7 +25,7 @@ public sealed class AppConfig
     public bool UseRecommended { get; set; } = true;
     public bool AutoUpdate { get; set; } = false;
 
-    /// <summary>Launcher language: "en", "ru" or "es".</summary>
+    /// <summary>Launcher language: "en", "ru", "es" or "fr".</summary>
     public string Language { get; set; } = "en";
 
     /// <summary>

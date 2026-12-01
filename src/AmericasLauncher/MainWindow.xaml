@@ -819,6 +819,7 @@
                             <ComboBoxItem Tag="en" Content="English"/>
                             <ComboBoxItem Tag="ru" Content="Русский"/>
                             <ComboBoxItem Tag="es" Content="Español"/>
+                            <ComboBoxItem Tag="fr" Content="Français"/>
                         </ComboBox>
                     </StackPanel>
                 </Grid>
