@@ -53,11 +53,11 @@ Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/America
 | Runner | Based On | Best with | Repository |
 |---|---|---|---|
 | **XCL** | Independent Xbox Series compatibility layer | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
-| **Dexnom - VIctory Based** | VIctory fork | Both | [DexNom/VIctory](https://github.com/DexNom/VIctory) |
-| **KLBF-LAB** | VIctory fork | AMD | [PastiiJay/klbf-lab](https://github.com/PastiiJay/klbf-lab) |
-| **VIctory(Original)** | Original VIctory compatibility layer | Unknown | [Marvisak/VIctory](https://github.com/Marvisak/VIctory) |
-| **hyphenn - VIctory Based** | VIctory fork | Unknown | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
-| **Nvidia - VIctory Based** | VIctory fork (based on AvatarManz) | Nvidia | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
+| **Dexnom - VIctory Based** | DMCA | DMCA!! | [DexNom/VIctory](https://github.com/DexNom/VIctory) |
+| **KLBF-LAB** | DMCA | DMCA!! | [PastiiJay/klbf-lab](https://github.com/PastiiJay/klbf-lab) |
+| **VIctory(Original)** | DMCA | DMCA!! | [Marvisak/VIctory](https://github.com/Marvisak/VIctory) |
+| **hyphenn - VIctory Based** | DMCA | DMCA!! | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
+| **Nvidia - VIctory Based** | DMCA | DMCA!! | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
 | **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **Custom Runner 1 / 2 / 3** | Your own repository (builds like a VIctory fork) | Unknown | The GitHub URL you enter in **Settings > Custom Runners** |
 
