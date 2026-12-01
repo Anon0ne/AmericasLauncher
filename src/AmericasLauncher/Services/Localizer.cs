@@ -12,15 +12,19 @@ using System.Windows.Threading;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Launcher language (English or Russian). The interface text is written in English in XAML and in code; this class
+/// Launcher language (English, Russian or Spanish). The interface text is written in English in XAML and in code; this class
 /// swaps it for the translation on screen: <see cref="T"/> translates one string, and <see cref="ApplyAll"/> walks every open
-/// window and translates the text it finds (it keeps the English original, so switching back restores it). While Russian is
+/// window and translates the text it finds (it keeps the English original, so switching back restores it). While a translation is
 /// on, a timer repeats the walk so text that code sets later is translated too. Logs and release notes stay in English.
 /// </summary>
 public static partial class Localizer
 {
     public const string English = "en";
     public const string Russian = "ru";
+    public const string Spanish = "es";
+
+    /// <summary>True while a language other than English is on.</summary>
+    public static bool Translating => Language != English;
 
     public static string Language { get; private set; } = English;
 
@@ -46,11 +50,11 @@ public static partial class Localizer
         }
     }
 
-    private static void Add(string english, string russian)
+    private static void Add(string english, string translation)
     {
         if (!Placeholder.IsMatch(english))
         {
-            Exact[english] = russian;
+            Exact[english] = translation;
             return;
         }
         var sb = new StringBuilder("^");
@@ -62,13 +66,13 @@ public static partial class Localizer
             pos = m.Index + m.Length;
         }
         sb.Append(Regex.Escape(english[pos..])).Append('$');
-        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), russian));
+        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), translation));
     }
 
     /// <summary>The text in the current language (the text itself when it has no translation or the language is English).</summary>
     public static string T(string text)
     {
-        if (Language != Russian || string.IsNullOrEmpty(text)) return text;
+        if (!Translating || string.IsNullOrEmpty(text)) return text;
         Load();
         if (Cache.Count > 4000) Cache.Clear();
         return Cache.GetOrAdd(text, Translate);
@@ -123,15 +127,15 @@ public static partial class Localizer
     }
 
     // Text that was all capitals in English (a label shown in capitals) stays in capitals.
-    private static string MatchCase(string source, string russian)
+    private static string MatchCase(string source, string translation)
     {
         var hasLetter = false;
         foreach (var c in source)
         {
-            if (char.IsLower(c)) return russian;
+            if (char.IsLower(c)) return translation;
             if (char.IsUpper(c)) hasLetter = true;
         }
-        return hasLetter ? russian.ToUpperInvariant() : russian;
+        return hasLetter ? translation.ToUpperInvariant() : translation;
     }
 
     // ---------------------------------------------------------------- the screen
@@ -145,10 +149,10 @@ public static partial class Localizer
     /// <summary>Sets the language and updates every open window. Russian keeps a timer running for text that code sets later.</summary>
     public static void SetLanguage(string language)
     {
-        Language = language == Russian ? Russian : English;
+        Language = language == Russian ? Russian : language == Spanish ? Spanish : English;
         Cache.Clear();
         ApplyAll();
-        if (Language == Russian)
+        if (Translating)
         {
             _timer ??= new DispatcherTimer(DispatcherPriority.Background, Application.Current.Dispatcher) { Interval = TimeSpan.FromMilliseconds(300) };
             _timer.Tick -= OnTick;
@@ -236,13 +240,13 @@ public static partial class Localizer
         if (string.IsNullOrEmpty(current)) return null;
         if (!Entries.TryGetValue(owner, out var entry))
         {
-            if (Language != Russian) return null;
+            if (!Translating) return null;
             if (T(current) == current) return null;
             entry = Entries.GetOrCreateValue(owner);
         }
         var s = entry.Slots[slot];
         if (s.Shown == null || current != s.Shown) s.Original = current;
-        var target = Language == Russian ? T(s.Original!) : s.Original!;
+        var target = Translating ? T(s.Original!) : s.Original!;
         s.Shown = target;
         return target == current ? null : target;
     }
