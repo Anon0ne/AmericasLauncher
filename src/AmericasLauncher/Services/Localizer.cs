@@ -34,13 +34,18 @@ public static partial class Localizer
     private static readonly List<(Regex Pattern, string Target)> Patterns = new();
     private static readonly ConcurrentDictionary<string, string> Cache = new();
     private static readonly Regex Placeholder = new(@"\{(n?)(\d)\}", RegexOptions.CultureInvariant);
-    private static bool _loaded;
+    private static string _loadedFor = "";
 
+    // The translation table of the language on (Russian or Spanish), read again when the language changes.
     private static void Load()
     {
-        if (_loaded) return;
-        _loaded = true;
-        foreach (var raw in RuData.Split('\n'))
+        if (_loadedFor == Language) return;
+        _loadedFor = Language;
+        Exact.Clear();
+        Patterns.Clear();
+        Cache.Clear();
+        var data = Language == Spanish ? EsData : RuData;
+        foreach (var raw in data.Split('\n'))
         {
             var line = raw.TrimEnd('\r');
             if (line.Length == 0 || line[0] == '#') continue;

@@ -413,5 +413,74 @@ Deletes the victory.exe in the folder you chose. ||| Elimina el victory.exe de l
 Stop the game before deleting victory.exe. ||| Detén el juego antes de eliminar victory.exe.
 There is no victory.exe to delete yet. Install the runner first. ||| Aún no hay ningún victory.exe que eliminar. Primero instala el runner.
 Could not delete victory.exe: {0} ||| No se pudo eliminar victory.exe: {0}
+1. Custom Runner 1 ||| 1. Runner personalizado 1
+2. Custom Runner 2 ||| 2. Runner personalizado 2
+3. Custom Runner 3 ||| 3. Runner personalizado 3
+1. Get FoxHound ||| 1. Obtener FoxHound
+1080p to 1440p ||| 1080p a 1440p
+1113x626 (Balanced) ||| 1113x626 (Equilibrado)
+1280x720 (Quality) ||| 1280x720 (Calidad)
+2. Game Settings ||| 2. Ajustes del juego
+3. Settings ||| 3. Ajustes
+30 (the game) ||| 30 (el juego)
+640x360 (Ultra Performance, fastest) ||| 640x360 (Ultra rendimiento, el más rápido)
+6x (most) ||| 6x (máximo)
+960x540 (Performance) ||| 960x540 (Rendimiento)
+Auto ||| Automático
+Auto (by mode) ||| Automático (según el modo)
+Balanced ||| Equilibrado
+DARK AREAS (number, e.g. 0.8) ||| ZONAS OSCURAS (número, p. ej. 0.8)
+DISPLAY ||| PANTALLA
+DLAA (native) ||| DLAA (nativo)
+Default ||| Predeterminado
+Downloads foxhound-windows-x64.zip from the latest release and unpacks it. ||| Descarga foxhound-windows-x64.zip de la última versión y lo descomprime.
+FRAME RATE ||| TASA DE FOTOGRAMAS
+FSR 3 (older cards) ||| FSR 3 (tarjetas antiguas)
+Full (default) ||| Completa (predeterminada)
+GAME EXE (game_scarlett_master.exe) ||| EJECUTABLE DEL JUEGO (game_scarlett_master.exe)
+Half ||| Mitad
+High ||| Alta
+Install ||| Instalar
+LOG (e.g. warn) ||| REGISTRO (p. ej. warn)
+Launch Game ||| Iniciar juego
+Low ||| Baja
+Medium ||| Media
+Needs a restart. Loading screens and menu art stay at full resolution on every setting. ||| Requiere reiniciar. Las pantallas de carga y el arte de los menús siguen a resolución completa con cualquier ajuste.
+None ||| Ninguno
+Off ||| Desactivado
+Open FoxHound ||| Abrir FoxHound
+PROCESS PRIORITY ||| PRIORIDAD DEL PROCESO
+PROFILE ||| PERFIL
+Quality ||| Calidad
+RESOLUTION ||| RESOLUCIÓN
+Releases page ||| Página de versiones
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona por sí solo. Instalar descarga el zip de FoxHound y lo descomprime; Abrir FoxHound inicia Foxhound.exe, que tiene su propia ventana de ajustes (pulsa F1 en el juego para sus ajustes).
+STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| CARPETA DE STREAMLINE (para DLSS; bin\x64 del SDK Streamline de NVIDIA)
+Series S (faster) ||| Series S (más rápido)
+Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Inicia Foxhound.exe. Sus ajustes (resolución, DLSS, carpetas...) están en su propia ventana.
+TEXTURE LOADING ||| CARGA DE TEXTURAS
+TEXTURE QUALITY (lower uses less video memory) ||| CALIDAD DE TEXTURAS (las más bajas usan menos memoria de vídeo)
+Ultra Performance ||| Ultra rendimiento
+VRAM LIMIT (GB, or auto) ||| LÍMITE DE VRAM (GB, o automático)
+WATER (value from launcher.ini) ||| AGUA (valor de launcher.ini)
+Written as it is. Use the value your launcher.ini already has. ||| Se escribe tal cual. Usa el valor que ya tiene tu launcher.ini.
+Americas Launcher crashed ||| Americas Launcher se ha cerrado inesperadamente
+Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. ||| Activa "Ratón y teclado" y guarda. En el juego, pulsa F1 > Controles (ratón y teclado) para cambiar las teclas.
+Could not save: ||| No se pudo guardar:
+Downloading FoxHound... ||| Descargando FoxHound...
+Game exe (game_scarlett_master.exe) ||| Ejecutable del juego (game_scarlett_master.exe)
+Run Foxhound.exe once first: the settings file is created then. ||| Ejecuta Foxhound.exe una vez primero: entonces se crea el archivo de ajustes.
+Saved. FoxHound uses them the next time it starts. ||| Guardado. FoxHound los usará la próxima vez que se inicie.
+Streamline folder (bin\x64) ||| Carpeta de Streamline (bin\x64)
+Unpacking... ||| Descomprimiendo...
+The mods folder could not be created: ||| No se pudo crear la carpeta de mods:
+Could not check: ||| No se pudo comprobar:
+Custom Runner ||| Runner personalizado
+Auto Update failed: ||| La actualización automática falló:
+Could not check for updates: ||| No se pudo buscar actualizaciones:
+Failed to load: ||| No se pudo cargar:
+Install failed: ||| La instalación falló:
+Loaded from ||| Cargado desde
+Update failed: ||| La actualización falló:
 """;
 }
