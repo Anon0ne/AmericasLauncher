@@ -236,6 +236,35 @@ public static partial class Localizer
         }
     }
 
+    private static Dictionary<string, string>? _toEnglish;
+
+    // Every translated text of the Russian and Spanish tables, mapped to its English original (exact entries only).
+    private static string ToEnglish(string text)
+    {
+        if (_toEnglish == null)
+        {
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var data in new[] { RuData, EsData })
+                foreach (var raw in data.Split('\n'))
+                {
+                    var line = raw.TrimEnd('\r');
+                    if (line.Length == 0 || line[0] == '#') continue;
+                    var at = line.IndexOf(" ||| ", StringComparison.Ordinal);
+                    if (at < 0) continue;
+                    var english = line[..at].Trim();
+                    var translated = line[(at + 5)..].Trim();
+                    if (english.Length == 0 || translated.Length == 0 || Placeholder.IsMatch(english)) continue;
+                    map.TryAdd(translated, english);
+                }
+            _toEnglish = map;
+        }
+        var core = text.Trim();
+        if (core.Length == 0 || !_toEnglish.TryGetValue(core, out var original)) return text;
+        var lead = text.Length - text.TrimStart().Length;
+        var trail = text.Length - text.TrimEnd().Length;
+        return text[..lead] + original + text[(text.Length - trail)..];
+    }
+
     /// <summary>
     /// The text to show for one property, or null when it already shows it. A property is remembered by its English original;
     /// text that code changed since the last pass is a new original.
@@ -243,6 +272,13 @@ public static partial class Localizer
     private static string? Next(object owner, int slot, string? current)
     {
         if (string.IsNullOrEmpty(current)) return null;
+        // Back in English: any text still in another language's translation goes back to its English original.
+        // This does not depend on what was remembered for the control, so nothing is left in the old language.
+        if (!Translating)
+        {
+            var english = ToEnglish(current);
+            return english == current ? null : english;
+        }
         if (!Entries.TryGetValue(owner, out var entry))
         {
             if (!Translating) return null;
