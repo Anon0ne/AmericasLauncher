@@ -188,7 +188,7 @@ public partial class MainWindow : Window
     private void UpdateGpuState()
     {
         if (GpuButton == null) return;
-        GpuButton.IsEnabled = Selected != null;
+        GpuButton.IsEnabled = Selected != null && !IsLeila(Selected);
         GpuButton.Content = SelectedGpu switch
         {
             "nvidia" => "GPU: Nvidia",
@@ -445,7 +445,7 @@ public partial class MainWindow : Window
     {
         if (ConsoleButton == null) return;
         var supported = Selected is { SupportsConsole: true };
-        ConsoleButton.IsEnabled = supported;
+        ConsoleButton.IsEnabled = supported && !IsLeila(Selected!);
         ConsoleButton.Content = !supported ? "Console: N/A" : SelectedConsoleMode switch
         {
             "s" => "Xbox Series S",
