@@ -214,6 +214,7 @@ Stability ||| Estabilidad
 What changed ||| Qué ha cambiado
 Click any runner to open its GitHub repository in your browser. ||| Haz clic en cualquier runner para abrir su repositorio de GitHub en el navegador.
 Open GitHub ↗ ||| Abrir GitHub ↗
+Report a test ||| Informar de una prueba
 Failed to load: {0} ||| Error al cargar: {0}
 # ---- save and mods
 All Victory-based runners support this page. ||| Todos los runners basados en Victory admiten esta página.

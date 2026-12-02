@@ -19,7 +19,8 @@ public sealed record RaceEntry(
     string RtText,
     string PlatformText,
     string GpuText,
-    string Status);
+    string Status,
+    string ReportUrl);
 
 public sealed record PortStatusReport(string UpdatedAt, RaceEntry? Leader, double Top3Average, IReadOnlyList<RaceEntry> Race);
 
@@ -31,6 +32,9 @@ public sealed record PortStatusReport(string UpdatedAt, RaceEntry? Leader, doubl
 public sealed class PortStatusService
 {
     public const string SiteUrl = "https://portwatch-vi.xyz/";
+
+    /// <summary>The PortWatch Lab report page of one build; the build's key (e.g. victory-xmem) follows the #report/.</summary>
+    public const string ReportUrlPrefix = "https://portwatch-vi.xyz/lab/#report/";
 
     private static readonly string[] CommunityUrls =
     [
@@ -57,7 +61,7 @@ public sealed class PortStatusService
     }
 
     private sealed record Ranked(JsonElement Build, string Name, string Repo, double Score, int Testers, int Evidence,
-        string Reached, int Index);
+        string Reached, int Index, string Key);
 
     public async Task<PortStatusReport> FetchAsync(CancellationToken ct = default)
     {
@@ -88,13 +92,13 @@ public sealed class PortStatusService
                 var evidence = Int(b, "withEvidence");
                 if (evidence < MinEvidence) continue;
                 ranked.Add(new Ranked(b, Str(b, "name", prop.Name), repo, score, Int(b, "testers"), evidence,
-                    Str(lab, "reached", "groundwork"), ranked.Count));
+                    Str(lab, "reached", "groundwork"), ranked.Count, prop.Name));
             }
         }
 
         ranked.Sort((a, c) => { var x = c.Score.CompareTo(a.Score); return x != 0 ? x : c.Testers.CompareTo(a.Testers); });
 
-        var race = ranked.Take(7).Select((r, i) => ToEntry(r, i + 1)).ToList();
+        var race = ranked.Take(10).Select((r, i) => ToEntry(r, i + 1)).ToList();
         var top3 = ranked.Count > 0 ? Math.Round(ranked.Take(3).Average(x => x.Score), 1) : 0;
         var leader = race.FirstOrDefault();
         return new PortStatusReport(updated, leader, top3, race);
@@ -137,7 +141,8 @@ public sealed class PortStatusService
             rank, r.Name, hasRepo, hasRepo ? "https://github.com/" + repo : "",
             $"{r.Score:0.0}%", r.Score, ReachedLabel(r.Reached),
             fpsText, renderText, memText, rtText,
-            $"{testers} testers · {r.Evidence} with evidence", gpuText, "");
+            $"{testers} testers · {r.Evidence} with evidence", gpuText, "",
+            ReportUrlPrefix + Uri.EscapeDataString(r.Key));
     }
 
     private static string ReachedLabel(string key) => key switch

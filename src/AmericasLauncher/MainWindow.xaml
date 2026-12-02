@@ -1451,7 +1451,7 @@
                     </Border>
                 </Grid>
 
-                <!-- VIEW 2: PORT STATUS (the top 7 of "The race" on portwatch-vi.xyz) -->
+                <!-- VIEW 2: PORT STATUS (the top 10 of "The race" on portwatch-vi.xyz) -->
                 <Grid x:Name="PortStatusView" Visibility="Collapsed">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -1468,7 +1468,7 @@
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <TextBlock Text="Port Status" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,0">
-                                <Run Text="Top 7 of The race, from "/>
+                                <Run Text="Top 10 of The race, from "/>
                                 <Hyperlink NavigateUri="https://portwatch-vi.xyz/"
                                            Foreground="#60A5FA"
                                            RequestNavigate="Hyperlink_RequestNavigate">
@@ -1576,11 +1576,18 @@
                                                 </StackPanel>
                                             </Grid>
 
-                                            <Button Grid.Row="2" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right"
-                                                    Style="{StaticResource SecondaryButton}" Content="GitHub ↗" Padding="12,6"
-                                                    Tag="{Binding RepoUrl}" IsEnabled="{Binding HasRepo}"
-                                                    ToolTip="Open this project's repository"
-                                                    Click="PortRepo_Click"/>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal"
+                                                        VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                                                <Button Style="{StaticResource SecondaryButton}" Content="Report a test" Padding="12,6"
+                                                        Margin="0,0,8,0"
+                                                        Tag="{Binding ReportUrl}"
+                                                        ToolTip="Open this build's test report on portwatch-vi.xyz"
+                                                        Click="PortRepo_Click"/>
+                                                <Button Style="{StaticResource SecondaryButton}" Content="GitHub ↗" Padding="12,6"
+                                                        Tag="{Binding RepoUrl}" IsEnabled="{Binding HasRepo}"
+                                                        ToolTip="Open this project's repository"
+                                                        Click="PortRepo_Click"/>
+                                            </StackPanel>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

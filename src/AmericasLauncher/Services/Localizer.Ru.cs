@@ -214,6 +214,7 @@ Stability ||| Стабильность
 What changed ||| Что изменилось
 Click any runner to open its GitHub repository in your browser. ||| Нажмите на любой раннер, чтобы открыть его репозиторий GitHub в браузере.
 Open GitHub ↗ ||| Открыть GitHub ↗
+Report a test ||| Сообщить о тесте
 Failed to load: {0} ||| Не удалось загрузить: {0}
 # ---- save and mods
 All Victory-based runners support this page. ||| Эту страницу поддерживают все раннеры на основе Victory.
