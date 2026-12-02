@@ -24,11 +24,11 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - **Modern UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
 - **One-Click Install / Update:**
   - Automatically checks and installs missing dependencies via `winget` (Git, Visual Studio C++ Build Tools, Rust).
-  - Clones and updates each runner's source repository with `git`, then compiles it locally.
+  - Clones and updates each source-based runner with `git`, then compiles it locally. Leila and Darner download a prebuilt exe from their releases instead.
   - Displays the installed commit hash and checks upstream for updates.
 - **Integrated Console Output:** Runner build and update output streams directly inside the launcher's log box — no separate CMD window pops up.
 - **Stop Game at any time:** The Launch button turns into **Stop Game** as soon as you click it. It closes the game and any leftover runner process (such as `victory.exe`) still running in the background.
-- **Xbox Series X / S selector:** A button in Runner Settings chooses the console per runner (VIctory forks: `--console series-x|series-s`; XCL: `XCL_DEVICE_TYPE`). Shows "N/A" for runners without the option. Some runners do not work with one of the two: if you get a black screen or a crash, try the other one.
+- **Xbox Series X / S selector:** A button in Runner Settings chooses the console per runner (VIctory forks: `--console series-x|series-s`; XCL: `XCL_DEVICE_TYPE`). Shows "N/A" for runners without the option. Every runner starts with it OFF: choose X or S yourself if the runner needs it. Some runners do not work with one of the two: if you get a black screen or a crash, try the other one.
 - **Darner page:** **Darner (Old Nvidia-VIctory)** has its own page under **Launch** in the sidebar instead of a runner card. **Install** has two options: **Install last** downloads the newest `darner.exe` from the runner's [releases](https://codeberg.org/TrustNo1-Coder/Darner/releases), and **Install old** lists the earlier releases so you can pick one (for example when the newest is broken); both ask for the folder with your game files and exe first; **Check for updates** tells you if there is a newer one; **Play with Framegen** starts it and its output (and an input box) appear in the page's own log. Once you are in the game, press **F1** to open the game's own settings menu.
 - **Language:** English and Russian (Русский). Pick it with the box under the version number in the sidebar. Logs and release notes stay in English.
 - **Home:** the launcher opens on Home. **Quick Play** is on the left and the **Release Notes** (open by default, collapsible) are on the right, with a **Planned / Future Updates** list under Quick Play.
@@ -36,7 +36,8 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - **Quick Play (Home):** set a runner up once (its settings open in a pop-up), then use **Check Update / Update**, **Build** and **Play**. The gear has **Change Settings**, **New Setup** and **Delete Setup**.
 - **Custom Runners:** **Settings > Custom Runners** lets you add up to three runners of your own (**Custom Runner 1, 2 and 3**): paste a GitHub repository URL (without `.git`) and the launcher clones, builds and launches it like any other runner. The repository must build like a VIctory fork (`cargo build --release`, `target\release\victory.exe`). Rename them on the Launch page with the pencil on the card.
 - **Save and Mods (Victory-based runners):** **Save** shows the game's save folder (`%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves`, found automatically) and **Mods** shows `%LOCALAPPDATA%\victory\mods` and what is in it. Both only open the folder; they cannot change it.
-- **GPU selector and recommended settings:** Choose **AMD** or **Nvidia** in Runner Settings. The launcher applies the settings each runner's own project recommends for that card (the same settings for both when the project names no difference, for example ReVIctory has separate AMD and Nvidia settings). **Settings > Recommended Settings** shows them and what they do; your own Launch Options win over them, and they can be switched off.
+- **XCL:** XCL runs the game straight from its unpacked folder, so the launcher starts `xcl.exe run "<Game Folder>"` and uses the Game Folder setting (not the Game Executable). XCL never modifies the game folder: its writes go to an overlay. On the first start it prepares the game's shaders in its own window before the game appears; later starts reuse that cache. XCL needs the Windows SDK's DXC and the system XGameRuntime, and works only on unpacked game files you own.
+- **GPU selector and recommended settings:** Every runner starts with the GPU setting OFF. Choose **AMD** or **Nvidia** in Runner Settings if you want it. The launcher applies the settings each runner's own project recommends for that card (the same settings for both when the project names no difference, for example ReVIctory has separate AMD and Nvidia settings). **Settings > Recommended Settings** shows them and what they do; your own Launch Options win over them, and they can be switched off.
 - **Game output in a log file:** The game's output is written to `%LocalAppData%\AmericasLauncher\logs\game.log` and shown in the log box in batches, so the launcher can never block the game.
 - **Update notice:** On startup the launcher checks for updates and shows "- New Update available" by the title and a yellow dot next to Settings.
 - **Settings & Self-Update Check:** Configure your Game Folder and Game Exe paths, and check GitHub Releases for newer versions of Americas Launcher. An optional **Auto Update** switch installs new versions as soon as the launcher opens, without clicking anything.
@@ -81,7 +82,7 @@ The **Port Status** tab fetches live data directly from **[Portwatch VI](https:/
 ## Requirements
 
 - Windows 10/11 (64-bit) with [winget](https://learn.microsoft.com/windows/package-manager/) (App Installer)
-- A D3D12 GPU with Shader Model 6.6 and mesh shaders
+- A D3D12 GPU with Shader Model 6.6 and mesh shaders (XCL also needs the Windows SDK's DXC and the system XGameRuntime)
 - Several GB of free disk space and an internet connection for the first setup (Visual Studio Build Tools and Rust are large)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download) to build the launcher from source, or use a release build
 
