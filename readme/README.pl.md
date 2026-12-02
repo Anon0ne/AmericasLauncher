@@ -27,6 +27,75 @@ Nowoczesny launcher dla systemu Windows, który automatycznie konfiguruje, aktua
 - **Save i Mods (tylko Nvidia - VIctory):** pokazują folder zapisów gry i folder modów (`%LOCALAPPDATA%\victory\mods`) i pozwalają je otworzyć.
 - **Auto Update:** po włączeniu w Settings nowe wersje launchera instalują się przy starcie, bez klikania.
 
+## Jak korzystać
+
+Ta część wyjaśnia krok po kroku, jak używać launchera, z myślą o osobach, które nigdy go nie używały.
+
+### 1. Skonfiguruj grę
+
+1. Otwórz **Settings** w lewym pasku bocznym.
+2. Wybierz swój **Game Folder** (folder z rozpakowanymi plikami gry) oraz **Game Executable** (`Game.exe`).
+
+### 2. Wybierz runner
+
+*Runner* to program, który uruchamia twoją grę. Przejdź do **Launch** i kliknij kartę runnera, którego chcesz użyć. Wybrana karta jest podświetlona, a wszystkie przyciski na tej stronie działają z nią.
+
+### 3. Zainstaluj (pobierz i zbuduj) runner
+
+Kliknij **Install / Update** na stronie Launch. Launcher robi wszystko za ciebie:
+
+- Sprawdza narzędzia potrzebne runnerowi (Git, Visual Studio C++ Build Tools i Rust) i instaluje brakujące przez `winget`. Za pierwszym razem może to potrwać kilka minut.
+- Większość runnerów to **projekty źródłowe**: launcher pobiera kod z GitHub lub Codeberg przez `git` i **buduje** go na twoim komputerze. Każdy krok widać w polu logu na dole.
+- Po zakończeniu karta pokazuje, że runner jest zainstalowany. Później **Check Update / Update** pobiera najnowszą wersję.
+
+### 4. Uruchom grę
+
+Kliknij **Launch Game**. Najpierw pojawi się krótkie ostrzeżenie. Kliknij **Stop Game** (ten sam przycisk), aby zamknąć grę. Przy pierwszym uruchomieniu gra tworzy pamięć podręczną shaderów, dlatego drugi i trzeci start są płynniejsze.
+
+### Jak działają poszczególne runnery
+
+Większość działa według powyższych kroków. Te cztery działają inaczej:
+
+- **Darner (Old Nvidia-VIctory):** ma własną stronę w **Launch** zamiast zwykłej karty.
+  - **Install last** pobiera najnowszy `darner.exe` z [wydań na Codeberg](https://codeberg.org/TrustNo1-Coder/Darner/releases). **Install old** pozwala wybrać starsze wydanie, na przykład gdy najnowsze sprawia problemy.
+  - Oba najpierw pytają o folder z plikami gry.
+  - **Check for updates** informuje, czy jest nowsza wersja.
+  - **Play with Framegen** uruchamia grę. Jej wyjście i pole wejściowe pojawiają się na stronie.
+  - W grze naciśnij **F1**, aby otworzyć menu ustawień gry.
+- **FoxHound:** działa samodzielnie, jako osobny program. To podstrona **Launch**, a nie karta runnera.
+  - **Install** pobiera zip FoxHound z najnowszego wydania i rozpakowuje go.
+  - **Open FoxHound** uruchamia `Foxhound.exe`, który ma własne okno ustawień.
+  - W grze naciśnij **F1**, aby otworzyć ustawienia FoxHound.
+- **Leila:** pobierany jest gotowy `leila.exe`, więc nic nie jest budowane.
+  - Na karcie Launch użyj **Install last** (najnowsze wydanie) lub **Install old** (wybierz starsze). Sam wybierasz folder, w którym ma się znaleźć `leila.exe`.
+  - **Launch** uruchamia `leila.exe` bez dodatkowych opcji. Leila sama tworzy swój folder gry i ustawienia.
+  - Przyciski GPU i Console dla Leili są wyłączone i nie można ich zmienić, bo Leila ich nie używa.
+- **XCL:** uruchamia grę bezpośrednio z rozpakowanego folderu gry. Pliki gry nigdy nie są zmieniane. Pierwszy start przygotowuje shadery gry w osobnym oknie, więc trwa dłużej; kolejne są szybsze.
+
+### Własne runnery
+
+Możesz dodać do trzech własnych runnerów (**Custom Runner 1, 2 i 3**):
+
+1. Otwórz **Settings > Custom Runners**.
+2. Wklej adres GitHub projektu (bez `.git`).
+3. Launcher pobierze, zbuduje i uruchomi go jak każdy inny runner.
+4. Aby nadać mu nazwę, kliknij ołówek na jego karcie na stronie Launch.
+
+Projekt musi się budować jak fork VIctory: `cargo build --release`, który tworzy `target\release\victory.exe`. W przeciwnym razie budowanie się nie powiedzie.
+
+### Quick Play na ekranie Home
+
+Ekran **Home** otwiera się jako pierwszy, a po lewej stronie jest **Quick Play**.
+
+1. Kliknij **koło zębate** runnera i skonfiguruj go raz. Jego ustawienia otworzą się w wyskakującym oknie.
+2. Potem użyj trzech przycisków:
+   - **Check Update / Update** pobiera najnowszą wersję runnera.
+   - **Build** buduje go ponownie, na przykład po aktualizacji.
+   - **Play** uruchamia grę tym runnerem.
+3. Koło zębate ma też **Change Settings**, **New Setup** (konfiguracja od nowa) i **Delete Setup** (usunięcie zapisanej konfiguracji).
+
+**Release Notes** są po prawej stronie Home, a lista **Planned / Future Updates** pod Quick Play.
+
 ## Obsługiwane runnery
 
 | Runner | Baza | Najlepszy dla | Repozytorium |

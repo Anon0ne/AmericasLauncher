@@ -27,6 +27,75 @@
 - **Save 和 Mods（仅限 Nvidia - VIctory）：** 显示游戏的存档文件夹和 mods 文件夹（`%LOCALAPPDATA%\victory\mods`），并可打开它们。
 - **Auto Update：** 在 Settings 中开启后，新版本启动器会在启动时自动安装，无需任何点击。
 
+## 使用方法
+
+本节按步骤说明如何使用启动器，适合从未使用过它的用户。
+
+### 1. 设置游戏
+
+1. 打开左侧边栏的 **Settings（设置）**。
+2. 选择 **Game Folder（游戏文件夹）**（存放已解包游戏文件的文件夹）和 **Game Executable（游戏可执行文件）**（`Game.exe`）。
+
+### 2. 选择 runner
+
+*Runner* 是启动游戏的程序。进入 **Launch** 页面，点击你要使用的 runner 卡片。被选中的卡片会高亮显示，该页面上的所有按钮都会使用它。
+
+### 3. 安装（下载并编译）runner
+
+在 Launch 页面点击 **Install / Update**。启动器会替你完成全部操作：
+
+- 检查 runner 需要的工具（Git、Visual Studio C++ Build Tools 和 Rust），缺少的会通过 `winget` 自动安装。首次可能需要几分钟。
+- 大多数 runner 是**源代码项目**：启动器通过 `git` 从 GitHub 或 Codeberg 下载源代码，并在你的电脑上**编译**。每一步都可以在底部的日志框中看到。
+- 完成后卡片会显示 runner 已安装。之后点击 **Check Update / Update** 即可获取最新版本。
+
+### 4. 启动游戏
+
+点击 **Launch Game**，会先出现一个简短提示。点击 **Stop Game**（同一个按钮）即可关闭游戏。第一次游玩时游戏会生成着色器缓存，因此第二次和第三次启动会更流畅。
+
+### 各 runner 的工作方式
+
+大多数 runner 按上述步骤使用。以下四个的工作方式不同：
+
+- **Darner (Old Nvidia-VIctory)：** 它在 **Launch** 下有自己的页面，而不是普通卡片。
+  - **Install last** 会从 [Codeberg 发布页](https://codeberg.org/TrustNo1-Coder/Darner/releases) 下载最新的 `darner.exe`。**Install old** 可以选择较早的版本，例如最新版有问题时。
+  - 两者都会先询问游戏文件所在的文件夹。
+  - **Check for updates** 会告诉你是否有更新的版本。
+  - **Play with Framegen** 启动游戏，其输出和输入框会显示在页面上。
+  - 进入游戏后，按 **F1** 打开游戏自带的设置菜单。
+- **FoxHound：** 作为独立程序单独运行。它是 **Launch** 下的子页面，而不是 runner 卡片。
+  - **Install** 会从最新发布版下载 FoxHound 的 zip 包并为你解压。
+  - **Open FoxHound** 启动 `Foxhound.exe`，它有自己的设置窗口。
+  - 在游戏中按 **F1** 打开 FoxHound 的设置。
+- **Leila：** 以现成的 `leila.exe` 形式下载，因此不需要编译。
+  - 在 Launch 页面使用 **Install last**（最新版）或 **Install old**（选择较早的版本）。你需要选择 `leila.exe` 存放的文件夹。
+  - **Launch** 会不带任何额外参数地启动 `leila.exe`。Leila 会自行创建游戏文件夹和设置。
+  - Leila 的 GPU 和 Console 按钮已关闭且无法更改，因为 Leila 不使用它们。
+- **XCL：** 直接从你已解包的游戏文件夹运行游戏，游戏文件不会被修改。首次启动时，游戏的着色器会在 XCL 自己的窗口中预先准备，所以会更慢；之后的启动会更快。
+
+### 自定义 runner（Custom Runners）
+
+最多可以添加三个你自己的 runner（**Custom Runner 1、2 和 3**）：
+
+1. 打开 **Settings > Custom Runners**。
+2. 粘贴项目的 GitHub 地址（不带 `.git`）。
+3. 启动器会像其他 runner 一样下载、编译并启动它。
+4. 如需改名，点击 Launch 页面卡片上的铅笔图标。
+
+你的项目必须像 VIctory 分支那样编译：`cargo build --release`，会生成 `target\release\victory.exe`。否则编译会失败。
+
+### 主页上的 Quick Play
+
+**Home（主页）** 是最先打开的页面，左侧是 **Quick Play**。
+
+1. 点击 runner 的**齿轮**图标，先设置一次。设置会在弹出窗口中打开。
+2. 之后使用三个按钮：
+   - **Check Update / Update** 获取 runner 的最新版本。
+   - **Build** 重新编译它，例如更新后。
+   - **Play** 使用该 runner 启动游戏。
+3. 齿轮菜单还有 **Change Settings**、**New Setup**（从头重新设置）和 **Delete Setup**（删除已保存的设置）。
+
+**Release Notes** 位于主页右侧，**Planned / Future Updates** 列表位于 Quick Play 下方。
+
 ## 支持的 Runner
 
 | Runner | 基于 | 最佳适配 | 仓库 |

@@ -29,6 +29,75 @@ Windows üzerinde Xbox Series X|S (GDK) uyumluluk katmanlarını otomatik olarak
 - **Save ve Mods (yalnızca Nvidia - VIctory):** oyunun kayıt klasörünü ve mods klasörünü (`%LOCALAPPDATA%\victory\mods`) gösterir ve açar.
 - **Auto Update:** Settings'te açıksa yeni launcher sürümleri, hiçbir şeye tıklamadan açılışta kurulur.
 
+## Nasıl kullanılır
+
+Bu bölüm, launcher'ı daha önce hiç kullanmamış kişiler için adım adım neyi nasıl yapacağınızı anlatır.
+
+### 1. Oyununuzu ayarlayın
+
+1. Sol kenar çubuğundan **Settings** bölümünü açın.
+2. **Game Folder** (paketi açılmış oyun dosyalarının bulunduğu klasör) ve **Game Executable** (`Game.exe`) seçin.
+
+### 2. Bir runner seçin
+
+*Runner*, oyununuzu başlatan programdır. **Launch** sekmesine gidin ve kullanmak istediğiniz runner kartına tıklayın. Seçilen kart vurgulanır ve bu sayfadaki tüm düğmeler onu kullanır.
+
+### 3. Runner'ı kurun (indirin ve derleyin)
+
+Launch sayfasında **Install / Update** düğmesine tıklayın. Launcher her şeyi sizin yerinize yapar:
+
+- Runner'ın ihtiyaç duyduğu araçları (Git, Visual Studio C++ Build Tools ve Rust) kontrol eder, eksik olanları `winget` ile kurar. İlk seferde birkaç dakika sürebilir.
+- Çoğu runner bir **kaynak kod projesidir**: launcher kodu `git` ile GitHub veya Codeberg'den indirir ve bilgisayarınızda **derler**. Her adımı alttaki günlük kutusunda izleyebilirsiniz.
+- Bittiğinde kart, runner'ın kurulduğunu gösterir. Daha sonra **Check Update / Update** en yeni sürümü alır.
+
+### 4. Oyunu başlatın
+
+**Launch Game**'e tıklayın. Önce kısa bir bildirim çıkar. Oyunu kapatmak için **Stop Game** (aynı düğme) tıklayın. Oyunu ilk oynadığınızda shader önbelleği oluşturulur, bu yüzden ikinci ve üçüncü açılışlar daha akıcıdır.
+
+### Runner'lar nasıl çalışır?
+
+Çoğu runner yukarıdaki adımları izler. Şu dördü farklı çalışır:
+
+- **Darner (Old Nvidia-VIctory):** Normal bir kart yerine **Launch** altında kendi sayfasına sahiptir.
+  - **Install last**, en yeni `darner.exe` dosyasını [Codeberg sürümlerinden](https://codeberg.org/TrustNo1-Coder/Darner/releases) indirir. **Install old** daha eski bir sürüm seçmenizi sağlar; örneğin en yenisi sorun çıkarıyorsa.
+  - İkisi de önce oyun dosyalarının klasörünü sorar.
+  - **Check for updates** daha yeni bir sürüm olup olmadığını söyler.
+  - **Play with Framegen** oyunu başlatır. Çıktısı ve bir giriş kutusu sayfada görünür.
+  - Oyunun içindeyken oyunun kendi ayarlar menüsünü açmak için **F1** tuşuna basın.
+- **FoxHound:** Ayrı bir program olarak kendi başına çalışır. Bir runner kartı değil, **Launch** altında bir alt sayfadır.
+  - **Install**, en son sürümden FoxHound zip dosyasını indirir ve sizin için açar.
+  - **Open FoxHound**, kendi ayarlar penceresi olan `Foxhound.exe` dosyasını başlatır.
+  - Oyunda FoxHound ayarları için **F1** tuşuna basın.
+- **Leila:** Hazır bir `leila.exe` olarak indirilir, bu yüzden hiçbir şey derlenmez.
+  - Launch sekmesinde **Install last** (en yeni sürüm) veya **Install old** (eski bir sürüm seçin) kullanın. `leila.exe`'nin nereye konacağını siz seçersiniz.
+  - **Launch**, `leila.exe` dosyasını ek seçenek olmadan başlatır. Leila kendi oyun klasörünü ve ayarlarını kendisi oluşturur.
+  - Leila'nın GPU ve Console düğmeleri kapalıdır ve değiştirilemez, çünkü Leila bunları kullanmaz.
+- **XCL:** Oyunu doğrudan paketi açılmış oyun klasöründen çalıştırır. Oyun dosyaları asla değiştirilmez. İlk başlatmada oyunun shader'ları kendi penceresinde hazırlanır, bu yüzden daha uzun sürer; sonraki başlatmalar daha hızlıdır.
+
+### Özel runner'lar (Custom Runners)
+
+En fazla üç kendi runner'ınızı ekleyebilirsiniz (**Custom Runner 1, 2 ve 3**):
+
+1. **Settings > Custom Runners** bölümünü açın.
+2. Projenin GitHub adresini yapıştırın (`.git` olmadan).
+3. Launcher onu diğer runner'lar gibi indirir, derler ve başlatır.
+4. Adını değiştirmek için Launch sayfasında kartındaki kaleme tıklayın.
+
+Projeniz bir VIctory fork'u gibi derlenmelidir: `cargo build --release`, bu da `target\release\victory.exe` dosyasını oluşturur. Aksi halde derleme başarısız olur.
+
+### Home ekranında Quick Play
+
+**Home** ekranı ilk açılır ve solda **Quick Play** bulunur.
+
+1. Runner'ın **dişli** simgesine tıklayıp bir kez ayarlayın. Ayarları açılır pencerede görünür.
+2. Sonra üç düğmeyi kullanın:
+   - **Check Update / Update** runner'ın en yeni sürümünü alır.
+   - **Build** onu yeniden derler, örneğin bir güncellemeden sonra.
+   - **Play** oyunu o runner ile başlatır.
+3. Dişlide ayrıca **Change Settings**, **New Setup** (baştan yeniden kurun) ve **Delete Setup** (kayıtlı kurulumu silin) bulunur.
+
+**Release Notes** Home'un sağında, **Planned / Future Updates** listesi ise Quick Play'in altındadır.
+
 ## Desteklenen Runnerlar
 
 | Runner | Taban | En İyi GPU | Repo |
