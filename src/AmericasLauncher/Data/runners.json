@@ -376,9 +376,7 @@
       }
     ],
     "buildCommands": [
-      "rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal",
-      "powershell -ExecutionPolicy Bypass -File Initialize-FormatTables.ps1",
-      "cargo +stable-x86_64-pc-windows-msvc build --locked --release -p victory --features diagnostics --bins"
+      "cargo build --locked --release -p victory"
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
