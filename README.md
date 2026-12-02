@@ -19,6 +19,27 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 
 ![Americas Launcher - Launch View](docs/images/launch-view.png)
 
+## Contents
+
+- [Features](#features)
+- [How to Use](#how-to-use)
+  - [1. Set up your game](#1-set-up-your-game)
+  - [2. Pick a runner](#2-pick-a-runner)
+  - [3. Install (download and build) the runner](#3-install-download-and-build-the-runner)
+  - [4. Launch the game](#4-launch-the-game)
+  - [How the different runners work](#how-the-different-runners-work)
+  - [Custom Runners](#custom-runners)
+  - [Quick Play on the Home screen](#quick-play-on-the-home-screen)
+- [Supported Runners](#supported-runners)
+- [Port Status](#port-status)
+- [Settings](#settings)
+- [Requirements](#requirements)
+- [Building the Launcher](#building-the-launcher)
+- [Usage](#usage)
+- [Adding a Runner](#adding-a-runner)
+- [License](#license)
+- [Disclaimer](#disclaimer)
+
 ## Features
 
 - **Modern UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
