@@ -12,8 +12,8 @@ public partial class MainWindow
         el.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
 
     /// <summary>
-    /// Install old: lists the releases of the Darner runner (codefloe.com/TrustNo1/Darner/releases) that
-    /// have a darner.exe, and downloads the one that is clicked into a folder the user picks.
+    /// Install old: lists every Darner version in link-for-darner/link.txt (the first line is the newest),
+    /// and downloads the one that is clicked into a folder the user picks.
     /// </summary>
     private async Task ShowNvidiaOldReleasesAsync()
     {
@@ -25,22 +25,8 @@ public partial class MainWindow
         NvidiaStatusText.Text = "Loading releases...";
         try
         {
-            using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/releases?limit=50");
-            resp.EnsureSuccessStatusCode();
-            using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
-            foreach (var rel in doc.RootElement.EnumerateArray())
-            {
-                if (rel.TryGetProperty("draft", out var draft) && draft.ValueKind == System.Text.Json.JsonValueKind.True) continue;
-                var tag = JsonText(rel, "tag_name");
-                var name = JsonText(rel, "name");
-                string url = "";
-                if (rel.TryGetProperty("assets", out var assets) && assets.ValueKind == System.Text.Json.JsonValueKind.Array)
-                    foreach (var asset in assets.EnumerateArray())
-                        if (string.Equals(JsonText(asset, "name"), "darner.exe", StringComparison.OrdinalIgnoreCase))
-                            url = JsonText(asset, "browser_download_url");
-                if (tag.Length == 0 || url.Length == 0) continue;
-                releases.Add((tag, name.Length > 0 ? name : tag, url));
-            }
+            foreach (var (tag, url) in await GetNvidiaLinksAsync())
+                releases.Add((tag, tag, url));
         }
         catch (Exception ex)
         {

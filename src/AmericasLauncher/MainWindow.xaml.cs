@@ -524,14 +524,19 @@ public partial class MainWindow : Window
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
 
-    /// <summary>Reads link.txt: the newest Darner tag and the direct download link of its darner.exe.</summary>
-    private static async Task<(string Tag, string Url)> GetLatestNvidiaAsync()
+    /// <summary>Reads every "Darner &lt;tag&gt; = &lt;url&gt;" line of link.txt, in file order (the first is the newest).</summary>
+    private static async Task<List<(string Tag, string Url)>> GetNvidiaLinksAsync()
     {
         var text = await NvidiaHttp.GetStringAsync(NvidiaLinkFile);
-        var m = System.Text.RegularExpressions.Regex.Match(text, @"Darner\s+(\S+)\s*=\s*(https?://\S+)");
-        if (!m.Success) throw new InvalidOperationException("link.txt has no Darner download link.");
-        return (m.Groups[1].Value, m.Groups[2].Value);
+        var list = new List<(string Tag, string Url)>();
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"Darner\s+(\S+)\s*=\s*(https?://\S+)"))
+            list.Add((m.Groups[1].Value, m.Groups[2].Value));
+        if (list.Count == 0) throw new InvalidOperationException("link.txt has no Darner download link.");
+        return list;
     }
+
+    /// <summary>Reads link.txt: the newest Darner tag and the direct download link of its darner.exe.</summary>
+    private static async Task<(string Tag, string Url)> GetLatestNvidiaAsync() => (await GetNvidiaLinksAsync())[0];
 
     private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
 
