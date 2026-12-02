@@ -92,7 +92,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel>
                         <TextBlock Text="Keybinds" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <TextBlock Text="Mouse and keyboard defaults (Nvidia - VIctory Based)" FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                        <TextBlock Text="Mouse and keyboard defaults (Darner)" FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="1" Style="{StaticResource CloseCross}" VerticalAlignment="Top" ToolTip="Close" Click="Close_Click"/>
                 </Grid>

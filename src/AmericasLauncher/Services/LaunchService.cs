@@ -35,7 +35,7 @@ public sealed class LaunchService
         }
 
         // The runner's recommended settings for the chosen graphics card, with the user's own launch options on top.
-        // Disabled when GPU is "off" or for Nvidia - VIctory Based (manages its own settings).
+        // Disabled when GPU is "off" or for Darner (manages its own settings).
         var applyRecommended = useRecommended && gpu != "off" && !string.Equals(p.Id, "nvidia", StringComparison.OrdinalIgnoreCase);
         var preset = applyRecommended ? p.PresetFor(gpu) : null;
         var userOptions = options;

@@ -86,7 +86,7 @@ Release Notes ||| Notes de version
 Buy me a coffee ||| Offrez-moi un café
 Runner: {0}. Check Update, Build, then Play. ||| Runner : {0}. Vérifier les mises à jour, Compiler, puis Jouer.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Configurez une fois : choisissez un runner et ses réglages. Ensuite, il ne reste que Vérifier les mises à jour, Compiler et Jouer.
-Nvidia - VIctory has nothing to build: Update downloads victory.exe. ||| Nvidia - VIctory n'a rien à compiler : Mettre à jour télécharge victory.exe.
+Darner has nothing to build: Update downloads victory.exe. ||| Darner n'a rien à compiler : Mettre à jour télécharge victory.exe.
 Setup saved. Press Check Update. ||| Configuration enregistrée. Appuyez sur Vérifier les mises à jour.
 Checking... ||| Vérification...
 victory.exe is not downloaded yet. Press Update. ||| victory.exe n'est pas encore téléchargé. Appuyez sur Mettre à jour.
@@ -104,7 +104,7 @@ OK ||| OK
 Cancel ||| Annuler
 Next ||| Suivant
 1. Choose the runner for Quick Play: ||| 1. Choisissez le runner pour le jeu rapide :
-Nvidia - VIctory: DLSS settings ||| Nvidia - VIctory : réglages DLSS
+Darner: DLSS settings ||| Darner : réglages DLSS
 {0}: Custom Runner settings ||| {0} : réglages du Custom Runner
 {0}: Recommended settings & Launch options ||| {0} : réglages recommandés et options de lancement
 Save and finish setup ||| Enregistrer et terminer la configuration
@@ -114,7 +114,7 @@ Delete the Quick Play setup? Installed runners and their settings are kept. ||| 
 Start a new setup? It replaces the current one. ||| Démarrer une nouvelle configuration ? Elle remplacera la configuration actuelle.
 # ---- nvidia page
   by TrustNo1-Coder |||   par TrustNo1-Coder
-Best with Nvidia. Install downloads the newest victory.exe from the runner's releases; Play with Framegen starts it and shows its log below. ||| Idéal avec Nvidia. Installer télécharge le victory.exe le plus récent depuis les versions du runner ; Jouer avec Framegen le lance et affiche son journal ci-dessous.
+Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest victory.exe from the Darner releases on Codeberg; Play with Framegen starts it and shows its log below. ||| Anciennement Nvidia - VIctory : renommé Darner, mais il fonctionne de la même façon. Idéal avec Nvidia. Installer télécharge le victory.exe le plus récent depuis les versions de Darner sur Codeberg ; Jouer avec Framegen le lance et affiche son journal ci-dessous.
 1. Get the runner ||| 1. Obtenir le runner
 Install ▾ ||| Installer ▾
 Install last ||| Installer la dernière
@@ -137,7 +137,7 @@ Starts the downloaded victory.exe. ||| Lance le victory.exe téléchargé.
 Stop ||| Arrêter
 3. DLSS settings ||| 3. Réglages DLSS
 The same settings as the game's F1 menu, saved to victory-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| Les mêmes réglages que le menu F1 du jeu, enregistrés dans victory-settings.txt (seuls ceux-ci sont modifiés ; le reste du fichier reste tel quel). Ils s'appliquent au prochain démarrage.
-To change these settings, install the Nvidia - VIctory runner and run the game once. The settings file is created automatically when it runs. ||| Pour modifier ces réglages, installez le runner Nvidia - VIctory et lancez le jeu une fois. Le fichier de réglages est créé automatiquement au lancement.
+To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs. ||| Pour modifier ces réglages, installez le runner Darner et lancez le jeu une fois. Le fichier de réglages est créé automatiquement au lancement.
 FRAME GENERATION ||| GÉNÉRATION D'IMAGES
 FRAME GEN TYPE ||| TYPE DE GÉNÉRATION D'IMAGES
 FRAME RATE CAP ||| LIMITE DE FPS
@@ -181,7 +181,7 @@ Choose the folder with your game files and exe ||| Choisissez le dossier contena
 victory.exe must be downloaded into the folder where your game files and the game's exe are (the folder that contains game_scarlett_master.exe). ||| victory.exe doit être téléchargé dans le dossier où se trouvent les fichiers et l'exe du jeu (le dossier qui contient game_scarlett_master.exe).
 Next, choose that folder. ||| Ensuite, choisissez ce dossier.
 # ---- keybinds window
-Mouse and keyboard defaults (Nvidia - VIctory Based) ||| Touches souris et clavier par défaut (Nvidia - VIctory Based)
+Mouse and keyboard defaults (Darner) ||| Touches souris et clavier par défaut (Darner)
 Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. They are saved in bindings.ini in {0}. ||| Activez « Souris et clavier » et enregistrez. Dans le jeu, appuyez sur F1 > Key bindings (mouse and keyboard) pour modifier les touches. Elles sont enregistrées dans bindings.ini dans {0}.
 Sensitivity ||| Sensibilité
 Move up ||| Avancer
@@ -220,8 +220,8 @@ All Victory-based runners support this page. ||| Tous les runners basés sur Vic
 Save folder ||| Dossier des sauvegardes
 Found automatically: %LOCALAPPDATA%\\victory\\data\\<TITLE_ID>\\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement : %LOCALAPPDATA%\\victory\\data\\<TITLE_ID>\\saves. L'ID du titre est différent sur chaque ordinateur, le launcher le recherche donc pour vous. Le dossier ne peut pas être modifié ici.
 Open save folder ||| Ouvrir le dossier des sauvegardes
-No save folder yet. Install the Nvidia - VIctory runner and run the game once; the folder is created automatically. ||| Pas encore de dossier de sauvegardes. Installez le runner Nvidia - VIctory et lancez le jeu une fois ; le dossier est créé automatiquement.
-Only works with the Nvidia - VIctory based runner. ||| Ne fonctionne qu'avec le runner basé sur Nvidia - VIctory.
+No save folder yet. Install the Darner runner and run the game once; the folder is created automatically. ||| Pas encore de dossier de sauvegardes. Installez le runner Darner et lancez le jeu une fois ; le dossier est créé automatiquement.
+Only works with the Darner based runner. ||| Ne fonctionne qu'avec le runner basé sur Darner.
 Mods folder ||| Dossier des mods
 %LOCALAPPDATA%\\victory\\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\\victory\\mods. Le launcher le crée s'il est absent. Le runner charge tous les .dll qu'il contient au prochain démarrage. Le dossier ne peut pas être modifié ici.
 Open mods folder ||| Ouvrir le dossier des mods
@@ -287,7 +287,7 @@ Select Custom Runners Directory ||| Sélectionnez le dossier des runners personn
 Select Custom Pipeline / Shader Cache Directory ||| Sélectionnez le dossier du cache des pipelines / shaders
 Select the game folder ||| Sélectionnez le dossier du jeu
 Select the game exe (Game.exe) ||| Sélectionnez l'exe du jeu (Game.exe)
-Recommended settings are disabled for Nvidia - VIctory Based (the runner manages its own settings). ||| Les réglages recommandés sont désactivés pour Nvidia - VIctory Based (le runner gère ses propres réglages).
+Recommended settings are disabled for Darner (the runner manages its own settings). ||| Les réglages recommandés sont désactivés pour Darner (le runner gère ses propres réglages).
 GPU is set to Off — recommended settings are disabled. ||| Le GPU est désactivé : les réglages recommandés sont désactivés.
 This runner has no recommended settings. ||| Ce runner n'a pas de réglages recommandés.
 Arguments: {0} ||| Arguments : {0}

@@ -107,7 +107,7 @@ public partial class MainWindow
         OneClickCheckButton.Visibility = OneClickBuildButton.Visibility = OneClickPlayButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
         OneClickCheckButton.Content = _oneClickUpdateReady ? "Update" : "Check Update";
         OneClickBuildButton.IsEnabled = has && !nvidia;
-        OneClickBuildButton.ToolTip = nvidia ? "Nvidia - VIctory has nothing to build: Update downloads victory.exe." : null;
+        OneClickBuildButton.ToolTip = nvidia ? "Darner has nothing to build: Update downloads victory.exe." : null;
         OneClickChangeButton.IsEnabled = has;
         OneClickDeleteButton.IsEnabled = has;
         if (!has) OneClickStatusText.Text = "";
@@ -169,7 +169,7 @@ public partial class MainWindow
         if (IsNvidiaProfile(profile))
         {
             host = NvSettingsExpander;
-            title = "Nvidia - VIctory: DLSS settings";
+            title = "Darner: DLSS settings";
             LoadNvidiaSettings();
         }
         else if (profile.IsCustom)

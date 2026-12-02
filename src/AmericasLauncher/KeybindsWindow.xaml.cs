@@ -4,7 +4,7 @@ using System.Windows.Input;
 
 namespace AmericasLauncher;
 
-/// <summary>The default mouse and keyboard keys of the Nvidia - VIctory game, in the launcher's colours.</summary>
+/// <summary>The default mouse and keyboard keys of the Darner game, in the launcher's colours.</summary>
 public partial class KeybindsWindow : Window
 {
     public sealed record KeybindRow(string Action, string[] Keys);

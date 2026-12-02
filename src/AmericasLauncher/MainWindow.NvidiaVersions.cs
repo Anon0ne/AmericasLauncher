@@ -12,7 +12,7 @@ public partial class MainWindow
         el.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
 
     /// <summary>
-    /// Install old: lists the releases of the Nvidia - VIctory runner (codeberg.org/TrustNo1-Coder/VIctory-NVIDIA/releases) that
+    /// Install old: lists the releases of the Darner runner (codeberg.org/TrustNo1-Coder/Darner/releases) that
     /// have a victory.exe, and downloads the one that is clicked into a folder the user picks.
     /// </summary>
     private async Task ShowNvidiaOldReleasesAsync()

@@ -720,7 +720,7 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Nvidia - VIctory Based: a sub-page of Launch -->
+                        <!-- Darner: a sub-page of Launch -->
                         <RadioButton x:Name="NvidiaNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Margin="22,-2,0,4"
@@ -729,7 +729,7 @@
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
-                                <TextBlock Text="Nvidia - VIctory" VerticalAlignment="Center"/>
+                                <TextBlock Text="Darner" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -746,7 +746,7 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- Save and Mods (Nvidia - VIctory based runners) -->
+                        <!-- Save and Mods (Darner based runners) -->
                         <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="💾" Margin="0,0,10,0" VerticalAlignment="Center"/>
@@ -1212,10 +1212,10 @@
                     <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock VerticalAlignment="Center">
-                            <Run Text="Nvidia - VIctory Based" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <Run Text="Darner" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <Run Text="  by TrustNo1-Coder" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
                         </TextBlock>
-                        <TextBlock Text="Best with Nvidia. Install downloads the newest victory.exe from the runner's releases; Play with Framegen starts it and shows its log below."
+                        <TextBlock Text="Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest victory.exe from the Darner releases on Codeberg; Play with Framegen starts it and shows its log below."
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
@@ -1267,7 +1267,7 @@
                                                FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,12"/>
                                     <TextBlock x:Name="NvSettingsLockText" Visibility="Collapsed" FontSize="12.5" FontWeight="SemiBold" Foreground="#FBBF24"
                                                TextWrapping="Wrap" Margin="0,0,0,12"
-                                               Text="To change these settings, install the Nvidia - VIctory runner and run the game once. The settings file is created automatically when it runs."/>
+                                               Text="To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs."/>
                                     <StackPanel x:Name="NvSettingsBody">
                                 <WrapPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
@@ -1750,7 +1750,7 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <!-- VIEW: SAVE (Nvidia - VIctory based runners only; the folder is shown and can be opened, never changed) -->
+                <!-- VIEW: SAVE (Darner based runners only; the folder is shown and can be opened, never changed) -->
                 <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
                         <TextBlock Text="Save" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
@@ -1772,10 +1772,10 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <!-- VIEW: MODS (Nvidia - VIctory based runner only; the folder is shown and can be opened, never changed) -->
+                <!-- VIEW: MODS (Darner based runner only; the folder is shown and can be opened, never changed) -->
                 <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
-                        <TextBlock Text="Only works with the Nvidia - VIctory based runner."
+                        <TextBlock Text="Only works with the Darner based runner."
                                    FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,0,0,6"/>
                         <TextBlock Text="Mods" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">

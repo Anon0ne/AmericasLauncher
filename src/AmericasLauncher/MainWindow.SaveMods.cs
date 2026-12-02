@@ -6,7 +6,7 @@ using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-// Save and Mods pages: they only show a folder of the Nvidia - VIctory runner (victory.exe) and open it. Nothing is changed.
+// Save and Mods pages: they only show a folder of the Darner runner (victory.exe) and open it. Nothing is changed.
 public partial class MainWindow
 {
     private const int MaxListedFiles = 500;
@@ -75,7 +75,7 @@ public partial class MainWindow
         if (_savesFolder == null)
         {
             SavePathBox.Text = Path.Combine(VictoryHome(), "data", "<TITLE_ID>", "saves");
-            SaveInfoText.Text = "No save folder yet. Install the Nvidia - VIctory runner and run the game once; the folder is created automatically.";
+            SaveInfoText.Text = "No save folder yet. Install the Darner runner and run the game once; the folder is created automatically.";
             SaveInfoText.Visibility = Visibility.Visible;
             return;
         }

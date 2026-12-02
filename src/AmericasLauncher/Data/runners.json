@@ -130,8 +130,8 @@
   },
   {
     "id": "nvidia",
-    "name": "Nvidia - VIctory Based",
-    "gitUrl": "https://codeberg.org/TrustNo1-Coder/VIctory-NVIDIA.git",
+    "name": "Darner (Old Nvidia-VIctory)",
+    "gitUrl": "https://codeberg.org/TrustNo1-Coder/Darner.git",
     "dependencies": [
       {
         "name": "Git",
@@ -142,7 +142,7 @@
     "buildCommands": [],
     "exe": "",
     "launchArgs": "",
-    "notes": "Has its own page: Launch > Nvidia - VIctory",
+    "notes": "Has its own page: Launch > Darner",
     "recommended": {}
   },
   {
