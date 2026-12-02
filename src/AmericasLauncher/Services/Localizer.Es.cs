@@ -80,8 +80,9 @@ Change Settings ||| Cambiar ajustes
 New Setup ||| Nueva configuración
 Delete Setup ||| Eliminar configuración
 Planned / Future Updates ||| Actualizaciones planificadas / futuras
-•  More launcher languages will be added over time (English, Russian and Spanish are already available). ||| •  Con el tiempo se añadirán más idiomas al launcher (inglés, ruso y español ya están disponibles).
-•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Se añadirán los runners Foxhound y Kelvaroq. Ambos aún los están desarrollando sus autores y se añadirán aquí cuando se publiquen.
+•  More launcher languages will be added over time (English, Russian, Spanish and French are already available). Turkish support will be added in a future update. ||| •  Se añadirán más idiomas al launcher (ya están disponibles inglés, ruso, español y francés). El soporte para turco se añadirá en una actualización futura.
+•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Se añadirá el runner Kelvaroq. Su desarrollador todavía lo está creando y se añadirá aquí cuando se publique.
+•  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Se admitirán las actualizaciones de los runners, y el launcher se mantendrá al día con ellas.
 Release Notes ||| Notas de la versión
 Buy me a coffee ||| Invítame a un café
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Buscar actualización, Compilar y luego Jugar.
@@ -214,6 +215,7 @@ Stability ||| Estabilidad
 What changed ||| Qué ha cambiado
 Click any runner to open its GitHub repository in your browser. ||| Haz clic en cualquier runner para abrir su repositorio de GitHub en el navegador.
 Open GitHub ↗ ||| Abrir GitHub ↗
+Standalone program. Opens its GitHub repository. ||| Programa independiente. Abre su repositorio de GitHub.
 Report a test ||| Informar de una prueba
 Failed to load: {0} ||| Error al cargar: {0}
 # ---- save and mods

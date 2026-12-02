@@ -80,8 +80,9 @@ Change Settings ||| Modifier les réglages
 New Setup ||| Nouvelle configuration
 Delete Setup ||| Supprimer la configuration
 Planned / Future Updates ||| Mises à jour prévues / à venir
-•  More launcher languages will be added over time (English, Russian and Spanish are already available). ||| •  D'autres langues seront ajoutées avec le temps (anglais, russe, espagnol et français sont déjà disponibles).
-•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Les runners Foxhound et Kelvaroq seront ajoutés. Leurs développeurs travaillent encore dessus et ils seront ajoutés ici une fois publiés.
+•  More launcher languages will be added over time (English, Russian, Spanish and French are already available). Turkish support will be added in a future update. ||| •  D'autres langues seront ajoutées au lanceur (anglais, russe, espagnol et français sont déjà disponibles). Le turc sera ajouté dans une mise à jour future.
+•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Le runner Kelvaroq sera ajouté. Son développeur travaille encore dessus, il sera ajouté ici une fois publié.
+•  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Les mises à jour des runners seront prises en charge, et le lanceur sera maintenu à jour en conséquence.
 Release Notes ||| Notes de version
 Buy me a coffee ||| Offrez-moi un café
 Runner: {0}. Check Update, Build, then Play. ||| Runner : {0}. Vérifier les mises à jour, Compiler, puis Jouer.
@@ -214,6 +215,7 @@ Stability ||| Stabilité
 What changed ||| Ce qui a changé
 Click any runner to open its GitHub repository in your browser. ||| Cliquez sur un runner pour ouvrir son dépôt GitHub dans le navigateur.
 Open GitHub ↗ ||| Ouvrir GitHub ↗
+Standalone program. Opens its GitHub repository. ||| Programme autonome. Ouvre son dépôt GitHub.
 Report a test ||| Signaler un test
 Failed to load: {0} ||| Échec du chargement : {0}
 # ---- save and mods

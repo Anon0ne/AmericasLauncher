@@ -1169,9 +1169,11 @@
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English, Russian and Spanish are already available)."/>
+                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish and French are already available). Turkish support will be added in a future update."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published."/>
+                                                       Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -1606,6 +1608,21 @@
                         <TextBlock Text="Runners" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <TextBlock Text="Click any runner to open its GitHub repository in your browser."
                                    FontSize="13" Foreground="#94A3B8" Margin="0,4,0,0"/>
+                        <Button Tag="https://github.com/readmet3xt-lab/foxhound" Click="PortRepo_Click"
+                                HorizontalContentAlignment="Stretch" Background="#212838" BorderBrush="#2E3A52"
+                                BorderThickness="1" Padding="16,12" Margin="0,12,0,0" Cursor="Hand">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="FoxHound" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <TextBlock Text="Standalone program. Opens its GitHub repository." FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
                     </StackPanel>
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                         <ItemsControl x:Name="RunnersDirectoryList">

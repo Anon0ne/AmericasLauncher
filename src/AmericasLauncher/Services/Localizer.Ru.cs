@@ -80,8 +80,9 @@ Change Settings ||| Изменить настройки
 New Setup ||| Новая настройка
 Delete Setup ||| Удалить настройку
 Planned / Future Updates ||| Планируемые обновления
-•  More launcher languages will be added over time (English, Russian and Spanish are already available). ||| •  Со временем будут добавлены новые языки лаунчера (английский, русский и испанский уже доступны).
-•  The Foxhound and Kelvaroq runners will be added. Both are still being built by their own developers and will be added here once they are published. ||| •  Будут добавлены раннеры Foxhound и Kelvaroq. Оба ещё разрабатываются своими авторами и появятся здесь после публичного выпуска.
+•  More launcher languages will be added over time (English, Russian, Spanish and French are already available). Turkish support will be added in a future update. ||| •  Языки лаунчера будут добавляться (уже доступны английский, русский, испанский и французский). Поддержка турецкого языка появится в одном из будущих обновлений.
+•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Будет добавлен раннер Kelvaroq. Его ещё разрабатывает автор, и он появится здесь после публичного выпуска.
+•  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Обновления раннеров будут поддерживаться, и лаунчер будет к ним обновляться.
 Release Notes ||| Примечания к выпуску
 Buy me a coffee ||| Угостите меня кофе
 Runner: {0}. Check Update, Build, then Play. ||| Раннер: {0}. Проверить обновления, Собрать, затем Играть.
@@ -214,6 +215,7 @@ Stability ||| Стабильность
 What changed ||| Что изменилось
 Click any runner to open its GitHub repository in your browser. ||| Нажмите на любой раннер, чтобы открыть его репозиторий GitHub в браузере.
 Open GitHub ↗ ||| Открыть GitHub ↗
+Standalone program. Opens its GitHub repository. ||| Самостоятельная программа. Открывает её репозиторий GitHub.
 Report a test ||| Сообщить о тесте
 Failed to load: {0} ||| Не удалось загрузить: {0}
 # ---- save and mods
