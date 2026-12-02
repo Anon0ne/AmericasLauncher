@@ -80,7 +80,7 @@ Change Settings ||| Cambiar ajustes
 New Setup ||| Nueva configuración
 Delete Setup ||| Eliminar configuración
 Planned / Future Updates ||| Actualizaciones planificadas / futuras
-•  More launcher languages will be added over time (English, Russian, Spanish and French are already available). Turkish support will be added in a future update. ||| •  Se añadirán más idiomas al launcher (ya están disponibles inglés, ruso, español y francés). El soporte para turco se añadirá en una actualización futura.
+•  More launcher languages will be added over time (English, Russian, Spanish, French and Turkish are already available). ||| •  Se añadirán más idiomas al launcher (ya están disponibles inglés, ruso, español, francés y turco).
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Se añadirá el runner Kelvaroq. Su desarrollador todavía lo está creando y se añadirá aquí cuando se publique.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Se admitirán las actualizaciones de los runners, y el launcher se mantendrá al día con ellas.
 Release Notes ||| Notas de la versión
