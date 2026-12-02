@@ -685,7 +685,7 @@ public partial class MainWindow : Window
         if (preload)
         {
             NvPreloadCheck.IsChecked = false;
-            NvidiaLog("Preloading shaders first (DARNER_PRELOAD=1): this can take a while.");
+            NvidiaLog("Preloading shaders first (VICTORY_PRELOAD=1): this can take a while.");
         }
         try
         {
@@ -693,7 +693,7 @@ public partial class MainWindow : Window
                 exe, "", Path.GetDirectoryName(exe), NvidiaLog,
                 send => { _nvidiaSend = send; },
                 cts.Token,
-                preload ? new Dictionary<string, string?> { ["DARNER_PRELOAD"] = "1" } : null);
+                preload ? new Dictionary<string, string?> { ["VICTORY_PRELOAD"] = "1" } : null);
             NvidiaLog($"darner.exe exited with code {code}.");
         }
         catch (OperationCanceledException)
@@ -744,10 +744,10 @@ public partial class MainWindow : Window
     private bool _nvLoading;
     private bool _nvDirty;
 
-    /// <summary>%LOCALAPPDATA%\darner\darner-settings.txt (or DARNER_HOME), the file the game's F1 menu saves to.</summary>
+    /// <summary>%LOCALAPPDATA%\darner\darner-settings.txt (or VICTORY_HOME), the file the game's F1 menu saves to.</summary>
     private static string NvSettingsPath()
     {
-        var home = Environment.GetEnvironmentVariable("DARNER_HOME");
+        var home = Environment.GetEnvironmentVariable("VICTORY_HOME");
         var dir = !string.IsNullOrWhiteSpace(home)
             ? home
             : Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "", "darner");

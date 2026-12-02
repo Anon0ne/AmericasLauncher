@@ -11,10 +11,10 @@ public partial class MainWindow
 {
     private const int MaxListedFiles = 500;
 
-    /// <summary>The runner's home folder: DARNER_HOME if set, else %LOCALAPPDATA%\victory.</summary>
+    /// <summary>The runner's home folder: VICTORY_HOME if set, else %LOCALAPPDATA%\victory.</summary>
     private static string VictoryHome()
     {
-        var overrideHome = Environment.GetEnvironmentVariable("DARNER_HOME");
+        var overrideHome = Environment.GetEnvironmentVariable("VICTORY_HOME");
         if (!string.IsNullOrWhiteSpace(overrideHome)) return overrideHome;
         return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner");
     }
@@ -27,7 +27,7 @@ public partial class MainWindow
     {
         try
         {
-            var dataOverride = Environment.GetEnvironmentVariable("DARNER_DATA_DIR");
+            var dataOverride = Environment.GetEnvironmentVariable("VICTORY_DATA_DIR");
             var data = string.IsNullOrWhiteSpace(dataOverride) ? Path.Combine(VictoryHome(), "data") : dataOverride;
             if (!Directory.Exists(data)) return null;
             return Directory.EnumerateDirectories(data)
