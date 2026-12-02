@@ -145,7 +145,6 @@
 |---|---|---|---|
 | **XCL** | Незалежний шар сумісності Xbox Series | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
 | **Darner (Old Nvidia-VIctory)** | Форк VIctory (Nvidia) | Nvidia | [TrustNo1/Darner](https://codefloe.com/TrustNo1/Darner) (Codefloe) |
-| **Mandy** | Невідомо | Невідомо | [ProjectLeonida/mandy](https://github.com/ProjectLeonida/mandy) (потрібен ваш власний пакет гри) |
 | **CGBJ - Victory Based** | Форк VIctory | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **ReVIctory** | Форк VIctory (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | **Leila** | Незалежний (готовий `leila.exe`, нічого не збирається) | Невідомо | [tshadofr/Leila](https://github.com/tshadofr/Leila) |

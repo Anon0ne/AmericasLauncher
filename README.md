@@ -139,13 +139,12 @@ The **Release Notes** are on the right side of Home, and the **Planned / Future 
 
 ## Supported Runners
 
-Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the runner cards on the **Launch** screen to switch between them (six built-in runners and three Custom Runner slots). The "Best with" column is the hint shown on each card.
+Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the runner cards on the **Launch** screen to switch between them (five built-in runners and three Custom Runner slots). The "Best with" column is the hint shown on each card.
 
 | Runner | Based On | Best with | Repository |
 |---|---|---|---|
 | **XCL** | Independent Xbox Series compatibility layer | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
 | **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia) | Nvidia | [TrustNo1/Darner](https://codefloe.com/TrustNo1/Darner) (Codefloe) |
-| **Mandy** | Unknown | Unknown | [ProjectLeonida/mandy](https://github.com/ProjectLeonida/mandy) (needs your own game package) |
 | **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **ReVIctory** | VIctory fork (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | **Leila** | Independent (prebuilt `leila.exe`, nothing is built) | Unknown | [tshadofr/Leila](https://github.com/tshadofr/Leila) |

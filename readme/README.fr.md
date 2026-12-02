@@ -139,13 +139,12 @@ Les **Release Notes** sont à droite de l'accueil, et la liste **Planned / Futur
 
 ## Runners pris en charge
 
-Les runners sont configurés dans [`src/AmericasLauncher/Data/runners.json`](../src/AmericasLauncher/Data/runners.json). Cliquez sur une carte de runner dans l'écran **Launch** pour passer de l'un à l'autre (six runners intégrés et trois emplacements Custom Runner). La colonne « Best with » est l'indication affichée sur chaque carte.
+Les runners sont configurés dans [`src/AmericasLauncher/Data/runners.json`](../src/AmericasLauncher/Data/runners.json). Cliquez sur une carte de runner dans l'écran **Launch** pour passer de l'un à l'autre (cinq runners intégrés et trois emplacements Custom Runner). La colonne « Best with » est l'indication affichée sur chaque carte.
 
 | Runner | Basé sur | Best with | Dépôt |
 |---|---|---|---|
 | **XCL** | Couche de compatibilité Xbox Series indépendante | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
 | **Darner (Old Nvidia-VIctory)** | Fork VIctory (Nvidia) | Nvidia | [TrustNo1/Darner](https://codefloe.com/TrustNo1/Darner) (Codefloe) |
-| **Mandy** | Inconnu | Inconnu | [ProjectLeonida/mandy](https://github.com/ProjectLeonida/mandy) (nécessite votre propre paquet de jeu) |
 | **CGBJ - Victory Based** | Fork VIctory | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **ReVIctory** | Fork VIctory (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | **Leila** | Indépendant (`leila.exe` précompilé, rien n'est compilé) | Inconnu | [tshadofr/Leila](https://github.com/tshadofr/Leila) |

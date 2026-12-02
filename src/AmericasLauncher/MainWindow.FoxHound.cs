@@ -157,7 +157,7 @@ public partial class MainWindow
     private static string FoxIniPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "foxhound", "launcher.ini");
 
-    // Values in this file are paths with doubled backslashes (C:\\GTA6\\...).
+    // Values in this file are paths with doubled backslashes (C:\\Game6\\...).
     private static readonly string[] FoxPathKeys = { "game_exe", "streamline_dir" };
 
     private static string? FoxGet(IReadOnlyList<string> lines, string key)
