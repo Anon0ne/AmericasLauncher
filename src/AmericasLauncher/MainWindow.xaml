@@ -996,6 +996,12 @@
                                     Style="{StaticResource PatriotBlueButton}"
                                     Content="Install / Update"
                                     Click="Install_Click"/>
+                            <Button x:Name="LeilaInstallLastButton" Style="{StaticResource PatriotBlueButton}" Content="Install last"
+                                    Visibility="Collapsed" ToolTip="Downloads the newest leila.exe into the folder you choose."
+                                    Click="LeilaInstallLast_Click"/>
+                            <Button x:Name="LeilaInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old"
+                                    Margin="10,0,0,0" Visibility="Collapsed" ToolTip="Pick an earlier release of leila.exe."
+                                    Click="LeilaInstallOld_Click"/>
                             <Button x:Name="LaunchButton"
                                     Style="{StaticResource PatriotRedButton}"
                                     Content="▶  Launch Game"

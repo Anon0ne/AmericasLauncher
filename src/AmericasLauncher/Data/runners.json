@@ -146,9 +146,9 @@
     "recommended": {}
   },
   {
-    "id": "VIctory-origin",
-    "name": "VIctory(Original)",
-    "gitUrl": "https://github.com/Marvisak/VIctory.git",
+    "id": "mandy",
+    "name": "Mandy",
+    "gitUrl": "https://github.com/ProjectLeonida/mandy.git",
     "dependencies": [
       {
         "name": "Git",
@@ -171,9 +171,9 @@
       "rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal",
       "cargo +stable-x86_64-pc-windows-msvc build --release --workspace"
     ],
-    "exe": "target\\release\\victory.exe",
+    "exe": "Documents\\Leonida\\gta6rt.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with Unknown",
+    "notes": "Needs your own game package (see the Mandy README)",
     "recommended": {
       "both": {
         "summary": "No special settings are recommended by this project: it runs with its defaults. Series S uses the PC upscaler only when VICTORY_FIDELITYFX_DIR is set.",
@@ -354,9 +354,9 @@
     }
   },
   {
-    "id": "Dexnom",
-    "name": "Dexnom - VIctory Based",
-    "gitUrl": "https://github.com/DexNom/VIctory.git",
+    "id": "revictory",
+    "name": "ReVIctory",
+    "gitUrl": "https://github.com/ReTerryDavis/ReVIctory.git",
     "dependencies": [
       {
         "name": "Git",
@@ -424,9 +424,9 @@
     }
   },
   {
-    "id": "klbf-lab",
-    "name": "KLBF-LAB",
-    "gitUrl": "https://github.com/PastiiJay/klbf-lab.git",
+    "id": "leila",
+    "name": "Leila",
+    "gitUrl": "https://github.com/tshadofr/Leila.git",
     "dependencies": [
       {
         "name": "Git",
@@ -449,9 +449,9 @@
       "rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal",
       "cargo +stable-x86_64-pc-windows-msvc build --release --workspace"
     ],
-    "exe": "target\\release\\victory.exe",
+    "exe": "leila.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with AMD",
+    "notes": "Prebuilt: Install last or Install old downloads leila.exe. Nothing is built.",
     "recommended": {
       "amd": {
         "summary": "The play settings from the KLBF Lab README, plus the list of pipelines to skip that crash AMD's shader compiler. Their recommended Series S + FSR needs AMD's FidelityFX SDK (set VICTORY_FFX_DIR) and is not forced here. Use the Series S/X button.",

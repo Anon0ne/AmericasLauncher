@@ -114,6 +114,7 @@ public partial class MainWindow : Window
             UpdateConsoleState();
             UpdateGpuState();
             UpdateRunnerLegendAndButtons(Selected);
+            UpdateLeilaButtons();
             await RefreshVersionAsync();
         };
         Loaded += async (_, _) => await RefreshVersionAsync();
@@ -1187,7 +1188,7 @@ public partial class MainWindow : Window
         FlushLaunchOptionsSave();
         LaunchEnvRows.ItemsSource = _envRows;
 
-        var installed = _launchProfiles.Where(p => _runners.IsInstalled(p)).ToList();
+        var installed = _launchProfiles.Where(p => RunnerInstalled(p)).ToList();
         var requested = _launchOptionsTarget;
         _launchOptionsTarget = null;
         // Quick Play sets a runner up before it is installed: it is listed anyway.
@@ -1256,7 +1257,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (!_runners.IsInstalled(profile))
+        if (!RunnerInstalled(profile))
         {
             Log($"{profile.Name} is not installed yet. Install it to give it launch options.");
             return;
@@ -1814,14 +1815,14 @@ public partial class MainWindow : Window
             if (ticket != _refreshCounter) return;
             if (!gitAvailable)
             {
-                VersionText.Text = _runners.IsInstalled(profile)
+                VersionText.Text = RunnerInstalled(profile)
                     ? "Emulator version: " + (BuiltVersion(profile) ?? "unknown")
                     : "Emulator version: not installed";
                 SetStatus("Git is unavailable", Brushes.LightSlateGray);
                 return;
             }
 
-            if (!_runners.IsInstalled(profile))
+            if (!RunnerInstalled(profile))
             {
                 var source = await _runners.GetSourceVersionAsync(profile);
                 if (ticket != _refreshCounter) return;
@@ -1894,6 +1895,7 @@ public partial class MainWindow : Window
         LaunchButton.IsEnabled = !busy && !missingCustom;
         RunnerBox.IsEnabled = !busy;
         Progress.IsIndeterminate = busy;
+        UpdateLeilaButtons();
     }
 
     /// <summary>Switches the Launch button between "Launch Game" and "Stop Game" and locks the rest of the UI.</summary>
@@ -1907,6 +1909,7 @@ public partial class MainWindow : Window
         InstallButton.IsEnabled = !active && !isBroken && !missingCustom;
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
+        UpdateLeilaButtons();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
@@ -2062,6 +2065,7 @@ public partial class MainWindow : Window
     private async void Install_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } profile) return;
+        if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
         SetBusy(true);
         try
         {
@@ -2106,7 +2110,14 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         FlushLaunchOptionsSave();
 
-        if (!_runners.IsInstalled(profile))
+        if (IsLeila(profile))
+        {
+            if (!LeilaInstalled) { Log("Click 'Install last' first."); return; }
+            LaunchLeila(profile);
+            return;
+        }
+
+        if (!RunnerInstalled(profile))
         {
             Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
             return;
