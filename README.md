@@ -47,6 +47,75 @@ The **Nvidia - VIctory** page (under **Launch**):
 
 ![Americas Launcher - Nvidia - VIctory page](docs/images/nvidia-view.png)
 
+## How to Use
+
+This part explains how to use the launcher step by step, for people who have never used it before.
+
+### 1. Set up your game
+
+1. Open **Settings** in the left sidebar.
+2. Pick your **Game Folder** (the folder with your unpacked game files) and your **Game Executable** (`Game.exe`).
+
+### 2. Pick a runner
+
+A *runner* is the program that starts your game. Go to **Launch** and click the runner card you want. The card you pick is highlighted and is used by every button on that page.
+
+### 3. Install (download and build) the runner
+
+Click **Install / Update** on the Launch page. The launcher does everything for you:
+
+- It checks for the tools a runner needs (Git, Visual Studio C++ Build Tools and Rust) and installs any that are missing with `winget`. This can take several minutes the first time.
+- Most runners are **source projects**: the launcher downloads the source code from GitHub or Codeberg with `git` and then **builds** it on your PC. You can follow every step in the log box at the bottom.
+- When it is done, the card shows that the runner is installed, and **Check Update / Update** later gets the newest version.
+
+### 4. Launch the game
+
+Click **Launch Game**. A short notice appears first. Click **Stop Game** (the same button) when you want to close the game. The first time you play, the game builds its shader cache, so the second and third starts are smoother.
+
+### How the different runners work
+
+Most runners follow the steps above. These four work differently:
+
+- **Darner (Old Nvidia-VIctory):** Darner has its own page under **Launch** instead of a normal card.
+  - **Install last** downloads the newest `darner.exe` from its [Codeberg releases](https://codeberg.org/TrustNo1-Coder/Darner/releases). **Install old** lets you pick an earlier release, for example if the newest one has a problem.
+  - Both ask for the folder with your game files first.
+  - **Check for updates** tells you if there is a newer version.
+  - **Play with Framegen** starts the game. Its output and an input box appear on the page.
+  - Once in the game, press **F1** to open the game's own settings menu.
+- **FoxHound:** FoxHound runs on its own, as a separate program. It is a sub-page of **Launch**, not a runner card.
+  - **Install** downloads the FoxHound zip from its latest release and unpacks it for you.
+  - **Open FoxHound** starts `Foxhound.exe`. It has its own settings window.
+  - In the game, press **F1** for FoxHound's settings.
+- **Leila:** Leila is downloaded as a ready-made `leila.exe`, so nothing is built.
+  - Use **Install last** (the newest release) or **Install old** (pick an earlier one) on the Launch tab. You choose the folder where `leila.exe` should go.
+  - **Launch** starts `leila.exe` with no extra options. Leila sets up its own game folder and settings.
+  - Leila's GPU and Console buttons are turned off and cannot be changed, because Leila does not use them.
+- **XCL:** XCL runs the game straight from your unpacked game folder. The game files are never changed. The first start prepares the game's shaders in its own window, so it takes longer; later starts are faster.
+
+### Custom Runners
+
+You can add up to three runners of your own (**Custom Runner 1, 2 and 3**):
+
+1. Open **Settings > Custom Runners**.
+2. Paste the GitHub address of the project (without `.git`).
+3. The launcher downloads, builds and launches it like any other runner.
+4. To give it a name you like, click the pencil on its card on the Launch page.
+
+Your project must build the same way as a VIctory fork: `cargo build --release`, which creates `target\release\victory.exe`. Otherwise the build will fail.
+
+### Quick Play on the Home screen
+
+The **Home** screen opens first and has **Quick Play** on the left.
+
+1. Click the runner's **gear** and set it up once. Its settings open in a pop-up.
+2. After that, use the three buttons:
+   - **Check Update / Update** gets the newest version of the runner.
+   - **Build** builds it again, for example after an update.
+   - **Play** starts the game with that runner.
+3. The gear also has **Change Settings**, **New Setup** (set the runner up again from scratch) and **Delete Setup** (remove the saved setup).
+
+The **Release Notes** are on the right side of Home, and the **Planned / Future Updates** list is under Quick Play.
+
 ## Supported Runners
 
 Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the runner cards on the **Launch** screen to switch between them (six built-in runners and three Custom Runner slots). The "Best with" column is the hint shown on each card.
