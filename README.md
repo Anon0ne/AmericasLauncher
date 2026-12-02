@@ -48,17 +48,16 @@ The **Nvidia - VIctory** page (under **Launch**):
 
 ## Supported Runners
 
-Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the 8 runner cards on the **Launch** screen to switch between them. The "Best with" column is the hint shown on each card.
+Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the runner cards on the **Launch** screen to switch between them (six built-in runners and three Custom Runner slots). The "Best with" column is the hint shown on each card.
 
 | Runner | Based On | Best with | Repository |
 |---|---|---|---|
 | **XCL** | Independent Xbox Series compatibility layer | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
-| **Dexnom - VIctory Based** | DMCA | DMCA!! | [DexNom/VIctory](https://github.com/DexNom/VIctory) |
-| **KLBF-LAB** | DMCA | DMCA!! | [PastiiJay/klbf-lab](https://github.com/PastiiJay/klbf-lab) |
-| **VIctory(Original)** | DMCA | DMCA!! | [Marvisak/VIctory](https://github.com/Marvisak/VIctory) |
-| **hyphenn - VIctory Based** | DMCA | DMCA!! | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
-| **Nvidia - VIctory Based** | DMCA | DMCA!! | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
+| **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia) | Nvidia | [TrustNo1-Coder/Darner](https://codeberg.org/TrustNo1-Coder/Darner) (Codeberg) |
+| **Mandy** | Unknown | Unknown | [ProjectLeonida/mandy](https://github.com/ProjectLeonida/mandy) (needs your own game package) |
 | **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
+| **ReVIctory** | VIctory fork (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
+| **Leila** | Independent (prebuilt `leila.exe`, nothing is built) | Unknown | [tshadofr/Leila](https://github.com/tshadofr/Leila) |
 | **Custom Runner 1 / 2 / 3** | Your own repository (builds like a VIctory fork) | Unknown | The GitHub URL you enter in **Settings > Custom Runners** |
 
 Runners are third-party projects that the launcher builds from source on your PC. Review a runner's code before you run it. This includes Custom Runners: you choose the repository, so check its code first.
