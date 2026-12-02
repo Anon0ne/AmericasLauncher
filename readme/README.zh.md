@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>请我喝杯咖啡</b></a></h1>
 <p align="center"><b>您可以请我喝杯咖啡，以支持并推动 Americas Launcher 的开发。请记住，启动器是免费的，并且将永远保持免费！</b></p>
 
-[English](README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | **中文** | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | **中文** | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
 # Americas Launcher
 
@@ -9,9 +9,9 @@
 
 > 本项目**仅适用于您合法拥有**且已解压到自己电脑上的游戏。Americas Launcher **不**包含、下载或分发任何游戏、密钥或主机 SDK 文件。
 
-![Americas Launcher - Home](docs/images/home-view.png)
+![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](docs/images/launch-view.png)
+![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## 功能特性
 
@@ -51,4 +51,4 @@ _Custom Runner 是由您自行添加的第三方项目，运行前请先检查�
 
 ## 许可证
 
-[GNU GPL v2](LICENSE) (`GPL-2.0-only`).
+[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).

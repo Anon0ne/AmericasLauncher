@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>УГОСТИТЕ МЕНЯ КОФЕ</b></a></h1>
 <p align="center"><b>Вы можете угостить меня кофе, чтобы поддержать и развивать Americas Launcher. Помните: лаунчер бесплатный и всегда останется бесплатным!</b></p>
 
-[English](README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
 # Americas Launcher
 
@@ -9,9 +9,9 @@
 
 > Этот проект предназначен **только для игр, которыми вы владеете на законных основаниях**, распакованных на вашем ПК. Americas Launcher **не** включает, не скачивает и не распространяет игры, ключи или файлы SDK консоли.
 
-![Americas Launcher - Home](docs/images/home-view.png)
+![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](docs/images/launch-view.png)
+![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Возможности
 
@@ -51,4 +51,4 @@ _Custom Runners — это сторонние проекты, которые д�
 
 ## Лицензия
 
-[GNU GPL v2](LICENSE) (`GPL-2.0-only`).
+[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).

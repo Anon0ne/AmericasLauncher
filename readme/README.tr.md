@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BANA BİR KAHVE ISMARLA</b></a></h1>
 <p align="center"><b>Americas Launcher'ı desteklemek ve geliştirmek için bana bir kahve ısmarlayabilirsiniz. Unutmayın, Launcher ücretsizdir ve her zaman ücretsiz kalacaktır!</b></p>
 
-[English](README.md) | **Türkçe** | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | **Türkçe** | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
 
 # Americas Launcher
 
@@ -9,9 +9,9 @@ Windows üzerinde Xbox Series X|S (GDK) uyumluluk katmanlarını otomatik olarak
 
 > Bu proje **yalnızca yasal olarak sahip olduğunuz**, kendi PC'nize çıkarılmış oyunlar içindir. Americas Launcher oyun, anahtar veya konsol SDK dosyalarını **içermez, indirmez veya dağıtmaz**.
 
-![Americas Launcher - Home](docs/images/home-view.png)
+![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](docs/images/launch-view.png)
+![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Özellikler
 
@@ -53,4 +53,4 @@ _Custom Runner'lar sizin eklediğiniz üçüncü taraf projelerdir; çalıştır
 
 ## Lisans
 
-[GNU GPL v2](LICENSE) (`GPL-2.0-only`).
+[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).

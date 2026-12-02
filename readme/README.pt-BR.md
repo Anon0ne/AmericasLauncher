@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>ME PAGUE UM CAFÉ</b></a></h1>
 <p align="center"><b>Você pode me pagar um café para apoiar e desenvolver o Americas Launcher. Lembre-se: o Launcher é gratuito e sempre será!</b></p>
 
-[English](README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | **Português (BR)** | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | **Português (BR)** | [हिन्दी](README.hi.md)
 
 # Americas Launcher
 
@@ -9,9 +9,9 @@ Um launcher moderno para Windows que configura, atualiza, compila e executa auto
 
 > Este projeto destina-se **apenas a jogos que você possui legalmente**, extraídos no seu próprio PC. O Americas Launcher **não** inclui, baixa ou distribui jogos, chaves ou arquivos SDK de console.
 
-![Americas Launcher - Home](docs/images/home-view.png)
+![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](docs/images/launch-view.png)
+![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Recursos
 
@@ -51,4 +51,4 @@ _Custom Runners são projetos de terceiros que você mesmo adiciona; revise o c�
 
 ## Licença
 
-[GNU GPL v2](LICENSE) (`GPL-2.0-only`).
+[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).

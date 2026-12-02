@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>मुझे एक कॉफ़ी पिलाएँ</b></a></h1>
 <p align="center"><b>Americas Launcher को सपोर्ट करने और विकसित करने के लिए आप मुझे एक कॉफ़ी पिला सकते हैं। याद रखें, Launcher मुफ़्त है और हमेशा मुफ़्त ही रहेगा!</b></p>
 
-[English](README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | **हिन्दी**
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | **हिन्दी**
 
 # Americas Launcher
 
@@ -9,9 +9,9 @@
 
 > यह प्रोजेक्ट **केवल उन गेम्स के लिए है जिनके आप कानूनी मालिक हैं**, जो आपके अपने PC पर निकाले गए हैं। Americas Launcher कोई भी गेम, कीज़ या कंसोल SDK फ़ाइलें **शामिल, डाउनलोड या वितरित नहीं** करता है।
 
-![Americas Launcher - Home](docs/images/home-view.png)
+![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](docs/images/launch-view.png)
+![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## मुख्य विशेषताएँ
 
@@ -51,4 +51,4 @@ _Custom Runners तीसरे पक्ष के प्रोजेक्ट 
 
 ## लाइसेंस
 
-[GNU GPL v2](LICENSE) (`GPL-2.0-only`).
+[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).
