@@ -50,7 +50,7 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - **Integrated Console Output:** Runner build and update output streams directly inside the launcher's log box — no separate CMD window pops up.
 - **Stop Game at any time:** The Launch button turns into **Stop Game** as soon as you click it. It closes the game and any leftover runner process (such as `victory.exe`) still running in the background.
 - **Xbox Series X / S selector:** A button in Runner Settings chooses the console per runner (VIctory forks: `--console series-x|series-s`; XCL: `XCL_DEVICE_TYPE`). Shows "N/A" for runners without the option. Every runner starts with it OFF: choose X or S yourself if the runner needs it. Some runners do not work with one of the two: if you get a black screen or a crash, try the other one.
-- **Darner page:** **Darner (Old Nvidia-VIctory)** has its own page under **Launch** in the sidebar instead of a runner card. **Install** has two options: **Install last** downloads the newest `darner.exe` from the runner's [releases](https://codeberg.org/TrustNo1-Coder/Darner/releases), and **Install old** lists the earlier releases so you can pick one (for example when the newest is broken); both ask for the folder with your game files and exe first; **Check for updates** tells you if there is a newer one; **Play with Framegen** starts it and its output (and an input box) appear in the page's own log. Once you are in the game, press **F1** to open the game's own settings menu.
+- **Darner page:** **Darner (Old Nvidia-VIctory)** has its own page under **Launch** in the sidebar instead of a runner card. **Install** has two options: **Install last** downloads the newest `darner.exe` from the runner's [releases](https://codefloe.com/TrustNo1/Darner/releases), and **Install old** lists the earlier releases so you can pick one (for example when the newest is broken); both ask for the folder with your game files and exe first; **Check for updates** tells you if there is a newer one; **Play with Framegen** starts it and its output (and an input box) appear in the page's own log. Once you are in the game, press **F1** to open the game's own settings menu.
 - **Language:** English and Russian (Русский). Pick it with the box under the version number in the sidebar. Logs and release notes stay in English.
 - **Home:** the launcher opens on Home. **Quick Play** is on the left and the **Release Notes** (open by default, collapsible) are on the right, with a **Planned / Future Updates** list under Quick Play.
 - **Log input:** the Launch log and the Nvidia log always have an input box at the bottom to type to the running game.
@@ -86,7 +86,7 @@ A *runner* is the program that starts your game. Go to **Launch** and click the 
 Click **Install / Update** on the Launch page. The launcher does everything for you:
 
 - It checks for the tools a runner needs (Git, Visual Studio C++ Build Tools and Rust) and installs any that are missing with `winget`. This can take several minutes the first time.
-- Most runners are **source projects**: the launcher downloads the source code from GitHub or Codeberg with `git` and then **builds** it on your PC. You can follow every step in the log box at the bottom.
+- Most runners are **source projects**: the launcher downloads the source code from GitHub or Codefloe with `git` and then **builds** it on your PC. You can follow every step in the log box at the bottom.
 - When it is done, the card shows that the runner is installed, and **Check Update / Update** later gets the newest version.
 
 ### 4. Launch the game
@@ -98,7 +98,7 @@ Click **Launch Game**. A short notice appears first. Click **Stop Game** (the sa
 Most runners follow the steps above. These four work differently:
 
 - **Darner (Old Nvidia-VIctory):** Darner has its own page under **Launch** instead of a normal card.
-  - **Install last** downloads the newest `darner.exe` from its [Codeberg releases](https://codeberg.org/TrustNo1-Coder/Darner/releases). **Install old** lets you pick an earlier release, for example if the newest one has a problem.
+  - **Install last** downloads the newest `darner.exe` from its [Codefloe releases](https://codefloe.com/TrustNo1/Darner/releases). **Install old** lets you pick an earlier release, for example if the newest one has a problem.
   - Both ask for the folder with your game files first.
   - **Check for updates** tells you if there is a newer version.
   - **Play with Framegen** starts the game. Its output and an input box appear on the page.
@@ -144,7 +144,7 @@ Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/America
 | Runner | Based On | Best with | Repository |
 |---|---|---|---|
 | **XCL** | Independent Xbox Series compatibility layer | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
-| **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia) | Nvidia | [TrustNo1-Coder/Darner](https://codeberg.org/TrustNo1-Coder/Darner) (Codeberg) |
+| **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia) | Nvidia | [TrustNo1/Darner](https://codefloe.com/TrustNo1/Darner) (Codefloe) |
 | **Mandy** | Unknown | Unknown | [ProjectLeonida/mandy](https://github.com/ProjectLeonida/mandy) (needs your own game package) |
 | **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **ReVIctory** | VIctory fork (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |

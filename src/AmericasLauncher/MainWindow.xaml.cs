@@ -485,8 +485,11 @@ public partial class MainWindow : Window
 
     private static bool IsNvidiaProfile(RunnerProfile p) => string.Equals(p.Id, "nvidia", StringComparison.OrdinalIgnoreCase);
 
-    private const string NvidiaSite = "https://codeberg.org";
-    private const string NvidiaRepo = "TrustNo1-Coder/Darner";
+    private const string NvidiaSite = "https://codefloe.com";
+    private const string NvidiaRepo = "TrustNo1/Darner";
+    // The newest version and its download link come from this file in the launcher repository.
+    // Line format: "Darner <tag> = <download url>"
+    private const string NvidiaLinkFile = "https://raw.githubusercontent.com/isaac-btw/americaslauncher/main/link-for-darner/link.txt";
     private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
 
     private static System.Net.Http.HttpClient CreateNvidiaHttp()
@@ -521,12 +524,13 @@ public partial class MainWindow : Window
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
 
-    private static async Task<string> GetLatestNvidiaTagAsync()
+    /// <summary>Reads link.txt: the newest Darner tag and the direct download link of its darner.exe.</summary>
+    private static async Task<(string Tag, string Url)> GetLatestNvidiaAsync()
     {
-        using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/releases/latest");
-        resp.EnsureSuccessStatusCode();
-        using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
-        return doc.RootElement.TryGetProperty("tag_name", out var t) ? t.GetString() ?? "" : "";
+        var text = await NvidiaHttp.GetStringAsync(NvidiaLinkFile);
+        var m = System.Text.RegularExpressions.Regex.Match(text, @"Darner\s+(\S+)\s*=\s*(https?://\S+)");
+        if (!m.Success) throw new InvalidOperationException("link.txt has no Darner download link.");
+        return (m.Groups[1].Value, m.Groups[2].Value);
     }
 
     private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
@@ -603,13 +607,19 @@ public partial class MainWindow : Window
         try
         {
             var tag = releaseTag ?? "";
+            string exeUrl;
             if (releaseTag == null)
-                try { tag = await GetLatestNvidiaTagAsync(); } catch { /* the tag is only informational */ }
-
-            // Only the darner.exe file of the release is downloaded (never a zip).
-            var exeUrl = downloadUrl ?? (tag.Length > 0
-                ? $"{NvidiaSite}/{NvidiaRepo}/releases/download/{tag}/darner.exe"
-                : $"{NvidiaSite}/{NvidiaRepo}/releases/latest/download/darner.exe");
+            {
+                // Install last: the tag and the download link come from link.txt.
+                var latest = await GetLatestNvidiaAsync();
+                tag = latest.Tag;
+                exeUrl = latest.Url;
+            }
+            else
+            {
+                // Install old: only the darner.exe file of the chosen release (never a zip).
+                exeUrl = downloadUrl ?? $"{NvidiaSite}/{NvidiaRepo}/releases/download/{tag}/darner.exe";
+            }
             using (var resp = await NvidiaHttp.GetAsync(exeUrl,
                        System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
@@ -662,7 +672,7 @@ public partial class MainWindow : Window
         string message;
         try
         {
-            var latest = await GetLatestNvidiaTagAsync();
+            var latest = (await GetLatestNvidiaAsync()).Tag;
             if (latest.Length == 0) message = "Could not read the latest release.";
             else if (string.IsNullOrEmpty(_config.NvidiaTag)) message = $"Latest release: {latest}. The installed version is unknown: click Install to update.";
             else if (string.Equals(latest, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase)) message = $"Up to date (release {latest}).";

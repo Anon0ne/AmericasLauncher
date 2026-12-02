@@ -131,7 +131,7 @@
   {
     "id": "nvidia",
     "name": "Darner (Old Nvidia-VIctory)",
-    "gitUrl": "https://codeberg.org/TrustNo1-Coder/Darner.git",
+    "gitUrl": "https://codefloe.com/TrustNo1/Darner.git",
     "dependencies": [
       {
         "name": "Git",

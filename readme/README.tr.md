@@ -62,7 +62,7 @@ Bu bölüm, launcher'ı daha önce hiç kullanmamış kişiler için adım adım
 Launch sayfasında **Install / Update** düğmesine tıklayın. Launcher her şeyi sizin yerinize yapar:
 
 - Runner'ın ihtiyaç duyduğu araçları (Git, Visual Studio C++ Build Tools ve Rust) kontrol eder, eksik olanları `winget` ile kurar. İlk seferde birkaç dakika sürebilir.
-- Çoğu runner bir **kaynak kod projesidir**: launcher kodu `git` ile GitHub veya Codeberg'den indirir ve bilgisayarınızda **derler**. Her adımı alttaki günlük kutusunda izleyebilirsiniz.
+- Çoğu runner bir **kaynak kod projesidir**: launcher kodu `git` ile GitHub veya Codefloe'den indirir ve bilgisayarınızda **derler**. Her adımı alttaki günlük kutusunda izleyebilirsiniz.
 - Bittiğinde kart, runner'ın kurulduğunu gösterir. Daha sonra **Check Update / Update** en yeni sürümü alır.
 
 ### 4. Oyunu başlatın
@@ -74,7 +74,7 @@ Launch sayfasında **Install / Update** düğmesine tıklayın. Launcher her şe
 Çoğu runner yukarıdaki adımları izler. Şu dördü farklı çalışır:
 
 - **Darner (Old Nvidia-VIctory):** Normal bir kart yerine **Launch** altında kendi sayfasına sahiptir.
-  - **Install last**, en yeni `darner.exe` dosyasını [Codeberg sürümlerinden](https://codeberg.org/TrustNo1-Coder/Darner/releases) indirir. **Install old** daha eski bir sürüm seçmenizi sağlar; örneğin en yenisi sorun çıkarıyorsa.
+  - **Install last**, en yeni `darner.exe` dosyasını [Codefloe sürümlerinden](https://codefloe.com/TrustNo1/Darner/releases) indirir. **Install old** daha eski bir sürüm seçmenizi sağlar; örneğin en yenisi sorun çıkarıyorsa.
   - İkisi de önce oyun dosyalarının klasörünü sorar.
   - **Check for updates** daha yeni bir sürüm olup olmadığını söyler.
   - **Play with Framegen** oyunu başlatır. Çıktısı ve bir giriş kutusu sayfada görünür.

@@ -60,7 +60,7 @@ Un *runner* è il programma che avvia il gioco. Vai su **Launch** e clicca sulla
 Clicca **Install / Update** nella pagina Launch. Il launcher fa tutto per te:
 
 - Controlla gli strumenti necessari a un runner (Git, Visual Studio C++ Build Tools e Rust) e installa con `winget` quelli mancanti. La prima volta può richiedere diversi minuti.
-- La maggior parte dei runner sono **progetti sorgente**: il launcher scarica il codice da GitHub o Codeberg con `git` e lo **compila** sul tuo PC. Puoi seguire ogni passo nel riquadro del log in basso.
+- La maggior parte dei runner sono **progetti sorgente**: il launcher scarica il codice da GitHub o Codefloe con `git` e lo **compila** sul tuo PC. Puoi seguire ogni passo nel riquadro del log in basso.
 - Al termine la scheda indica che il runner è installato. Più tardi, **Check Update / Update** ottiene la versione più recente.
 
 ### 4. Avvia il gioco
@@ -72,7 +72,7 @@ Clicca **Launch Game**. Prima compare un breve avviso. Clicca **Stop Game** (lo 
 La maggior parte segue i passi qui sopra. Questi quattro funzionano in modo diverso:
 
 - **Darner (Old Nvidia-VIctory):** ha una pagina propria sotto **Launch** invece di una scheda normale.
-  - **Install last** scarica il `darner.exe` più recente dalle sue [release su Codeberg](https://codeberg.org/TrustNo1-Coder/Darner/releases). **Install old** ti permette di scegliere una release precedente, per esempio se quella più recente dà problemi.
+  - **Install last** scarica il `darner.exe` più recente dalle sue [release su Codefloe](https://codefloe.com/TrustNo1/Darner/releases). **Install old** ti permette di scegliere una release precedente, per esempio se quella più recente dà problemi.
   - Entrambi chiedono prima la cartella con i file del gioco.
   - **Check for updates** ti dice se c'è una versione più recente.
   - **Play with Framegen** avvia il gioco. Il suo output e una casella di input compaiono nella pagina.
