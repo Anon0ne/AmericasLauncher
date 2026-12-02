@@ -182,7 +182,8 @@ public partial class MainWindow : Window
 
     /// <summary>"amd", "nvidia", or "off": the graphics card whose recommended settings are used for the selected runner.</summary>
     private string SelectedGpu => Selected == null ? "amd" :
-        _config.RunnerGpu.TryGetValue(Selected.Id, out var g) && (g == "amd" || g == "nvidia" || g == "off") ? g : Selected.DefaultGpu;
+        _config.RunnerGpu.TryGetValue(Selected.Id, out var g) && (g == "amd" || g == "nvidia" || g == "off") ? g
+        : IsLeila(Selected) ? "off" : Selected.DefaultGpu;
 
     private void UpdateGpuState()
     {
@@ -433,6 +434,7 @@ public partial class MainWindow : Window
             if (Selected == null) return "x";
             if (_config.ConsoleMode.TryGetValue(Selected.Id, out var m) && (m == "x" || m == "s" || m == "off"))
                 return m;
+            if (IsLeila(Selected)) return "off";
             if (_config.SeriesS.TryGetValue(Selected.Id, out var s) && s)
                 return "s";
             return "x";
