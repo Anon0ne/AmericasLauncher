@@ -44,5 +44,8 @@ public static class NvOtherSettings
         new("Performance (advanced)", "DARNER_THIN", "Thin lists", "On: The drawing calls of the game are recorded on our threads. Usually faster. Frame generation needs it, or async submit.", new[] { ("1", "On"), ("", "Off") }),
         new("Performance (advanced)", "DARNER_JOIN_PARTS", "Join parts", "How many parts of the game work are sent to the card as one. 8 sends fewer, bigger pieces: Less CPU time.", new[] { ("8", "8"), ("", "1 (off)") }),
         new("Performance (advanced)", "DARNER_ASYNC_SUBMIT", "Async submit (frame gen without thin)", "On: Work for the card is sent from a thread of ours, in order. Lets frame generation run with thin lists off.", new[] { ("", "Off"), ("1", "On") }),
+        new("Memory", "DARNER_VRAM_BUDGET_MB", "Video memory limit", "Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget.", new[] { ("", "") }, IsText: true),
+        new("Tools", "DARNER_CLEAR_SHADERS", "Clear shader cache", "On: Deletes the translated shaders at start, so they are built again. Use after an update breaks the picture.", new[] { ("", "Off"), ("1", "On") }),
+        new("Tools", "DARNER_PRELOAD", "Preload shaders", "On: Builds all shaders before the game starts. Fewer stutters later, but a long first wait.", new[] { ("", "Off"), ("1", "On") }),
     };
 }
