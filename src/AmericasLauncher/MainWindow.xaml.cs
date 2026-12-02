@@ -181,6 +181,8 @@ public partial class MainWindow : Window
     }
 
     /// <summary>"amd", "nvidia", or "off": the graphics card whose recommended settings are used for the selected runner.</summary>
+    private static bool IsXcl(RunnerProfile p) => string.Equals(p.Id, "xcl", StringComparison.OrdinalIgnoreCase);
+
     private string SelectedGpu => Selected == null ? "amd" :
         _config.RunnerGpu.TryGetValue(Selected.Id, out var g) && (g == "amd" || g == "nvidia" || g == "off") ? g
         : "off"; // every runner starts with the GPU setting off; the user picks AMD or Nvidia
@@ -188,8 +190,10 @@ public partial class MainWindow : Window
     private void UpdateGpuState()
     {
         if (GpuButton == null) return;
-        GpuButton.IsEnabled = Selected != null && !IsLeila(Selected);
-        GpuButton.Content = SelectedGpu switch
+        // XCL and Leila have no AMD / Nvidia setting of their own: the button shows N/A and cannot be clicked.
+        var noGpu = Selected != null && (IsLeila(Selected) || IsXcl(Selected));
+        GpuButton.IsEnabled = Selected != null && !noGpu;
+        GpuButton.Content = noGpu ? "GPU: N/A" : SelectedGpu switch
         {
             "nvidia" => "GPU: Nvidia",
             "off" => "GPU: Off",

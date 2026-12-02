@@ -105,7 +105,7 @@ dotnet publish -c Release -r win-x64 --self-contained false -o publish
 1. Open **Settings** from the left sidebar and select your **Game Folder** and **Game Executable** (`Game.exe`).
 2. Go to **Launch** and click the runner card you want to use.
 3. Click **Install / Update** to install dependencies and build the runner. Watch the integrated log box at the bottom.
-4. Click **Launch Game**. A short notice appears first. *(The game collects its shader/pipeline cache while you play, so the second or third time you play it runs better.)*
+4. Click **Launch Game**. A short notice appears first. *(The game collects its shader/pipeline cache while you play, so the second or third time you play it runs better.)* With **XCL**, the first start prepares the game's shaders in XCL's own window before the game appears, and later starts reuse that cache.
 5. Click **Stop Game** (the same button) whenever you want to close the game.
 
 Launcher configuration and built runner sources are stored in `%LocalAppData%\AmericasLauncher\`.
