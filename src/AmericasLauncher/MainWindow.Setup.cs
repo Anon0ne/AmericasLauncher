@@ -107,7 +107,7 @@ public partial class MainWindow
         OneClickCheckButton.Visibility = OneClickBuildButton.Visibility = OneClickPlayButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
         OneClickCheckButton.Content = _oneClickUpdateReady ? "Update" : "Check Update";
         OneClickBuildButton.IsEnabled = has && !nvidia;
-        OneClickBuildButton.ToolTip = nvidia ? "Darner has nothing to build: Update downloads victory.exe." : null;
+        OneClickBuildButton.ToolTip = nvidia ? "Darner has nothing to build: Update downloads darner.exe." : null;
         OneClickChangeButton.IsEnabled = has;
         OneClickDeleteButton.IsEnabled = has;
         if (!has) OneClickStatusText.Text = "";
@@ -289,7 +289,7 @@ public partial class MainWindow
         {
             if (IsNvidiaProfile(p))
             {
-                if (!NvidiaInstalled) { _oneClickUpdateReady = true; OneClickStatusText.Text = "victory.exe is not downloaded yet. Press Update."; }
+                if (!NvidiaInstalled) { _oneClickUpdateReady = true; OneClickStatusText.Text = "darner.exe is not downloaded yet. Press Update."; }
                 else
                 {
                     var latest = await GetLatestNvidiaTagAsync();

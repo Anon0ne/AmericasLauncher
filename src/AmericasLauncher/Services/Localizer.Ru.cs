@@ -86,10 +86,10 @@ Release Notes ||| Примечания к выпуску
 Buy me a coffee ||| Угостите меня кофе
 Runner: {0}. Check Update, Build, then Play. ||| Раннер: {0}. Проверить обновления, Собрать, затем Играть.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Настройте один раз: выберите раннер и его настройки. Дальше остаётся: «Проверить обновления», «Собрать» и «Играть».
-Darner has nothing to build: Update downloads victory.exe. ||| У Darner нечего собирать: «Обновить» скачивает victory.exe.
+Darner has nothing to build: Update downloads darner.exe. ||| У Darner нечего собирать: «Обновить» скачивает darner.exe.
 Setup saved. Press Check Update. ||| Настройка сохранена. Нажмите «Проверить обновления».
 Checking... ||| Проверка...
-victory.exe is not downloaded yet. Press Update. ||| victory.exe ещё не скачан. Нажмите «Обновить».
+darner.exe is not downloaded yet. Press Update. ||| darner.exe ещё не скачан. Нажмите «Обновить».
 A new release is available ({0}). Press Update. ||| Доступен новый релиз ({0}). Нажмите «Обновить».
 A new release is available. Press Update. ||| Доступен новый релиз. Нажмите «Обновить».
 Up to date. ||| Актуально.
@@ -114,29 +114,29 @@ Delete the Quick Play setup? Installed runners and their settings are kept. ||| 
 Start a new setup? It replaces the current one. ||| Начать новую настройку? Она заменит текущую.
 # ---- nvidia page
   by TrustNo1-Coder |||   от TrustNo1-Coder
-Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest victory.exe from the Darner releases on Codeberg; Play with Framegen starts it and shows its log below. ||| Раньше назывался Nvidia - VIctory: переименован в Darner, но работает так же. Лучше всего с Nvidia. «Установить» скачивает новейший victory.exe из релизов Darner на Codeberg; «Играть с Framegen» запускает его и показывает лог ниже.
+Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on Codeberg; Play with Framegen starts it and shows its log below. ||| Раньше назывался Nvidia - VIctory: переименован в Darner, но работает так же. Лучше всего с Nvidia. «Установить» скачивает новейший darner.exe из релизов Darner на Codeberg; «Играть с Framegen» запускает его и показывает лог ниже.
 1. Get the runner ||| 1. Получить раннер
 Install ▾ ||| Установить ▾
 Install last ||| Установить последнюю
 Install old ||| Установить старую
-Downloads the newest victory.exe. ||| Скачивает свежий victory.exe.
-Install last downloads the newest victory.exe. Install old lets you pick an earlier release. Both ask where to save it. ||| «Установить последнюю» скачивает свежий victory.exe, «Установить старую» позволяет выбрать более ранний релиз. В обоих случаях спросит, куда сохранить.
-Pick an earlier release of victory.exe, for when the newest one is broken. ||| Выберите более ранний релиз victory.exe — на случай, если последняя версия сломана.
+Downloads the newest darner.exe. ||| Скачивает свежий darner.exe.
+Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it. ||| «Установить последнюю» скачивает свежий darner.exe, «Установить старую» позволяет выбрать более ранний релиз. В обоих случаях спросит, куда сохранить.
+Pick an earlier release of darner.exe, for when the newest one is broken. ||| Выберите более ранний релиз darner.exe — на случай, если последняя версия сломана.
 Install an older version ||| Установка старой версии
-Choose a release of victory.exe to download: ||| Выберите релиз victory.exe для скачивания:
+Choose a release of darner.exe to download: ||| Выберите релиз darner.exe для скачивания:
 Loading releases... ||| Загрузка списка релизов...
 Could not load the releases: {0} ||| Не удалось загрузить список релизов: {0}
-No releases with a victory.exe were found. ||| Релизы с victory.exe не найдены.
+No releases with a darner.exe were found. ||| Релизы с darner.exe не найдены.
 {0}  (installed) ||| {0}  (установлена)
 Install old ||| Установить старую
 Check for updates ||| Проверить обновления
 Checks whether the runner has a newer release. ||| Проверяет, есть ли у раннера более новый релиз.
 2. Play ||| 2. Игра
 Play with Framegen ||| Играть с Framegen
-Starts the downloaded victory.exe. ||| Запускает скачанный victory.exe.
+Starts the downloaded darner.exe. ||| Запускает скачанный darner.exe.
 Stop ||| Остановить
 3. DLSS settings ||| 3. Настройки DLSS
-The same settings as the game's F1 menu, saved to victory-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| Те же настройки, что в меню F1 игры; сохраняются в victory-settings.txt (меняются только они, остальная часть файла не затрагивается). Применяются при следующем запуске.
+The same settings as the game's F1 menu, saved to darner-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| Те же настройки, что в меню F1 игры; сохраняются в darner-settings.txt (меняются только они, остальная часть файла не затрагивается). Применяются при следующем запуске.
 To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs. ||| Чтобы менять эти настройки, установите раннер Darner и один раз запустите игру. Файл настроек создаётся автоматически при запуске.
 FRAME GENERATION ||| ГЕНЕРАЦИЯ КАДРОВ
 FRAME GEN TYPE ||| ТИП ГЕНЕРАЦИИ КАДРОВ
@@ -166,19 +166,19 @@ Log ||| Журнал
 Installed: {0} (release {1}) ||| Установлено: {0} (релиз {1})
 Installed: {0} ||| Установлено: {0}
 Not installed yet. Click Install. ||| Ещё не установлено. Нажмите «Установить».
-Downloading victory.exe... ||| Скачивание victory.exe...
-Downloading victory.exe... {n0}% ||| Скачивание victory.exe... {n0}%
-Downloading victory.exe... {n0} MB ||| Скачивание victory.exe... {n0} МБ
+Downloading darner.exe... ||| Скачивание darner.exe...
+Downloading darner.exe... {n0}% ||| Скачивание darner.exe... {n0}%
+Downloading darner.exe... {n0} MB ||| Скачивание darner.exe... {n0} МБ
 Install failed: {0} ||| Не удалось установить: {0}
 Latest release: {0}. The installed version is unknown: click Install to update. ||| Последний релиз: {0}. Установленная версия неизвестна: нажмите «Установить», чтобы обновить.
 Up to date (release {0}). ||| Актуально (релиз {0}).
 An update is available ({0} -> {1}). Click Install to update. ||| Доступно обновление ({0} -> {1}). Нажмите «Установить», чтобы обновить.
 Could not check (offline?). ||| Не удалось проверить (нет сети?).
 Loaded from {0} ||| Загружено из {0}
-Saved. Applies at the next start of victory.exe. ||| Сохранено. Применится при следующем запуске victory.exe.
+Saved. Applies at the next start of darner.exe. ||| Сохранено. Применится при следующем запуске darner.exe.
 Could not save: {0} ||| Не удалось сохранить: {0}
 Choose the folder with your game files and exe ||| Выберите папку с файлами игры и exe
-victory.exe must be downloaded into the folder where your game files and the game's exe are (the folder that contains game_scarlett_master.exe). ||| victory.exe нужно скачать в папку, где лежат файлы игры и её exe (папка с game_scarlett_master.exe).
+darner.exe must be downloaded into the folder where your game files and the game's exe are (the folder that contains game_scarlett_master.exe). ||| darner.exe нужно скачать в папку, где лежат файлы игры и её exe (папка с game_scarlett_master.exe).
 Next, choose that folder. ||| Сейчас выберите эту папку.
 # ---- keybinds window
 Mouse and keyboard defaults (Darner) ||| Клавиши мыши и клавиатуры по умолчанию (Darner)
@@ -218,12 +218,12 @@ Failed to load: {0} ||| Не удалось загрузить: {0}
 # ---- save and mods
 All Victory-based runners support this page. ||| Эту страницу поддерживают все раннеры на основе Victory.
 Save folder ||| Папка сохранений
-Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID у каждого компьютера свой, поэтому лаунчер определяет его сам. Папку здесь изменить нельзя.
+Found automatically: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. Title ID у каждого компьютера свой, поэтому лаунчер определяет его сам. Папку здесь изменить нельзя.
 Open save folder ||| Открыть папку сохранений
 No save folder yet. Install the Darner runner and run the game once; the folder is created automatically. ||| Папки сохранений пока нет. Установите раннер Darner и один раз запустите игру: папка создаётся автоматически.
 Only works with the Darner based runner. ||| Работает только с раннером на основе Darner.
 Mods folder ||| Папка модов
-%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Лаунчер создаёт её, если её нет. Раннер загружает все .dll из неё при следующем запуске. Папку здесь изменить нельзя.
+%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\darner\mods. Лаунчер создаёт её, если её нет. Раннер загружает все .dll из неё при следующем запуске. Папку здесь изменить нельзя.
 Open mods folder ||| Открыть папку модов
 No mods are installed. ||| Моды не установлены.
 Installed in the mods folder: {0} ||| В папке модов: {0}
@@ -408,11 +408,11 @@ Picture ||| Картинка
 Hardware ray tracing ||| Аппаратная трассировка лучей
 The rays of the game on the ray tracing cores of the card. A trial: in place of Ray tracing above, not with it. The ray tracing shaders are translated again. ||| Лучи игры на RT-ядрах видеокарты. Эксперимент: вместо трассировки лучей выше, а не вместе с ней. Шейдеры трассировки лучей транслируются заново.
 More options ||| Дополнительные параметры
-Delete victory.exe in folder ||| Удалить victory.exe в папке
-Deletes the victory.exe in the folder you chose. ||| Удаляет victory.exe в выбранной вами папке.
-Stop the game before deleting victory.exe. ||| Остановите игру перед удалением victory.exe.
-There is no victory.exe to delete yet. Install the runner first. ||| Удалять пока нечего: victory.exe не скачан. Сначала установите раннер.
-Could not delete victory.exe: {0} ||| Не удалось удалить victory.exe: {0}
+Delete darner.exe in folder ||| Удалить darner.exe в папке
+Deletes the darner.exe in the folder you chose. ||| Удаляет darner.exe в выбранной вами папке.
+Stop the game before deleting darner.exe. ||| Остановите игру перед удалением darner.exe.
+There is no darner.exe to delete yet. Install the runner first. ||| Удалять пока нечего: darner.exe не скачан. Сначала установите раннер.
+Could not delete darner.exe: {0} ||| Не удалось удалить darner.exe: {0}
 1. Custom Runner 1 ||| 1. Пользовательский runner 1
 2. Custom Runner 2 ||| 2. Пользовательский runner 2
 3. Custom Runner 3 ||| 3. Пользовательский runner 3

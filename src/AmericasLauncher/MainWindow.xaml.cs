@@ -395,7 +395,8 @@ public partial class MainWindow : Window
                 Paths.Root,
                 RunnerService.EffectiveRunnersRoot,
                 RunnerService.PipelineCacheDir,
-                Path.Combine(localAppData, "victory"),
+                Path.Combine(localAppData, "darner"),
+                Path.Combine(localAppData, "victory"),   // the folder before the rename, if still there
                 Path.Combine(localAppData, "xcl")
             ];
 
@@ -488,7 +489,7 @@ public partial class MainWindow : Window
         return client;
     }
 
-    private string NvidiaExe => string.IsNullOrWhiteSpace(_config.NvidiaFolder) ? "" : Path.Combine(_config.NvidiaFolder, "victory.exe");
+    private string NvidiaExe => string.IsNullOrWhiteSpace(_config.NvidiaFolder) ? "" : Path.Combine(_config.NvidiaFolder, "darner.exe");
 
     private bool NvidiaInstalled => NvidiaExe != "" && File.Exists(NvidiaExe);
 
@@ -525,19 +526,19 @@ public partial class MainWindow : Window
 
     private void NvidiaGear_Click(object sender, RoutedEventArgs e) => NvidiaGearMenu.IsOpen = true;
 
-    /// <summary>Gear > Delete victory.exe in folder: removes the victory.exe of the folder chosen at Install.</summary>
+    /// <summary>Gear > Delete darner.exe in folder: removes the darner.exe of the folder chosen at Install.</summary>
     private void NvidiaDeleteExe_Click(object sender, RoutedEventArgs e)
     {
         NvidiaGearMenu.IsOpen = false;
         if (_nvidiaBusy || _nvidiaRunning)
         {
-            LocBox.Show("Stop the game before deleting victory.exe.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("Stop the game before deleting darner.exe.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         var exe = NvidiaExe;
         if (exe == "" || !File.Exists(exe))
         {
-            LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("There is no darner.exe to delete yet. Install the runner first.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         try
@@ -549,7 +550,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show("Could not delete darner.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         UpdateNvidiaState();
     }
@@ -566,12 +567,12 @@ public partial class MainWindow : Window
         await ShowNvidiaOldReleasesAsync();
     }
 
-    /// <summary>Downloads victory.exe into a folder the user picks. No tag = the newest release; else that release's file.</summary>
+    /// <summary>Downloads darner.exe into a folder the user picks. No tag = the newest release; else that release's file.</summary>
     private async Task NvidiaInstallAsync(string? releaseTag, string? downloadUrl)
     {
         if (_nvidiaBusy || _nvidiaRunning) return;
         LocBox.Show(
-            "victory.exe must be downloaded into the folder where your game files and the game's exe are " +
+            "darner.exe must be downloaded into the folder where your game files and the game's exe are " +
             "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
             "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
 
@@ -584,24 +585,24 @@ public partial class MainWindow : Window
         if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
 
         var folder = dlg.FolderName;
-        var target = Path.Combine(folder, "victory.exe");
+        var target = Path.Combine(folder, "darner.exe");
         var part = target + ".part";
         _nvidiaBusy = true;
         UpdateNvidiaState();
-        NvidiaStatusText.Text = "Downloading victory.exe...";
+        NvidiaStatusText.Text = "Downloading darner.exe...";
         NvidiaLog(releaseTag == null
-            ? $"Downloading the newest victory.exe from {NvidiaSite}/{NvidiaRepo}/releases ..."
-            : $"Downloading victory.exe of release {releaseTag} from {NvidiaSite}/{NvidiaRepo}/releases ...");
+            ? $"Downloading the newest darner.exe from {NvidiaSite}/{NvidiaRepo}/releases ..."
+            : $"Downloading darner.exe of release {releaseTag} from {NvidiaSite}/{NvidiaRepo}/releases ...");
         try
         {
             var tag = releaseTag ?? "";
             if (releaseTag == null)
                 try { tag = await GetLatestNvidiaTagAsync(); } catch { /* the tag is only informational */ }
 
-            // Only the victory.exe file of the release is downloaded (never a zip).
+            // Only the darner.exe file of the release is downloaded (never a zip).
             var exeUrl = downloadUrl ?? (tag.Length > 0
-                ? $"{NvidiaSite}/{NvidiaRepo}/releases/download/{tag}/victory.exe"
-                : $"{NvidiaSite}/{NvidiaRepo}/releases/latest/download/victory.exe");
+                ? $"{NvidiaSite}/{NvidiaRepo}/releases/download/{tag}/darner.exe"
+                : $"{NvidiaSite}/{NvidiaRepo}/releases/latest/download/darner.exe");
             using (var resp = await NvidiaHttp.GetAsync(exeUrl,
                        System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
@@ -621,8 +622,8 @@ public partial class MainWindow : Window
                     {
                         lastShown = DateTime.UtcNow;
                         NvidiaStatusText.Text = total > 0
-                            ? $"Downloading victory.exe... {done * 100 / total}%"
-                            : $"Downloading victory.exe... {done / 1048576} MB";
+                            ? $"Downloading darner.exe... {done * 100 / total}%"
+                            : $"Downloading darner.exe... {done / 1048576} MB";
                     }
                 }
             }
@@ -692,7 +693,7 @@ public partial class MainWindow : Window
                 send => { _nvidiaSend = send; },
                 cts.Token,
                 preload ? new Dictionary<string, string?> { ["VICTORY_PRELOAD"] = "1" } : null);
-            NvidiaLog($"victory.exe exited with code {code}.");
+            NvidiaLog($"darner.exe exited with code {code}.");
         }
         catch (OperationCanceledException)
         {
@@ -730,7 +731,7 @@ public partial class MainWindow : Window
         NvidiaInputBox.Clear();
         NvidiaLog($"> {text}");
         if (_nvidiaSend != null) _nvidiaSend(text);
-        else NvidiaLog("(victory.exe is not running, so nothing received this.)");
+        else NvidiaLog("(darner.exe is not running, so nothing received this.)");
     }
 
     // ---- Darner: DLSS settings (the game's own settings file) -----------------------------------
@@ -742,14 +743,14 @@ public partial class MainWindow : Window
     private bool _nvLoading;
     private bool _nvDirty;
 
-    /// <summary>%LOCALAPPDATA%\victory\victory-settings.txt (or VICTORY_HOME), the file the game's F1 menu saves to.</summary>
+    /// <summary>%LOCALAPPDATA%\darner\darner-settings.txt (or VICTORY_HOME), the file the game's F1 menu saves to.</summary>
     private static string NvSettingsPath()
     {
         var home = Environment.GetEnvironmentVariable("VICTORY_HOME");
         var dir = !string.IsNullOrWhiteSpace(home)
             ? home
-            : Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "", "victory");
-        return Path.Combine(dir, "victory-settings.txt");
+            : Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "", "darner");
+        return Path.Combine(dir, "darner-settings.txt");
     }
 
     /// <summary>KEY=value lines of the file (the last one of a key wins); a missing file is empty.</summary>
@@ -1013,7 +1014,7 @@ public partial class MainWindow : Window
         NvUpdatePictureRows();
     }
 
-    /// <summary>Writes the settings above into victory-settings.txt; every other line of the file stays as it is.</summary>
+    /// <summary>Writes the settings above into darner-settings.txt; every other line of the file stays as it is.</summary>
     private void NvSaveSettings_Click(object sender, RoutedEventArgs e)
     {
         try
@@ -1065,7 +1066,7 @@ public partial class MainWindow : Window
 
             File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
             _nvDirty = false;
-            NvSettingsStatus.Text = "Saved. Applies at the next start of victory.exe.";
+            NvSettingsStatus.Text = "Saved. Applies at the next start of darner.exe.";
             NvidiaLog("Settings saved to " + path);
         }
         catch (Exception ex)
@@ -1921,7 +1922,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Works at any time after Launch was clicked: while the game runs.
-    /// Stops the game and any leftover process of the runner's exe (e.g. victory.exe).
+    /// Stops the game and any leftover process of the runner's exe (e.g. darner.exe).
     /// </summary>
     private void StopGame()
     {

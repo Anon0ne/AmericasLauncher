@@ -6,7 +6,7 @@ using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-// Save and Mods pages: they only show a folder of the Darner runner (victory.exe) and open it. Nothing is changed.
+// Save and Mods pages: they only show a folder of the Darner runner (darner.exe) and open it. Nothing is changed.
 public partial class MainWindow
 {
     private const int MaxListedFiles = 500;
@@ -16,7 +16,7 @@ public partial class MainWindow
     {
         var overrideHome = Environment.GetEnvironmentVariable("VICTORY_HOME");
         if (!string.IsNullOrWhiteSpace(overrideHome)) return overrideHome;
-        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "victory");
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner");
     }
 
     /// <summary>

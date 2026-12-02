@@ -13,7 +13,7 @@ public partial class MainWindow
 
     /// <summary>
     /// Install old: lists the releases of the Darner runner (codeberg.org/TrustNo1-Coder/Darner/releases) that
-    /// have a victory.exe, and downloads the one that is clicked into a folder the user picks.
+    /// have a darner.exe, and downloads the one that is clicked into a folder the user picks.
     /// </summary>
     private async Task ShowNvidiaOldReleasesAsync()
     {
@@ -36,7 +36,7 @@ public partial class MainWindow
                 string url = "";
                 if (rel.TryGetProperty("assets", out var assets) && assets.ValueKind == System.Text.Json.JsonValueKind.Array)
                     foreach (var asset in assets.EnumerateArray())
-                        if (string.Equals(JsonText(asset, "name"), "victory.exe", StringComparison.OrdinalIgnoreCase))
+                        if (string.Equals(JsonText(asset, "name"), "darner.exe", StringComparison.OrdinalIgnoreCase))
                             url = JsonText(asset, "browser_download_url");
                 if (tag.Length == 0 || url.Length == 0) continue;
                 releases.Add((tag, name.Length > 0 ? name : tag, url));
@@ -55,7 +55,7 @@ public partial class MainWindow
 
         if (releases.Count == 0)
         {
-            LocBox.Show("No releases with a victory.exe were found.", "Install old", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("No releases with a darner.exe were found.", "Install old", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -82,7 +82,7 @@ public partial class MainWindow
         }
         var scroll = new ScrollViewer { Content = list, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a release of victory.exe to download:", 14, "#F8FAFC"), scroll }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a release of darner.exe to download:", 14, "#F8FAFC"), scroll }, close);
         win.ShowDialog();
     }
 }
