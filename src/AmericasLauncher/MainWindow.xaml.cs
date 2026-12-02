@@ -25,8 +25,7 @@ public partial class MainWindow : Window
     private readonly List<RunnerProfile> _launchProfiles;   // _profiles without the Nvidia page runner
     private bool _portLoadedOnce;
     private string? _latestReleaseUrl;
-    private string? _latestDownloadUrl;
-    private string? _latestVersion;
+    private LauncherUpdateResult? _latestUpdate;   // the newer release, when one was found
 
     private Process? _runningProcess;
     private Task<bool>? _gitAvailability;
@@ -1624,9 +1623,8 @@ public partial class MainWindow : Window
                 : res.HasRelease ? Brushes.LimeGreen : Brushes.LightSlateGray;
 
             _latestReleaseUrl = res.ReleaseUrl;
-            _latestDownloadUrl = res.DownloadUrl;
-            _latestVersion = res.LatestVersion;
-            OpenReleaseButton.Content = !string.IsNullOrWhiteSpace(res.DownloadUrl) ? "Update Now" : "Open Release";
+            _latestUpdate = res.IsUpdateAvailable ? res : null;
+            OpenReleaseButton.Content = CanInstall(res) ? "Update Now" : "Open Release";
             OpenReleaseButton.Visibility = res.IsUpdateAvailable &&
                 (!string.IsNullOrWhiteSpace(res.DownloadUrl) || !string.IsNullOrWhiteSpace(res.ReleaseUrl))
                 ? Visibility.Visible
@@ -1645,19 +1643,20 @@ public partial class MainWindow : Window
 
     private async void OpenRelease_Click(object sender, RoutedEventArgs e)
     {
-        if (!string.IsNullOrWhiteSpace(_latestDownloadUrl))
+        if (_latestUpdate is { } update && CanInstall(update))
         {
             CheckLauncherUpdateButton.IsEnabled = false;
             OpenReleaseButton.IsEnabled = false;
             try
             {
                 await _launcherUpdates.DownloadAndApplyUpdateAsync(
-                    _latestDownloadUrl,
+                    update,
                     msg => Dispatcher.Invoke(() => LauncherUpdateStatusText.Text = msg));
                 Application.Current.Shutdown();
             }
             catch (Exception ex)
             {
+                LauncherUpdateService.LogProblem($"manual update to {update.LatestVersion} failed: " + ex);
                 LauncherUpdateStatusText.Text = "Update failed: " + ex.Message;
                 LauncherUpdateStatusText.Foreground = Brushes.IndianRed;
                 CheckLauncherUpdateButton.IsEnabled = true;
@@ -1670,6 +1669,10 @@ public partial class MainWindow : Window
             Process.Start(new ProcessStartInfo(_latestReleaseUrl) { UseShellExecute = true });
     }
 
+    /// <summary>"Update Now" installs in place; a release without its zip yet, or a development build, opens the page.</summary>
+    private static bool CanInstall(LauncherUpdateResult res) =>
+        res.IsUpdateAvailable && !string.IsNullOrWhiteSpace(res.DownloadUrl) && LauncherUpdateService.CanSelfUpdate;
+
     private async Task AutoCheckUpdateAsync()
     {
         // Auto Update ON: the new version is downloaded and installed right away, no click needed.
@@ -1680,8 +1683,9 @@ public partial class MainWindow : Window
             {
                 var res = await _launcherUpdates.CheckForUpdateAsync();
                 SetUpdateIndicator(res.IsUpdateAvailable);
-                if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestDownloadUrl = res.DownloadUrl; _latestVersion = res.LatestVersion; }
-                if (_config.AutoUpdate && res.IsUpdateAvailable)
+                if (res.IsUpdateAvailable) { _latestReleaseUrl = res.ReleaseUrl; _latestUpdate = res; }
+                // A development build (run from the source tree) never installs over its own build output.
+                if (_config.AutoUpdate && res.IsUpdateAvailable && LauncherUpdateService.CanSelfUpdate)
                 {
                     if (string.IsNullOrWhiteSpace(res.DownloadUrl))
                     {
@@ -1693,7 +1697,7 @@ public partial class MainWindow : Window
                     AutoUpdateBanner.Visibility = Visibility.Visible;
                     try
                     {
-                        await _launcherUpdates.DownloadAndApplyUpdateAsync(res.DownloadUrl, msg => Dispatcher.Invoke(() =>
+                        await _launcherUpdates.DownloadAndApplyUpdateAsync(res, msg => Dispatcher.Invoke(() =>
                         {
                             AutoUpdateBannerText.Text = $"Updating to {res.LatestVersion}: {msg}";
                             LauncherUpdateStatusText.Text = msg;
