@@ -1,7 +1,22 @@
+## İçindekiler
+
+- [Özellikler](#özellikler)
+- [Nasıl kullanılır](#nasıl-kullanılır)
+  - [1. Oyununuzu ayarlayın](#1-oyununuzu-ayarlayın)
+  - [2. Bir runner seçin](#2-bir-runner-seçin)
+  - [3. Runner'ı kurun (indirin ve derleyin)](#3-runnerı-kurun-indirin-ve-derleyin)
+  - [4. Oyunu başlatın](#4-oyunu-başlatın)
+  - [Runner'lar nasıl çalışır?](#runnerlar-nasıl-çalışır)
+  - [Özel runner'lar (Custom Runners)](#özel-runnerlar-custom-runners)
+  - [Home ekranında Quick Play](#home-ekranında-quick-play)
+- [Desteklenen Runnerlar](#desteklenen-runnerlar)
+- [Kullanım](#kullanım)
+- [Lisans](#lisans)
+
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BANA BİR KAHVE ISMARLA</b></a></h1>
 <p align="center"><b>Americas Launcher'ı desteklemek ve geliştirmek için bana bir kahve ısmarlayabilirsiniz. Unutmayın, Launcher ücretsizdir ve her zaman ücretsiz kalacaktır!</b></p>
 
-[English](../README.md) | **Türkçe** | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | **Türkçe** | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 

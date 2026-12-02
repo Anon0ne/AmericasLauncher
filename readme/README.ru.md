@@ -1,7 +1,22 @@
+## Содержание
+
+- [Возможности](#возможности)
+- [Как пользоваться](#как-пользоваться)
+  - [1. Настройте игру](#1-настройте-игру)
+  - [2. Выберите раннер](#2-выберите-раннер)
+  - [3. Установите (скачайте и соберите) раннер](#3-установите-скачайте-и-соберите-раннер)
+  - [4. Запустите игру](#4-запустите-игру)
+  - [Как работают разные раннеры](#как-работают-разные-раннеры)
+  - [Свои раннеры (Custom Runners)](#свои-раннеры-custom-runners)
+  - [Quick Play на главном экране](#quick-play-на-главном-экране)
+- [Поддерживаемые раннеры](#поддерживаемые-раннеры)
+- [Использование](#использование)
+- [Лицензия](#лицензия)
+
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>УГОСТИТЕ МЕНЯ КОФЕ</b></a></h1>
 <p align="center"><b>Вы можете угостить меня кофе, чтобы поддержать и развивать Americas Launcher. Помните: лаунчер бесплатный и всегда останется бесплатным!</b></p>
 
-[English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 

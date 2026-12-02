@@ -1,24 +1,3 @@
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BUY ME A COFFEE</b></a></h1>
-<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
-
-**English** | [Türkçe](readme/README.tr.md) | [Русский](readme/README.ru.md) | [中文](readme/README.zh.md) | [Español](readme/README.es.md) | [Italiano](readme/README.it.md) | [Polski](readme/README.pl.md) | [Português (BR)](readme/README.pt-BR.md) | [हिन्दी](readme/README.hi.md)
-
-**Windows Build:** ✅ Working &nbsp;·&nbsp; 
-
-**Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; 
-
-**Mac Build:** ✅ Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
-
-# Americas Launcher
-
-A modern Windows launcher that automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers on Windows — with live port progress tracking built in.
-
-> This project is intended **only for games you legally own**, unpacked on your own PC. Americas Launcher does **not** include, download, or distribute games, keys, or console SDK files..
-
-![Americas Launcher - Home](docs/images/home-view.png)
-
-![Americas Launcher - Launch View](docs/images/launch-view.png)
-
 ## Contents
 
 - [Features](#features)
@@ -39,6 +18,27 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 - [Adding a Runner](#adding-a-runner)
 - [License](#license)
 - [Disclaimer](#disclaimer)
+
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BUY ME A COFFEE</b></a></h1>
+<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
+
+**English** | [Türkçe](readme/README.tr.md) | [Русский](readme/README.ru.md) | [中文](readme/README.zh.md) | [Español](readme/README.es.md) | [Italiano](readme/README.it.md) | [Polski](readme/README.pl.md) | [Português (BR)](readme/README.pt-BR.md) | [हिन्दी](readme/README.hi.md) | [Українська](readme/README.uk.md) | [Français](readme/README.fr.md)
+
+**Windows Build:** ✅ Working &nbsp;·&nbsp; 
+
+**Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; 
+
+**Mac Build:** ✅ Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
+
+# Americas Launcher
+
+A modern Windows launcher that automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers on Windows — with live port progress tracking built in.
+
+> This project is intended **only for games you legally own**, unpacked on your own PC. Americas Launcher does **not** include, download, or distribute games, keys, or console SDK files..
+
+![Americas Launcher - Home](docs/images/home-view.png)
+
+![Americas Launcher - Launch View](docs/images/launch-view.png)
 
 ## Features
 

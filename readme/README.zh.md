@@ -1,7 +1,22 @@
+## 目录
+
+- [功能特性](#功能特性)
+- [使用方法](#使用方法)
+  - [1. 设置游戏](#1-设置游戏)
+  - [2. 选择 runner](#2-选择-runner)
+  - [3. 安装（下载并编译）runner](#3-安装下载并编译runner)
+  - [4. 启动游戏](#4-启动游戏)
+  - [各 runner 的工作方式](#各-runner-的工作方式)
+  - [自定义 runner（Custom Runners）](#自定义-runnercustom-runners)
+  - [主页上的 Quick Play](#主页上的-quick-play)
+- [支持的 Runner](#支持的-runner)
+- [使用方法](#使用方法)
+- [许可证](#许可证)
+
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>请我喝杯咖啡</b></a></h1>
 <p align="center"><b>您可以请我喝杯咖啡，以支持并推动 Americas Launcher 的开发。请记住，启动器是免费的，并且将永远保持免费！</b></p>
 
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | **中文** | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | **中文** | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 

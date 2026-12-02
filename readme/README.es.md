@@ -1,7 +1,22 @@
+## Contenido
+
+- [Características](#características)
+- [Cómo usar](#cómo-usar)
+  - [1. Configura tu juego](#1-configura-tu-juego)
+  - [2. Elige un runner](#2-elige-un-runner)
+  - [3. Instala (descarga y compila) el runner](#3-instala-descarga-y-compila-el-runner)
+  - [4. Inicia el juego](#4-inicia-el-juego)
+  - [Cómo funciona cada runner](#cómo-funciona-cada-runner)
+  - [Runners personalizados](#runners-personalizados)
+  - [Quick Play en la pantalla Home](#quick-play-en-la-pantalla-home)
+- [Runners compatibles](#runners-compatibles)
+- [Uso](#uso)
+- [Licencia](#licencia)
+
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>INVÍTAME A UN CAFÉ</b></a></h1>
 <p align="center"><b>Puedes invitarme a un café para apoyar y desarrollar Americas Launcher. ¡Recuerda que el Launcher es gratuito y siempre lo será!</b></p>
 
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | **Español** | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md)
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | **Español** | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 
