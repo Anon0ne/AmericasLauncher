@@ -1,3 +1,8 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>POSTAW MI KAWĘ</b></a></h1>
+<p align="center"><b>Możesz postawić mi kawę, aby wesprzeć i rozwijać Americas Launcher. Pamiętaj, że Launcher jest darmowy i zawsze taki pozostanie!</b></p>
+
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | **Polski** | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
+
 ## Spis treści
 
 - [Funkcje](#funkcje)
@@ -12,11 +17,6 @@
 - [Obsługiwane runnery](#obsługiwane-runnery)
 - [Użycie](#użycie)
 - [Licencja](#licencja)
-
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>POSTAW MI KAWĘ</b></a></h1>
-<p align="center"><b>Możesz postawić mi kawę, aby wesprzeć i rozwijać Americas Launcher. Pamiętaj, że Launcher jest darmowy i zawsze taki pozostanie!</b></p>
-
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | **Polski** | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 

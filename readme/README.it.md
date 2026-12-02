@@ -1,3 +1,8 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>OFFRIMI UN CAFFÈ</b></a></h1>
+<p align="center"><b>Puoi offrirmi un caffè per sostenere e sviluppare Americas Launcher. Ricorda: il Launcher è gratuito e rimarrà sempre gratuito!</b></p>
+
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | **Italiano** | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
+
 ## Indice
 
 - [Funzionalità](#funzionalità)
@@ -12,11 +17,6 @@
 - [Runner supportati](#runner-supportati)
 - [Utilizzo](#utilizzo)
 - [Licenza](#licenza)
-
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>OFFRIMI UN CAFFÈ</b></a></h1>
-<p align="center"><b>Puoi offrirmi un caffè per sostenere e sviluppare Americas Launcher. Ricorda: il Launcher è gratuito e rimarrà sempre gratuito!</b></p>
-
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | **Italiano** | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 

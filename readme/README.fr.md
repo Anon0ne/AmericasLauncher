@@ -1,3 +1,14 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>OFFREZ-MOI UN CAFÉ</b></a></h1>
+<p align="center"><b>Vous pouvez m'offrir un café pour soutenir et développer Americas Launcher. N'oubliez pas : le Launcher est gratuit et le restera toujours !</b></p>
+
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | **Français**
+
+**Build Windows :** ✅ Fonctionnel &nbsp;·&nbsp;
+
+**Build Linux :** 🚧 En cours de développement &nbsp;·&nbsp;
+
+**Build Mac :** ✅ Pris en charge, maintenu par [JzM1ckey](https://github.com/JzM1ckey) : [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
+
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
@@ -18,17 +29,6 @@
 - [Ajouter un runner](#ajouter-un-runner)
 - [Licence](#licence)
 - [Avertissement](#avertissement)
-
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>OFFREZ-MOI UN CAFÉ</b></a></h1>
-<p align="center"><b>Vous pouvez m'offrir un café pour soutenir et développer Americas Launcher. N'oubliez pas : le Launcher est gratuit et le restera toujours !</b></p>
-
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | **Français**
-
-**Build Windows :** ✅ Fonctionnel &nbsp;·&nbsp;
-
-**Build Linux :** 🚧 En cours de développement &nbsp;·&nbsp;
-
-**Build Mac :** ✅ Pris en charge, maintenu par [JzM1ckey](https://github.com/JzM1ckey) : [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
 # Americas Launcher
 

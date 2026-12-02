@@ -1,3 +1,14 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>ПОЧАСТУЙТЕ МЕНЕ КАВОЮ</b></a></h1>
+<p align="center"><b>Ви можете пригостити мене кавою, щоб підтримати та розвивати Americas Launcher. Пам'ятайте: лаунчер безкоштовний і завжди таким залишиться!</b></p>
+
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | **Українська** | [Français](README.fr.md)
+
+**Збірка для Windows:** ✅ Працює &nbsp;·&nbsp;
+
+**Збірка для Linux:** 🚧 У розробці &nbsp;·&nbsp;
+
+**Збірка для Mac:** ✅ Підтримується, супроводжує [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
+
 ## Зміст
 
 - [Можливості](#можливості)
@@ -18,17 +29,6 @@
 - [Додавання раннера](#додавання-раннера)
 - [Ліцензія](#ліцензія)
 - [Застереження](#застереження)
-
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>ПОЧАСТУЙТЕ МЕНЕ КАВОЮ</b></a></h1>
-<p align="center"><b>Ви можете пригостити мене кавою, щоб підтримати та розвивати Americas Launcher. Пам'ятайте: лаунчер безкоштовний і завжди таким залишиться!</b></p>
-
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | **Українська** | [Français](README.fr.md)
-
-**Збірка для Windows:** ✅ Працює &nbsp;·&nbsp;
-
-**Збірка для Linux:** 🚧 У розробці &nbsp;·&nbsp;
-
-**Збірка для Mac:** ✅ Підтримується, супроводжує [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
 # Americas Launcher
 

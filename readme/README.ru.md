@@ -1,3 +1,8 @@
+<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>УГОСТИТЕ МЕНЯ КОФЕ</b></a></h1>
+<p align="center"><b>Вы можете угостить меня кофе, чтобы поддержать и развивать Americas Launcher. Помните: лаунчер бесплатный и всегда останется бесплатным!</b></p>
+
+[English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
+
 ## Содержание
 
 - [Возможности](#возможности)
@@ -12,11 +17,6 @@
 - [Поддерживаемые раннеры](#поддерживаемые-раннеры)
 - [Использование](#использование)
 - [Лицензия](#лицензия)
-
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>УГОСТИТЕ МЕНЯ КОФЕ</b></a></h1>
-<p align="center"><b>Вы можете угостить меня кофе, чтобы поддержать и развивать Americas Launcher. Помните: лаунчер бесплатный и всегда останется бесплатным!</b></p>
-
-[English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 # Americas Launcher
 
