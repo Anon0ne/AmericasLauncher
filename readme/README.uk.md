@@ -228,7 +228,7 @@ dotnet publish -c Release -r win-x64 --self-contained false -o publish
 
 ## Ліцензія
 
-[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).
+[GNU GPL v3](../LICENSE) (`GPL-3.0-only`).
 
 ## Застереження
 

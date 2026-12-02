@@ -135,4 +135,4 @@ _Custom Runners तीसरे पक्ष के प्रोजेक्ट 
 
 ## लाइसेंस
 
-[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).
+[GNU GPL v3](../LICENSE) (`GPL-3.0-only`).

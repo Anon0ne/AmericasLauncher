@@ -135,4 +135,4 @@ _Custom Runners são projetos de terceiros que você mesmo adiciona; revise o c�
 
 ## Licença
 
-[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).
+[GNU GPL v3](../LICENSE) (`GPL-3.0-only`).

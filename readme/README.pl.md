@@ -135,4 +135,4 @@ _Custom Runnery to projekty osób trzecich, które dodajesz sam; sprawdź ich ko
 
 ## Licencja
 
-[GNU GPL v2](../LICENSE) (`GPL-2.0-only`).
+[GNU GPL v3](../LICENSE) (`GPL-3.0-only`).
