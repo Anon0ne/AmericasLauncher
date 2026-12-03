@@ -24,6 +24,8 @@ public static partial class Localizer
     public const string Spanish = "es";
     public const string French = "fr";
     public const string Turkish = "tr";
+    public const string SimplifiedChinese = "zh-Hans";
+    public const string SimplifiedChineseRegion = "zh-CN";
 
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
@@ -46,7 +48,14 @@ public static partial class Localizer
         Exact.Clear();
         Patterns.Clear();
         Cache.Clear();
-        var data = Language == Spanish ? EsData : Language == French ? FrData : Language == Turkish ? TrData : RuData;
+        var data = Language switch
+        {
+            Spanish => EsData,
+            French => FrData,
+            Turkish => TrData,
+            SimplifiedChinese => ZhData,
+            _ => RuData
+        };
         foreach (var raw in data.Split('\n'))
         {
             var line = raw.TrimEnd('\r');
@@ -156,7 +165,15 @@ public static partial class Localizer
     /// <summary>Sets the language and updates every open window. Russian keeps a timer running for text that code sets later.</summary>
     public static void SetLanguage(string language)
     {
-        Language = language == Russian ? Russian : language == Spanish ? Spanish : language == French ? French : language == Turkish ? Turkish : English;
+        Language = language switch
+        {
+            Russian => Russian,
+            Spanish => Spanish,
+            French => French,
+            Turkish => Turkish,
+            SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
+            _ => English
+        };
         Cache.Clear();
         ApplyAll();
         if (Translating)
@@ -246,7 +263,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, ZhData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
@@ -278,6 +295,9 @@ public static partial class Localizer
         // This does not depend on what was remembered for the control, so nothing is left in the old language.
         if (!Translating)
         {
+            // The remembered English original also restores text with placeholders, which the exact map cannot reverse.
+            if (Entries.TryGetValue(owner, out var back) && back.Slots[slot].Original is { } original)
+                return original == current ? null : original;
             var english = ToEnglish(current);
             return english == current ? null : english;
         }
