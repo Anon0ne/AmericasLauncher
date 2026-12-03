@@ -77,7 +77,7 @@ Change Settings ||| Ayarları değiştir
 New Setup ||| Yeni kurulum
 Delete Setup ||| Kurulumu sil
 Planned / Future Updates ||| Planlanan / gelecek güncellemeler
-•  More launcher languages will be added over time (English, Russian, Spanish, French and Turkish are already available). ||| •  Zamanla daha fazla launcher dili eklenecek (İngilizce, Rusça, İspanyolca, Fransızca ve Türkçe zaten mevcut).
+•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish and Portuguese are already available). ||| •  Zamanla daha fazla launcher dili eklenecek (İngilizce, Rusça, İspanyolca, Fransızca, Türkçe ve Portekizce zaten mevcut).
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Kelvaroq runner'ı eklenecek. Hâlâ geliştiricisi tarafından yapılıyor ve yayınlandığında buraya eklenecek.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner güncellemeleri desteklenecek ve launcher bunlarla güncel tutulacak.
 Release Notes ||| Sürüm notları

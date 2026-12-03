@@ -12,7 +12,7 @@ using System.Windows.Threading;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Launcher language (English, Russian, Spanish, French or Turkish). The interface text is written in English in XAML and in code; this class
+/// Launcher language (English, Russian, Spanish, French, Turkish or Portuguese). The interface text is written in English in XAML and in code; this class
 /// swaps it for the translation on screen: <see cref="T"/> translates one string, and <see cref="ApplyAll"/> walks every open
 /// window and translates the text it finds (it keeps the English original, so switching back restores it). While a translation is
 /// on, a timer repeats the walk so text that code sets later is translated too. Logs and release notes stay in English.
@@ -24,6 +24,7 @@ public static partial class Localizer
     public const string Spanish = "es";
     public const string French = "fr";
     public const string Turkish = "tr";
+    public const string Portuguese = "pt";
 
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
@@ -46,7 +47,7 @@ public static partial class Localizer
         Exact.Clear();
         Patterns.Clear();
         Cache.Clear();
-        var data = Language == Spanish ? EsData : Language == French ? FrData : Language == Turkish ? TrData : RuData;
+        var data = Language == Spanish ? EsData : Language == French ? FrData : Language == Turkish ? TrData : Language == Portuguese ? PtData : RuData;
         foreach (var raw in data.Split('\n'))
         {
             var line = raw.TrimEnd('\r');
@@ -156,7 +157,7 @@ public static partial class Localizer
     /// <summary>Sets the language and updates every open window. Russian keeps a timer running for text that code sets later.</summary>
     public static void SetLanguage(string language)
     {
-        Language = language == Russian ? Russian : language == Spanish ? Spanish : language == French ? French : language == Turkish ? Turkish : English;
+        Language = language == Russian ? Russian : language == Spanish ? Spanish : language == French ? French : language == Turkish ? Turkish : language == Portuguese ? Portuguese : English;
         Cache.Clear();
         ApplyAll();
         if (Translating)
@@ -246,7 +247,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PtData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
