@@ -498,5 +498,13 @@ Custom Runner 1 ||| Пользовательский runner 1
 Custom Runner 2 ||| Пользовательский runner 2
 Custom Runner 3 ||| Пользовательский runner 3
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Готовый файл: «Установить последнюю» или «Установить старую» скачивает leila.exe. Ничего не собирается.
+Could not load the FoxHound releases: {0} ||| Не удалось загрузить релизы FoxHound: {0}
+(experimental) ||| (экспериментальная)
+(installed) ||| (установлена)
+No releases with a foxhound zip were found. ||| Релизы с архивом foxhound не найдены.
+Choose a FoxHound release to download: ||| Выберите релиз FoxHound для скачивания:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| «Установить последнюю» скачивает новейший стабильный FoxHound. «Установить старую» позволяет выбрать любой релиз, включая экспериментальные.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| Скачивает новейший стабильный foxhound-windows-x64.zip. Экспериментальные релизы не используются.
+Pick any FoxHound release, including experimental ones. ||| Выбрать любой релиз FoxHound, включая экспериментальные.
 """;
 }

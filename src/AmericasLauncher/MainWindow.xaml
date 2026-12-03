@@ -1674,8 +1674,19 @@
                                 <TextBlock Text="1. Get FoxHound" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock x:Name="FoxHoundStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
                                 <WrapPanel>
-                                    <Button x:Name="FoxHoundInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install"
-                                            Margin="0,0,10,0" ToolTip="Downloads foxhound-windows-x64.zip from the latest release and unpacks it." Click="FoxHoundInstall_Click"/>
+                                    <Button x:Name="FoxHoundInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾"
+                                            Margin="0,0,10,0" ToolTip="Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included." Click="FoxHoundInstall_Click"/>
+                                    <Popup x:Name="FoxHoundInstallMenu" PlacementTarget="{Binding ElementName=FoxHoundInstallButton}" Placement="Bottom"
+                                           StaysOpen="False" AllowsTransparency="True">
+                                        <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                            <StackPanel MinWidth="170">
+                                                <Button x:Name="FoxHoundInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6"
+                                                        ToolTip="Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used." Click="FoxHoundInstallLast_Click"/>
+                                                <Button x:Name="FoxHoundInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old"
+                                                        ToolTip="Pick any FoxHound release, including experimental ones." Click="FoxHoundInstallOld_Click"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
                                     <Button x:Name="FoxHoundCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates"
                                             Margin="0,0,10,0" Click="FoxHoundCheck_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Releases page"

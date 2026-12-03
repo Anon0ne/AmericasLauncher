@@ -540,5 +540,13 @@ Custom Runner 3 ||| 自定义 runner 3
 FRAME GENERATION ||| 帧生成
 GAME EXE (game_scarlett_master.exe) ||| 游戏可执行文件 (game_scarlett_master.exe)
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| 预编译文件：“安装最新版”或“安装旧版”会下载 leila.exe，不会编译任何内容。
+Could not load the FoxHound releases: {0} ||| 无法加载 FoxHound 版本列表：{0}
+(experimental) ||| （实验性）
+(installed) ||| （已安装）
+No releases with a foxhound zip were found. ||| 未找到包含 foxhound zip 的版本。
+Choose a FoxHound release to download: ||| 选择要下载的 FoxHound 版本：
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| “安装最新版”下载最新的稳定版 FoxHound。“安装旧版”可选择任意版本，包括实验版。
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| 下载最新的稳定版 foxhound-windows-x64.zip。不会使用实验版。
+Pick any FoxHound release, including experimental ones. ||| 选择任意 FoxHound 版本，包括实验版。
 """;
 }

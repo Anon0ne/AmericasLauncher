@@ -496,5 +496,13 @@ Failed to load: ||| Nie udało się załadować:
 Install failed: ||| Instalacja nie powiodła się:
 Loaded from ||| Wczytano z
 Update failed: ||| Aktualizacja nie powiodła się:
+Could not load the FoxHound releases: {0} ||| Nie udało się wczytać wydań FoxHound: {0}
+(experimental) ||| (eksperymentalne)
+(installed) ||| (zainstalowana)
+No releases with a foxhound zip were found. ||| Nie znaleziono wydań z plikiem zip foxhound.
+Choose a FoxHound release to download: ||| Wybierz wydanie FoxHound do pobrania:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| „Instaluj najnowszą” pobiera najnowszy stabilny FoxHound. „Instaluj starą” pozwala wybrać dowolne wydanie, także eksperymentalne.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| Pobiera najnowszy stabilny foxhound-windows-x64.zip. Wydania eksperymentalne nie są używane.
+Pick any FoxHound release, including experimental ones. ||| Wybierz dowolne wydanie FoxHound, także eksperymentalne.
 """;
 }

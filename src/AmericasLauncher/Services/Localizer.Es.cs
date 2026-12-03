@@ -498,5 +498,13 @@ Custom Runner 1 ||| Runner personalizado 1
 Custom Runner 2 ||| Runner personalizado 2
 Custom Runner 3 ||| Runner personalizado 3
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Archivo ya compilado: «Instalar la última» o «Instalar una antigua» descarga leila.exe. No se compila nada.
+Could not load the FoxHound releases: {0} ||| No se pudieron cargar las versiones de FoxHound: {0}
+(experimental) ||| (experimental)
+(installed) ||| (instalada)
+No releases with a foxhound zip were found. ||| No se encontró ninguna versión con el zip de foxhound.
+Choose a FoxHound release to download: ||| Elige una versión de FoxHound para descargar:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| «Instalar la última» descarga la FoxHound estable más reciente. «Instalar una antigua» te deja elegir cualquier versión, incluidas las experimentales.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| Descarga el foxhound-windows-x64.zip estable más reciente. No se usan las versiones experimentales.
+Pick any FoxHound release, including experimental ones. ||| Elige cualquier versión de FoxHound, incluidas las experimentales.
 """;
 }

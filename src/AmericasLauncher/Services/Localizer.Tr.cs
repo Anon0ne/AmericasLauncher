@@ -488,5 +488,13 @@ Custom Runner 1 ||| Özel Runner 1
 Custom Runner 2 ||| Özel Runner 2
 Custom Runner 3 ||| Özel Runner 3
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Hazır dosya: "Son sürümü kur" ya da "Eski sürümü kur" leila.exe indirir. Hiçbir şey derlenmez.
+Could not load the FoxHound releases: {0} ||| FoxHound sürümleri yüklenemedi: {0}
+(experimental) ||| (deneysel)
+(installed) ||| (kurulu)
+No releases with a foxhound zip were found. ||| foxhound zip'i içeren hiçbir sürüm bulunamadı.
+Choose a FoxHound release to download: ||| İndirmek için bir FoxHound sürümü seçin:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| «Son sürümü kur» en yeni kararlı FoxHound'u indirir. «Eski sürümü kur» deneysel olanlar dahil her sürümü seçmenizi sağlar.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| En yeni kararlı foxhound-windows-x64.zip'i indirir. Deneysel sürümler kullanılmaz.
+Pick any FoxHound release, including experimental ones. ||| Deneysel olanlar dahil herhangi bir FoxHound sürümünü seçin.
 """;
 }
