@@ -486,9 +486,9 @@ public partial class MainWindow : Window
 
     private const string NvidiaSite = "https://codefloe.com";
     private const string NvidiaRepo = "TrustNo1/Darner";
-    // The newest version and its download link come from this file in the launcher repository.
-    // Line format: "Darner <tag> = <download url>"
-    private const string NvidiaLinkFile = "https://raw.githubusercontent.com/isaac-btw/americaslauncher/main/link-for-darner/link.txt";
+    // The versions and their download links come from this file in the launcher repository (read from the
+    // GitHub API, not the raw CDN, so a new line shows up at once). Line format: "Darner <tag> = <download url>"
+    private const string NvidiaLinkFile = "https://api.github.com/repos/isaac-btw/americaslauncher/contents/link-for-darner/link.txt?ref=main";
     private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
 
     private static System.Net.Http.HttpClient CreateNvidiaHttp()
@@ -523,15 +523,39 @@ public partial class MainWindow : Window
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
 
-    /// <summary>Reads every "Darner &lt;tag&gt; = &lt;url&gt;" line of link.txt, in file order (the first is the newest).</summary>
+    /// <summary>
+    /// Reads every "Darner &lt;tag&gt; = &lt;url&gt;" line of link.txt, newest first. The order of the lines in the file
+    /// does not matter: the tags are compared by their numbers (v2026.12.02.02 is newer than v2026.12.02.01).
+    /// </summary>
     private static async Task<List<(string Tag, string Url)>> GetNvidiaLinksAsync()
     {
-        var text = await NvidiaHttp.GetStringAsync(NvidiaLinkFile);
+        using var req = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, NvidiaLinkFile);
+        req.Headers.Accept.ParseAdd("application/vnd.github.raw");
+        using var resp = await NvidiaHttp.SendAsync(req);
+        resp.EnsureSuccessStatusCode();
+        var text = await resp.Content.ReadAsStringAsync();
         var list = new List<(string Tag, string Url)>();
         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"Darner\s+(\S+)\s*=\s*(https?://\S+)"))
             list.Add((m.Groups[1].Value, m.Groups[2].Value));
         if (list.Count == 0) throw new InvalidOperationException("link.txt has no Darner download link.");
+        list.Sort((a, b) => CompareTags(b.Tag, a.Tag));
         return list;
+    }
+
+    /// <summary>Compares two tags by the numbers they contain (v2026.12.02.10 &gt; v2026.12.02.9).</summary>
+    private static int CompareTags(string a, string b)
+    {
+        static long[] Numbers(string t) =>
+            System.Text.RegularExpressions.Regex.Matches(t, @"\d+").Select(m => long.Parse(m.Value)).ToArray();
+        var x = Numbers(a);
+        var y = Numbers(b);
+        for (var i = 0; i < Math.Max(x.Length, y.Length); i++)
+        {
+            var xi = i < x.Length ? x[i] : 0;
+            var yi = i < y.Length ? y[i] : 0;
+            if (xi != yi) return xi.CompareTo(yi);
+        }
+        return 0;
     }
 
     /// <summary>Reads link.txt: the newest Darner tag and the direct download link of its darner.exe.</summary>
