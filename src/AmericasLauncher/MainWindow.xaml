@@ -821,6 +821,7 @@
                             <ComboBoxItem Tag="es" Content="Español"/>
                             <ComboBoxItem Tag="fr" Content="Français"/>
                             <ComboBoxItem Tag="tr" Content="Türkçe"/>
+                            <ComboBoxItem Tag="pl" Content="Polski"/>
                         </ComboBox>
                     </StackPanel>
                 </Grid>
@@ -1170,7 +1171,7 @@
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French and Turkish are already available)."/>
+                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish and Polish are already available)."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
