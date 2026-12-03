@@ -548,5 +548,13 @@ Choose a FoxHound release to download: ||| 选择要下载的 FoxHound 版本：
 Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| “安装最新版”下载最新的稳定版 FoxHound。“安装旧版”可选择任意版本，包括实验版。
 Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| 下载最新的稳定版 foxhound-windows-x64.zip。不会使用实验版。
 Pick any FoxHound release, including experimental ones. ||| 选择任意 FoxHound 版本，包括实验版。
+Darner Save ||| Darner 存档
+VIctory Based Runners Save ||| 基于 VIctory 的运行器存档
+Darner Mods ||| Darner 模组
+VIctory Based Runners Mods ||| 基于 VIctory 的运行器模组
+Works with the Victory based runners. ||| 适用于基于 Victory 的运行器。
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| 尚无存档文件夹。运行一次基于 Victory 的运行器，文件夹会自动创建。
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves。每台电脑的 title ID 不同，启动器会为您查找。此处无法更改该文件夹。
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods。缺失时启动器会自动创建。此处无法更改该文件夹。
 """;
 }
