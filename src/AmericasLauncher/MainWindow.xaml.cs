@@ -484,11 +484,18 @@ public partial class MainWindow : Window
 
     private static bool IsNvidiaProfile(RunnerProfile p) => string.Equals(p.Id, "nvidia", StringComparison.OrdinalIgnoreCase);
 
-    private const string NvidiaSite = "https://codefloe.com";
+    private const string NvidiaSite = "https://git.gtahub.st";
     private const string NvidiaRepo = "TrustNo1/Darner";
-    // The versions and their download links come from this file in the launcher repository (read from the
-    // GitHub API, not the raw CDN, so a new line shows up at once). Line format: "Darner <tag> = <download url>"
-    private const string NvidiaLinkFile = "https://api.github.com/repos/isaac-btw/americaslauncher/contents/link-for-darner/link.txt?ref=main";
+
+    // Install old always lists these three versions first, even offline. Their links are fixed here, the launcher does
+    // not read link.txt. Newest first.
+    private static readonly (string Tag, string Url)[] NvidiaBundledVersions =
+    {
+        ("v2026.12.02.03-test", "https://fluxerusercontent.com/attachments/1577726860270252033/1577946068081967106/darner.v2026.12.02.03-test.exe?ex=6b12684b&is=6b1116cb&hm=75a25f5bbe40b3c149227a6da0a6f65ba9b86e64341d61d67762530418d35949"),
+        ("v2026.12.02.02", "https://fluxerusercontent.com/attachments/1577726860270252033/1577849534250221570/darner.exe?ex=6b120e63&is=6b10bce3&hm=f2d77843c1c20f774ebf99328861a0fe63fa9b736fe962e91cb0ec1a67468a43"),
+        ("v2026.12.02.01", "https://fluxerusercontent.com/attachments/1577726860270252033/1577736132261576705/darner.exe?ex=6b11a4c6&is=6b105346&hm=9b58ddccadfeb75327e40f28155650c1e674093461dfc9018423ca5d6406398f"),
+    };
+
     private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
 
     private static System.Net.Http.HttpClient CreateNvidiaHttp()
@@ -523,43 +530,69 @@ public partial class MainWindow : Window
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
 
-    /// <summary>
-    /// Reads every "Darner &lt;tag&gt; = &lt;url&gt;" line of link.txt, newest first. The order of the lines in the file
-    /// does not matter: the tags are compared by their numbers (v2026.12.02.02 is newer than v2026.12.02.01).
-    /// </summary>
-    private static async Task<List<(string Tag, string Url)>> GetNvidiaLinksAsync()
+    /// <summary>Reads a JSON answer of the Darner releases API (on the release host).</summary>
+    private static async Task<System.Text.Json.JsonElement> GetNvidiaApiAsync(string path)
     {
-        using var req = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, NvidiaLinkFile);
-        req.Headers.Accept.ParseAdd("application/vnd.github.raw");
-        using var resp = await NvidiaHttp.SendAsync(req);
+        using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/{path}");
         resp.EnsureSuccessStatusCode();
-        var text = await resp.Content.ReadAsStringAsync();
-        var list = new List<(string Tag, string Url)>();
-        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"Darner\s+(\S+)\s*=\s*(https?://\S+)"))
-            list.Add((m.Groups[1].Value, m.Groups[2].Value));
-        if (list.Count == 0) throw new InvalidOperationException("link.txt has no Darner download link.");
-        list.Sort((a, b) => CompareTags(b.Tag, a.Tag));
-        return list;
+        using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+        return doc.RootElement.Clone();
     }
 
-    /// <summary>Compares two tags by the numbers they contain (v2026.12.02.10 &gt; v2026.12.02.9).</summary>
-    private static int CompareTags(string a, string b)
+    /// <summary>The download link of a release's darner.exe ("" when the release has none).</summary>
+    private static string DarnerAssetUrl(System.Text.Json.JsonElement release)
     {
-        static long[] Numbers(string t) =>
-            System.Text.RegularExpressions.Regex.Matches(t, @"\d+").Select(m => long.Parse(m.Value)).ToArray();
-        var x = Numbers(a);
-        var y = Numbers(b);
-        for (var i = 0; i < Math.Max(x.Length, y.Length); i++)
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != System.Text.Json.JsonValueKind.Array) return "";
+        var fallback = "";
+        foreach (var asset in assets.EnumerateArray())
         {
-            var xi = i < x.Length ? x[i] : 0;
-            var yi = i < y.Length ? y[i] : 0;
-            if (xi != yi) return xi.CompareTo(yi);
+            var name = JsonText(asset, "name");
+            var url = JsonText(asset, "browser_download_url");
+            if (string.Equals(name, "darner.exe", StringComparison.OrdinalIgnoreCase)) return url;
+            if (fallback.Length == 0 && name.StartsWith("darner", StringComparison.OrdinalIgnoreCase)
+                && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) fallback = url;
         }
-        return 0;
+        return fallback;
     }
 
-    /// <summary>Reads link.txt: the newest Darner tag and the direct download link of its darner.exe.</summary>
-    private static async Task<(string Tag, string Url)> GetLatestNvidiaAsync() => (await GetNvidiaLinksAsync())[0];
+    /// <summary>Install last / Check for updates: the newest release on the release host and its darner.exe.</summary>
+    private static async Task<(string Tag, string Url)> GetLatestNvidiaAsync()
+    {
+        var release = await GetNvidiaApiAsync("releases/latest");
+        var tag = JsonText(release, "tag_name");
+        var url = DarnerAssetUrl(release);
+        if (tag.Length == 0 || url.Length == 0)
+            throw new InvalidOperationException("the latest release has no darner.exe.");
+        return (tag, url);
+    }
+
+    /// <summary>
+    /// Install old: the three bundled versions first, then every other release with a darner.exe on the release host.
+    /// If the release host cannot be read, the bundled versions are still returned, with the reason in <paramref name="warning"/>.
+    /// </summary>
+    private static async Task<(List<(string Tag, string Url)> Versions, string? Warning)> GetNvidiaLinksAsync()
+    {
+        var list = new List<(string Tag, string Url)>(NvidiaBundledVersions);
+        string? warning = null;
+        var seen = new HashSet<string>(list.Select(v => v.Tag), StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            var releases = await GetNvidiaApiAsync("releases?limit=50");
+            if (releases.ValueKind == System.Text.Json.JsonValueKind.Array)
+                foreach (var release in releases.EnumerateArray())
+                {
+                    var tag = JsonText(release, "tag_name");
+                    var url = DarnerAssetUrl(release);
+                    if (tag.Length == 0 || url.Length == 0 || !seen.Add(tag)) continue;
+                    list.Add((tag, url));
+                }
+        }
+        catch (Exception ex)
+        {
+            warning = ex.Message;
+        }
+        return (list, warning);
+    }
 
     private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
 

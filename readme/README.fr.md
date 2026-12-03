@@ -50,7 +50,7 @@ Un launcher Windows moderne qui installe, met à jour, compile et lance automati
 - **Sortie console intégrée :** la sortie de compilation et de mise à jour du runner s'affiche directement dans la zone de log du launcher ; aucune fenêtre CMD séparée ne s'ouvre.
 - **Arrêter le jeu à tout moment :** le bouton Launch devient **Stop Game** dès que vous cliquez dessus. Il ferme le jeu ainsi que tout processus de runner resté en arrière-plan (comme `victory.exe`).
 - **Sélecteur Xbox Series X / S :** un bouton dans les Runner Settings choisit la console pour chaque runner (forks VIctory : `--console series-x|series-s` ; XCL : `XCL_DEVICE_TYPE`). Affiche « N/A » pour les runners qui n'ont pas cette option. Chaque runner démarre avec ce réglage désactivé : choisissez X ou S vous-même si le runner en a besoin. Certains runners ne fonctionnent qu'avec l'une des deux options : en cas d'écran noir ou de plantage, essayez l'autre.
-- **Page Darner :** **Darner (Old Nvidia-VIctory)** a sa propre page sous **Launch** dans la barre latérale, au lieu d'une carte de runner. **Install** propose deux options : **Install last** télécharge le `darner.exe` le plus récent depuis les [releases](https://codefloe.com/TrustNo1/Darner/releases) du runner, et **Install old** liste les versions précédentes pour en choisir une (par exemple si la plus récente est cassée) ; les deux demandent d'abord le dossier de vos fichiers de jeu et l'exe ; **Check for updates** indique si une version plus récente existe ; **Play with Framegen** le lance, et sa sortie (ainsi qu'une zone de saisie) apparaît dans le log de la page. Une fois dans le jeu, appuyez sur **F1** pour ouvrir le menu de réglages du jeu.
+- **Page Darner :** **Darner (Old Nvidia-VIctory)** a sa propre page sous **Launch** dans la barre latérale, au lieu d'une carte de runner. **Install** propose deux options : **Install last** télécharge le `darner.exe` le plus récent depuis les [releases](https://git.gtahub.st/TrustNo1/Darner/releases) du runner, et **Install old** liste les versions précédentes pour en choisir une (par exemple si la plus récente est cassée) ; les deux demandent d'abord le dossier de vos fichiers de jeu et l'exe ; **Check for updates** indique si une version plus récente existe ; **Play with Framegen** le lance, et sa sortie (ainsi qu'une zone de saisie) apparaît dans le log de la page. Une fois dans le jeu, appuyez sur **F1** pour ouvrir le menu de réglages du jeu.
 - **Langue :** anglais, russe (Русский), espagnol et français. Choisissez-la dans la liste sous le numéro de version, dans la barre latérale. Les logs et les notes de version restent en anglais.
 - **Accueil :** le launcher s'ouvre sur l'accueil. **Quick Play** est à gauche et les **Release Notes** (ouvertes par défaut, repliables) à droite, avec une liste **Planned / Future Updates** sous Quick Play.
 - **Saisie dans le log :** le log Launch et le log Nvidia ont toujours une zone de saisie en bas, pour écrire au jeu en cours d'exécution.
@@ -86,7 +86,7 @@ Un *runner* est le programme qui lance votre jeu. Allez dans **Launch** et cliqu
 Cliquez sur **Install / Update** sur la page Launch. Le launcher fait tout pour vous :
 
 - Il vérifie les outils dont un runner a besoin (Git, Visual Studio C++ Build Tools et Rust) et installe ceux qui manquent avec `winget`. La première fois, cela peut prendre plusieurs minutes.
-- La plupart des runners sont des **projets sources** : le launcher télécharge le code source depuis GitHub ou Codefloe avec `git`, puis le **compile** sur votre PC. Vous pouvez suivre chaque étape dans la zone de log en bas.
+- La plupart des runners sont des **projets sources** : le launcher télécharge le code source depuis GitHub ou git.gtahub.st avec `git`, puis le **compile** sur votre PC. Vous pouvez suivre chaque étape dans la zone de log en bas.
 - Une fois terminé, la carte indique que le runner est installé ; **Check Update / Update** récupère ensuite la version la plus récente.
 
 ### 4. Lancer le jeu
@@ -98,7 +98,7 @@ Cliquez sur **Launch Game**. Un court avertissement s'affiche d'abord. Cliquez s
 La plupart des runners suivent les étapes ci-dessus. Ces quatre-là fonctionnent différemment :
 
 - **Darner (Old Nvidia-VIctory) :** Darner a sa propre page sous **Launch**, au lieu d'une carte classique.
-  - **Install last** télécharge le `darner.exe` le plus récent depuis ses [releases Codefloe](https://codefloe.com/TrustNo1/Darner/releases). **Install old** vous permet de choisir une version antérieure, par exemple si la plus récente pose problème.
+  - **Install last** télécharge le `darner.exe` le plus récent depuis ses [releases git.gtahub.st](https://git.gtahub.st/TrustNo1/Darner/releases). **Install old** vous permet de choisir une version antérieure, par exemple si la plus récente pose problème.
   - Les deux demandent d'abord le dossier de vos fichiers de jeu.
   - **Check for updates** indique si une version plus récente existe.
   - **Play with Framegen** lance le jeu. Sa sortie et une zone de saisie apparaissent sur la page.
@@ -144,7 +144,7 @@ Les runners sont configurés dans [`src/AmericasLauncher/Data/runners.json`](../
 | Runner | Basé sur | Best with | Dépôt |
 |---|---|---|---|
 | **XCL** | Couche de compatibilité Xbox Series indépendante | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
-| **Darner (Old Nvidia-VIctory)** | Fork VIctory (Nvidia) | Nvidia | [TrustNo1/Darner](https://codefloe.com/TrustNo1/Darner) (Codefloe) |
+| **Darner (Old Nvidia-VIctory)** | Fork VIctory (Nvidia) | Nvidia | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) (git.gtahub.st) |
 | **CGBJ - Victory Based** | Fork VIctory | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
 | **ReVIctory** | Fork VIctory (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | **Leila** | Indépendant (`leila.exe` précompilé, rien n'est compilé) | Inconnu | [tshadofr/Leila](https://github.com/tshadofr/Leila) |

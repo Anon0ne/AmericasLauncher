@@ -12,44 +12,36 @@ public partial class MainWindow
         el.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
 
     /// <summary>
-    /// Install old: lists every Darner version in link-for-darner/link.txt (the first line is the newest),
-    /// and downloads the one that is clicked into a folder the user picks.
+    /// Install old: shows the three bundled versions, then every other release of the Darner releases page.
+    /// Clicking one downloads its darner.exe into a folder the user picks.
     /// </summary>
     private async Task ShowNvidiaOldReleasesAsync()
     {
         if (_nvidiaBusy || _nvidiaRunning) return;
 
-        var releases = new List<(string Tag, string Label, string Url)>();
         _nvidiaBusy = true;
         UpdateNvidiaState();
         NvidiaStatusText.Text = "Loading releases...";
+        List<(string Tag, string Url)> releases;
+        string? warning;
         try
         {
-            foreach (var (tag, url) in await GetNvidiaLinksAsync())
-                releases.Add((tag, tag, url));
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show("Could not load the releases: " + ex.Message, "Install old", MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
+            (releases, warning) = await GetNvidiaLinksAsync();
         }
         finally
         {
             _nvidiaBusy = false;
             UpdateNvidiaState();
         }
-
-        if (releases.Count == 0)
-        {
-            LocBox.Show("No releases with a darner.exe were found.", "Install old", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
+        if (warning != null)
+            LocBox.Show("Could not load the other releases from the release page: " + warning, "Install old", MessageBoxButton.OK, MessageBoxImage.Warning);
 
         var win = NewDialog("Install an older version", 520, 560);
         var list = new StackPanel();
-        foreach (var (tag, label, url) in releases)
+        foreach (var (tag, url) in releases)
         {
             var installed = string.Equals(tag, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase);
+            var label = tag.Contains("test", StringComparison.OrdinalIgnoreCase) ? tag + "  (experimental)" : tag;
             var button = new Button
             {
                 Content = installed ? $"{label}  (installed)" : label,

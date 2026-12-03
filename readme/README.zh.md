@@ -60,7 +60,7 @@
 在 Launch 页面点击 **Install / Update**。启动器会替你完成全部操作：
 
 - 检查 runner 需要的工具（Git、Visual Studio C++ Build Tools 和 Rust），缺少的会通过 `winget` 自动安装。首次可能需要几分钟。
-- 大多数 runner 是**源代码项目**：启动器通过 `git` 从 GitHub 或 Codefloe 下载源代码，并在你的电脑上**编译**。每一步都可以在底部的日志框中看到。
+- 大多数 runner 是**源代码项目**：启动器通过 `git` 从 GitHub 或 git.gtahub.st 下载源代码，并在你的电脑上**编译**。每一步都可以在底部的日志框中看到。
 - 完成后卡片会显示 runner 已安装。之后点击 **Check Update / Update** 即可获取最新版本。
 
 ### 4. 启动游戏
@@ -72,7 +72,7 @@
 大多数 runner 按上述步骤使用。以下四个的工作方式不同：
 
 - **Darner (Old Nvidia-VIctory)：** 它在 **Launch** 下有自己的页面，而不是普通卡片。
-  - **Install last** 会从 [Codefloe 发布页](https://codefloe.com/TrustNo1/Darner/releases) 下载最新的 `darner.exe`。**Install old** 可以选择较早的版本，例如最新版有问题时。
+  - **Install last** 会从 [git.gtahub.st 发布页](https://git.gtahub.st/TrustNo1/Darner/releases) 下载最新的 `darner.exe`。**Install old** 可以选择较早的版本，例如最新版有问题时。
   - 两者都会先询问游戏文件所在的文件夹。
   - **Check for updates** 会告诉你是否有更新的版本。
   - **Play with Framegen** 启动游戏，其输出和输入框会显示在页面上。

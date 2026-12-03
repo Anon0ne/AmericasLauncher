@@ -60,7 +60,7 @@ Un *runner* es el programa que inicia tu juego. Ve a **Launch** y haz clic en la
 Haz clic en **Install / Update** en la página Launch. El launcher hace todo por ti:
 
 - Comprueba las herramientas que necesita un runner (Git, Visual Studio C++ Build Tools y Rust) e instala las que falten con `winget`. La primera vez puede tardar varios minutos.
-- La mayoría de runners son **proyectos de código fuente**: el launcher descarga el código de GitHub o Codefloe con `git` y lo **compila** en tu PC. Puedes seguir cada paso en el cuadro de registro de abajo.
+- La mayoría de runners son **proyectos de código fuente**: el launcher descarga el código de GitHub o git.gtahub.st con `git` y lo **compila** en tu PC. Puedes seguir cada paso en el cuadro de registro de abajo.
 - Al terminar, la tarjeta indica que el runner está instalado. Más adelante, **Check Update / Update** obtiene la versión más reciente.
 
 ### 4. Inicia el juego
@@ -72,7 +72,7 @@ Haz clic en **Launch Game**. Antes aparece un aviso breve. Haz clic en **Stop Ga
 La mayoría sigue los pasos de arriba. Estos cuatro funcionan de otra forma:
 
 - **Darner (Old Nvidia-VIctory):** tiene su propia página en **Launch** en lugar de una tarjeta normal.
-  - **Install last** descarga el `darner.exe` más reciente de sus [releases en Codefloe](https://codefloe.com/TrustNo1/Darner/releases). **Install old** te deja elegir una versión anterior, por ejemplo si la más nueva da problemas.
+  - **Install last** descarga el `darner.exe` más reciente de sus [releases en git.gtahub.st](https://git.gtahub.st/TrustNo1/Darner/releases). **Install old** te deja elegir una versión anterior, por ejemplo si la más nueva da problemas.
   - Ambas piden primero la carpeta con los archivos del juego.
   - **Check for updates** te avisa si hay una versión más nueva.
   - **Play with Framegen** inicia el juego. Su salida y un cuadro de entrada aparecen en la página.

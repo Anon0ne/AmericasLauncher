@@ -60,7 +60,7 @@ Ta część wyjaśnia krok po kroku, jak używać launchera, z myślą o osobach
 Kliknij **Install / Update** na stronie Launch. Launcher robi wszystko za ciebie:
 
 - Sprawdza narzędzia potrzebne runnerowi (Git, Visual Studio C++ Build Tools i Rust) i instaluje brakujące przez `winget`. Za pierwszym razem może to potrwać kilka minut.
-- Większość runnerów to **projekty źródłowe**: launcher pobiera kod z GitHub lub Codefloe przez `git` i **buduje** go na twoim komputerze. Każdy krok widać w polu logu na dole.
+- Większość runnerów to **projekty źródłowe**: launcher pobiera kod z GitHub lub git.gtahub.st przez `git` i **buduje** go na twoim komputerze. Każdy krok widać w polu logu na dole.
 - Po zakończeniu karta pokazuje, że runner jest zainstalowany. Później **Check Update / Update** pobiera najnowszą wersję.
 
 ### 4. Uruchom grę
@@ -72,7 +72,7 @@ Kliknij **Launch Game**. Najpierw pojawi się krótkie ostrzeżenie. Kliknij **S
 Większość działa według powyższych kroków. Te cztery działają inaczej:
 
 - **Darner (Old Nvidia-VIctory):** ma własną stronę w **Launch** zamiast zwykłej karty.
-  - **Install last** pobiera najnowszy `darner.exe` z [wydań na Codefloe](https://codefloe.com/TrustNo1/Darner/releases). **Install old** pozwala wybrać starsze wydanie, na przykład gdy najnowsze sprawia problemy.
+  - **Install last** pobiera najnowszy `darner.exe` z [wydań na git.gtahub.st](https://git.gtahub.st/TrustNo1/Darner/releases). **Install old** pozwala wybrać starsze wydanie, na przykład gdy najnowsze sprawia problemy.
   - Oba najpierw pytają o folder z plikami gry.
   - **Check for updates** informuje, czy jest nowsza wersja.
   - **Play with Framegen** uruchamia grę. Jej wyjście i pole wejściowe pojawiają się na stronie.
