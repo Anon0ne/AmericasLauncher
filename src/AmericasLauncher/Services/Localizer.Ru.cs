@@ -498,5 +498,13 @@ Custom Runner 1 ||| Пользовательский runner 1
 Custom Runner 2 ||| Пользовательский runner 2
 Custom Runner 3 ||| Пользовательский runner 3
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Готовый файл: «Установить последнюю» или «Установить старую» скачивает leila.exe. Ничего не собирается.
+Darner Save ||| Сохранения Darner
+VIctory Based Runners Save ||| Сохранения раннеров на базе VIctory
+Darner Mods ||| Моды Darner
+VIctory Based Runners Mods ||| Моды раннеров на базе VIctory
+Works with the Victory based runners. ||| Работает с раннерами на базе Victory.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Папки сохранений пока нет. Запустите раннер на базе Victory один раз; папка создастся автоматически.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID у каждого компьютера свой, поэтому лаунчер находит его сам. Папку здесь нельзя изменить.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Лаунчер создаёт её, если её нет. Папку здесь нельзя изменить.
 """;
 }

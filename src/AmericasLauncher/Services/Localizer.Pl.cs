@@ -496,5 +496,13 @@ Failed to load: ||| Nie udało się załadować:
 Install failed: ||| Instalacja nie powiodła się:
 Loaded from ||| Wczytano z
 Update failed: ||| Aktualizacja nie powiodła się:
+Darner Save ||| Zapisy Darner
+VIctory Based Runners Save ||| Zapisy runnerów opartych na VIctory
+Darner Mods ||| Mody Darner
+VIctory Based Runners Mods ||| Mody runnerów opartych na VIctory
+Works with the Victory based runners. ||| Działa z runnerami opartymi na Victory.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Nie ma jeszcze folderu zapisów. Uruchom runner oparty na Victory raz; folder tworzy się automatycznie.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID jest inny na każdym komputerze, więc launcher szuka go za Ciebie. Folderu nie można tu zmienić.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Launcher tworzy go, jeśli go brakuje. Folderu nie można tu zmienić.
 """;
 }

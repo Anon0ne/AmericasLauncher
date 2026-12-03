@@ -488,5 +488,13 @@ Custom Runner 1 ||| Özel Runner 1
 Custom Runner 2 ||| Özel Runner 2
 Custom Runner 3 ||| Özel Runner 3
 Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Hazır dosya: "Son sürümü kur" ya da "Eski sürümü kur" leila.exe indirir. Hiçbir şey derlenmez.
+Darner Save ||| Darner Kayıtları
+VIctory Based Runners Save ||| VIctory tabanlı runner'ların kayıtları
+Darner Mods ||| Darner Modları
+VIctory Based Runners Mods ||| VIctory tabanlı runner'ların modları
+Works with the Victory based runners. ||| Victory tabanlı runner'larla çalışır.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Henüz kayıt klasörü yok. Bir Victory tabanlı runner'ı bir kez çalıştırın; klasör otomatik oluşturulur.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Yoksa launcher oluşturur. Klasör burada değiştirilemez.
 """;
 }
