@@ -80,7 +80,7 @@ Change Settings ||| Modifier les réglages
 New Setup ||| Nouvelle configuration
 Delete Setup ||| Supprimer la configuration
 Planned / Future Updates ||| Mises à jour prévues / à venir
-•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish and Polish are already available). ||| •  D'autres langues seront ajoutées au lanceur (anglais, russe, espagnol, français, turc et polonais sont déjà disponibles).
+•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish and Portuguese are already available). ||| •  D'autres langues seront ajoutées au lanceur (anglais, russe, espagnol, français, turc, polonais et portugais sont déjà disponibles).
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Le runner Kelvaroq sera ajouté. Son développeur travaille encore dessus, il sera ajouté ici une fois publié.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Les mises à jour des runners seront prises en charge, et le lanceur sera maintenu à jour en conséquence.
 Release Notes ||| Notes de version
@@ -221,12 +221,12 @@ Failed to load: {0} ||| Échec du chargement : {0}
 # ---- save and mods
 All Victory-based runners support this page. ||| Tous les runners basés sur Victory prennent en charge cette page.
 Save folder ||| Dossier des sauvegardes
-Found automatically: %LOCALAPPDATA%\\darner\\data\\<TITLE_ID>\\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement : %LOCALAPPDATA%\\darner\\data\\<TITLE_ID>\\saves. L'ID du titre est différent sur chaque ordinateur, le launcher le recherche donc pour vous. Le dossier ne peut pas être modifié ici.
+Found automatically: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement : %LOCALAPPDATA%\\darner\\data\\<TITLE_ID>\\saves. L'ID du titre est différent sur chaque ordinateur, le launcher le recherche donc pour vous. Le dossier ne peut pas être modifié ici.
 Open save folder ||| Ouvrir le dossier des sauvegardes
 No save folder yet. Install the Darner runner and run the game once; the folder is created automatically. ||| Pas encore de dossier de sauvegardes. Installez le runner Darner et lancez le jeu une fois ; le dossier est créé automatiquement.
 Only works with the Darner based runner. ||| Ne fonctionne qu'avec le runner basé sur Darner.
 Mods folder ||| Dossier des mods
-%LOCALAPPDATA%\\darner\\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\\darner\\mods. Le launcher le crée s'il est absent. Le runner charge tous les .dll qu'il contient au prochain démarrage. Le dossier ne peut pas être modifié ici.
+%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\\darner\\mods. Le launcher le crée s'il est absent. Le runner charge tous les .dll qu'il contient au prochain démarrage. Le dossier ne peut pas être modifié ici.
 Open mods folder ||| Ouvrir le dossier des mods
 No mods are installed. ||| Aucun mod n'est installé.
 Installed in the mods folder: {0} ||| Installés dans le dossier des mods : {0}
@@ -467,7 +467,7 @@ Quality ||| Qualité
 RESOLUTION ||| RÉSOLUTION
 Releases page ||| Page des versions
 Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Fonctionne en autonome. Installer télécharge le zip de FoxHound et le décompresse ; Ouvrir FoxHound lance Foxhound.exe, qui a sa propre fenêtre de réglages (appuyez sur F1 dans le jeu pour ses réglages).
-STREAMLINE FOLDER (for DLSS; bin\\x64 of NVIDIA's Streamline SDK) ||| DOSSIER STREAMLINE (pour DLSS ; bin\\x64 du SDK Streamline de NVIDIA)
+STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| DOSSIER STREAMLINE (pour DLSS ; bin\\x64 du SDK Streamline de NVIDIA)
 Series S (faster) ||| Series S (plus rapide)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Lance Foxhound.exe. Ses réglages (résolution, DLSS, dossiers...) sont dans sa propre fenêtre.
 TEXTURE LOADING ||| CHARGEMENT DES TEXTURES
@@ -483,7 +483,7 @@ Downloading FoxHound... ||| Téléchargement de FoxHound...
 Game exe (game_scarlett_master.exe) ||| Exe du jeu (game_scarlett_master.exe)
 Run Foxhound.exe once first: the settings file is created then. ||| Lancez d'abord Foxhound.exe une fois : le fichier de réglages est alors créé.
 Saved. FoxHound uses them the next time it starts. ||| Enregistré. FoxHound les utilisera au prochain démarrage.
-Streamline folder (bin\\x64) ||| Dossier Streamline (bin\\x64)
+Streamline folder (bin\x64) ||| Dossier Streamline (bin\\x64)
 Unpacking... ||| Décompression...
 The mods folder could not be created: ||| Impossible de créer le dossier des mods :
 Could not check: ||| Impossible de vérifier :
