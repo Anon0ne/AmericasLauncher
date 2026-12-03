@@ -79,9 +79,9 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
 
-        // Launcher language (English / Russian / Spanish / French / Turkish / Polish / Portuguese / Simplified Chinese).
+        // Launcher language (English / Russian / Spanish / French / Turkish / Polish / Portuguese / Simplified Chinese / Italian).
         _languageInit = true;
-        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : 0;
+        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : 0;
         _languageInit = false;
         Localizer.SetLanguage(_config.Language);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
