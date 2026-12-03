@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Collections.Concurrent;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -232,8 +233,22 @@ public static partial class Localizer
             if (t != null) run.SetCurrentValue(Run.TextProperty, t);
         }
 
-        // Items of a drop-down are left alone: the box shows a copy of the selected item that would not follow.
-        if (d is ContentControl cc && d is not ComboBoxItem && cc.Content is string content)
+        // Drop-down entries are translated too. The closed box keeps a copy of the selected entry, so it is
+        // refreshed after a change; otherwise it would keep showing the item's old English text.
+        if (d is ComboBox combo)
+        {
+            var changed = false;
+            foreach (var item in combo.Items)
+            {
+                if (item is not ComboBoxItem ci || ci.Content is not string itemText) continue;
+                var itemTranslation = Next(ci, 1, itemText);
+                if (itemTranslation == null) continue;
+                ci.SetCurrentValue(ContentControl.ContentProperty, itemTranslation);
+                changed = true;
+            }
+            if (changed) RefreshSelectionBox(combo);
+        }
+        else if (d is ContentControl cc && cc.Content is string content)
         {
             var t = Next(cc, 1, content);
             if (t != null) cc.SetCurrentValue(ContentControl.ContentProperty, t);
@@ -253,6 +268,20 @@ public static partial class Localizer
             var t = Next(fe, 2, tip);
             if (t != null) fe.SetCurrentValue(FrameworkElement.ToolTipProperty, t);
         }
+    }
+
+    private static readonly MethodInfo? UpdateSelectionBoxItem =
+        typeof(ComboBox).GetMethod("UpdateSelectionBoxItem", BindingFlags.Instance | BindingFlags.NonPublic);
+
+    /// <summary>Makes the closed box show the translated copy of the selected entry.</summary>
+    private static void RefreshSelectionBox(ComboBox combo)
+    {
+        try
+        {
+            if (UpdateSelectionBoxItem != null) UpdateSelectionBoxItem.Invoke(combo, null);
+            else combo.Items.Refresh();
+        }
+        catch { /* the interface must never break over a translation */ }
     }
 
     private static Dictionary<string, string>? _toEnglish;

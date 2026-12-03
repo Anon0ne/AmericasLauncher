@@ -137,12 +137,12 @@ To change these settings, install the Darner runner and run the game once. The s
 Frame generation ||| 帧生成
 FRAME GEN TYPE ||| 帧生成类型
 FRAME RATE CAP ||| 帧率上限
-CONSOLE ||| 主机
-SERIES X PICTURE ||| SERIES X 画面
-SERIES S PICTURE (sets the DLSS mode) ||| SERIES S 画面（设置 DLSS 模式）
+CONSOLE ||| 主机模式
+SERIES X PICTURE ||| Series X 画面
+SERIES S PICTURE (sets the DLSS mode) ||| Series S 画面（设置 DLSS 模式）
 DLSS MODEL ||| DLSS 模型
-MFG Unlocker (mod, RTX 20/30) ||| MFG 解锁器（模组，RTX 20/30）
-A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards. ||| 非本项目提供的模组：在 RTX 20 和 30 系列显卡上启用 DLSS 帧生成。
+MFG Unlocker (mod, RTX 20/30) ||| 多帧生成（MFG）解锁器（模组，RTX 20/30）
+A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards. ||| 非本项目提供的模组：在 RTX 20/30 系列显卡上启用 DLSS 帧生成。
 FPS at the top ||| 顶部显示帧率
 Shows the frame rate at the top of the picture. ||| 在画面顶部显示帧率。
 Stats panel (F3) ||| 统计面板（F3）
@@ -155,7 +155,7 @@ Keybinds ||| 按键绑定
 Preload shaders (next start only) ||| 预加载着色器（仅下次启动）
 Makes every shader before the game starts: takes a while, maybe a long time. Done once, at the next Play with Framegen. ||| 在游戏启动前生成所有着色器：需要一些时间，可能很久。仅在下次使用帧生成开始游戏时执行一次。
 Other settings ||| 其他设置
-The rest of the game's F1 menu: picture tweaks, controls and performance switches. Saved with the same Save button. ||| 游戏 F1 菜单的其余部分：画面微调、控制和性能开关。使用同一个保存按钮保存。
+The rest of the game's F1 menu: picture tweaks, controls and performance switches. Saved with the same Save button. ||| 游戏 F1 菜单的其余部分：画面微调、控制方式和性能开关，使用同一个“保存设置”按钮保存。
 Save settings ||| 保存设置
 Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more). ||| 提示：进入游戏后，按 F1 打开游戏自身的设置菜单（DLSS、帧生成、帧率上限等）。
 Log ||| 日志
@@ -331,72 +331,72 @@ Before the game starts: ||| 游戏开始前：
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • 管线选项已不存在。游戏会在游玩时自行收集缓存。到第二次或第三次游玩时，管线就已构建完成。
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Xbox Series S / X 选项在某些运行器上无效。如果出现黑屏或崩溃，请尝试另一个 Xbox Series 版本。
 • Using each runner's recommended settings is advised. You can see the recommended settings and what they do in Settings. ||| • 建议使用各运行器的推荐设置。可在设置中查看推荐设置及其作用。
-What limits FPS (F2) ||| 限制帧率的因素（F2）
-A line at the top says what holds the frame rate back (the card, the CPU, shaders still being made) and what may help. F2 turns it on or off while you play. ||| 顶部一行会显示是什么限制了帧率（显卡、CPU、仍在生成的着色器）以及可能有帮助的措施。游玩时按 F2 可开启或关闭。
-Controls ||| 控制
-Auto: Controller prompts, keyboard ones when mouse and keyboard is on. Gamepad, DualSense: Controllers only. Keyboard: The game always sees the keyboard and mouse. ||| 自动：显示控制器提示，开启鼠标和键盘时显示键盘提示。手柄、DualSense：仅显示控制器提示。键盘：游戏始终识别键盘和鼠标。
-Vehicle auto-center ||| 载具自动回正
-On: The game swings the camera back behind a vehicle you drive. Off: The camera stays where you turned it. ||| 开启：游戏会将镜头摆回你所驾驶载具的后方。关闭：镜头停留在你转动的位置。
-English keyboard ||| 英文键盘
-On: An english keyboard layout is used in the game window, so another language input does not take the keys. ||| 开启：游戏窗口使用英文键盘布局，其他语言输入法不会抢占按键。
-GPU (part of its name) ||| GPU（名称的一部分）
-Which graphics card runs the game, on a pc with more than one. Auto lets windows and the game pick. ||| 在多显卡电脑上指定由哪块显卡运行游戏。自动则让 Windows 和游戏自行选择。
-Frame gen paused in movies ||| 过场动画中暂停帧生成
-On: Frame generation pauses while the game plays a movie. In the world the game works on a movie nearly every frame, so on may leave frame generation off the whole time. ||| 开启：游戏播放过场动画时暂停帧生成。在世界场景中，游戏几乎每一帧都在处理类似动画，因此开启后可能全程都无法启用帧生成。
-Force 3x on RTX 40 (mod) ||| 在 RTX 40 上强制 3 倍（模组）
-RTX 40: 3x DLSS frame gen through MFG unlocker (a mod). No flip metering on RTX 40: Pacing is less even than 2x. If the card gives fewer, 2x stays. Applies at next start. ||| RTX 40：通过 MFG 解锁器（模组）实现 3 倍 DLSS 帧生成。RTX 40 上没有翻转计量：帧节奏不如 2 倍均匀。若显卡无法提供更多帧，将保持 2 倍。下次启动时生效。
+What limits FPS (F2) ||| 帧率瓶颈提示（F2）
+A line at the top says what holds the frame rate back (the card, the CPU, shaders still being made) and what may help. F2 turns it on or off while you play. ||| 屏幕顶部会显示当前限制帧率的因素（显卡、CPU、仍在编译的着色器）以及可尝试的优化方向；游戏中按 F2 开关。
+Controls ||| 控制方式
+Auto: Controller prompts, keyboard ones when mouse and keyboard is on. Gamepad, DualSense: Controllers only. Keyboard: The game always sees the keyboard and mouse. ||| 自动：根据当前输入设备显示手柄或键鼠提示。手柄 / DualSense：只显示手柄提示。键盘：游戏始终接收键盘和鼠标输入。
+Vehicle auto-center ||| 载具镜头自动回正
+On: The game swings the camera back behind a vehicle you drive. Off: The camera stays where you turned it. ||| 开启：驾驶载具时，镜头会自动摆回车尾方向。关闭：镜头停在你转动到的位置。
+English keyboard ||| 英文键盘布局
+On: An english keyboard layout is used in the game window, so another language input does not take the keys. ||| 开启：游戏窗口使用英文键盘布局，避免其他输入法截获按键。
+GPU (part of its name) ||| 显卡（名称片段）
+Which graphics card runs the game, on a pc with more than one. Auto lets windows and the game pick. ||| 多显卡电脑上指定由哪块显卡运行游戏。自动：交给 Windows 和游戏选择。
+Frame gen paused in movies ||| 过场动画暂停帧生成
+On: Frame generation pauses while the game plays a movie. In the world the game works on a movie nearly every frame, so on may leave frame generation off the whole time. ||| 开启：播放过场动画时暂停帧生成。由于世界场景中几乎每帧都在处理类似过场的数据，开启后可能导致帧生成长时间无法启用。
+Force 3x on RTX 40 (mod) ||| RTX 40 强制 3 倍帧生成（模组）
+RTX 40: 3x DLSS frame gen through MFG unlocker (a mod). No flip metering on RTX 40: Pacing is less even than 2x. If the card gives fewer, 2x stays. Applies at next start. ||| RTX 40 显卡通过 MFG 解锁器（模组）实现 3 倍 DLSS 帧生成。RTX 40 不支持翻转计量，帧节奏不如 2 倍均匀；显卡性能不足时会回退到 2 倍。下次启动生效。
 Light estimate ||| 光照估算
-Light for places the game lights with its ray tracing, made without it. Higher is brighter in shade. Off: None, so rooms and shadows are darker. ||| 为游戏使用光线追踪照亮的地方提供替代光照。数值越高，阴影处越亮。关闭：无替代光照，房间和阴影会更暗。
-Gray shadow lift ||| 灰色阴影提亮
-Brightens dark scene pixels before the interface. 0% is off, 100% is the maximum gray lift. Applies live and saves without restarting. ||| 在界面之前提亮场景中的暗部像素。0% 为关闭，100% 为最大灰色提亮。实时生效，无需重启即可保存。
-Neutral probe light ||| 中性探测光
-On: Plain gray light where the light estimate has none, in place of a coloured cast. No effect with ray tracing on or light estimate off. ||| 开启：在光照估算没有光照的地方使用纯灰色光，替代带颜色的偏色。开启光线追踪或关闭光照估算时无效。
+Light for places the game lights with its ray tracing, made without it. Higher is brighter in shade. Off: None, so rooms and shadows are darker. ||| 为开启光线追踪的区域生成替代光照，数值越高阴影处越亮。关闭：不生成替代光照，房间和阴影会更暗。
+Gray shadow lift ||| 暗部阴影提亮
+Brightens dark scene pixels before the interface. 0% is off, 100% is the maximum gray lift. Applies live and saves without restarting. ||| 在界面绘制前提亮画面中的暗部像素。0% 关闭，100% 为最大提亮幅度；实时生效，无需重启。
+Neutral probe light ||| 中性补光
+On: Plain gray light where the light estimate has none, in place of a coloured cast. No effect with ray tracing on or light estimate off. ||| 开启：光照估算没有光照时，用纯灰色光代替带色偏的光。开启光线追踪或关闭光照估算时无效。
 Reflection estimate ||| 反射估算
-On: Reflections get a stand-in for what they would show, in place of the sky. It can take odd colours: Off if reflections look wrong. ||| 开启：反射会使用替代内容代替天空。可能出现奇怪的颜色：若反射异常，请关闭。
-Fog cap ||| 雾上限
-The most light the fog and haze may have. Lower keeps fog from glowing too bright. None: As the game makes it. ||| 雾和霾可拥有的最大亮度。较低可防止雾气过亮。无：保持游戏默认。
+On: Reflections get a stand-in for what they would show, in place of the sky. It can take odd colours: Off if reflections look wrong. ||| 开启：用替代内容代替天空反射。可能出现颜色异常；反射不正确时请关闭。
+Fog cap ||| 雾气亮度上限
+The most light the fog and haze may have. Lower keeps fog from glowing too bright. None: As the game makes it. ||| 雾和霾允许的最大亮度。数值越低，雾气越不容易过亮；无：保持游戏默认。
 Ray tracing ||| 光线追踪
-The ray tracing of the game: Light, shadows, reflections. Looks best, but slower, and it needs more card memory. Off: Light estimate stands in. ||| 游戏的光线追踪：光照、阴影、反射。画面最佳，但速度较慢，且需要更多显存。关闭：由光照估算替代。
+The ray tracing of the game: Light, shadows, reflections. Looks best, but slower, and it needs more card memory. Off: Light estimate stands in. ||| 游戏的光线追踪：光照、阴影、反射。画质最好，但速度较慢且占用更多显存。关闭：由光照估算替代。
 Water light ||| 水面光照
-On: The water gets the light of its own depth. Off: The water is darker and bluer, a little faster. ||| 开启：水面根据自身深度获得光照。关闭：水面更暗更蓝，速度略快。
+On: The water gets the light of its own depth. Off: The water is darker and bluer, a little faster. ||| 开启：水面会根据自身深度获得光照。关闭：水面更暗、更蓝，速度略快。
 Face relocation and heat haze ||| 面部重定位与热浪
-Left out: Two steps of the game are skipped, the face relocation and the heat haze. Faster, and they broke the picture on some cards. Run: The game does both. ||| 省略：跳过游戏的两个步骤——面部重定位和热浪。速度更快，且它们在部分显卡上会破坏画面。运行：游戏会执行这两个步骤。
-Repainted textures ||| 重绘纹理
-Textures the game paints again without saying so are looked at this often. Oftener shows changes sooner, but costs time. Off: The usual checks. ||| 游戏在后台重新绘制的纹理按此频率检查。频率越高越早显示变化，但更耗时。关闭：使用常规检查。
+Left out: Two steps of the game are skipped, the face relocation and the heat haze. Faster, and they broke the picture on some cards. Run: The game does both. ||| 省略：跳过游戏的两个后处理步骤——面部重定位与热浪扭曲。速度更快，但部分显卡上会破坏画面。运行：执行这两个步骤。
+Repainted textures ||| 纹理重绘检测
+Textures the game paints again without saying so are looked at this often. Oftener shows changes sooner, but costs time. Off: The usual checks. ||| 检查游戏静默重绘纹理的频率。频率越高，变化显示越及时，但更耗时；关闭：使用默认检查频率。
 Early depth test ||| 提前深度测试
-On: Pixels hidden behind others are dropped before they are coloured, as on the console. Faster. Off is for tests. ||| 开启：被其他像素遮挡的像素在着色前就被丢弃，与主机一致。速度更快。关闭仅用于测试。
-Skip big copy-backs ||| 跳过大块回拷
-On: What shaders write into big buffers stays on the card, not copied back to the pc each frame. Faster. Off only to test a missing part of the picture. ||| 开启：着色器写入大缓冲的内容保留在显卡上，不再每帧回拷到电脑。速度更快。仅在排查画面缺失部分时关闭。
-Soft views (no cut freezes) ||| 软视图（过场不卡顿）
-On: Memory the game maps twice is kept as copies, not as windows views, which froze the game at cuts. ||| 开启：游戏双重映射的内存储存为副本，而不是窗口视图，后者会导致过场动画卡死。
-Texture no wait ||| 纹理不等待
-On: A texture still loading is shown with what is there, not waited for. Fewer stalls, a blurry texture for a moment. ||| 开启：仍在加载的纹理会先显示已有内容，不再等待。减少卡顿，纹理短暂模糊。
-Relay (speed, triangles) ||| 中继（速度、三角形）
-Sends the drawing of the game to the card from a thread of ours. Higher stages are faster, and may show broken triangles on some pcs: Lower it if they do. ||| 使用我们的线程将游戏绘制指令发送到显卡。阶段越高速度越快，但部分电脑上可能出现三角形破损：如出现请调低。
-Card steps ||| 显卡步骤
-Steps that waited for the card on the CPU are done on the card in order. Higher stages are faster: Lower it if the picture breaks. ||| 原本在 CPU 上等待显卡的步骤改为在显卡上按顺序执行。阶段越高速度越快：若画面破损请调低。
-Constants after placed copies ||| 放置副本后的常量
-On: A fill that reads what a copy just wrote takes it from the card, not after a wait. Faster on some pcs. ||| 开启：读取刚写入副本内容的填充操作直接从显卡读取，无需等待。在部分电脑上更快。
-Narrow GPU barriers ||| 窄 GPU 屏障
-On: The waits between GPU work cover only what is used, not everything. Can be faster. A test: Off if the picture breaks. ||| 开启：GPU 工作之间的等待仅覆盖实际使用的部分，而非全部。可能更快。属于测试项：若画面破损请关闭。
-Indirect batch ||| 间接批处理
-Draws the game has the card work out are sent in batches. Higher stages batch more: Faster. Lower it if parts of the picture go missing. ||| 由显卡计算的绘制指令会分批发送。阶段越高批处理越多：速度更快。若画面部分缺失请调低。
-Card compares from (KB) ||| 显卡比较起点（KB）
-The smallest game buffer checked for changes on the card in place of the CPU. 64 checks more of them there: Less CPU time, more card memory. ||| 代替 CPU 在显卡上检查变化的最小游戏缓冲区。64 表示在显卡上检查更多：减少 CPU 时间，增加显存占用。
-Constants heap in place ||| 常量堆就地存放
-On: The small graphics heap of the game lives in card memory in place, not as copies. A test: Off if the picture breaks. ||| 开启：游戏的小型图形堆直接存放在显存中，而非副本。属于测试项：若画面破损请关闭。
-Thin lists ||| 精简列表
-Video memory limit ||| 显存限制
-Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget. ||| 限制游戏使用的显存，为其他程序留出空间。输入 MB 数值，至少 2048。留空：使用 Windows 的预算。
+On: Pixels hidden behind others are dropped before they are coloured, as on the console. Faster. Off is for tests. ||| 开启：被其他物体遮挡的像素在着色前就被剔除，与主机版一致，速度更快。关闭仅用于测试。
+Skip big copy-backs ||| 跳过大缓冲回读
+On: What shaders write into big buffers stays on the card, not copied back to the pc each frame. Faster. Off only to test a missing part of the picture. ||| 开启：着色器写入大缓冲的内容留在显卡上，不再每帧回读到内存，速度更快。仅在排查画面缺失时关闭。
+Soft views (no cut freezes) ||| 软视图（过场不卡死）
+On: Memory the game maps twice is kept as copies, not as windows views, which froze the game at cuts. ||| 开启：游戏重复映射的内存保存为副本，而不是窗口视图；窗口视图曾导致过场动画卡死。
+Texture no wait ||| 纹理异步加载
+On: A texture still loading is shown with what is there, not waited for. Fewer stalls, a blurry texture for a moment. ||| 开启：仍在加载的纹理先显示已有内容，不阻塞等待，可减少卡顿；纹理可能短暂模糊。
+Relay (speed, triangles) ||| 绘制中继（提速，可能三角形异常）
+Sends the drawing of the game to the card from a thread of ours. Higher stages are faster, and may show broken triangles on some pcs: Lower it if they do. ||| 用独立线程把游戏的绘制指令提交给显卡。级别越高越快，但部分电脑可能出现三角形破损；出现异常时调低。
+Card steps ||| GPU 端步骤
+Steps that waited for the card on the CPU are done on the card in order. Higher stages are faster: Lower it if the picture breaks. ||| 原本在 CPU 上等待显卡的步骤改为在显卡上按顺序执行。级别越高越快；画面异常时调低。
+Constants after placed copies ||| 副本写入后常量直读
+On: A fill that reads what a copy just wrote takes it from the card, not after a wait. Faster on some pcs. ||| 开启：填充操作读取刚写入副本的数据时直接从显卡读取，不再等待。部分电脑上更快。
+Narrow GPU barriers ||| 精简 GPU 同步屏障
+On: The waits between GPU work cover only what is used, not everything. Can be faster. A test: Off if the picture breaks. ||| 开启：GPU 任务之间的等待只覆盖实际用到的资源，而不是全部。可能更快；属于试验项，画面异常时关闭。
+Indirect batch ||| 间接绘制批处理
+Draws the game has the card work out are sent in batches. Higher stages batch more: Faster. Lower it if parts of the picture go missing. ||| 由显卡计算的绘制指令会分批提交。级别越高批处理越多、速度越快；画面缺失时调低。
+Card compares from (KB) ||| GPU 端变更检测阈值（KB）
+The smallest game buffer checked for changes on the card in place of the CPU. 64 checks more of them there: Less CPU time, more card memory. ||| 改为在显卡上检测变化的最小缓冲大小。64 表示更多缓冲交给显卡检测：减少 CPU 占用，但增加显存占用。
+Constants heap in place ||| 常量堆原地驻留
+On: The small graphics heap of the game lives in card memory in place, not as copies. A test: Off if the picture breaks. ||| 开启：游戏的小型图形常量堆直接驻留在显存中，而不是创建副本。属于试验项，画面异常时关闭。
+Thin lists ||| 精简绘制列表
+Video memory limit ||| 显存上限
+Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget. ||| 限制游戏可用的显存，为其他程序留出空间。输入 MB 数值，至少 2048；留空则使用 Windows 的默认预算。
 Clear shader cache ||| 清除着色器缓存
-On: Deletes the translated shaders at start, so they are built again. Use after an update breaks the picture. ||| 开启：启动时删除已转换的着色器，使其重新构建。在更新导致画面破损后使用。
+On: Deletes the translated shaders at start, so they are built again. Use after an update breaks the picture. ||| 开启：启动时删除已转换的着色器并重新构建。更新导致画面异常后使用。
 Preload shaders ||| 预加载着色器
-On: Builds all shaders before the game starts. Fewer stutters later, but a long first wait. ||| 开启：在游戏启动前构建所有着色器。之后卡顿更少，但首次等待较久。
-On: The drawing calls of the game are recorded on our threads. Usually faster. Frame generation needs it, or async submit. ||| 开启：游戏的绘制调用在我们的线程上记录。通常更快。帧生成需要它，或需要异步提交。
-Join parts ||| 合并部分
-How many parts of the game work are sent to the card as one. 8 sends fewer, bigger pieces: Less CPU time. ||| 将多少个游戏工作部分作为一个整体发送到显卡。8 表示发送更少、更大的块：减少 CPU 时间。
-Async submit (frame gen without thin) ||| 异步提交（无需精简的帧生成）
-On: Work for the card is sent from a thread of ours, in order. Lets frame generation run with thin lists off. ||| 开启：发往显卡的工作由我们的线程按顺序发送。可在关闭精简列表时运行帧生成。
+On: Builds all shaders before the game starts. Fewer stutters later, but a long first wait. ||| 开启：在游戏启动前编译全部着色器。之后卡顿更少，但首次启动等待较久。
+On: The drawing calls of the game are recorded on our threads. Usually faster. Frame generation needs it, or async submit. ||| 开启：游戏的绘制调用记录在独立线程上，通常更快。帧生成需要它，或改用异步提交。
+Join parts ||| 合并提交批次
+How many parts of the game work are sent to the card as one. 8 sends fewer, bigger pieces: Less CPU time. ||| 把多少份游戏工作合并为一次提交给显卡。8 表示更少、更大的批次：减少 CPU 占用。
+Async submit (frame gen without thin) ||| 异步提交（无需精简列表的帧生成）
+On: Work for the card is sent from a thread of ours, in order. Lets frame generation run with thin lists off. ||| 开启：发往显卡的工作由独立线程按顺序提交。可在关闭精简绘制列表时启用帧生成。
 Controls and display ||| 控制与显示
 Performance (advanced) ||| 性能（高级）
 Picture ||| 画面
@@ -418,7 +418,7 @@ Could not delete darner.exe: {0} ||| 无法删除 darner.exe：{0}
 2. Game Settings ||| 2. 游戏设置
 3. Settings ||| 3. 设置
 30 (the game) ||| 30（游戏默认）
-640x360 (Ultra Performance, fastest) ||| 640x360（超高帧率，最快）
+640x360 (Ultra Performance, fastest) ||| 640x360（超级性能，最快）
 6x (most) ||| 6 倍（最高）
 960x540 (Performance) ||| 960x540（性能）
 Auto ||| 自动
@@ -455,7 +455,7 @@ Series S (faster) ||| Series S（更快）
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| 启动 Foxhound.exe。其设置（分辨率、DLSS、文件夹等）在其自己的窗口中。
 TEXTURE LOADING ||| 纹理加载
 TEXTURE QUALITY (lower uses less video memory) ||| 纹理质量（越低占用显存越少）
-Ultra Performance ||| 超高帧率
+Ultra Performance ||| 超级性能
 VRAM LIMIT (GB, or auto) ||| 显存限制（GB，或自动）
 WATER (value from launcher.ini) ||| 水面（取自 launcher.ini 的值）
 Written as it is. Use the value your launcher.ini already has. ||| 按原样写入。请使用 launcher.ini 中已有的值。
@@ -488,5 +488,55 @@ Streamline folder (bin\\x64) ||| Streamline 文件夹（bin\x64）
 STREAMLINE FOLDER (for DLSS; bin\\x64 of NVIDIA's Streamline SDK) ||| Streamline 文件夹（用于 DLSS，选择 NVIDIA Streamline SDK 的 bin\x64 目录）
 The launch options file was damaged; it was kept as {0} and rewritten. ||| 启动选项文件已损坏。原文件已保留为 {0}，并已重新生成配置。
 Unknown error ||| 未知错误
+# Darner settings: drop-down values and the extra groups of the F1 menu page.
+On ||| 开启
+2x ||| 2 倍
+3x ||| 3 倍
+4x ||| 4 倍
+5x ||| 5 倍
+FSR 4 (experimental) ||| FSR 4（实验性）
+1920x1080 (DLAA) ||| 1920x1080（DLAA）
+Memory ||| 显存
+Tools ||| 工具
+Keyboard ||| 键盘
+Gamepad ||| 手柄
+DualSense (native) ||| DualSense（原生）
+Left out ||| 省略
+Run (slower, smears) ||| 运行（较慢，有拖影）
+Every frame ||| 每帧
+Every 4 frames ||| 每 4 帧
+0% (off) ||| 0%（关闭）
+10% ||| 10%
+20% ||| 20%
+30% ||| 30%
+40% ||| 40%
+50% ||| 50%
+60% ||| 60%
+70% ||| 70%
+80% ||| 80%
+90% ||| 90%
+100% (max) ||| 100%（最大）
+1 (off) ||| 1（关闭）
+0 (off) ||| 0（关闭）
+# FoxHound page: values filled by MainWindow.FoxHound.cs.
+1080p class: Series S (lightest) ||| 1080p 档：Series S（最轻量）
+1440p: Series X (tested) ||| 1440p：Series X（已测试）
+4K: Series X profile ||| 4K：Series X 配置
+Fullscreen (borderless) ||| 全屏（无边框）
+Borderless window ||| 无边框窗口
+Window with a title bar ||| 带标题栏的窗口
+30 fps (the title's own) ||| 30 fps（游戏自带）
+60 fps (experimental) ||| 60 fps（实验性）
+Detail on demand ||| 按需加载细节
+All detail loaded ||| 全部细节已加载
+Normal ||| 普通
+Above normal ||| 高于普通
+Profile 1 ||| 配置文件 1
+Profile 2 ||| 配置文件 2
+Profile 3 ||| 配置文件 3
+Profile 4 ||| 配置文件 4
+Saved in {0}. FoxHound reads them when it starts. Keys this page does not show are kept as they are. ||| 已保存至 {0}。FoxHound 启动时会读取这些设置；本页未显示的键保持原样。
+No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here. ||| 还没有 FoxHound 设置。请先运行一次 Foxhound.exe 并选择游戏文件夹，然后这些设置会显示在这里。
+Game exe (game_scarlett_master.exe) ||| 游戏可执行文件（game_scarlett_master.exe）
 """;
 }
