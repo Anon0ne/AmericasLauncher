@@ -210,8 +210,8 @@ public partial class MainWindow
         var exists = File.Exists(FoxIniPath);
         FoxSaveButton.IsEnabled = exists;
         FoxSettingsInfo.Text = exists
-            ? $"Saved in {FoxIniPath}. FoxHound reads them when it starts. Keys this page does not show are kept as they are."
-            : "No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here.";
+            ? Localizer.T($"Saved in {FoxIniPath}. FoxHound reads them when it starts. Keys this page does not show are kept as they are.")
+            : Localizer.T("No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here.");
 
         var lines = exists ? File.ReadAllLines(FoxIniPath).ToList() : new List<string>();
         FoxGameExeBox.Text = FoxGet(lines, "game_exe") ?? "";
@@ -259,23 +259,23 @@ public partial class MainWindow
             FoxSet(lines, "log", FoxLogBox.Text.Trim());
             if (FoxWaterBox.Text.Trim().Length > 0) FoxSet(lines, "water", FoxWaterBox.Text.Trim());
             File.WriteAllText(FoxIniPath, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
-            FoxSettingsStatus.Text = "Saved. FoxHound uses them the next time it starts.";
+            FoxSettingsStatus.Text = Localizer.T("Saved. FoxHound uses them the next time it starts.");
         }
         catch (Exception ex)
         {
-            FoxSettingsStatus.Text = "Could not save: " + ex.Message;
+            FoxSettingsStatus.Text = Localizer.T("Could not save: ") + ex.Message;
         }
     }
 
     private void FoxBrowseExe_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new Microsoft.Win32.OpenFileDialog { Title = "Game exe (game_scarlett_master.exe)", Filter = "Game executable (*.exe)|*.exe" };
+        var dlg = new Microsoft.Win32.OpenFileDialog { Title = Localizer.T("Game exe (game_scarlett_master.exe)"), Filter = "Game executable (*.exe)|*.exe" };
         if (dlg.ShowDialog(this) == true) FoxGameExeBox.Text = dlg.FileName;
     }
 
     private void FoxBrowseStreamline_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Streamline folder (bin\\x64)" };
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = Localizer.T("Streamline folder (bin\\x64)") };
         if (dlg.ShowDialog(this) == true) FoxStreamlineBox.Text = dlg.FolderName;
     }
 }
