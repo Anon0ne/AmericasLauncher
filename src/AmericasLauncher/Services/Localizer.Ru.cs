@@ -494,5 +494,9 @@ Failed to load: ||| Не удалось загрузить:
 Install failed: ||| Установка не удалась:
 Loaded from ||| Загружено из
 Update failed: ||| Обновление не удалось:
+Custom Runner 1 ||| Пользовательский runner 1
+Custom Runner 2 ||| Пользовательский runner 2
+Custom Runner 3 ||| Пользовательский runner 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Готовый файл: «Установить последнюю» или «Установить старую» скачивает leila.exe. Ничего не собирается.
 """;
 }

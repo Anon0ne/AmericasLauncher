@@ -484,5 +484,9 @@ Failed to load: ||| Yüklenemedi:
 Install failed: ||| Kurulum başarısız:
 Loaded from ||| Şuradan yüklendi:
 Update failed: ||| Güncelleme başarısız:
+Custom Runner 1 ||| Özel Runner 1
+Custom Runner 2 ||| Özel Runner 2
+Custom Runner 3 ||| Özel Runner 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Hazır dosya: "Son sürümü kur" ya da "Eski sürümü kur" leila.exe indirir. Hiçbir şey derlenmez.
 """;
 }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-3.0-only
 namespace AmericasLauncher.Services;
 
 // English text ||| Polish text. {0}, {1}: any text; {n0}: a number. Lines starting with # are comments.
@@ -133,7 +133,6 @@ Loading releases... ||| Ładowanie wydań...
 Could not load the releases: {0} ||| Nie udało się załadować wydań: {0}
 No releases with a darner.exe were found. ||| Nie znaleziono wydań z plikiem darner.exe.
 {0}  (installed) ||| {0}  (zainstalowano)
-Install old ||| Zainstaluj starszą
 Check for updates ||| Sprawdź aktualizacje
 Checks whether the runner has a newer release. ||| Sprawdza, czy runner ma nowsze wydanie.
 2. Play ||| 2. Graj
@@ -316,7 +315,6 @@ Add a name. ||| Podaj nazwę.
 A name cannot contain =. ||| Nazwa nie może zawierać znaku =.
 This name is already in a row above. ||| Ta nazwa jest już w wierszu powyżej.
 # ---- launcher update
-Checking for updates... ||| Sprawdzanie aktualizacji...
 No releases published yet (current: v{0}). ||| Nie opublikowano jeszcze żadnych wydań (bieżąca: v{0}).
 Update available: {0} (current: v{1}). ||| Dostępna aktualizacja: {0} (bieżąca: v{1}).
 You are up to date (v{0}). ||| Masz aktualną wersję (v{0}).

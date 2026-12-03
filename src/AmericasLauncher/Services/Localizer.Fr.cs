@@ -494,5 +494,9 @@ Failed to load: ||| Échec du chargement :
 Install failed: ||| Échec de l'installation :
 Loaded from ||| Chargé depuis
 Update failed: ||| Échec de la mise à jour :
+Custom Runner 1 ||| Runner personnalisé 1
+Custom Runner 2 ||| Runner personnalisé 2
+Custom Runner 3 ||| Runner personnalisé 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Fichier prêt à l'emploi : « Installer la dernière » ou « Installer une ancienne » télécharge leila.exe. Rien n'est compilé.
 """;
 }
