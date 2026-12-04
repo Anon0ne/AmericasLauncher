@@ -17,7 +17,7 @@ public partial class MainWindow
 {
     private const string ViceXSite = "https://git.gtahub.st";
     private const string ViceXRepo = "Draco/ViceX-darner";
-    private const string ViceXPage = ViceXSite + "/" + ViceXRepo + "/releases";
+    private const string ViceXPage = ViceXSite + "/" + ViceXRepo + "/";
 
     // Keys of AppConfig.ViceXInstalled (runner -> installed tag).
     private const string ViceXKeyDarner = "Darner";
