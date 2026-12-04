@@ -1407,6 +1407,7 @@
                                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,3,0,0"/>
                                             </StackPanel>
                                         </Expander.Header>
+                                        <StackPanel>
                                         <StackPanel x:Name="NvOtherPanel"/>
                                         <TextBlock Text="Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it."
                                                    FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,8"/>
@@ -1414,6 +1415,7 @@
                                             <Button x:Name="NvGetDlssButton" Style="{StaticResource SecondaryButton}" Content="Get NVIDIA DLSS files" Margin="0,0,12,8" Click="NvGetDlss_Click"/>
                                             <Button x:Name="NvGetFsrButton" Style="{StaticResource SecondaryButton}" Content="Get AMD FSR files" Margin="0,0,12,8" Click="NvGetFsr_Click"/>
                                         </WrapPanel>
+                                        </StackPanel>
                                     </Expander>
                                 </Border>
                                 <Grid Margin="0,6,0,0">
