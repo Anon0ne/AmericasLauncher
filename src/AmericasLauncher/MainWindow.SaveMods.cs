@@ -103,6 +103,7 @@ public partial class MainWindow
     private void RefreshModsPage()
     {
         if (ModsPathBox == null) return;
+        RefreshViceXPanel();
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         try { Directory.CreateDirectory(_modsFolder); }
         catch (Exception ex)

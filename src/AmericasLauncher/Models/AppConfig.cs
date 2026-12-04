@@ -61,4 +61,7 @@ public sealed class AppConfig
 
     /// <summary>Auto Save: runner label ("Darner" or "VIctory") -> the name of the save installed there.</summary>
     public Dictionary<string, string> AutoSaveInstalled { get; set; } = new();
+
+    /// <summary>ViceX-Darner: runner key (Darner or VIctory) to the release tag installed for it.</summary>
+    public Dictionary<string, string> ViceXInstalled { get; set; } = new();
 }
