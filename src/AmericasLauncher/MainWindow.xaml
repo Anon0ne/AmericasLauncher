@@ -1836,12 +1836,30 @@
                         </Border>
                     </StackPanel>
 
-                        <!-- Auto Save (coming later) -->
+                        <!-- Auto Save: the saves of the GitHub saves folder -->
                         <Border Grid.Column="1" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="16,0,0,16" VerticalAlignment="Stretch">
-                            <StackPanel>
-                                <TextBlock Text="Auto Save" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Soon" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top">
+                                    <TextBlock Text="Auto Save" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <TextBlock Text="Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both."
+                                               FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="AutoSaveInstall_Click"/>
+                                        <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" Click="AutoSaveReSave_Click"/>
+                                    </WrapPanel>
+                                    <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                </StackPanel>
+                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="2,3">
+                                                <TextBlock Text="{Binding Name}" Foreground="#E2E8F0" Margin="0,0,12,0"/>
+                                                <TextBlock Text="{Binding InstalledOn}" Foreground="#4ADE80" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </DockPanel>
                         </Border>
                     </Grid>
                 </ScrollViewer>
