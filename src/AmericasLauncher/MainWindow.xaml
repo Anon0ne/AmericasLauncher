@@ -1973,8 +1973,10 @@
                         </Border>
                     </StackPanel>
 
-                        <!-- Auto Mod Installer: ViceX-Darner (see MainWindow.ViceX.cs) -->
-                        <Border Grid.Column="1" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="16,0,0,16" VerticalAlignment="Stretch">
+                        <!-- Auto Mod Installer: a list of mods; ViceX-Darner is the first one (see MainWindow.ViceX.cs) -->
+                        <StackPanel Grid.Column="1" Margin="16,0,0,16">
+                        <TextBlock Text="Auto Mod Installer" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" Margin="4,0,0,10"/>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" VerticalAlignment="Stretch">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -1996,6 +1998,7 @@
                                            Text="Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety."/>
                             </Grid>
                         </Border>
+                        </StackPanel>
                     </Grid>
                 </ScrollViewer>
 
