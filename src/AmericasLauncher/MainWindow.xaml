@@ -1243,6 +1243,8 @@
                                     <StackPanel MinWidth="200">
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
                                                 ToolTip="Deletes the darner.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about darner" Margin="0,6,0,0"
+                                                ToolTip="Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves)." Click="NvidiaDeleteAll_Click"/>
                                     </StackPanel>
                                 </Border>
                             </Popup>

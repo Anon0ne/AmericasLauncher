@@ -629,6 +629,41 @@ public partial class MainWindow : Window
         UpdateNvidiaState();
     }
 
+    /// <summary>Gear > Delete everything about darner: darner.exe, and the darner folder in %LOCALAPPDATA%.</summary>
+    private void NvidiaDeleteAll_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Stop the game before deleting darner.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var localDarner = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner");
+        var exe = NvidiaExe;
+        if (exe == "" && !Directory.Exists(localDarner))
+        {
+            LocBox.Show("There is nothing to delete yet. Install the runner first.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (LocBox.Show("This deletes darner.exe and the whole folder " + localDarner + ", including its settings, cache, NVIDIA files and any Darner saves. Continue?",
+                "Darner", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+        try
+        {
+            if (exe != "" && File.Exists(exe)) File.Delete(exe);
+            if (exe != "" && File.Exists(exe + ".part")) File.Delete(exe + ".part");
+            RunnerService.DeleteDirectorySafe(localDarner);
+            _config.NvidiaTag = "";
+            _configService.Save(_config);
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Could not delete everything about darner: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        UpdateNvidiaState();
+        LoadNvidiaSettings();
+    }
+
     private async void NvidiaInstallLast_Click(object sender, RoutedEventArgs e)
     {
         NvidiaInstallMenu.IsOpen = false;
