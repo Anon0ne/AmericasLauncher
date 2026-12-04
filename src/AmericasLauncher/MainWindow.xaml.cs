@@ -816,7 +816,7 @@ public partial class MainWindow : Window
 
     /// <summary>The Series S scene sizes and the DLSS mode of each: one choice (1080 = DLAA, 720 = Quality, ...).</summary>
     private static readonly (string Size, string Mode)[] NvSeriesSModes =
-        { ("1080", "dlaa"), ("720", "quality"), ("626", "balanced"), ("540", "performance"), ("360", "ultraperformance") };
+        { ("720", "quality"), ("626", "balanced"), ("540", "performance"), ("360", "ultraperformance") };
 
     private bool _nvLoading;
     private bool _nvDirty;
@@ -893,6 +893,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvConsoleBox, Get("DARNER_MENU_CONSOLE", "series-x"), "series-x");
             NvSelectTag(NvXResBox, Get("DARNER_MENU_RES", "1440"), "1440");
             NvSelectTag(NvSResBox, Get("DARNER_MENU_S_RES", NvSizeForMode(dlss)), "720");
+            NvSelectTag(NvSOutBox, Get("DARNER_MENU_S_OUT", ""), "");
             NvSelectTag(NvModelBox, Get("DARNER_DLSS_PRESET", ""), "");
             NvSelectTag(NvTexQualityBox, Get("DARNER_TEXTURE_QUALITY", "full"), "full");
             NvMfgCheck.IsChecked = Get("DARNER_MFG_UNLOCKER", "") == "1";
@@ -1050,6 +1051,7 @@ public partial class MainWindow : Window
     {
         var s = NvSelectedTag(NvConsoleBox) == "series-s";
         NvSResRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
+        NvSOutRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
         NvXResRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -1117,7 +1119,10 @@ public partial class MainWindow : Window
                 ("DARNER_TEXTURE_QUALITY", NvSelectedTag(NvTexQualityBox), "full")
             };
             if (series == "series-s")
+            {
                 wanted.Add(("DARNER_MENU_S_RES", NvSelectedTag(NvSResBox), NvSizeForMode(dlss)));
+                wanted.Add(("DARNER_MENU_S_OUT", NvSelectedTag(NvSOutBox), ""));
+            }
             else
                 wanted.Add(("DARNER_MENU_RES", NvSelectedTag(NvXResBox), "1440"));
 

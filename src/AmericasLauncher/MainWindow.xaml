@@ -1340,13 +1340,21 @@
                                     </StackPanel>
                                     <StackPanel x:Name="NvSResRow" Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="SERIES S PICTURE (sets the DLSS mode)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="NvSResBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="1" SelectionChanged="NvSRes_Changed">
-                                            <ComboBoxItem Tag="1080" Content="1920x1080 (DLAA)"/>
+                                        <ComboBox x:Name="NvSResBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSRes_Changed">
                                             <ComboBoxItem Tag="720" Content="1280x720 (Quality)"/>
                                             <ComboBoxItem Tag="626" Content="1113x626 (Balanced)"/>
                                             <ComboBoxItem Tag="540" Content="960x540 (Performance)"/>
                                             <ComboBoxItem Tag="360" Content="640x360 (Ultra Performance, fastest)"/>
                                         </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel x:Name="NvSOutRow" Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="SERIES S OUTPUT SIZE (PICTURE SIZE in F1)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="NvSOutBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
+                                            <ComboBoxItem Tag="" Content="1920x1080 (the game's)"/>
+                                            <ComboBoxItem Tag="1440" Content="2560x1440 (experimental)"/>
+                                            <ComboBoxItem Tag="4k" Content="3840x2160 (experimental, 8 GB cards may run out of memory)"/>
+                                        </ComboBox>
+                                        <TextBlock Text="Needs DLSS on, or FSR 4 as the frame generation type." FontSize="11" Foreground="#64748B" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="DLSS MODEL" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
