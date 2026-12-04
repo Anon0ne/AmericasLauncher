@@ -959,6 +959,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvFramegenBox, fg == "1" ? "2" : fg, "0");   // "1" is from an older file: 2x
             NvSelectTag(NvFgTypeBox, Get("DARNER_MENU_FG_TYPE", "auto"), "auto");
             NvSelectTag(NvFpsBox, Get("DARNER_MENU_FPS", "1000"), "1000");
+            NvSelectTag(NvReflexBox, Get("DARNER_REFLEX", ""), "");
             NvSelectTag(NvConsoleBox, Get("DARNER_MENU_CONSOLE", "series-x"), "series-x");
             NvSelectTag(NvXResBox, Get("DARNER_MENU_RES", "1440"), "1440");
             NvSelectTag(NvSResBox, dlss, "quality");   // Series S input is the DLSS mode too
@@ -1198,6 +1199,7 @@ public partial class MainWindow : Window
                 ("DARNER_MENU_FG_TYPE", NvSelectedTag(NvFgTypeBox), "auto"),
                 ("DARNER_MFG_UNLOCKER", NvMfgCheck.IsChecked == true ? "1" : "", ""),
                 ("DARNER_MENU_FPS", NvSelectedTag(NvFpsBox), "1000"),
+                ("DARNER_REFLEX", NvSelectedTag(NvReflexBox), ""),
                 ("DARNER_FPS_LINE", NvFpsLineCheck.IsChecked == true ? "1" : "0", "1"),
                 ("DARNER_PANEL", NvPanelCheck.IsChecked == true ? "1" : "0", "0"),
                 ("DARNER_FULLSCREEN", NvFullscreenCheck.IsChecked == true ? "1" : "", ""),

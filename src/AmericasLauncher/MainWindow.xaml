@@ -1406,6 +1406,14 @@
                                             <ComboBoxItem Tag="30" Content="30 (the game)"/>
                                         </ComboBox>
                                     </StackPanel>
+                                        <StackPanel Margin="0,0,24,12" Width="270">
+                                            <TextBlock Text="NVIDIA REFLEX" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="NvReflexBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
+                                                <ComboBoxItem Tag="" Content="Off"/>
+                                                <ComboBoxItem Tag="on" Content="On"/>
+                                                <ComboBoxItem Tag="boost" Content="On + Boost"/>
+                                            </ComboBox>
+                                        </StackPanel>
 </WrapPanel>
 <WrapPanel Margin="0,2,0,0">
 <CheckBox x:Name="NvMfgCheck" Content="MFG Unlocker (mod, RTX 20/30)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"

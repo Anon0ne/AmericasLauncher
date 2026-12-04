@@ -13,6 +13,7 @@ public static class NvOtherSettings
 {
     public static readonly NvOtherSetting[] All =
     {
+        new("Controls and display", "DARNER_SKIP_BINK", "Skip intro videos", "On: Skips the logos and intro videos at the start. Videos during play still play.", new[] { ("", "Off"), ("1", "On") }),
         new("Controls and display", "DARNER_ADVISOR", "What limits FPS (F2)", "A line at the top says what holds the frame rate back (the card, the CPU, shaders still being made) and what may help. F2 turns it on or off while you play.", new[] { ("0", "Off"), ("1", "On") }),
         new("Controls and display", "DARNER_CONTROLS", "Controls", "Auto: Controller prompts, keyboard ones when mouse and keyboard is on. Gamepad, DualSense: Controllers only. Keyboard: The game always sees the keyboard and mouse.", new[] { ("", "Auto"), ("keyboard", "Keyboard"), ("gamepad", "Gamepad"), ("dualsense", "DualSense (native)") }),
         new("Controls and display", "DARNER_VEHICLE_AUTO_CENTER", "Vehicle auto-center", "On: The game swings the camera back behind a vehicle you drive. Off: The camera stays where you turned it.", new[] { ("", "Off"), ("1", "On") }),
