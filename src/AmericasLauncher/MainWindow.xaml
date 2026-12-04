@@ -1955,7 +1955,8 @@
                                 <TextBox x:Name="ModsPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
-                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="ModsRefresh_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsRefresh_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsClear_Click"/>
                                 </WrapPanel>
                                 <TextBlock x:Name="ModsInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
                                 <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
@@ -1974,7 +1975,8 @@
                                 <TextBox x:Name="ModsVicPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsVicOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsVicOpen_Click"/>
-                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="ModsVicRefresh_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsVicRefresh_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsVicClear_Click"/>
                                 </WrapPanel>
                                 <TextBlock x:Name="ModsVicInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
                                 <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">

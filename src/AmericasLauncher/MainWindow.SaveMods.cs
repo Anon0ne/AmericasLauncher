@@ -123,6 +123,36 @@ public partial class MainWindow
 
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
+    private void ModsClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(_modsFolder, "Darner", () => _config.ViceXInstalled.Remove("Darner"));
+
+    private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", null);
+
+    /// <summary>Deletes everything inside one runner's mods folder (the folder itself stays).</summary>
+    private void ClearModsFolder(string? folder, string runner, Action? alsoForget)
+    {
+        if (folder == null || !Directory.Exists(folder)) return;
+        if (LocBox.Show("Delete everything in the mods folder of " + runner + "?\n\n" + folder,
+                "Mods", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+        var errors = new List<string>();
+        foreach (var entry in Directory.EnumerateFileSystemEntries(folder))
+        {
+            try
+            {
+                if (Directory.Exists(entry)) Directory.Delete(entry, true);
+                else File.Delete(entry);
+            }
+            catch (Exception ex) { errors.Add(Path.GetFileName(entry) + ": " + ex.Message); }
+        }
+        alsoForget?.Invoke();
+        _configService.Save(_config);
+        RefreshModsPage();
+        if (errors.Count > 0)
+            LocBox.Show("Some files could not be deleted:\n" + string.Join("\n", errors), "Mods", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+
     private void ModsOpen_Click(object sender, RoutedEventArgs e)
     {
         if (_modsFolder != null && Directory.Exists(_modsFolder)) OpenFolder(_modsFolder);
