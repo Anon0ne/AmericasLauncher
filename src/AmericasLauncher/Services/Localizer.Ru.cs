@@ -608,5 +608,10 @@ World Smith Trainer VI ||| World Smith Trainer VI
 Install worldsmith.dll into: ||| Установить worldsmith.dll в:
 Choose at least one runner. ||| Выберите хотя бы один раннер.
 WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| ВНИМАНИЕ: это предупреждение относится ко ВСЕМ модам в этом списке. За моды отвечают их авторы. Сами проверьте страницу GitHub каждого мода и убедитесь, что доверяете ему, прежде чем устанавливать.
+1. Get ReVIctory ||| 1. Получить ReVIctory
+Launch ReVIctory ||| Запустить ReVIctory
+Running... ||| Выполняется...
+Choose a ReVIctory release to download: ||| Выберите версию ReVIctory для загрузки:
+Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it. ||| Install загружает victory.exe в папку выбранного exe игры. Play запускает его с этой игрой; Stop останавливает.
 """;
 }

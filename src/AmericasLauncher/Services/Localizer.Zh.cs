@@ -650,5 +650,10 @@ World Smith Trainer VI ||| World Smith Trainer VI
 Install worldsmith.dll into: ||| 将 worldsmith.dll 安装到：
 Choose at least one runner. ||| 请至少选择一个运行器。
 WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| 警告：此警告适用于本列表中的所有模组。模组由其作者负责。安装前请自行查看每个模组的 GitHub 页面，并确认您信任它。
+1. Get ReVIctory ||| 1. 获取 ReVIctory
+Launch ReVIctory ||| 启动 ReVIctory
+Running... ||| 运行中...
+Choose a ReVIctory release to download: ||| 选择要下载的 ReVIctory 版本：
+Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it. ||| 安装会将 victory.exe 下载到您所选游戏 exe 所在的文件夹。播放会用该游戏启动它；停止会结束它。
 """;
 }
