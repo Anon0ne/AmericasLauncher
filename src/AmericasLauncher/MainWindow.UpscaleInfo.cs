@@ -51,7 +51,7 @@ public partial class MainWindow
         _ => "Quality"
     };
 
-    private static (string Input, string Output, string Note) SeriesXUpscale(string dlss)
+    private (string Input, string Output, string Note) SeriesXUpscale(string dlss)
     {
         var picture = NvSelectedTag(NvXResBox);
         var (ow, oh) = picture == "4k" ? (3840, 2160) : (2560, 1440);
@@ -71,7 +71,7 @@ public partial class MainWindow
         return (input, UpscaleSize(ow, oh), note);
     }
 
-    private static (string Input, string Output, string Note) SeriesSUpscale(string dlss, string fgType)
+    private (string Input, string Output, string Note) SeriesSUpscale(string dlss, string fgType)
     {
         var outputTag = NvSelectedTag(NvSOutBox);
         var upscaling = dlss != "off" || fgType == "fsr4";
