@@ -21,7 +21,6 @@ public partial class MainWindow
 
     // Keys of AppConfig.ViceXInstalled (runner -> installed tag).
     private const string ViceXKeyDarner = "Darner";
-    private const string ViceXKeyVictory = "VIctory";
 
     private string? _viceXLatestTag;   // null until "Check for updates" (or Install) has read the release page
     private string? _viceXLatestUrl;
@@ -33,9 +32,9 @@ public partial class MainWindow
     private static string ViceXModsFolder(string key) =>
         Path.Combine(key == ViceXKeyDarner ? VictoryHome() : VictoryBasedHome(), "mods");
 
-    /// <summary>The runners ViceX-Darner is installed into, by the install records of the launcher.</summary>
+    /// <summary>ViceX-Darner is for Darner only (the Victory based runners do not work with it).</summary>
     private List<string> ViceXInstalledRunners() =>
-        new[] { ViceXKeyDarner, ViceXKeyVictory }.Where(k => _config.ViceXInstalled.ContainsKey(k)).ToList();
+        new[] { ViceXKeyDarner }.Where(k => _config.ViceXInstalled.ContainsKey(k)).ToList();
 
     private void RefreshViceXPanel()
     {
@@ -162,37 +161,7 @@ public partial class MainWindow
             if (_viceXLatestTag == null || _viceXLatestUrl == null) return;
         }
 
-        // Which runner(s) to install into. A new install starts with Darner; an update starts with the installed runners.
-        var installed = ViceXInstalledRunners();
-        var updating = installed.Count > 0;
-        var darnerBox = new CheckBox { Content = "Darner", IsChecked = updating ? installed.Contains(ViceXKeyDarner) : true, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
-        var victoryBox = new CheckBox { Content = "VIctory Based Runners", IsChecked = installed.Contains(ViceXKeyVictory), Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
-        var ok = new Button { Content = updating ? "Update" : "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
-        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        var win = NewDialog((updating ? "Update" : "Install") + " ViceX-Darner", 460, 250);
-        var picked = false;
-        ok.Click += (_, _) =>
-        {
-            if (darnerBox.IsChecked != true && victoryBox.IsChecked != true)
-            {
-                LocBox.Show(win, "Choose at least one runner.", "ViceX-Darner", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-            picked = true;
-            win.Close();
-        };
-        win.Content = DialogLayout(new UIElement[]
-        {
-            Txt((updating ? "Update" : "Install") + " ViceX-Darner " + _viceXLatestTag + " into:", 14, "#F8FAFC"),
-            darnerBox,
-            victoryBox
-        }, ok, cancel);
-        win.ShowDialog();
-        if (!picked) return;
-
-        var chosen = new List<string>();
-        if (darnerBox.IsChecked == true) chosen.Add(ViceXKeyDarner);
-        if (victoryBox.IsChecked == true) chosen.Add(ViceXKeyVictory);
+        var chosen = new List<string> { ViceXKeyDarner };
         var tag = _viceXLatestTag!;
         var zipPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-vicex.zip");
 
