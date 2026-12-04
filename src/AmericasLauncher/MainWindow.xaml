@@ -1252,6 +1252,8 @@
                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                     <StackPanel MinWidth="200">
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Check manually added exe"
+                                                ToolTip="Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown." Click="NvidiaCheckManual_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
                                                 ToolTip="Deletes the darner.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about darner" Margin="0,6,0,0"

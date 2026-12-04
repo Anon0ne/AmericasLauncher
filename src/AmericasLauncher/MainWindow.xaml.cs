@@ -764,6 +764,40 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Gear > Check manually added exe: uses a darner.exe the user put in place, as if it had been downloaded.
+    /// Its version is unknown until Install or Check for updates shows the latest release.</summary>
+    private void NvidiaCheckManual_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Wait until darner has finished.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Choose the darner.exe you added yourself",
+            Filter = "darner.exe|darner.exe",
+            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true) return;
+
+        var path = dlg.FileName;
+        if (!string.Equals(Path.GetFileName(path), "darner.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            LocBox.Show("The file must be darner.exe.", "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var folder = Path.GetDirectoryName(path)!;
+        _config.NvidiaFolder = folder;
+        _config.NvidiaTag = "unknown";
+        _configService.Save(_config);
+        if (!File.Exists(Path.Combine(folder, "game_scarlett_master.exe")))
+            LocBox.Show("darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder.",
+                "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+        UpdateNvidiaState();
+    }
+
     private async void NvidiaCheck_Click(object sender, RoutedEventArgs e)
     {
         _nvidiaBusy = true;
@@ -775,6 +809,7 @@ public partial class MainWindow : Window
             var latest = (await GetLatestNvidiaAsync()).Tag;
             if (latest.Length == 0) message = "Could not read the latest release.";
             else if (string.IsNullOrEmpty(_config.NvidiaTag)) message = $"Latest release: {latest}. The installed version is unknown: click Install to update.";
+            else if (string.Equals(_config.NvidiaTag, "unknown", StringComparison.OrdinalIgnoreCase)) message = $"The installed version is unknown. Latest release: {latest}. Click Install to get it.";
             else if (string.Equals(latest, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase)) message = $"Up to date (release {latest}).";
             else message = $"An update is available ({_config.NvidiaTag} -> {latest}). Click Install to update.";
         }
