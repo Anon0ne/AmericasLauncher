@@ -1986,7 +1986,8 @@
                                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                         <Button x:Name="ViceXInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="ViceXInstall_Click"/>
                                         <Button x:Name="ViceXCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="ViceXCheck_Click"/>
-                                        <Button x:Name="ViceXGitHubButton" Style="{StaticResource SecondaryButton}" Content="GitHub" Click="ViceXGitHub_Click"/>
+                                        <Button x:Name="ViceXGitHubButton" Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="ViceXGitHub_Click"/>
+                                        <Button x:Name="ViceXDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete" Click="ViceXDelete_Click"/>
                                     </StackPanel>
                                     <TextBlock x:Name="ViceXStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
                                 </StackPanel>

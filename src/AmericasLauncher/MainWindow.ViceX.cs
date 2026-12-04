@@ -47,6 +47,7 @@ public partial class MainWindow
         ViceXInstallButton.Content = installed.Count == 0 ? "Install" : "Update";
         ViceXInstallButton.IsEnabled = !_viceXBusy && (installed.Count == 0 || hasUpdate);
         ViceXCheckButton.IsEnabled = !_viceXBusy;
+        ViceXDeleteButton.IsEnabled = !_viceXBusy && installed.Count > 0;
 
         ViceXRunnersText.Text = installed.Count == 0
             ? "Not installed for any runner."
@@ -113,6 +114,36 @@ public partial class MainWindow
         try { await ViceXFetchLatestAsync(); }
         finally { _viceXBusy = false; }
         RefreshViceXPanel();
+    }
+
+    /// <summary>Deletes only ViceX-Darner (vicex.dll and the vicex folder) from the runners it is installed for.</summary>
+    private void ViceXDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viceXBusy) return;
+        var installed = ViceXInstalledRunners();
+        if (installed.Count == 0) return;
+        if (LocBox.Show("Delete ViceX-Darner (vicex.dll and the vicex folder) from: " + string.Join(", ", installed.Select(ViceXRunnerName)) + "? Other mods are not touched.",
+                "ViceX-Darner", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+        var errors = new List<string>();
+        foreach (var key in installed)
+        {
+            var mods = ViceXModsFolder(key);
+            try
+            {
+                var dll = Path.Combine(mods, "vicex.dll");
+                if (File.Exists(dll)) File.Delete(dll);
+                var folder = Path.Combine(mods, "vicex");
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+                _config.ViceXInstalled.Remove(key);
+            }
+            catch (Exception ex) { errors.Add(ViceXRunnerName(key) + ": " + ex.Message); }
+        }
+        _configService.Save(_config);
+        RefreshViceXPanel();
+        RefreshModsPage();
+        if (errors.Count > 0)
+            LocBox.Show("Could not delete everything: " + string.Join("; ", errors), "ViceX-Darner", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
     private void ViceXGitHub_Click(object sender, RoutedEventArgs e) =>
@@ -208,6 +239,10 @@ public partial class MainWindow
             var target = Path.GetFullPath(Path.Combine(mods, entry.FullName.Replace('\\', '/')));
             if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("unsafe path in the zip: " + entry.FullName);
+            var name = entry.FullName.Replace('\\', '/');
+            var isDll = string.Equals(name, "vicex.dll", StringComparison.OrdinalIgnoreCase);
+            var isFolder = name.StartsWith("vicex/", StringComparison.OrdinalIgnoreCase);
+            if (!isDll && !isFolder) continue;   // only vicex.dll and the vicex folder; INSTALL.txt and the like stay out
             if (entry.FullName.EndsWith('/'))
             {
                 Directory.CreateDirectory(target);
