@@ -824,6 +824,7 @@
                             <ComboBoxItem Tag="pl" Content="Polski"/>
                             <ComboBoxItem Tag="pt" Content="Português (BR)"/>
                             <ComboBoxItem Tag="zh-Hans" Content="简体中文"/>
+                            <ComboBoxItem Tag="it" Content="Italiano"/>
                         </ComboBox>
                     </StackPanel>
                 </Grid>
