@@ -654,7 +654,9 @@ public partial class MainWindow : Window
             if (exe != "" && File.Exists(exe + ".part")) File.Delete(exe + ".part");
             RunnerService.DeleteDirectorySafe(localDarner);
             _config.NvidiaTag = "";
+            _config.AutoSaveInstalled.Remove(AutoSaveDarner);   // its saves are gone, so Auto Save stops saying "Installed: Darner"
             _configService.Save(_config);
+            RebuildAutoSaveList();
         }
         catch (Exception ex)
         {
