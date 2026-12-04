@@ -34,11 +34,23 @@ public partial class MainWindow
     private static string AutoSaveBackupPath(string saves) =>
         Path.Combine(Path.GetDirectoryName(saves)!, AutoSaveBackupName);
 
+    /// <summary>True when a runner's saves.old backup exists, so Re-Save has something to bring back.</summary>
+    private static bool AutoSaveHasBackup()
+    {
+        foreach (var label in new[] { AutoSaveDarner, AutoSaveVictory })
+        {
+            var saves = AutoSaveSavesFolder(label);
+            if (saves != null && Directory.Exists(AutoSaveBackupPath(saves))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Install is off while busy; Re-Save is off while busy or until a saves.old backup exists.</summary>
     private void UpdateAutoSaveButtons()
     {
         if (AutoSaveInstallButton == null) return;
         AutoSaveInstallButton.IsEnabled = !_autoSaveBusy;
-        AutoSaveReSaveButton.IsEnabled = !_autoSaveBusy;
+        AutoSaveReSaveButton.IsEnabled = !_autoSaveBusy && AutoSaveHasBackup();
     }
 
     /// <summary>Loads the list of save zips from the GitHub saves folder.</summary>
@@ -73,6 +85,7 @@ public partial class MainWindow
     private void RebuildAutoSaveList()
     {
         if (AutoSaveListBox == null) return;
+        UpdateAutoSaveButtons();
         var installed = _config.AutoSaveInstalled;
         AutoSaveListBox.ItemsSource = _autoSaveSaves.Select(save =>
         {
@@ -198,6 +211,7 @@ public partial class MainWindow
     private async void AutoSaveReSave_Click(object sender, RoutedEventArgs e)
     {
         if (_autoSaveBusy) return;
+        if (!AutoSaveHasBackup()) { UpdateAutoSaveButtons(); return; }
         var backups = new List<(string Label, string Saves, string Backup)>();
         foreach (var label in new[] { AutoSaveDarner, AutoSaveVictory })
         {
