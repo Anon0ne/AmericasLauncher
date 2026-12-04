@@ -166,7 +166,7 @@ public partial class MainWindow
         try
         {
             AutoSaveInfoText.Text = "Installing " + save.Name + "...";
-            using (var resp = await NvidiaHttp.GetAsync(save.Url, HttpCompletionOption.ResponseHeadersRead))
+            using (var resp = await NvidiaHttp.GetAsync(save.Url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
                 resp.EnsureSuccessStatusCode();
                 await using var file = File.Create(zipPath);
