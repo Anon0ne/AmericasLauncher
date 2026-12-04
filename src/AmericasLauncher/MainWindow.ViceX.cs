@@ -134,8 +134,8 @@ public partial class MainWindow
         // Which runner(s) to install into. A new install starts with Darner; an update starts with the installed runners.
         var installed = ViceXInstalledRunners();
         var updating = installed.Count > 0;
-        var darnerBox = new CheckBox { Content = "Darner", IsChecked = updating ? installed.Contains(ViceXKeyDarner) : true, Margin = new Thickness(0, 0, 0, 8), FontSize = 13 };
-        var victoryBox = new CheckBox { Content = "VIctory Based Runners", IsChecked = installed.Contains(ViceXKeyVictory), Margin = new Thickness(0, 0, 0, 8), FontSize = 13 };
+        var darnerBox = new CheckBox { Content = "Darner", IsChecked = updating ? installed.Contains(ViceXKeyDarner) : true, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
+        var victoryBox = new CheckBox { Content = "VIctory Based Runners", IsChecked = installed.Contains(ViceXKeyVictory), Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
         var ok = new Button { Content = updating ? "Update" : "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         var win = NewDialog((updating ? "Update" : "Install") + " ViceX-Darner", 460, 250);
