@@ -150,6 +150,7 @@ public partial class MainWindow : Window
         {
             FlushLog(_logQueue, LogBox);
             FlushLog(_nvidiaLogQueue, NvidiaLogBox);
+            FlushLog(_reviLogQueue, ReVIctoryLogBox);
         };
         _logTimer.Start();
         Closed += (_, _) => _logTimer!.Stop();

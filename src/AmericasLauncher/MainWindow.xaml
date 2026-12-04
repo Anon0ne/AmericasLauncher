@@ -1794,6 +1794,30 @@
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
+
+                        <!-- Log: the same as Darner's; the input line can be used at any time -->
+                        <Border Height="300" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <controls:AnsiLogBox x:Name="ReVIctoryLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                                         IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" FontSize="12.5" Padding="10"/>
+                                <Grid Grid.Row="1" Margin="6,4,6,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ReVIctoryInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                                             BorderBrush="#2E3A52" BorderThickness="1" FontFamily="Consolas" FontSize="12.5" Padding="8,5"
+                                             KeyDown="ReVIctoryInputBox_KeyDown"/>
+                                    <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="14,5"
+                                            Margin="8,0,0,0" Click="ReVIctorySend_Click"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
 

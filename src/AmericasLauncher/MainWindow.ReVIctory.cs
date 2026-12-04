@@ -26,6 +26,10 @@ public partial class MainWindow
     private bool _reviRunning;
     private CancellationTokenSource? _reviCts;
     private string? _reviNote;
+    private Action<string>? _reviSend;
+    private readonly System.Collections.Concurrent.ConcurrentQueue<string> _reviLogQueue = new();
+
+    private void ReVIctoryLog(string msg) => _reviLogQueue.Enqueue(msg);
 
     private string ReVIctoryExe => string.IsNullOrWhiteSpace(_config.ReVIctoryFolder) ? "" : Path.Combine(_config.ReVIctoryFolder, ReVIctoryExeName);
 
@@ -254,20 +258,27 @@ public partial class MainWindow
         try
         {
             var args = string.IsNullOrWhiteSpace(_config.ReVIctoryGameExe) ? "" : $"run \"{_config.ReVIctoryGameExe}\" --execute";
+            ReVIctoryLog($"> {exe} {args}".TrimEnd());
             var code = await ProcessRunner.RunInteractiveAsync(
-                exe, args, Path.GetDirectoryName(exe), _ => { }, _ => { }, cts.Token);
+                exe, args, Path.GetDirectoryName(exe), ReVIctoryLog,
+                send => { _reviSend = send; },
+                cts.Token);
             _reviNote = $"victory.exe exited with code {code}.";
+            ReVIctoryLog(_reviNote);
         }
         catch (OperationCanceledException)
         {
             _reviNote = "Stopped.";
+            ReVIctoryLog(_reviNote);
         }
         catch (Exception ex)
         {
             _reviNote = "ERROR: " + ex.Message;
+            ReVIctoryLog(_reviNote);
         }
         finally
         {
+            _reviSend = null;
             _reviCts = null;
             cts.Dispose();
             _reviRunning = false;
@@ -276,4 +287,23 @@ public partial class MainWindow
     }
 
     private void ReVIctoryStop_Click(object sender, RoutedEventArgs e) => _reviCts?.Cancel();
+
+    private void ReVIctoryInputBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key != System.Windows.Input.Key.Enter) return;
+        e.Handled = true;
+        SendReVIctoryInput();
+    }
+
+    private void ReVIctorySend_Click(object sender, RoutedEventArgs e) => SendReVIctoryInput();
+
+    /// <summary>The input line works at any time; it reaches victory.exe only while it is running.</summary>
+    private void SendReVIctoryInput()
+    {
+        var text = ReVIctoryInputBox.Text;
+        ReVIctoryInputBox.Clear();
+        ReVIctoryLog($"> {text}");
+        if (_reviSend != null) _reviSend(text);
+        else ReVIctoryLog("(victory.exe is not running, so nothing received this.)");
+    }
 }
