@@ -26,7 +26,7 @@ public sealed class AppConfig
 
     public string GameFolder { get; set; } = "";
     public string GameExe { get; set; } = "";
-    public string SelectedRunnerId { get; set; } = "xcl";
+    public string SelectedRunnerId { get; set; } = "nvidia";
     /// <summary>Apply each runner's recommended settings when it starts (your own Launch Options win over them).</summary>
     public bool UseRecommended { get; set; } = true;
     public bool AutoUpdate { get; set; } = false;
