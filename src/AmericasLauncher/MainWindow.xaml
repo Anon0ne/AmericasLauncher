@@ -1347,6 +1347,14 @@
                                             <ComboBoxItem Tag="360" Content="640x360 (Ultra Performance, fastest)"/>
                                         </ComboBox>
                                     </StackPanel>
+                                    <Border x:Name="UpscaleBox" Margin="0,0,24,12" Width="300" Background="#182030" BorderBrush="#2B364D" BorderThickness="1" CornerRadius="10" Padding="14,10" VerticalAlignment="Top">
+                                        <StackPanel>
+                                            <TextBlock Text="UPSCALE (from the picture chosen)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="UpscaleInputText" Text="" FontSize="13" Foreground="#E2E8F0"/>
+                                            <TextBlock x:Name="UpscaleOutputText" Text="" FontSize="13" Foreground="#4ADE80" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                                            <TextBlock x:Name="UpscaleNoteText" Text="" FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
                                     <StackPanel x:Name="NvSOutRow" Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="SERIES S OUTPUT SIZE (PICTURE SIZE in F1)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="NvSOutBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
@@ -1367,6 +1375,21 @@
                                             <ComboBoxItem Tag="l" Content="L"/>
                                         </ComboBox>
                                     </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel Margin="0,2,0,0">
+                                    <CheckBox x:Name="NvMfgCheck" Content="MFG Unlocker (mod, RTX 20/30)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
+                                              ToolTip="A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                    <CheckBox x:Name="NvPanelCheck" Content="Stats panel (F3)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
+                                              ToolTip="The stats panel in the game." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                    <CheckBox x:Name="NvFullscreenCheck" Content="Fullscreen (no border)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
+                                              ToolTip="" Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,24,10" Width="270">
+                                        <CheckBox x:Name="NvMnkCheck" Content="Mouse and keyboard" Foreground="#E2E8F0" FontSize="13" VerticalAlignment="Center"
+                                                  ToolTip="Plays with mouse and keyboard (F1 > KEY BINDINGS in the game changes the keys)." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                        <Button Content="Keybinds" Style="{StaticResource SecondaryButton}" Padding="12,3" Margin="12,0,0,0" Click="NvKeybinds_Click"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel Margin="0,4,0,0">
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="TEXTURE QUALITY (lower uses less video memory)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="NvTexQualityBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed"
@@ -1379,25 +1402,6 @@
                                         </ComboBox>
                                     </StackPanel>
                                 </WrapPanel>
-                                <WrapPanel Margin="0,2,0,0">
-                                    <CheckBox x:Name="NvMfgCheck" Content="MFG Unlocker (mod, RTX 20/30)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                    <CheckBox x:Name="NvFpsLineCheck" Content="FPS at the top" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="Shows the frame rate at the top of the picture." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                    <CheckBox x:Name="NvPanelCheck" Content="Stats panel (F3)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="The stats panel in the game." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                    <CheckBox x:Name="NvFullscreenCheck" Content="Fullscreen (no border)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="" Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                    <CheckBox x:Name="NvMouseCheck" Content="Mouse capture" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="" Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,24,10" Width="270">
-                                        <CheckBox x:Name="NvMnkCheck" Content="Mouse and keyboard" Foreground="#E2E8F0" FontSize="13" VerticalAlignment="Center"
-                                                  ToolTip="Plays with mouse and keyboard (F1 > KEY BINDINGS in the game changes the keys)." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                        <Button Content="Keybinds" Style="{StaticResource SecondaryButton}" Padding="12,3" Margin="12,0,0,0" Click="NvKeybinds_Click"/>
-                                    </StackPanel>
-                                    <CheckBox x:Name="NvPreloadCheck" Content="Preload shaders (next start only)" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
-                                              ToolTip="Makes every shader before the game starts: takes a while, maybe a long time. Done once, at the next Play with Framegen." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
-                                </WrapPanel>
                                 <Border Background="#182030" BorderBrush="#2B364D" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,8,0,14">
                                     <Expander x:Name="NvOtherExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                         <Expander.Header>
@@ -1409,6 +1413,12 @@
                                         </Expander.Header>
                                         <StackPanel>
                                         <StackPanel x:Name="NvOtherPanel"/>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <CheckBox x:Name="NvFpsLineCheck" Content="FPS at the top" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
+                                              ToolTip="Shows the frame rate at the top of the picture." Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                            <CheckBox x:Name="NvMouseCheck" Content="Mouse capture" Foreground="#E2E8F0" FontSize="13" Margin="0,0,24,10" Width="270"
+                                              ToolTip="" Checked="NvSetting_Changed" Unchecked="NvSetting_Changed"/>
+                                        </WrapPanel>
                                         <TextBlock Text="Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it."
                                                    FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,8"/>
                                         <WrapPanel>
@@ -1472,7 +1482,9 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="NvidiaStopButton" Style="{StaticResource SecondaryButton}" Content="Stop"
+                                <Button x:Name="NvidiaPreloadButton" Style="{StaticResource SecondaryButton}" Content="Preload shaders"
+                                        Margin="0,0,12,0" Padding="12,6" ToolTip="Preloads the shaders once, for this start only, then launches the game." Click="NvidiaPreload_Click"/>
+                                                                <Button x:Name="NvidiaStopButton" Style="{StaticResource SecondaryButton}" Content="Stop"
                                         Margin="0,0,12,0" IsEnabled="False" Click="NvidiaStop_Click"/>
                                 <Button x:Name="NvidiaFramegenButton" Style="{StaticResource PatriotRedButton}" Content="Launch Game"
                                         FontSize="15" FontWeight="Bold" Padding="34,13" ToolTip="Starts the downloaded darner.exe." Click="NvidiaFramegen_Click"/>

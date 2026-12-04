@@ -511,6 +511,7 @@ public partial class MainWindow : Window
 
     private bool _nvidiaBusy;
     private bool _nvidiaRunning;
+    private bool _preloadOnce;   // the Preload shaders button: for the next launch only
     private CancellationTokenSource? _nvidiaCts;
     private Action<string>? _nvidiaSend;
 
@@ -526,6 +527,7 @@ public partial class MainWindow : Window
         NvidiaCheckButton.IsEnabled = !_nvidiaBusy && installed;
         NvidiaFramegenButton.IsEnabled = !_nvidiaBusy && !_nvidiaRunning && installed;
         NvidiaStopButton.IsEnabled = _nvidiaRunning;
+        NvidiaPreloadButton.IsEnabled = !_nvidiaBusy && !_nvidiaRunning && installed;
     }
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
@@ -758,10 +760,10 @@ public partial class MainWindow : Window
         UpdateNvidiaState();
         NvidiaLog($"> {exe}");
         // "Preload shaders" is for this start only.
-        var preload = NvPreloadCheck.IsChecked == true;
+        var preload = _preloadOnce;
+        _preloadOnce = false;
         if (preload)
         {
-            NvPreloadCheck.IsChecked = false;
             NvidiaLog("Preloading shaders first (VICTORY_PRELOAD=1): this can take a while.");
         }
         try
@@ -904,6 +906,7 @@ public partial class MainWindow : Window
             NvMnkCheck.IsChecked = Get("DARNER_MNK", "") == "1";
             LoadNvOther(d);
             NvUpdatePictureRows();
+            UpdateUpscaleInfo();
         }
         finally { _nvLoading = false; }
         NvSettingsStatus.Text = "Loaded from " + NvSettingsPath();
@@ -1057,12 +1060,14 @@ public partial class MainWindow : Window
 
     private void NvSetting_Changed(object sender, RoutedEventArgs e)
     {
+        UpdateUpscaleInfo();
         if (!_nvLoading && IsLoaded) _nvDirty = true;
     }
 
     /// <summary>On Series S the picture size and the DLSS mode are one setting: DLSS sets the size, the size sets DLSS.</summary>
     private void NvDlss_Changed(object sender, RoutedEventArgs e)
     {
+        UpdateUpscaleInfo();
         if (_nvLoading || !IsLoaded) return;   // (also skips the events of InitializeComponent)
         _nvDirty = true;
         if (NvSelectedTag(NvConsoleBox) != "series-s") return;
@@ -1073,6 +1078,7 @@ public partial class MainWindow : Window
 
     private void NvSRes_Changed(object sender, RoutedEventArgs e)
     {
+        UpdateUpscaleInfo();
         if (_nvLoading || !IsLoaded) return;   // (also skips the events of InitializeComponent)
         _nvDirty = true;
         if (NvSelectedTag(NvConsoleBox) != "series-s") return;
@@ -1089,6 +1095,7 @@ public partial class MainWindow : Window
 
     private void NvConsole_Changed(object sender, RoutedEventArgs e)
     {
+        UpdateUpscaleInfo();
         if (_nvLoading || !IsLoaded) return;   // (also skips the events of InitializeComponent)
         _nvDirty = true;
         NvUpdatePictureRows();
