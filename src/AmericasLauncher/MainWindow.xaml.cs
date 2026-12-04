@@ -823,14 +823,40 @@ public partial class MainWindow : Window
     private bool _nvLoading;
     private bool _nvDirty;
 
-    /// <summary>%LOCALAPPDATA%\darner\darner-settings.txt (or VICTORY_HOME), the file the game's F1 menu saves to.</summary>
+    /// <summary>
+    /// The file the game's F1 menu saves to, found the way darner.exe finds it: DARNER_MENU_FILE,
+    /// else DARNER_HOME (or the older VICTORY_HOME), else %LOCALAPPDATA%\darner.
+    /// </summary>
     private static string NvSettingsPath()
     {
-        var home = Environment.GetEnvironmentVariable("VICTORY_HOME");
-        var dir = !string.IsNullOrWhiteSpace(home)
-            ? home
-            : Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "", "darner");
-        return Path.Combine(dir, "darner-settings.txt");
+        string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
+        if (Env("DARNER_MENU_FILE") is { } file) return file;
+        var home = Env("DARNER_HOME") ?? Env("VICTORY_HOME")
+            ?? Path.Combine(Env("LOCALAPPDATA") ?? "", "darner");
+        return Path.Combine(home, "darner-settings.txt");
+    }
+
+    private string _nvFileStamp = "";
+    private DispatcherTimer? _nvWatchTimer;
+
+    /// <summary>Changes when the settings file is created or saved by the game (or by anything else).</summary>
+    private static string NvSettingsStamp()
+    {
+        var path = NvSettingsPath();
+        return File.Exists(path) ? path + "|" + File.GetLastWriteTimeUtc(path).Ticks : "";
+    }
+
+    /// <summary>While the Nvidia page is open, reloads the settings whenever the file appears or changes.</summary>
+    private void NvWatchSettingsFile()
+    {
+        if (_nvWatchTimer != null) return;
+        _nvWatchTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _nvWatchTimer.Tick += (_, _) =>
+        {
+            if (NvidiaNavButton.IsChecked != true || _nvLoading || _nvDirty) return;
+            if (NvSettingsStamp() != _nvFileStamp) LoadNvidiaSettings();
+        };
+        _nvWatchTimer.Start();
     }
 
     /// <summary>KEY=value lines of the file (the last one of a key wins); a missing file is empty.</summary>
@@ -874,6 +900,8 @@ public partial class MainWindow : Window
     private void LoadNvidiaSettings()
     {
         if (NvDlssBox == null) return;
+        NvWatchSettingsFile();
+        _nvFileStamp = NvSettingsStamp();
         // The file is created by the game's first run: without it the settings stay locked.
         var exists = File.Exists(NvSettingsPath());
         NvSettingsBody.IsEnabled = exists;
