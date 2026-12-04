@@ -649,5 +649,6 @@ Part and buffers ||| 部分及缓冲区
 World Smith Trainer VI ||| World Smith Trainer VI
 Install worldsmith.dll into: ||| 将 worldsmith.dll 安装到：
 Choose at least one runner. ||| 请至少选择一个运行器。
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| 警告：此警告适用于本列表中的所有模组。模组由其作者负责。安装前请自行查看每个模组的 GitHub 页面，并确认您信任它。
 """;
 }

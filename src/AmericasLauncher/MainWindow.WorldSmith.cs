@@ -15,7 +15,7 @@ namespace AmericasLauncher;
 public partial class MainWindow
 {
     private const string WorldSmithApi = "https://api.github.com/repos/worldsmithh/WorldSmithTrainerVI/releases/latest";
-    private const string WorldSmithPage = "https://github.com/worldsmithh/WorldSmithTrainerVI/releases";
+    private const string WorldSmithPage = "https://github.com/worldsmithh/WorldSmithTrainerVI";
     private const string WorldSmithFile = "worldsmith.dll";
 
     // Keys of AppConfig.WorldSmithInstalled (runner -> installed tag).

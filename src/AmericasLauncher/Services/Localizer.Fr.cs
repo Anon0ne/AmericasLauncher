@@ -607,5 +607,6 @@ Part and buffers ||| Partiel et tampons
 World Smith Trainer VI ||| World Smith Trainer VI
 Install worldsmith.dll into: ||| Installer worldsmith.dll dans :
 Choose at least one runner. ||| Choisissez au moins un runner.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| AVERTISSEMENT : cet avertissement s'applique à TOUS les mods de cette liste. Les mods relèvent de la responsabilité de leurs auteurs. Consultez vous-même la page GitHub de chaque mod et assurez-vous de lui faire confiance avant de l'installer.
 """;
 }

@@ -607,5 +607,6 @@ Part and buffers ||| Частично и буферы
 World Smith Trainer VI ||| World Smith Trainer VI
 Install worldsmith.dll into: ||| Установить worldsmith.dll в:
 Choose at least one runner. ||| Выберите хотя бы один раннер.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| ВНИМАНИЕ: это предупреждение относится ко ВСЕМ модам в этом списке. За моды отвечают их авторы. Сами проверьте страницу GitHub каждого мода и убедитесь, что доверяете ему, прежде чем устанавливать.
 """;
 }
