@@ -1579,6 +1579,29 @@ public partial class MainWindow : Window
         PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
         DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
         RunnerStorageList.ItemsSource = items;
+
+        var darnerCache = DarnerCacheDir;
+        var darnerBytes = await Task.Run(() => RunnerService.GetDirectorySize(darnerCache));
+        DarnerCachePathText.Text = darnerCache;
+        DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
+        DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
+    }
+
+    /// <summary>%LOCALAPPDATA%\darner\cache: the shared cache folder inside the Darner folder.</summary>
+    private static string DarnerCacheDir =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner", "cache");
+
+    private async void DeleteDarnerCache_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(DarnerCacheDir));
+            await RefreshStorageAsync();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Failed to delete Darner cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private async void DeletePipelineCache_Click(object sender, RoutedEventArgs e)

@@ -2339,6 +2339,40 @@
                                     </Grid>
                                 </Border>
 
+                                <!-- Darner Cache Row -->
+                                <Border Background="#182030"
+                                        BorderBrush="#2B364D"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="14,10"
+                                        Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Pipeline / shared cache for Darner" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="DarnerCachePathText" Text="%LocalAppData%\darner\cache" FontSize="11" Foreground="#94A3B8"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="DarnerCacheSizeText"
+                                                   Grid.Column="1"
+                                                   Text="0 B"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#CBD5E1"
+                                                   VerticalAlignment="Center"
+                                                   Margin="16,0"/>
+                                        <Button x:Name="DeleteDarnerCacheButton"
+                                                Grid.Column="2"
+                                                Style="{StaticResource PatriotRedButton}"
+                                                Content="Delete Cache"
+                                                Padding="12,6"
+                                                Click="DeleteDarnerCache_Click"/>
+                                    </Grid>
+                                </Border>
+
                                 <!-- Installed Runners List -->
                                 <TextBlock Text="Installed Runners"
                                            FontSize="13"
