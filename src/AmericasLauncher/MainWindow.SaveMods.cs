@@ -47,13 +47,13 @@ public partial class MainWindow
         return FindSavesFolderIn(string.IsNullOrWhiteSpace(dataOverride) ? Path.Combine(VictoryHome(), "data") : dataOverride);
     }
 
-    private static string FileListText(string root, out int count, bool filesOnly)
+    private static string FileListText(string root, out int count, bool filesOnly, bool topLevelOnly = false)
     {
         var names = new List<string>();
         count = 0;
         try
         {
-            foreach (var entry in Directory.EnumerateFileSystemEntries(root, "*", SearchOption.AllDirectories))
+            foreach (var entry in Directory.EnumerateFileSystemEntries(root, "*", topLevelOnly ? SearchOption.TopDirectoryOnly : SearchOption.AllDirectories))
             {
                 if (filesOnly && Directory.Exists(entry)) continue;
                 count++;
@@ -116,7 +116,7 @@ public partial class MainWindow
         }
         ModsOpenButton.IsEnabled = true;
         ModsPathBox.Text = _modsFolder;
-        var text = FileListText(_modsFolder, out var count, filesOnly: false);
+        var text = FileListText(_modsFolder, out var count, filesOnly: false, topLevelOnly: true);
         ModsInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
         ModsListBox.Text = count == 0 ? "No mods are installed." : text;
     }
@@ -173,7 +173,7 @@ public partial class MainWindow
         }
         ModsVicOpenButton.IsEnabled = true;
         ModsVicPathBox.Text = _vicModsFolder;
-        var text = FileListText(_vicModsFolder, out var count, filesOnly: false);
+        var text = FileListText(_vicModsFolder, out var count, filesOnly: false, topLevelOnly: true);
         ModsVicInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
         ModsVicListBox.Text = count == 0 ? "No mods are installed." : text;
     }
