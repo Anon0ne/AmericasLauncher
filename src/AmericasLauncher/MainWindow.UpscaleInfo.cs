@@ -19,13 +19,12 @@ public partial class MainWindow
     /// <summary>Recomputes the Upscale box from the picture, DLSS, frame generation type and console chosen.</summary>
     private void UpdateUpscaleInfo()
     {
-        if (UpscaleInputText == null || NvConsoleBox == null || NvDlssBox == null) return;
-        var (input, output, note) = NvSelectedTag(NvConsoleBox) == "series-s"
+        if (UpscaleInputText == null || NvConsoleBox == null || NvDlssBox == null || NvFgTypeBox == null) return;
+        var (input, output, _) = NvSelectedTag(NvConsoleBox) == "series-s"
             ? SeriesSUpscale(NvSelectedTag(NvDlssBox), NvSelectedTag(NvFgTypeBox))
             : SeriesXUpscale(NvSelectedTag(NvDlssBox));
         UpscaleInputText.Text = "Input: " + input;
         UpscaleOutputText.Text = "Output: " + output;
-        UpscaleNoteText.Text = note;
     }
 
     private static string UpscaleSize(int w, int h) => $"{w}x{h}";

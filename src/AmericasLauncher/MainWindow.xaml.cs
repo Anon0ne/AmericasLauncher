@@ -888,6 +888,8 @@ public partial class MainWindow : Window
         {
             var dlss = Get("DARNER_MENU_DLSS", "quality");
             NvSelectTag(NvDlssBox, dlss, "quality");
+            NvSelectTag(NvXInputBox, dlss, "quality");
+            NvSelectTag(NvXInputBox, dlss, "quality");
             var fg = Get("DARNER_MENU_FRAMEGEN", "0");
             NvSelectTag(NvFramegenBox, fg == "1" ? "2" : fg, "0");   // "1" is from an older file: 2x
             NvSelectTag(NvFgTypeBox, Get("DARNER_MENU_FG_TYPE", "auto"), "auto");
@@ -1055,6 +1057,7 @@ public partial class MainWindow : Window
         var s = NvSelectedTag(NvConsoleBox) == "series-s";
         NvSResRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
         NvSOutRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
+        NvXInputRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
         NvXResRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -1070,10 +1073,28 @@ public partial class MainWindow : Window
         UpdateUpscaleInfo();
         if (_nvLoading || !IsLoaded) return;   // (also skips the events of InitializeComponent)
         _nvDirty = true;
-        if (NvSelectedTag(NvConsoleBox) != "series-s") return;
+        var dlss = NvSelectedTag(NvDlssBox);
         _nvLoading = true;
-        try { NvSelectTag(NvSResBox, NvSizeForMode(NvSelectedTag(NvDlssBox)), "720"); }
+        try
+        {
+            NvSelectTag(NvXInputBox, dlss, "quality");   // Series X input follows the DLSS mode
+            if (NvSelectedTag(NvConsoleBox) == "series-s")
+                NvSelectTag(NvSResBox, NvSizeForMode(dlss), "720");
+        }
         finally { _nvLoading = false; }
+        UpdateUpscaleInfo();
+    }
+
+    /// <summary>Series X input: picking it sets the DLSS mode, as the Series S picture does.</summary>
+    private void NvXInput_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_nvLoading || !IsLoaded) return;
+        _nvDirty = true;
+        if (NvSelectedTag(NvConsoleBox) == "series-s") return;
+        _nvLoading = true;
+        try { NvSelectTag(NvDlssBox, NvSelectedTag(NvXInputBox), "quality"); }
+        finally { _nvLoading = false; }
+        UpdateUpscaleInfo();
     }
 
     private void NvSRes_Changed(object sender, RoutedEventArgs e)
