@@ -594,5 +594,8 @@ On: The card reads parts of the game memory where they are, not a copy. Less PC 
 Off (copies) ||| Kapalı (kopyalar)
 Part ||| Kısmi
 Part and buffers ||| Kısmi ve tamponlar
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| worldsmith.dll şuraya kurulsun:
+Choose at least one runner. ||| En az bir runner seçin.
 """;
 }

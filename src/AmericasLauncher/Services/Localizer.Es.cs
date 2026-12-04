@@ -604,5 +604,8 @@ On: The card reads parts of the game memory where they are, not a copy. Less PC 
 Off (copies) ||| Desactivado (copias)
 Part ||| Parcial
 Part and buffers ||| Parcial y búferes
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| Instalar worldsmith.dll en:
+Choose at least one runner. ||| Elige al menos un runner.
 """;
 }

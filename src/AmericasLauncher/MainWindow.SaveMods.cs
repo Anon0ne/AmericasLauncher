@@ -104,6 +104,7 @@ public partial class MainWindow
     {
         if (ModsPathBox == null) return;
         RefreshViceXPanel();
+        RefreshWorldSmithPanel();
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         try { Directory.CreateDirectory(_modsFolder); }
         catch (Exception ex)
@@ -124,10 +125,14 @@ public partial class MainWindow
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_modsFolder, "Darner", () => _config.ViceXInstalled.Remove("Darner"));
+        ClearModsFolder(_modsFolder, "Darner", () =>
+        {
+            _config.ViceXInstalled.Remove("Darner");
+            _config.WorldSmithInstalled.Remove("Darner");
+        });
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", null);
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => _config.WorldSmithInstalled.Remove("VIctory"));
 
     /// <summary>Deletes everything inside one runner's mods folder (the folder itself stays).</summary>
     private void ClearModsFolder(string? folder, string runner, Action? alsoForget)

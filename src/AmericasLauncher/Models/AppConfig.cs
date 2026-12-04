@@ -64,4 +64,6 @@ public sealed class AppConfig
 
     /// <summary>ViceX-Darner: runner key (Darner or VIctory) to the release tag installed for it.</summary>
     public Dictionary<string, string> ViceXInstalled { get; set; } = new();
+    /// <summary>World Smith Trainer VI: runner key ("Darner" or "VIctory") -> installed release tag.</summary>
+    public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
 }

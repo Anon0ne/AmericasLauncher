@@ -646,5 +646,8 @@ On: The card reads parts of the game memory where they are, not a copy. Less PC 
 Off (copies) ||| 关（复制）
 Part ||| 部分
 Part and buffers ||| 部分及缓冲区
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| 将 worldsmith.dll 安装到：
+Choose at least one runner. ||| 请至少选择一个运行器。
 """;
 }
