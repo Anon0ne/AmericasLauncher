@@ -765,8 +765,9 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Gear > Check manually added exe: uses a darner.exe the user put in place, as if it had been downloaded.
-    /// Its version is unknown until Install or Check for updates shows the latest release.</summary>
-    private void NvidiaCheckManual_Click(object sender, RoutedEventArgs e)
+    /// Its release is found by its SHA-256 among all releases (asset digest or a hash in the release notes); when no
+    /// release has that hash, the version is "unknown".</summary>
+    private async void NvidiaCheckManual_Click(object sender, RoutedEventArgs e)
     {
         NvidiaGearMenu.IsOpen = false;
         if (_nvidiaBusy || _nvidiaRunning)
@@ -788,14 +789,72 @@ public partial class MainWindow : Window
             LocBox.Show("The file must be darner.exe.", "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
-        var folder = Path.GetDirectoryName(path)!;
-        _config.NvidiaFolder = folder;
-        _config.NvidiaTag = "unknown";
+
+        _nvidiaBusy = true;
+        UpdateNvidiaState();
+        NvidiaStatusText.Text = "Checking darner.exe against all releases...";
+        string tag = "unknown";
+        string? problem = null;
+        try
+        {
+            using (var fs = File.OpenRead(path))
+            {
+                var hash = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs)).ToLowerInvariant();
+                tag = await FindNvidiaReleaseByHashAsync(hash) ?? "unknown";
+            }
+        }
+        catch (Exception ex)
+        {
+            problem = ex.Message;
+        }
+        finally
+        {
+            _nvidiaBusy = false;
+        }
+        if (problem != null)
+        {
+            LocBox.Show("Could not check the release page: " + problem, "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+            tag = "unknown";
+        }
+
+        _config.NvidiaFolder = Path.GetDirectoryName(path)!;
+        _config.NvidiaTag = tag;
         _configService.Save(_config);
-        if (!File.Exists(Path.Combine(folder, "game_scarlett_master.exe")))
+        if (!File.Exists(Path.Combine(_config.NvidiaFolder, "game_scarlett_master.exe")))
             LocBox.Show("darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder.",
                 "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
         UpdateNvidiaState();
+    }
+
+    /// <summary>
+    /// The release tag whose darner.exe has this SHA-256: from the asset's digest ("sha256:&lt;hex&gt;") or a hash in the
+    /// release notes. Reads every page of the releases. Null when no release has it.
+    /// </summary>
+    private static async Task<string?> FindNvidiaReleaseByHashAsync(string sha256)
+    {
+        for (var page = 1; page <= 50; page++)
+        {
+            var releases = await GetNvidiaApiAsync($"releases?limit=50&page={page}");
+            if (releases.ValueKind != System.Text.Json.JsonValueKind.Array) break;
+            var count = 0;
+            foreach (var release in releases.EnumerateArray())
+            {
+                count++;
+                var tag = JsonText(release, "tag_name");
+                if (tag.Length == 0) continue;
+                if (release.TryGetProperty("assets", out var assets) && assets.ValueKind == System.Text.Json.JsonValueKind.Array)
+                    foreach (var asset in assets.EnumerateArray())
+                    {
+                        var digest = JsonText(asset, "digest");
+                        if (digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(digest[7..], sha256, StringComparison.OrdinalIgnoreCase))
+                            return tag;
+                    }
+                if (JsonText(release, "body").Contains(sha256, StringComparison.OrdinalIgnoreCase)) return tag;
+            }
+            if (count < 50) break;
+        }
+        return null;
     }
 
     private async void NvidiaCheck_Click(object sender, RoutedEventArgs e)
