@@ -1326,10 +1326,12 @@
 <StackPanel x:Name="NvSResRow" Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="SERIES S INPUT (sets the DLSS mode)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="NvSResBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSRes_Changed">
-                                            <ComboBoxItem Tag="720" Content="1280x720 (Quality)"/>
-                                            <ComboBoxItem Tag="626" Content="1113x626 (Balanced)"/>
-                                            <ComboBoxItem Tag="540" Content="960x540 (Performance)"/>
-                                            <ComboBoxItem Tag="360" Content="640x360 (Ultra Performance, fastest)"/>
+                                            <ComboBoxItem Tag="off" Content="Off (no DLSS): 1280x720"/>
+                                            <ComboBoxItem Tag="dlaa" Content="DLAA: 1920x1080 (not supported on Series S)" IsEnabled="False"/>
+                                            <ComboBoxItem Tag="quality" Content="Quality: 1280x720"/>
+                                            <ComboBoxItem Tag="balanced" Content="Balanced: 1113x626"/>
+                                            <ComboBoxItem Tag="performance" Content="Performance: 960x540"/>
+                                            <ComboBoxItem Tag="ultraperformance" Content="Ultra Performance: 640x360"/>
                                         </ComboBox>
                                     </StackPanel>
 <StackPanel x:Name="NvXResRow" Margin="0,0,24,12" Width="270">

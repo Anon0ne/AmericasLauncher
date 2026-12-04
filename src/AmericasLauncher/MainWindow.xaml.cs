@@ -816,7 +816,7 @@ public partial class MainWindow : Window
 
     // ---- Darner: DLSS settings (the game's own settings file) -----------------------------------
 
-    /// <summary>The Series S scene sizes and the DLSS mode of each: one choice (1080 = DLAA, 720 = Quality, ...).</summary>
+    /// <summary>The Series S scene size each DLSS mode saves as (DLAA's 1080 is not supported on Series S; it is shown disabled).</summary>
     private static readonly (string Size, string Mode)[] NvSeriesSModes =
         { ("720", "quality"), ("626", "balanced"), ("540", "performance"), ("360", "ultraperformance") };
 
@@ -896,7 +896,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvFpsBox, Get("DARNER_MENU_FPS", "1000"), "1000");
             NvSelectTag(NvConsoleBox, Get("DARNER_MENU_CONSOLE", "series-x"), "series-x");
             NvSelectTag(NvXResBox, Get("DARNER_MENU_RES", "1440"), "1440");
-            NvSelectTag(NvSResBox, Get("DARNER_MENU_S_RES", NvSizeForMode(dlss)), "720");
+            NvSelectTag(NvSResBox, dlss, "quality");   // Series S input is the DLSS mode too
             NvSelectTag(NvSOutBox, Get("DARNER_MENU_S_OUT", ""), "");
             NvSelectTag(NvModelBox, Get("DARNER_DLSS_PRESET", ""), "");
             NvSelectTag(NvTexQualityBox, Get("DARNER_TEXTURE_QUALITY", "full"), "full");
@@ -1079,7 +1079,7 @@ public partial class MainWindow : Window
         {
             NvSelectTag(NvXInputBox, dlss, "quality");   // Series X input follows the DLSS mode
             if (NvSelectedTag(NvConsoleBox) == "series-s")
-                NvSelectTag(NvSResBox, NvSizeForMode(dlss), "720");
+                NvSelectTag(NvSResBox, dlss, "quality");
         }
         finally { _nvLoading = false; }
         UpdateUpscaleInfo();
@@ -1097,21 +1097,17 @@ public partial class MainWindow : Window
         UpdateUpscaleInfo();
     }
 
+    /// <summary>Series S input: picking it sets the DLSS mode, as the Series X input does.</summary>
     private void NvSRes_Changed(object sender, RoutedEventArgs e)
     {
         UpdateUpscaleInfo();
         if (_nvLoading || !IsLoaded) return;   // (also skips the events of InitializeComponent)
         _nvDirty = true;
         if (NvSelectedTag(NvConsoleBox) != "series-s") return;
-        var size = NvSelectedTag(NvSResBox);
-        var dlssOff = NvSelectedTag(NvDlssBox) == "off";
-        // DLSS off is the game's own 720; 720 picked then leaves it off.
-        if (dlssOff && size == "720") return;
-        var mode = NvSeriesSModes.FirstOrDefault(m => m.Size == size).Mode;
-        if (mode == null) return;
         _nvLoading = true;
-        try { NvSelectTag(NvDlssBox, mode, "quality"); }
+        try { NvSelectTag(NvDlssBox, NvSelectedTag(NvSResBox), "quality"); }
         finally { _nvLoading = false; }
+        UpdateUpscaleInfo();
     }
 
     private void NvConsole_Changed(object sender, RoutedEventArgs e)
@@ -1148,7 +1144,7 @@ public partial class MainWindow : Window
             };
             if (series == "series-s")
             {
-                wanted.Add(("DARNER_MENU_S_RES", NvSelectedTag(NvSResBox), NvSizeForMode(dlss)));
+                wanted.Add(("DARNER_MENU_S_RES", NvSizeForMode(dlss), NvSizeForMode(dlss)));
                 wanted.Add(("DARNER_MENU_S_OUT", NvSelectedTag(NvSOutBox), ""));
             }
             else

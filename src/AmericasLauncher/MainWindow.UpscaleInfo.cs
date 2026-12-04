@@ -75,7 +75,7 @@ public partial class MainWindow
         var outputTag = NvSelectedTag(NvSOutBox);
         var upscaling = dlss != "off" || fgType == "fsr4";
         // The mode: the DLSS one, or without DLSS the one the picture size chosen stands for.
-        var mode = dlss != "off" ? dlss : NvSeriesSModes.FirstOrDefault(m => m.Size == NvSelectedTag(NvSResBox)).Mode ?? "quality";
+        var mode = dlss != "off" ? dlss : "quality";
         if (!upscaling)
             return ("1280x720", "1920x1080",
                 "Without DLSS or FSR 4 the Series S draws at 720p (the game's own upscaler) and shows 1080p. The 1440p and 4K outputs need DLSS on.");
