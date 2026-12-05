@@ -281,18 +281,29 @@ public partial class MainWindow
         var cts = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
+        var autoStopped = false;
         _cnfNote = null;
         UpdateCnfState();
         CnfLog($"> {script}");
         try
         {
-            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $"/c {script}", CnfFolderPath, CnfLog,
+            // The script ends with a pause ("Press any key to continue"): the game has closed, so the cmd window is stopped.
+            void Line(string line)
+            {
+                CnfLog(line);
+                if (!autoStopped && line.Contains("Press any key to continue", StringComparison.OrdinalIgnoreCase))
+                {
+                    autoStopped = true;
+                    cts.Cancel();
+                }
+            }
+            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $"/c {script}", CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token);
-            CnfLog($"{script} finished with code {code}.");
+            CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)
         {
-            CnfLog($"{script} stopped.");
+            CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} stopped.");
         }
         catch (Exception ex)
         {
