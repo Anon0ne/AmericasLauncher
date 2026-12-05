@@ -151,6 +151,7 @@ public partial class MainWindow : Window
             FlushLog(_logQueue, LogBox);
             FlushLog(_nvidiaLogQueue, NvidiaLogBox);
             FlushLog(_reviLogQueue, ReVIctoryLogBox);
+            FlushLog(_cnfLogQueue, CnfLogBox);
         };
         _logTimer.Start();
         Closed += (_, _) => _logTimer!.Stop();
@@ -1444,7 +1445,7 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
@@ -1458,6 +1459,8 @@ public partial class MainWindow : Window
         FoxHoundView.Visibility = FoxHoundNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoxHoundNavButton.IsChecked == true) { UpdateFoxHoundState(); LoadFoxSettings(); }
         ReVIctoryView.Visibility = ReVIctoryNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        CnfView.Visibility = CnfNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (CnfNavButton.IsChecked == true) UpdateCnfState();
         if (ReVIctoryNavButton.IsChecked == true) UpdateReVIctoryState();
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         RunnersView.Visibility = RunnersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

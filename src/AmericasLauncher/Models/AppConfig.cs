@@ -9,6 +9,7 @@ public sealed class AppConfig
     /// <summary>FoxHound page: the release tag of the FoxHound zip that was unpacked.</summary>
     public string FoxHoundTag { get; set; } = "";
     public string ReVIctoryTag { get; set; } = "";
+    public string CnfTag { get; set; } = "";
     public string ReVIctoryFolder { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>
