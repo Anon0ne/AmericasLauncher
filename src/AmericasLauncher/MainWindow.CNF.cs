@@ -331,7 +331,8 @@ public partial class MainWindow
     {
         if (CnfSavePathBox == null || CnfModsPathBox == null) return;
         var saves = CnfSavesPath;
-        CnfSavePathBox.Text = saves ?? "Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.";
+        CnfSavePathBox.Text = saves ?? Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
+        CnfSavePathBox.FlowDirection = saves == null && Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         CnfSaveOpenButton.IsEnabled = saves != null;
         CnfModsPathBox.Text = CnfModsPath;
         try

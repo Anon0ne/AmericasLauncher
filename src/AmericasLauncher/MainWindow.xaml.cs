@@ -78,11 +78,12 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
 
-        // Launcher language (English / Russian / Spanish / French / Turkish / Polish / Portuguese / Simplified Chinese / Italian).
+        // Restore the saved launcher language.
         _languageInit = true;
-        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : 0;
+        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : _config.Language == Localizer.Persian ? 9 : 0;
         _languageInit = false;
         Localizer.SetLanguage(_config.Language);
+        Localizer.Apply(this);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
         UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
@@ -240,33 +241,33 @@ public partial class MainWindow : Window
         RecommendedTitleText.Text = $"{profile.Name} — {gpuLabel}";
         if (string.Equals(profile.Id, "nvidia", StringComparison.OrdinalIgnoreCase))
         {
-            RecommendedBodyText.Text = "Recommended settings are disabled for Darner (the runner manages its own settings).";
+            RecommendedBodyText.Text = Localizer.T("Recommended settings are disabled for Darner (the runner manages its own settings).");
             return;
         }
         if (gpu == "off")
         {
-            RecommendedBodyText.Text = "GPU is set to Off — recommended settings are disabled.";
+            RecommendedBodyText.Text = Localizer.T("GPU is set to Off — recommended settings are disabled.");
             return;
         }
         var preset = profile.PresetFor(gpu);
         if (preset == null)
         {
-            RecommendedBodyText.Text = "This runner has no recommended settings.";
+            RecommendedBodyText.Text = Localizer.T("This runner has no recommended settings.");
             return;
         }
 
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine(preset.Summary);
-        if (!string.IsNullOrWhiteSpace(preset.Args)) sb.AppendLine().AppendLine($"Arguments: {preset.Args}");
+        sb.AppendLine(Localizer.T(preset.Summary));
+        if (!string.IsNullOrWhiteSpace(preset.Args)) sb.AppendLine().AppendLine(Localizer.T($"Arguments: {preset.Args}"));
         if (preset.Env.Count == 0)
         {
-            sb.AppendLine().Append("Environment variables: none.");
+            sb.AppendLine().Append(Localizer.T("Environment variables: none."));
         }
         else
         {
-            sb.AppendLine().AppendLine("Environment variables:");
+            sb.AppendLine().AppendLine(Localizer.T("Environment variables:"));
             foreach (var e in preset.Env)
-                sb.AppendLine($"  {e.Name} = {e.Value}").AppendLine($"      {e.Description}");
+                sb.AppendLine($"  {e.Name} = {e.Value}").AppendLine($"      {Localizer.T(e.Description)}");
         }
         RecommendedBodyText.Text = sb.ToString().TrimEnd();
     }
@@ -811,7 +812,7 @@ public partial class MainWindow : Window
         }
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Choose the darner.exe you added yourself",
+            Title = Localizer.T("Choose the darner.exe you added yourself"),
             Filter = "darner.exe|darner.exe",
             InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder : ""
         };
@@ -1180,6 +1181,7 @@ public partial class MainWindow : Window
             var text = new System.Windows.Controls.TextBox
             {
                 Width = 260,
+                FlowDirection = FlowDirection.LeftToRight,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 ToolTip = def.Hint,
                 FontSize = 13
@@ -2047,6 +2049,12 @@ public partial class MainWindow : Window
         _config.Language = language;
         _configService.Save(_config);
         Localizer.SetLanguage(language);
+        UpdateRecommendedText();
+        if (!CnfSaveOpenButton.IsEnabled)
+        {
+            CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
+            CnfSavePathBox.FlowDirection = Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
     }
 
     private void AutoUpdate_Changed(object sender, RoutedEventArgs e)
@@ -2384,7 +2392,7 @@ public partial class MainWindow : Window
         var dlg = new OpenFileDialog
         {
             Title = Localizer.T("Select the game exe (Game.exe)"),
-            Filter = "Game executable (*.exe)|*.exe|All files|*.*"
+            Filter = Localizer.T("Game executable (*.exe)") + "|*.exe|" + Localizer.T("All files") + "|*.*"
         };
         if (!string.IsNullOrWhiteSpace(_config.GameFolder) && Directory.Exists(_config.GameFolder))
             dlg.InitialDirectory = _config.GameFolder;
