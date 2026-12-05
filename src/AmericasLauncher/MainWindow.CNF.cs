@@ -310,19 +310,21 @@ public partial class MainWindow
 
     private void CnfStop_Click(object sender, RoutedEventArgs e) => _cnfCts?.Cancel();
 
-    private static string CnfSavesPath => Path.Combine(CnfFolderPath, "saves");
+    /// <summary>The CNF saves folder: %LOCALAPPDATA%\CNF-Larp\data\TITLE_ID\saves, or null until the game has made it.</summary>
+    private static string? CnfSavesPath => FindSavesFolderIn(Path.Combine(CnfFolderPath, "data"));
 
     private static string CnfModsPath => Path.Combine(CnfFolderPath, "mods");
 
-    /// <summary>Shows the CNF saves and mods folders on the Save and Mods pages, and creates them when missing.</summary>
+    /// <summary>Shows the CNF saves and mods folders on the Save and Mods pages. The mods folder is created when missing.</summary>
     private void RefreshCnfPaths()
     {
         if (CnfSavePathBox == null || CnfModsPathBox == null) return;
-        CnfSavePathBox.Text = CnfSavesPath;
+        var saves = CnfSavesPath;
+        CnfSavePathBox.Text = saves ?? "Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.";
+        CnfSaveOpenButton.IsEnabled = saves != null;
         CnfModsPathBox.Text = CnfModsPath;
         try
         {
-            Directory.CreateDirectory(CnfSavesPath);
             Directory.CreateDirectory(CnfModsPath);
             CnfModsOpenButton.IsEnabled = true;
         }
@@ -335,9 +337,10 @@ public partial class MainWindow
 
     private void CnfSaveOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfSavesPath);
-        OpenFolder(CnfSavesPath);
+        if (CnfSavesPath is string saves) OpenFolder(saves);
     }
+
+    private void CnfSaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfPaths();
 
     private void CnfModsOpen_Click(object sender, RoutedEventArgs e)
     {

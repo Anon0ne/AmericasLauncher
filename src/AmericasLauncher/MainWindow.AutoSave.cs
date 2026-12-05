@@ -30,12 +30,7 @@ public partial class MainWindow
     private static string? AutoSaveSavesFolder(string label)
     {
         if (label == AutoSaveDarner) return FindSavesFolder();
-        if (label == AutoSaveCnf)
-        {
-            // CNF keeps its saves in a fixed folder (see RefreshCnfPaths); it is created when missing.
-            Directory.CreateDirectory(CnfSavesPath);
-            return CnfSavesPath;
-        }
+        if (label == AutoSaveCnf) return CnfSavesPath;
         return FindSavesFolderIn(Path.Combine(VictoryBasedHome(), "data"));
     }
 
