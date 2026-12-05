@@ -6,8 +6,6 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Controls;
-using AmericasLauncher.Models;
-using Microsoft.Win32;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -159,27 +157,17 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
-    /// <summary>Asks for the game exe, then downloads victory.exe into its folder (the same folder as the game files).</summary>
+    /// <summary>Downloads victory.exe into the Game Folder (set in Settings).</summary>
     private async Task ReVIctoryInstallAsync(string? releaseTag, string? downloadUrl)
     {
         if (_reviBusy || _reviRunning) return;
-        LocBox.Show(
-            "victory.exe must be downloaded into the folder where your game files and the game's exe are " +
-            "(the folder that contains game_scarlett_master.exe).\n\nNext, choose the game's exe.",
-            "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information);
-
-        var pick = new OpenFileDialog
+        if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
         {
-            Title = "Choose the game exe (game_scarlett_master.exe)",
-            Filter = "Game exe|game_scarlett_master.exe|Executable (*.exe)|*.exe",
-            InitialDirectory = !string.IsNullOrWhiteSpace(_config.ReVIctoryGameExe) && File.Exists(_config.ReVIctoryGameExe)
-                ? Path.GetDirectoryName(_config.ReVIctoryGameExe)
-                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
-        };
-        if (pick.ShowDialog(this) != true || string.IsNullOrWhiteSpace(pick.FileName)) return;
+            LocBox.Show("Set the Game Folder in Settings first. victory.exe is downloaded into it.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
 
-        var gameExe = Path.GetFullPath(pick.FileName);
-        var target = Path.Combine(Path.GetDirectoryName(gameExe)!, ReVIctoryExeName);
+        var target = Path.Combine(_config.GameFolder, ReVIctoryExeName);
         var part = target + ".part";
         _reviBusy = true;
         _reviNote = "Downloading victory.exe...";
@@ -200,8 +188,7 @@ public partial class MainWindow
             if (File.Exists(target)) File.Delete(target);
             File.Move(part, target);
 
-            _config.ReVIctoryFolder = Path.GetDirectoryName(target)!;
-            _config.ReVIctoryGameExe = gameExe;
+            _config.ReVIctoryFolder = _config.GameFolder;
             _config.ReVIctoryTag = tag;
             _configService.Save(_config);
             _reviNote = null;
@@ -257,7 +244,7 @@ public partial class MainWindow
         UpdateReVIctoryState();
         try
         {
-            var args = string.IsNullOrWhiteSpace(_config.ReVIctoryGameExe) ? "" : $"run \"{_config.ReVIctoryGameExe}\" --execute";
+            const string args = "";
             ReVIctoryLog($"> {exe} {args}".TrimEnd());
             var code = await ProcessRunner.RunInteractiveAsync(
                 exe, args, Path.GetDirectoryName(exe), ReVIctoryLog,

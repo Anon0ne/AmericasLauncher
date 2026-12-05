@@ -10,7 +10,6 @@ public sealed class AppConfig
     public string FoxHoundTag { get; set; } = "";
     public string ReVIctoryTag { get; set; } = "";
     public string ReVIctoryFolder { get; set; } = "";
-    public string ReVIctoryGameExe { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>
     public string NvidiaTag { get; set; } = "";

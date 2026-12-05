@@ -1754,7 +1754,7 @@
                             <Run Text="ReVIctory" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <Run Text="  by ReTerryDavis" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
                         </TextBlock>
-                        <TextBlock Text="Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it."
+                        <TextBlock Text="Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it."
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">

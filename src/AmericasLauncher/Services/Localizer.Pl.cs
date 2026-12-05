@@ -610,6 +610,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Uruchom ReVIctory
 Running... ||| Działa...
 Choose a ReVIctory release to download: ||| Wybierz wersję ReVIctory do pobrania:
-Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it. ||| Install pobiera victory.exe do folderu wybranego pliku exe gry. Play uruchamia go z tą grą; Stop go zatrzymuje.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install pobiera victory.exe do Folderu gry (w Ustawieniach). Launch ReVIctory go uruchamia; Stop go zatrzymuje.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Najpierw ustaw Folder gry w Ustawieniach. victory.exe zostanie tam pobrany.
 """;
 }

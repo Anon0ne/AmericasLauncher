@@ -612,6 +612,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Запустить ReVIctory
 Running... ||| Выполняется...
 Choose a ReVIctory release to download: ||| Выберите версию ReVIctory для загрузки:
-Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it. ||| Install загружает victory.exe в папку выбранного exe игры. Play запускает его с этой игрой; Stop останавливает.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install загружает victory.exe в папку игры (в Настройках). Launch ReVIctory запускает его; Stop останавливает.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Сначала укажите папку игры в Настройках. victory.exe будет загружен туда.
 """;
 }

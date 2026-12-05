@@ -654,6 +654,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| 启动 ReVIctory
 Running... ||| 运行中...
 Choose a ReVIctory release to download: ||| 选择要下载的 ReVIctory 版本：
-Install downloads victory.exe into the folder of the game exe you choose. Play starts it with that game; Stop ends it. ||| 安装会将 victory.exe 下载到您所选游戏 exe 所在的文件夹。播放会用该游戏启动它；停止会结束它。
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安装会将 victory.exe 下载到设置中的游戏文件夹。启动 ReVIctory 会运行它；停止会结束它。
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 请先在设置中选择游戏文件夹，victory.exe 将下载到那里。
 """;
 }
