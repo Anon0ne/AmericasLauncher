@@ -1016,5 +1016,21 @@ RT off ||| رهگیری پرتو خاموش
 {n0} testers · {n1} with evidence ||| {n0} آزمایش‌کننده · {n1} گزارش همراه با مدرک
 Game executable (*.exe) ||| فایل اجرایی بازی (*.exe)
 All files ||| همهٔ فایل‌ها
+1.5. Get Community Fix ||| ۱.۵. دریافت Community Fix
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| وصله/اصلاح جامعه برای larp.exe، ولی الزامی نیست. وقتی runner را معمولی به‌روز می‌کنید، باید این وصله را دوباره اعمال کنید.
+(Patch applied) ||| (وصله اعمال شد)
+(Not applied, but not required) ||| (اعمال نشده، ولی لازم نیست)
+Install V ||| نصب V
+Delete Community fix ||| حذف Community Fix
+Change game folder ||| تغییر پوشه بازی
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| پوشه بازی را انتخاب کنید. این همان Game Folder در تنظیمات است و game-dir.txt با آن بازنویسی می‌شود.
+Choose the game folder ||| پوشه بازی را انتخاب کنید
+Choose a fix release (newest first): ||| یک نسخهٔ وصله انتخاب کنید (جدیدترین اول):
+Download the normal runner first: 1. Get the runner. ||| ابتدا runner معمولی را دانلود کنید: ۱. دریافت runner
+Not applied yet. Click Install V. ||| هنوز اعمال نشده. روی نصب V کلیک کنید.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| larp.exe معمولی (larp-original.exe) را برمی‌گرداند. فقط وقتی وصله اعمال شده کار می‌کند.
+Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
+Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
+Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
 """;
 }

@@ -617,5 +617,44 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| D�
 Delete victory.exe in folder ||| Supprimer victory.exe du dossier
 Delete everything about ReVIctory ||| Supprimer tout ce qui concerne ReVIctory
 ASPECT RATIO (Series X 1440p picture) ||| FORMAT D'IMAGE (image 1440p Series X)
+1.5. Get Community Fix ||| 1.5. Obtenir le Community Fix
+3. Game settings ||| 3. Paramètres du jeu
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| Un correctif communautaire pour larp.exe, mais il n'est pas obligatoire. Quand vous mettez à jour le runner normalement, il faut réappliquer ce patch.
+(Patch applied) ||| (Patch appliqué)
+(Not applied, but not required) ||| (Non appliqué, mais pas obligatoire)
+Install V ||| Installer V
+Delete Community fix ||| Supprimer le Community Fix
+Change game folder ||| Changer le dossier du jeu
+Change folder ||| Changer de dossier
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Choisissez le dossier du jeu. C'est aussi le Game Folder des Paramètres, et game-dir.txt est réécrit avec lui.
+Choose the game folder ||| Choisissez le dossier du jeu
+Choose a fix release (newest first): ||| Choisissez une version du fix (les plus récentes d'abord) :
+Choose a CNF release to download: ||| Choisissez une version de CNF à télécharger :
+Download the normal runner first: 1. Get the runner. ||| Téléchargez d'abord le runner normal : 1. Obtenir le runner.
+Not applied yet. Click Install V. ||| Pas encore appliqué. Cliquez sur Installer V.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Remet le larp.exe normal (larp-original.exe). Ne fonctionne que tant que le fix est appliqué.
+Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
+Mods for CNF may not work yet. This has not been tested. ||| Les mods pour CNF ne fonctionnent peut-être pas encore. Cela n'a pas été testé.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Le lanceur la crée si elle manque. Le dossier ne peut pas être modifié ici.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement : %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. L'ID du jeu est différent sur chaque ordinateur, le lanceur le cherche donc pour vous. Le dossier ne peut pas être modifié ici.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Pas encore trouvé. Lancez CNF une fois pour créer le dossier data\TITLE_ID\saves, puis cliquez sur Refresh.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Pas encore trouvé. Lancez CNF une fois pour créer le dossier data\TITLE_ID, puis rouvrez cette page.
+Play Series S ||| Jouer Series S
+Play Series X ||| Jouer Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Voici les adresses GitHub des runners. Cliquez sur un runner pour ouvrir sa page dans le navigateur.
+Which runner's saves do you want to bring back? ||| Les sauvegardes de quel runner voulez-vous restaurer ?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Aucune sauvegarde saves.old à restaurer pour l'instant. Elle est créée la première fois que vous cliquez sur Install.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save restaure les sauvegardes d'avant Install pour : {0}. Le dossier de sauvegardes actuel sera supprimé. Continuer ?
+Re-Saved: {0}. ||| Restauré : {0}.
+Installed {0} into {1}. ||| {0} installé dans {1}.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Lancez d'abord {0} une fois, pour créer son dossier de sauvegardes (data\<TITLE_ID>\saves). Rien n'a été installé là-bas.
+Choose a save in the list first. ||| Choisissez d'abord une sauvegarde dans la liste.
+Loading saves... ||| Chargement des sauvegardes...
+No saves in the list yet. ||| Aucune sauvegarde dans la liste pour l'instant.
+Wait until CNF has finished. ||| Attendez que CNF ait terminé.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Définissez d'abord le Game Folder dans les Paramètres. game-dir.txt y sera écrit.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge larp.zip, l'extrait et écrit game-dir.txt avec votre Game Folder. Play lance series-s.cmd ou series-x.cmd.
+Downloads the newest larp.zip. ||| Télécharge le larp.zip le plus récent.
+Install save ||| Installer la sauvegarde
 """;
 }

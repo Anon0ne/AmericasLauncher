@@ -617,5 +617,44 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| С
 Delete victory.exe in folder ||| Удалить victory.exe в папке
 Delete everything about ReVIctory ||| Удалить всё о ReVIctory
 ASPECT RATIO (Series X 1440p picture) ||| СООТНОШЕНИЕ СТОРОН (картинка 1440p Series X)
+1.5. Get Community Fix ||| 1.5. Получить community fix
+3. Game settings ||| 3. Настройки игры
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| Патч/фикс сообщества для larp.exe, но он не обязателен. Когда вы обновляете runner обычным способом, этот патч нужно применить снова.
+(Patch applied) ||| (Патч применён)
+(Not applied, but not required) ||| (Не применён, но не обязателен)
+Install V ||| Установить V
+Delete Community fix ||| Удалить community fix
+Change game folder ||| Изменить папку игры
+Change folder ||| Изменить папку
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Выберите папку игры. Она же Game Folder в настройках, и game-dir.txt будет перезаписан этим путём.
+Choose the game folder ||| Выберите папку игры
+Choose a fix release (newest first): ||| Выберите релиз фикса (сначала новые):
+Choose a CNF release to download: ||| Выберите релиз CNF для загрузки:
+Download the normal runner first: 1. Get the runner. ||| Сначала скачайте обычный runner: 1. Получить runner.
+Not applied yet. Click Install V. ||| Ещё не применён. Нажмите «Установить V».
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Возвращает обычный larp.exe (larp-original.exe). Работает, только пока фикс применён.
+Pipeline / shared cache for CNF ||| Pipeline / общий кэш для CNF
+Mods for CNF may not work yet. This has not been tested. ||| Моды для CNF могут пока не работать. Это не проверено.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Лаунчер создаст папку, если её нет. Папку здесь изменить нельзя.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID игры у каждого компьютера свой, поэтому лаунчер находит папку сам. Папку здесь изменить нельзя.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Пока не найдено. Запустите CNF один раз, чтобы создалась папка data\TITLE_ID\saves, затем нажмите Refresh.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Пока не найдено. Запустите CNF один раз, чтобы создалась папка data\TITLE_ID, затем снова откройте эту страницу.
+Play Series S ||| Играть Series S
+Play Series X ||| Играть Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Здесь адреса GitHub runner'ов. Нажмите на runner, чтобы открыть его страницу в браузере.
+Which runner's saves do you want to bring back? ||| Сохранения какого runner'а вернуть?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Пока нет резервной копии saves.old для восстановления. Она создаётся при первом нажатии Install.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save вернёт сохранения, которые были до Install, для: {0}. Текущая папка сохранений будет удалена. Продолжить?
+Re-Saved: {0}. ||| Восстановлено: {0}.
+Installed {0} into {1}. ||| Установлено: {0} в {1}.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Сначала запустите {0} хотя бы раз, чтобы создалась папка сохранений (data\<TITLE_ID>\saves). Там ничего не установлено.
+Choose a save in the list first. ||| Сначала выберите сохранение в списке.
+Loading saves... ||| Загрузка сохранений...
+No saves in the list yet. ||| В списке пока нет сохранений.
+Wait until CNF has finished. ||| Дождитесь окончания CNF.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Сначала задайте Game Folder в настройках. Через него будет записан game-dir.txt.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install скачивает larp.zip, распаковывает его и записывает game-dir.txt с вашей Game Folder. Play запускает series-s.cmd или series-x.cmd.
+Downloads the newest larp.zip. ||| Скачивает новейший larp.zip.
+Install save ||| Установка сохранения
 """;
 }

@@ -607,5 +607,44 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Ö
 Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
 Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
 ASPECT RATIO (Series X 1440p picture) ||| EN BOY ORANI (Series X 1440p görüntü)
+1.5. Get Community Fix ||| 1.5. Community Fix'i al
+3. Game settings ||| 3. Oyun ayarları
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| larp.exe için topluluk yaması/fix'i, ama zorunlu değil. Runner'ı normal şekilde güncellediğinizde bu yamayı tekrar uygulamanız gerekir.
+(Patch applied) ||| (Yama uygulandı)
+(Not applied, but not required) ||| (Uygulanmadı, ama zorunlu değil)
+Install V ||| Install V
+Delete Community fix ||| Community fix'i sil
+Change game folder ||| Oyun klasörünü değiştir
+Change folder ||| Klasörü değiştir
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Oyun klasörünü seçin. Bu, Ayarlar'daki Oyun Klasörü'dür ve game-dir.txt bu yolla yeniden yazılır.
+Choose the game folder ||| Oyun klasörünü seçin
+Choose a fix release (newest first): ||| Bir fix sürümü seçin (en yeniden eskiye):
+Choose a CNF release to download: ||| İndirmek için bir CNF sürümü seçin:
+Download the normal runner first: 1. Get the runner. ||| Önce normal runner'ı indirin: 1. Get the runner.
+Not applied yet. Click Install V. ||| Henüz uygulanmadı. Install V'ye tıklayın.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Normal larp.exe'yi geri koyar (larp-original.exe). Yalnızca fix uygulanmışken çalışır.
+Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
+Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\TITLE_ID\saves klasörü oluşsun diye CNF'i bir kez açın, sonra Refresh'e basın.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Henüz bulunamadı. data\TITLE_ID klasörü oluşsun diye CNF'i bir kez açın, sonra bu sayfayı tekrar açın.
+Play Series S ||| Series S ile oyna
+Play Series X ||| Series X ile oyna
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Runner'ların GitHub adresleri burada. Sayfasını tarayıcıda açmak için bir runner'a tıklayın.
+Which runner's saves do you want to bring back? ||| Hangi runner'ın kayıtlarını geri getirmek istiyorsunuz?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Henüz geri getirilecek bir saves.old yedeği yok. Yedek, ilk Install'a bastığınızda oluşturulur.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save, {0} için Install öncesi kayıtları geri getirir. Mevcut kayıt klasörü silinir. Devam edilsin mi?
+Re-Saved: {0}. ||| Geri getirildi: {0}.
+Installed {0} into {1}. ||| {0}, {1} içine kuruldu.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Önce {0} bir kez açın; kayıt klasörü (data\<TITLE_ID>\saves) oluşsun. Oraya hiçbir şey kurulmadı.
+Choose a save in the list first. ||| Önce listeden bir kayıt seçin.
+Loading saves... ||| Kayıtlar yükleniyor...
+No saves in the list yet. ||| Listede henüz kayıt yok.
+Wait until CNF has finished. ||| CNF bitene kadar bekleyin.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Önce Ayarlar'dan Game Folder'ı belirleyin. game-dir.txt bununla yazılır.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve game-dir.txt'yi Game Folder'ınızla yazar. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
+Downloads the newest larp.zip. ||| En yeni larp.zip'i indirir.
+Install save ||| Kayıt kurulumu
 """;
 }

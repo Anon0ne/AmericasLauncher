@@ -659,5 +659,44 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| �
 Delete victory.exe in folder ||| 删除文件夹中的 victory.exe
 Delete everything about ReVIctory ||| 删除有关 ReVIctory 的所有内容
 ASPECT RATIO (Series X 1440p picture) ||| 宽高比（Series X 1440p 画面）
+1.5. Get Community Fix ||| 1.5. 获取社区补丁
+3. Game settings ||| 3. 游戏设置
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| larp.exe 的社区补丁/修复，但不是必需的。正常更新 runner 后，需要重新应用此补丁。
+(Patch applied) ||| （已应用补丁）
+(Not applied, but not required) ||| （未应用，但不是必需的）
+Install V ||| 安装 V
+Delete Community fix ||| 删除社区补丁
+Change game folder ||| 更改游戏文件夹
+Change folder ||| 更改文件夹
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| 选择游戏文件夹。它同时也是设置中的 Game Folder，并会用它重写 game-dir.txt。
+Choose the game folder ||| 选择游戏文件夹
+Choose a fix release (newest first): ||| 选择一个修复版本（最新的在前）：
+Choose a CNF release to download: ||| 选择要下载的 CNF 版本：
+Download the normal runner first: 1. Get the runner. ||| 请先下载普通 runner：1. 获取 runner。
+Not applied yet. Click Install V. ||| 尚未应用。请点击“安装 V”。
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| 恢复普通的 larp.exe（larp-original.exe）。仅在已应用补丁时可用。
+Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
+Mods for CNF may not work yet. This has not been tested. ||| CNF 的模组可能暂时无法使用，尚未测试。
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，启动器会创建它。此处无法更改该文件夹。
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| 尚未找到。请先启动一次 CNF 以创建 data\TITLE_ID\saves 文件夹，然后点击 Refresh。
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| 尚未找到。请先启动一次 CNF 以创建 data\TITLE_ID 文件夹，然后重新打开此页面。
+Play Series S ||| 运行 Series S
+Play Series X ||| 运行 Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| 这里是各 runner 的 GitHub 地址。点击某个 runner 即可在浏览器中打开其页面。
+Which runner's saves do you want to bring back? ||| 要恢复哪个 runner 的存档？
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| 尚没有可恢复的 saves.old 备份。第一次点击 Install 时会创建备份。
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save 将为 {0} 恢复安装前的存档。当前存档文件夹将被删除。继续吗？
+Re-Saved: {0}. ||| 已恢复：{0}
+Installed {0} into {1}. ||| 已将 {0} 安装到 {1}。
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| 请先启动一次 {0}，以创建其存档文件夹（data\<TITLE_ID>\saves）。未在那里安装任何内容。
+Choose a save in the list first. ||| 请先在列表中选择一个存档。
+Loading saves... ||| 正在加载存档...
+No saves in the list yet. ||| 列表中暂无存档。
+Wait until CNF has finished. ||| 请等待 CNF 完成。
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| 请先在设置中设置 Game Folder，game-dir.txt 将据此写入。
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，同时用你的 Game Folder 写入 game-dir.txt。Play 会运行 series-s.cmd 或 series-x.cmd。
+Downloads the newest larp.zip. ||| 下载最新的 larp.zip。
+Install save ||| 安装存档
 """;
 }
