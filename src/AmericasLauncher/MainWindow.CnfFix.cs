@@ -286,29 +286,28 @@ public partial class MainWindow
         }
     }
 
-    private static readonly string[] CnfKnownFolders = { "bin", "data", "mods", "cache" };
-
-    private static string CnfEntryName(ZipArchiveEntry entry) => entry.FullName.Replace('\\', '/').TrimStart('/');
-
     /// <summary>
-    /// The wrapper folder of an update zip (for example "Larp/" when every entry sits under Larp\), or "" when there is none.
-    /// A zip whose top folder is a CNF folder (bin, data, mods, cache) has no wrapper.
+    /// The folder that holds bin\larp.exe inside an update zip, as a prefix such as "Larp/" (or "" when bin is at the root).
+    /// The zip may keep bin in a folder and have other files beside it; only the folder that holds bin is used.
     /// </summary>
-    private static string CnfZipWrapper(ZipArchive zip)
+    private static string CnfZipBase(ZipArchive zip)
     {
-        string? top = null;
+        string? best = null;
+        var bestDepth = int.MaxValue;
+        var ambiguous = false;
         foreach (var entry in zip.Entries)
         {
             var name = CnfEntryName(entry);
-            if (name.Length == 0) continue;
-            var slash = name.IndexOf('/');
-            if (slash < 0) return "";
-            var first = name[..slash];
-            if (top == null) top = first;
-            else if (!string.Equals(top, first, StringComparison.OrdinalIgnoreCase)) return "";
+            if (!name.EndsWith("bin/larp.exe", StringComparison.OrdinalIgnoreCase)) continue;
+            var baseDir = name[..^"bin/larp.exe".Length];
+            if (baseDir.Length > 0 && !baseDir.EndsWith('/')) continue;
+            var depth = baseDir.Count(c => c == '/');
+            if (depth < bestDepth) { best = baseDir; bestDepth = depth; ambiguous = false; }
+            else if (depth == bestDepth && !string.Equals(best, baseDir, StringComparison.OrdinalIgnoreCase)) ambiguous = true;
         }
-        if (top == null || CnfKnownFolders.Contains(top, StringComparer.OrdinalIgnoreCase)) return "";
-        return top + "/";
+        if (best == null) throw new InvalidDataException("the update zip has no bin\\larp.exe.");
+        if (ambiguous) throw new InvalidDataException("the update zip has more than one bin\\larp.exe.");
+        return best;
     }
 
     /// <summary>
@@ -318,9 +317,8 @@ public partial class MainWindow
     private static int CnfExtractUpdate(string zipPath, string folder)
     {
         using var zip = ZipFile.OpenRead(zipPath);
-        var prefix = CnfZipWrapper(zip);
-        var larp = zip.Entries.FirstOrDefault(e => string.Equals(CnfEntryName(e), prefix + "bin/larp.exe", StringComparison.OrdinalIgnoreCase))
-            ?? throw new InvalidDataException("the update zip has no bin\\larp.exe.");
+        var prefix = CnfZipBase(zip);
+        var larp = zip.Entries.First(e => string.Equals(CnfEntryName(e), prefix + "bin/larp.exe", StringComparison.OrdinalIgnoreCase));
 
         Directory.CreateDirectory(folder);
         var root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
