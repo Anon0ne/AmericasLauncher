@@ -612,5 +612,7 @@ Running... ||| Działa...
 Choose a ReVIctory release to download: ||| Wybierz wersję ReVIctory do pobrania:
 Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install pobiera victory.exe do Folderu gry (w Ustawieniach). Launch ReVIctory go uruchamia; Stop go zatrzymuje.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Najpierw ustaw Folder gry w Ustawieniach. victory.exe zostanie tam pobrany.
+Delete victory.exe in folder ||| Usuń victory.exe w folderze
+Delete everything about ReVIctory ||| Usuń wszystko o ReVIctory
 """;
 }

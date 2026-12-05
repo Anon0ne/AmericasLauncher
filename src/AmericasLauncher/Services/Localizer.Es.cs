@@ -614,5 +614,7 @@ Running... ||| Ejecutándose...
 Choose a ReVIctory release to download: ||| Elige una versión de ReVIctory para descargar:
 Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install descarga victory.exe en tu Carpeta del juego (en Ajustes). Launch ReVIctory lo inicia; Stop lo detiene.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Primero configura la Carpeta del juego en Ajustes. victory.exe se descarga ahí.
+Delete victory.exe in folder ||| Borrar victory.exe de la carpeta
+Delete everything about ReVIctory ||| Borrar todo sobre ReVIctory
 """;
 }

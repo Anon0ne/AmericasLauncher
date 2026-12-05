@@ -604,5 +604,7 @@ Running... ||| Çalışıyor...
 Choose a ReVIctory release to download: ||| İndirmek için bir ReVIctory sürümü seçin:
 Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Launch ReVIctory'yi başlatır; Stop durdurur.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Önce Ayarlar'da Oyun Klasörü'nü seçin. victory.exe oraya indirilir.
+Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
+Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
 """;
 }

@@ -656,5 +656,7 @@ Running... ||| 运行中...
 Choose a ReVIctory release to download: ||| 选择要下载的 ReVIctory 版本：
 Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安装会将 victory.exe 下载到设置中的游戏文件夹。启动 ReVIctory 会运行它；停止会结束它。
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 请先在设置中选择游戏文件夹，victory.exe 将下载到那里。
+Delete victory.exe in folder ||| 删除文件夹中的 victory.exe
+Delete everything about ReVIctory ||| 删除有关 ReVIctory 的所有内容
 """;
 }

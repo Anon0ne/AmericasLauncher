@@ -1758,6 +1758,24 @@
                                    FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <Grid>
+                            <Button x:Name="ReVIctoryGearButton" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
+                                    Padding="10,4" ToolTip="More options" Click="ReVIctoryGear_Click" Panel.ZIndex="5">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                            </Button>
+                            <Popup x:Name="ReVIctoryGearMenu" PlacementTarget="{Binding ElementName=ReVIctoryGearButton}" Placement="Left"
+                                   HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <StackPanel MinWidth="200">
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Check manually added exe"
+                                                ToolTip="Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches." Click="ReVIctoryCheckManual_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Delete victory.exe in folder"
+                                                ToolTip="Deletes the victory.exe in the game folder." Click="ReVIctoryDeleteExe_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about ReVIctory" Margin="0,6,0,0"
+                                                ToolTip="Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves)." Click="ReVIctoryDeleteAll_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Popup>
                             <StackPanel>
                                 <TextBlock Text="1. Get ReVIctory" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock x:Name="ReVIctoryStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
@@ -1781,6 +1799,7 @@
                                             Margin="0,0,10,0" Click="ReVIctoryReleases_Click"/>
                                 </WrapPanel>
                             </StackPanel>
+                            </Grid>
                         </Border>
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
