@@ -47,10 +47,9 @@ public partial class MainWindow
         ReVDisplayPanel.Visibility = tab == 0 ? Visibility.Visible : Visibility.Collapsed;
         ReVUpscalePanel.Visibility = tab == 1 ? Visibility.Visible : Visibility.Collapsed;
         ReVGamePanel.Visibility = tab == 2 ? Visibility.Visible : Visibility.Collapsed;
-        // The selected tab is shown at full strength, the others dimmed.
-        ReVTabDisplay.Opacity = tab == 0 ? 1.0 : 0.55;
-        ReVTabUpscale.Opacity = tab == 1 ? 1.0 : 0.55;
-        ReVTabGame.Opacity = tab == 2 ? 1.0 : 0.55;
+        ReVTabDisplay.IsChecked = tab == 0;
+        ReVTabUpscale.IsChecked = tab == 1;
+        ReVTabGame.IsChecked = tab == 2;
     }
 
     private void ReVTab_Click(object sender, RoutedEventArgs e) =>
