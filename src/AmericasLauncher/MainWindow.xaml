@@ -1760,7 +1760,12 @@
                 </Grid>
 
                 <!-- VIEW: REVICTORY (a sub-page of Launch: Get ReVIctory, Settings, log, Open Launcher and Launch Game) -->
-                <ScrollViewer x:Name="ReVIctoryView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="ReVIctoryView" Visibility="Collapsed">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                  <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock VerticalAlignment="Center">
                             <Run Text="ReVIctory" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
@@ -1964,20 +1969,26 @@
                                 </Grid>
                             </Grid>
                         </Border>
-                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Button x:Name="ReVIctoryOpenLauncherButton" Grid.Column="0" Style="{StaticResource PatriotRedButton}" Content="Open Launcher" Click="ReVIctoryOpenLauncher_Click"/>
-                                <Button x:Name="ReVIctoryLaunchGameButton" Grid.Column="2" Style="{StaticResource PatriotBlueButton}" Content="Launch Game" Click="ReVIctoryLaunchGame_Click"/>
-                            </Grid>
-                        </Border>
                     </StackPanel>
-                </ScrollViewer>
+                  </ScrollViewer>
+                  </ScrollViewer>
+                  <Border Grid.Row="1" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,8,0,0">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      <Button x:Name="ReVIctoryOpenLauncherButton" Grid.Column="0" Style="{StaticResource PatriotRedButton}" Content="Open Launcher" Click="ReVIctoryOpenLauncher_Click"/>
+                      <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button x:Name="ReVIctoryStopButton" Style="{StaticResource SecondaryButton}" Content="Stop" Padding="10,4" Margin="0,0,10,0" FontSize="11" ToolTip="Closes the ReVIctory game or launcher started from here." Click="ReVIctoryStop_Click"/>
+                        <Button x:Name="ReVIctoryLaunchGameButton" Style="{StaticResource PatriotBlueButton}" Content="Launch Game" Click="ReVIctoryLaunchGame_Click"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </Grid>
 
+                <!-- VIEW: FOXHOUND
                 <!-- VIEW: FOXHOUND (a sub-page of Launch; a standalone program with its own settings window) -->
                 <ScrollViewer x:Name="FoxHoundView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel>

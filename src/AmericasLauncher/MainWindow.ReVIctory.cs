@@ -369,6 +369,28 @@ public partial class MainWindow
         UpdateReVIctoryState();
     }
 
+    /// <summary>Stop: closes every victory.exe this launcher can see from this folder (the game or its launcher).</summary>
+    private void ReVIctoryStop_Click(object sender, RoutedEventArgs e)
+    {
+        var exe = ReVIctoryExe;
+        if (exe == "") return;
+        int stopped = 0;
+        foreach (var proc in Process.GetProcessesByName("victory"))
+        {
+            try
+            {
+                if (string.Equals(proc.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase))
+                {
+                    proc.Kill(entireProcessTree: true);
+                    stopped++;
+                }
+            }
+            catch (Exception) { /* already gone, or no access to it */ }
+            finally { proc.Dispose(); }
+        }
+        ReVIctoryLog(stopped > 0 ? "Stopped victory.exe." : "victory.exe is not running.");
+    }
+
     private void ReVIctoryInputBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
         if (e.Key != System.Windows.Input.Key.Enter) return;

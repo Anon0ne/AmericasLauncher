@@ -47,10 +47,12 @@ public partial class MainWindow
         ReVDisplayPanel.Visibility = tab == 0 ? Visibility.Visible : Visibility.Collapsed;
         ReVUpscalePanel.Visibility = tab == 1 ? Visibility.Visible : Visibility.Collapsed;
         ReVGamePanel.Visibility = tab == 2 ? Visibility.Visible : Visibility.Collapsed;
-        // The selected tab is shown at full strength, the others dimmed.
-        ReVTabDisplay.Opacity = tab == 0 ? 1.0 : 0.55;
-        ReVTabUpscale.Opacity = tab == 1 ? 1.0 : 0.55;
-        ReVTabGame.Opacity = tab == 2 ? 1.0 : 0.55;
+        // The tab we are on is blue; the others are the plain buttons.
+        var blue = (Style)FindResource("PatriotBlueButton");
+        var plain = (Style)FindResource("SecondaryButton");
+        ReVTabDisplay.Style = tab == 0 ? blue : plain;
+        ReVTabUpscale.Style = tab == 1 ? blue : plain;
+        ReVTabGame.Style = tab == 2 ? blue : plain;
     }
 
     private void ReVTab_Click(object sender, RoutedEventArgs e) =>
