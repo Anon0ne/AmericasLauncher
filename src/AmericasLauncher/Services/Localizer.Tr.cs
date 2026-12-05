@@ -646,5 +646,85 @@ Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Önc
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve game-dir.txt'yi Game Folder'ınızla yazar. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
 Downloads the newest larp.zip. ||| En yeni larp.zip'i indirir.
 Install save ||| Kayıt kurulumu
+(applied) ||| (uygulandı)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| victory.exe ve {0} klasörünün tamamı, ayarları, önbelleği ve kayıtlarıyla birlikte silinir. Devam edilsin mi?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| darner.exe ve {0} klasörünün tamamı; ayarları, önbelleği, NVIDIA dosyaları ve tüm Darner kayıtlarıyla birlikte silinir. Devam edilsin mi?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| ViceX-Darner (vicex.dll ve vicex klasörü) şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| worldsmith.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Could not check for updates (offline?). ||| Güncellemeler kontrol edilemedi (çevrimdışı mı?).
+Could not check the release page: {0} ||| Sürüm sayfası kontrol edilemedi: {0}
+Could not delete everything about ReVIctory: {0} ||| ReVIctory ile ilgili her şey silinemedi: {0}
+Could not delete everything about darner: {0} ||| darner ile ilgili her şey silinemedi: {0}
+Could not delete everything: {0} ||| Her şey silinemedi: {0}
+Could not delete victory.exe: {0} ||| victory.exe silinemedi: {0}
+Could not install ViceX-Darner: {0} ||| ViceX-Darner kurulamadı: {0}
+Could not install World Smith Trainer VI: {0} ||| World Smith Trainer VI kurulamadı: {0}
+Could not load the CNF releases: {0} ||| CNF sürümleri yüklenemedi: {0}
+Could not load the ReVIctory releases: {0} ||| ReVIctory sürümleri yüklenemedi: {0}
+Could not load the fix releases: {0} ||| Fix sürümleri yüklenemedi: {0}
+Could not load the other releases from the release page: {0} ||| Sayfadaki diğer sürümler yüklenemedi: {0}
+Could not load the saves list: {0} ||| Kayıt listesi yüklenemedi: {0}
+Could not make the saves.old backup: {0} ||| saves.old yedeği oluşturulamadı: {0}
+Could not open the file: {0} ||| Dosya açılamadı: {0}
+Could not read the CNF release page: {0} ||| CNF sürüm sayfası okunamadı: {0}
+Could not read the ViceX-Darner release page: {0} ||| ViceX-Darner sürüm sayfası okunamadı: {0}
+Could not read the World Smith Trainer VI release page: {0} ||| World Smith Trainer VI sürüm sayfası okunamadı: {0}
+Could not read the fix releases: {0} ||| Fix sürümleri okunamadı: {0}
+Could not start Foxhound.exe: {0} ||| Foxhound.exe başlatılamadı: {0}
+Could not start darner.exe: {0} ||| darner.exe başlatılamadı: {0}
+Re-Save failed: {0} ||| Re-Save başarısız: {0}
+Failed to delete Darner cache: {0} ||| Darner önbelleği silinemedi: {0}
+Failed to delete the CNF cache: {0} ||| CNF önbelleği silinemedi: {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Değişiklikler hemen {0} dosyasına yazılır. Bazıları bir sonraki başlatmada etkili olur.
+Not written: {0} ||| Yazılamadı: {0}
+Install failed (is the game still running?): {0} ||| Kurulum başarısız (oyun hâlâ çalışıyor mu?): {0}
+Delete failed (is the game still running?): {0} ||| Silme başarısız (oyun hâlâ çalışıyor mu?): {0}
+Downloading larp.zip... ||| larp.zip indiriliyor...
+Downloading victory.exe... ||| victory.exe indiriliyor...
+Downloads the newest leila.exe into the folder you choose. ||| En yeni leila.exe'yi seçtiğiniz klasöre indirir.
+Downloads the newest victory.exe. ||| En yeni victory.exe'yi indirir.
+Deletes the victory.exe in the game folder. ||| Oyun klasöründeki victory.exe'yi siler.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| victory.exe'yi ve %LOCALAPPDATA% içindeki revictory klasörünü siler (ayarlar, önbellek, kayıtlar).
+Install darner.exe first (Install last or Install old). ||| Önce darner.exe'yi kurun (Install last veya Install old).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last, en yeni victory.exe'yi indirir. Install old ise istediğiniz sürümü seçmenizi sağlar.
+No Windows fix was found in the releases. ||| Sürümlerde Windows fix'i bulunamadı.
+No darner.exe is in that folder yet. Click Install to download it there. ||| Bu klasörde henüz darner.exe yok. Oraya indirmek için Install'a tıklayın.
+No releases with a larp.zip were found. ||| larp.zip içeren sürüm bulunamadı.
+No releases with a leila.exe were found. ||| leila.exe içeren sürüm bulunamadı.
+No releases with a victory.exe were found. ||| victory.exe içeren sürüm bulunamadı.
+Open Release ||| Sürümü aç
+Open this build's test report on portwatch-vi.xyz ||| Bu derlemenin test raporunu portwatch-vi.xyz'de aç
+Open this project's repository ||| Projenin deposunu aç
+Opens portwatch-vi.xyz in your browser to report a test. ||| Bir testi bildirmek için portwatch-vi.xyz'i tarayıcıda açar.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Kendiniz yerleştirdiğiniz bir victory.exe seçin. İndirilmiş sayılır; hiçbir sürüm eşleşmezse sürümü bilinmiyor olarak gösterilir.
+Pick an earlier release of leila.exe. ||| Daha önceki bir leila.exe sürümü seçin.
+Pick any ReVIctory release. ||| Herhangi bir ReVIctory sürümü seçin.
+Pick any release. ||| Herhangi bir sürüm seçin.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| darner.exe'nin bulunduğu klasörü seçin (oyunun exe'sinin olduğu klasör). Hiçbir şey indirilmez.
+Stop the game before deleting ReVIctory. ||| ReVIctory'yi silmeden önce oyunu durdurun.
+Stop the game before deleting victory.exe. ||| victory.exe'yi silmeden önce oyunu durdurun.
+The file must be victory.exe. ||| Dosya victory.exe olmalı.
+Wait until victory.exe has finished. ||| victory.exe bitene kadar bekleyin.
+Choose the victory.exe you added yourself ||| Kendiniz eklediğiniz victory.exe'yi seçin
+Checking victory.exe against all releases... ||| victory.exe tüm sürümlerle karşılaştırılıyor...
+Choose a release of leila.exe to download: ||| İndirmek için bir leila.exe sürümü seçin:
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| leila.exe için klasörü seçin (Leila, oyun klasörünü ilk açılışta ayarlar)
+Closest effort to playable ||| Oynanabilire en yakın çaba
+CNF Mods Folder ||| CNF mod klasörü
+CNF Save folder ||| CNF kayıt klasörü
+Install "{0}" into: ||| "{0}" şuraya kurulsun:
+Top 10 of The race, from ||| The race için ilk 10, kaynak:
+The options of the game's F10 menu. Each change is written to settings.ini. ||| Oyunun F10 menüsündeki seçenekler. Her değişiklik settings.ini'ye yazılır.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 performans panelini (kare hızı ve süre, bellek) gösterir; F10 ayarlar menüsünü: upscaler'ı (DLSS veya FSR) modu ve keskinliğiyle, kare üretimini (DLSS veya FSR ile) ve Reflex'i gösterir; bir sonraki başlatma için saklanır.
+FSR 4 (experimental) ||| FSR 4 (deneysel)
+Frame rate ||| Kare hızı
+Graphical fidelity ||| Grafik kalitesi
+Memory use ||| Bellek kullanımı
+GPU: N/A ||| GPU: Yok
+Game executable (*.exe) ||| Oyun çalıştırılabilir dosyası (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} giriş boyutunda çizer ve çıktı boyutuna ölçekler.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} bu boyutta çizer ve 1080p'ye ölçekler.
+by {0} ||| {0} tarafından
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt henüz yok. Darner'ı bir kez açın: oyun dosyayı oluşturur.
 """;
 }

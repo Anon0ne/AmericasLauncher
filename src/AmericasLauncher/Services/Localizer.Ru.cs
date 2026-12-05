@@ -656,5 +656,85 @@ Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Сн
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install скачивает larp.zip, распаковывает его и записывает game-dir.txt с вашей Game Folder. Play запускает series-s.cmd или series-x.cmd.
 Downloads the newest larp.zip. ||| Скачивает новейший larp.zip.
 Install save ||| Установка сохранения
+(applied) ||| (применено)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Будут удалены victory.exe и вся папка {0}, включая настройки, кэш и сохранения. Продолжить?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| Будут удалены darner.exe и вся папка {0}, включая настройки, кэш, файлы NVIDIA и все сохранения Darner. Продолжить?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| Удалить ViceX-Darner (vicex.dll и папку vicex) из: {0}? Другие моды не затрагиваются.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| Удалить worldsmith.dll из: {0}? Другие моды не затрагиваются.
+Could not check for updates (offline?). ||| Не удалось проверить обновления (нет сети?).
+Could not check the release page: {0} ||| Не удалось открыть страницу релизов: {0}
+Could not delete everything about ReVIctory: {0} ||| Не удалось полностью удалить ReVIctory: {0}
+Could not delete everything about darner: {0} ||| Не удалось полностью удалить darner: {0}
+Could not delete everything: {0} ||| Не удалось всё удалить: {0}
+Could not delete victory.exe: {0} ||| Не удалось удалить victory.exe: {0}
+Could not install ViceX-Darner: {0} ||| Не удалось установить ViceX-Darner: {0}
+Could not install World Smith Trainer VI: {0} ||| Не удалось установить World Smith Trainer VI: {0}
+Could not load the CNF releases: {0} ||| Не удалось загрузить релизы CNF: {0}
+Could not load the ReVIctory releases: {0} ||| Не удалось загрузить релизы ReVIctory: {0}
+Could not load the fix releases: {0} ||| Не удалось загрузить релизы фикса: {0}
+Could not load the other releases from the release page: {0} ||| Не удалось загрузить остальные релизы со страницы: {0}
+Could not load the saves list: {0} ||| Не удалось загрузить список сохранений: {0}
+Could not make the saves.old backup: {0} ||| Не удалось создать резервную копию saves.old: {0}
+Could not open the file: {0} ||| Не удалось открыть файл: {0}
+Could not read the CNF release page: {0} ||| Не удалось прочитать страницу релизов CNF: {0}
+Could not read the ViceX-Darner release page: {0} ||| Не удалось прочитать страницу релизов ViceX-Darner: {0}
+Could not read the World Smith Trainer VI release page: {0} ||| Не удалось прочитать страницу релизов World Smith Trainer VI: {0}
+Could not read the fix releases: {0} ||| Не удалось прочитать релизы фикса: {0}
+Could not start Foxhound.exe: {0} ||| Не удалось запустить Foxhound.exe: {0}
+Could not start darner.exe: {0} ||| Не удалось запустить darner.exe: {0}
+Re-Save failed: {0} ||| Ошибка Re-Save: {0}
+Failed to delete Darner cache: {0} ||| Не удалось удалить кэш Darner: {0}
+Failed to delete the CNF cache: {0} ||| Не удалось удалить кэш CNF: {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Изменения записываются в {0} сразу. Некоторые вступают в силу при следующем запуске.
+Not written: {0} ||| Не записано: {0}
+Install failed (is the game still running?): {0} ||| Ошибка установки (игра ещё запущена?): {0}
+Delete failed (is the game still running?): {0} ||| Ошибка удаления (игра ещё запущена?): {0}
+Downloading larp.zip... ||| Скачивается larp.zip...
+Downloading victory.exe... ||| Скачивается victory.exe...
+Downloads the newest leila.exe into the folder you choose. ||| Скачивает новейший leila.exe в выбранную папку.
+Downloads the newest victory.exe. ||| Скачивает новейший victory.exe.
+Deletes the victory.exe in the game folder. ||| Удаляет victory.exe из папки игры.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| Удаляет victory.exe и папку revictory в %LOCALAPPDATA% (настройки, кэш, сохранения).
+Install darner.exe first (Install last or Install old). ||| Сначала установите darner.exe (Install last или Install old).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last скачивает новейший victory.exe. Install old позволяет выбрать любой релиз.
+No Windows fix was found in the releases. ||| В релизах не найдено фикса для Windows.
+No darner.exe is in that folder yet. Click Install to download it there. ||| В этой папке пока нет darner.exe. Нажмите Install, чтобы скачать его туда.
+No releases with a larp.zip were found. ||| Не найдено релизов с larp.zip.
+No releases with a leila.exe were found. ||| Не найдено релизов с leila.exe.
+No releases with a victory.exe were found. ||| Не найдено релизов с victory.exe.
+Open Release ||| Открыть релиз
+Open this build's test report on portwatch-vi.xyz ||| Открыть отчёт о тесте этой сборки на portwatch-vi.xyz
+Open this project's repository ||| Открыть репозиторий проекта
+Opens portwatch-vi.xyz in your browser to report a test. ||| Открывает portwatch-vi.xyz в браузере, чтобы сообщить о тесте.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Выберите victory.exe, который вы положили сами. Он считается скачанным; если ни один релиз не совпадает, версия показывается как неизвестная.
+Pick an earlier release of leila.exe. ||| Выберите более раннюю версию leila.exe.
+Pick any ReVIctory release. ||| Выберите любой релиз ReVIctory.
+Pick any release. ||| Выберите любой релиз.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| Выберите папку, где находится darner.exe (папку с exe игры). Ничего не скачивается.
+Stop the game before deleting ReVIctory. ||| Остановите игру перед удалением ReVIctory.
+Stop the game before deleting victory.exe. ||| Остановите игру перед удалением victory.exe.
+The file must be victory.exe. ||| Файл должен называться victory.exe.
+Wait until victory.exe has finished. ||| Дождитесь окончания victory.exe.
+Choose the victory.exe you added yourself ||| Выберите victory.exe, который вы добавили сами
+Checking victory.exe against all releases... ||| Проверка victory.exe по всем релизам...
+Choose a release of leila.exe to download: ||| Выберите релиз leila.exe для скачивания:
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| Выберите папку для leila.exe (Leila настроит папку игры при первом запуске)
+Closest effort to playable ||| Ближе всего к играбельности
+CNF Mods Folder ||| Папка модов CNF
+CNF Save folder ||| Папка сохранений CNF
+Install "{0}" into: ||| Установить «{0}» в:
+Top 10 of The race, from ||| Топ-10 в The race, с
+The options of the game's F10 menu. Each change is written to settings.ini. ||| Параметры меню F10 игры. Каждое изменение записывается в settings.ini.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 показывает панель производительности (частота кадров и время, память); F10 — меню настроек: апскейлер (DLSS или FSR) с его режимом и резкостью, генерация кадров (через DLSS или FSR) и Reflex, сохраняются до следующего запуска.
+FSR 4 (experimental) ||| FSR 4 (экспериментально)
+Frame rate ||| Частота кадров
+Graphical fidelity ||| Качество графики
+Memory use ||| Использование памяти
+GPU: N/A ||| GPU: Н/Д
+Game executable (*.exe) ||| Исполняемый файл игры (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} рисует входной размер и апскейлит его до выходного.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} рисует этот размер и апскейлит его до 1080p.
+by {0} ||| автор: {0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt ещё не существует. Запустите Darner один раз: игра создаст его.
 """;
 }

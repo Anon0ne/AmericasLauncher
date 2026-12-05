@@ -656,5 +656,85 @@ Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Déf
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge larp.zip, l'extrait et écrit game-dir.txt avec votre Game Folder. Play lance series-s.cmd ou series-x.cmd.
 Downloads the newest larp.zip. ||| Télécharge le larp.zip le plus récent.
 Install save ||| Installer la sauvegarde
+(applied) ||| (appliqué)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Cela supprime victory.exe et tout le dossier {0}, y compris ses paramètres, son cache et ses sauvegardes. Continuer ?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| Cela supprime darner.exe et tout le dossier {0}, y compris ses paramètres, son cache, les fichiers NVIDIA et toutes les sauvegardes Darner. Continuer ?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| Supprimer ViceX-Darner (vicex.dll et le dossier vicex) de : {0} ? Les autres mods ne sont pas touchés.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| Supprimer worldsmith.dll de : {0} ? Les autres mods ne sont pas touchés.
+Could not check for updates (offline?). ||| Impossible de vérifier les mises à jour (hors ligne ?).
+Could not check the release page: {0} ||| Impossible de consulter la page des versions : {0}
+Could not delete everything about ReVIctory: {0} ||| Impossible de tout supprimer de ReVIctory : {0}
+Could not delete everything about darner: {0} ||| Impossible de tout supprimer de darner : {0}
+Could not delete everything: {0} ||| Impossible de tout supprimer : {0}
+Could not delete victory.exe: {0} ||| Impossible de supprimer victory.exe : {0}
+Could not install ViceX-Darner: {0} ||| Impossible d'installer ViceX-Darner : {0}
+Could not install World Smith Trainer VI: {0} ||| Impossible d'installer World Smith Trainer VI : {0}
+Could not load the CNF releases: {0} ||| Impossible de charger les versions de CNF : {0}
+Could not load the ReVIctory releases: {0} ||| Impossible de charger les versions de ReVIctory : {0}
+Could not load the fix releases: {0} ||| Impossible de charger les versions du fix : {0}
+Could not load the other releases from the release page: {0} ||| Impossible de charger les autres versions depuis la page : {0}
+Could not load the saves list: {0} ||| Impossible de charger la liste des sauvegardes : {0}
+Could not make the saves.old backup: {0} ||| Impossible de créer la sauvegarde saves.old : {0}
+Could not open the file: {0} ||| Impossible d'ouvrir le fichier : {0}
+Could not read the CNF release page: {0} ||| Impossible de lire la page des versions de CNF : {0}
+Could not read the ViceX-Darner release page: {0} ||| Impossible de lire la page des versions de ViceX-Darner : {0}
+Could not read the World Smith Trainer VI release page: {0} ||| Impossible de lire la page des versions de World Smith Trainer VI : {0}
+Could not read the fix releases: {0} ||| Impossible de lire les versions du fix : {0}
+Could not start Foxhound.exe: {0} ||| Impossible de lancer Foxhound.exe : {0}
+Could not start darner.exe: {0} ||| Impossible de lancer darner.exe : {0}
+Re-Save failed: {0} ||| Échec de Re-Save : {0}
+Failed to delete Darner cache: {0} ||| Impossible de supprimer le cache de Darner : {0}
+Failed to delete the CNF cache: {0} ||| Impossible de supprimer le cache de CNF : {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Les modifications sont écrites dans {0} immédiatement. Certaines prennent effet au prochain lancement.
+Not written: {0} ||| Non écrit : {0}
+Install failed (is the game still running?): {0} ||| Échec de l'installation (le jeu tourne-t-il encore ?) : {0}
+Delete failed (is the game still running?): {0} ||| Échec de la suppression (le jeu tourne-t-il encore ?) : {0}
+Downloading larp.zip... ||| Téléchargement de larp.zip...
+Downloading victory.exe... ||| Téléchargement de victory.exe...
+Downloads the newest leila.exe into the folder you choose. ||| Télécharge le leila.exe le plus récent dans le dossier choisi.
+Downloads the newest victory.exe. ||| Télécharge le victory.exe le plus récent.
+Deletes the victory.exe in the game folder. ||| Supprime le victory.exe du dossier du jeu.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| Supprime victory.exe et le dossier revictory dans %LOCALAPPDATA% (paramètres, cache, sauvegardes).
+Install darner.exe first (Install last or Install old). ||| Installez d'abord darner.exe (Install last ou Install old).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last télécharge le victory.exe le plus récent. Install old permet de choisir n'importe quelle version.
+No Windows fix was found in the releases. ||| Aucun fix Windows trouvé dans les versions.
+No darner.exe is in that folder yet. Click Install to download it there. ||| Il n'y a pas encore de darner.exe dans ce dossier. Cliquez sur Install pour le télécharger ici.
+No releases with a larp.zip were found. ||| Aucune version avec larp.zip trouvée.
+No releases with a leila.exe were found. ||| Aucune version avec leila.exe trouvée.
+No releases with a victory.exe were found. ||| Aucune version avec victory.exe trouvée.
+Open Release ||| Ouvrir la version
+Open this build's test report on portwatch-vi.xyz ||| Ouvrir le rapport de test de cette version sur portwatch-vi.xyz
+Open this project's repository ||| Ouvrir le dépôt du projet
+Opens portwatch-vi.xyz in your browser to report a test. ||| Ouvre portwatch-vi.xyz dans le navigateur pour signaler un test.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Choisissez un victory.exe que vous avez placé vous-même. Il est considéré comme téléchargé ; si aucune version ne correspond, sa version s'affiche comme inconnue.
+Pick an earlier release of leila.exe. ||| Choisissez une version antérieure de leila.exe.
+Pick any ReVIctory release. ||| Choisissez n'importe quelle version de ReVIctory.
+Pick any release. ||| Choisissez n'importe quelle version.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| Choisissez le dossier où se trouve darner.exe (celui qui contient l'exe du jeu). Rien n'est téléchargé.
+Stop the game before deleting ReVIctory. ||| Arrêtez le jeu avant de supprimer ReVIctory.
+Stop the game before deleting victory.exe. ||| Arrêtez le jeu avant de supprimer victory.exe.
+The file must be victory.exe. ||| Le fichier doit être victory.exe.
+Wait until victory.exe has finished. ||| Attendez que victory.exe ait terminé.
+Choose the victory.exe you added yourself ||| Choisissez le victory.exe que vous avez ajouté vous-même
+Checking victory.exe against all releases... ||| Vérification de victory.exe par rapport à toutes les versions...
+Choose a release of leila.exe to download: ||| Choisissez une version de leila.exe à télécharger :
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| Choisissez le dossier de leila.exe (Leila configure son dossier de jeu au premier lancement)
+Closest effort to playable ||| Le plus proche d'être jouable
+CNF Mods Folder ||| Dossier des mods CNF
+CNF Save folder ||| Dossier des sauvegardes CNF
+Install "{0}" into: ||| Installer « {0} » dans :
+Top 10 of The race, from ||| Top 10 de The race, depuis
+The options of the game's F10 menu. Each change is written to settings.ini. ||| Les options du menu F10 du jeu. Chaque modification est écrite dans settings.ini.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 affiche le panneau de performance (fréquence d'images et temps, mémoire) ; F10 le menu des paramètres : l'upscaler (DLSS ou FSR) avec son mode et sa netteté, la génération d'images (par DLSS ou FSR) et Reflex, conservés pour le prochain lancement.
+FSR 4 (experimental) ||| FSR 4 (expérimental)
+Frame rate ||| Fréquence d'images
+Graphical fidelity ||| Qualité graphique
+Memory use ||| Utilisation de la mémoire
+GPU: N/A ||| GPU: N/D
+Game executable (*.exe) ||| Exécutable du jeu (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} calcule à la taille d'entrée puis agrandit jusqu'à la sortie.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} calcule à cette taille puis agrandit en 1080p.
+by {0} ||| par {0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt n'existe pas encore. Lancez Darner une fois : le jeu le crée.
 """;
 }

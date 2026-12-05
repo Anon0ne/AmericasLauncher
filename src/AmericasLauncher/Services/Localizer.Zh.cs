@@ -698,5 +698,84 @@ Set the Game Folder in Settings first. game-dir.txt is written with it. ||| 请�
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，同时用你的 Game Folder 写入 game-dir.txt。Play 会运行 series-s.cmd 或 series-x.cmd。
 Downloads the newest larp.zip. ||| 下载最新的 larp.zip。
 Install save ||| 安装存档
+(applied) ||| （已应用）
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| 这将删除 victory.exe 和整个文件夹 {0}，包括其设置、缓存和存档。继续吗？
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| 这将删除 darner.exe 和整个文件夹 {0}，包括其设置、缓存、NVIDIA 文件和所有 Darner 存档。继续吗？
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| 从 {0} 中删除 ViceX-Darner（vicex.dll 和 vicex 文件夹）？其他模组不会被改动。
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| 从 {0} 中删除 worldsmith.dll？其他模组不会被改动。
+Could not check for updates (offline?). ||| 无法检查更新（是否离线？）
+Could not check the release page: {0} ||| 无法检查发布页面：{0}
+Could not delete everything about ReVIctory: {0} ||| 无法完全删除 ReVIctory：{0}
+Could not delete everything about darner: {0} ||| 无法完全删除 darner：{0}
+Could not delete everything: {0} ||| 无法全部删除：{0}
+Could not delete victory.exe: {0} ||| 无法删除 victory.exe：{0}
+Could not install ViceX-Darner: {0} ||| 无法安装 ViceX-Darner：{0}
+Could not install World Smith Trainer VI: {0} ||| 无法安装 World Smith Trainer VI：{0}
+Could not load the CNF releases: {0} ||| 无法加载 CNF 版本：{0}
+Could not load the ReVIctory releases: {0} ||| 无法加载 ReVIctory 版本：{0}
+Could not load the fix releases: {0} ||| 无法加载修复版本：{0}
+Could not load the other releases from the release page: {0} ||| 无法从发布页面加载其他版本：{0}
+Could not load the saves list: {0} ||| 无法加载存档列表：{0}
+Could not make the saves.old backup: {0} ||| 无法创建 saves.old 备份：{0}
+Could not open the file: {0} ||| 无法打开文件：{0}
+Could not read the CNF release page: {0} ||| 无法读取 CNF 发布页面：{0}
+Could not read the ViceX-Darner release page: {0} ||| 无法读取 ViceX-Darner 发布页面：{0}
+Could not read the World Smith Trainer VI release page: {0} ||| 无法读取 World Smith Trainer VI 发布页面：{0}
+Could not read the fix releases: {0} ||| 无法读取修复版本：{0}
+Could not start Foxhound.exe: {0} ||| 无法启动 Foxhound.exe：{0}
+Could not start darner.exe: {0} ||| 无法启动 darner.exe：{0}
+Re-Save failed: {0} ||| Re-Save 失败：{0}
+Failed to delete Darner cache: {0} ||| 无法删除 Darner 缓存：{0}
+Failed to delete the CNF cache: {0} ||| 无法删除 CNF 缓存：{0}
+Changes are written to {0} at once. Some take effect at the next start. ||| 更改会立即写入 {0}。部分更改将在下次启动时生效。
+Not written: {0} ||| 未写入：{0}
+Install failed (is the game still running?): {0} ||| 安装失败（游戏是否仍在运行？）：{0}
+Delete failed (is the game still running?): {0} ||| 删除失败（游戏是否仍在运行？）：{0}
+Downloading larp.zip... ||| 正在下载 larp.zip...
+Downloading victory.exe... ||| 正在下载 victory.exe...
+Downloads the newest leila.exe into the folder you choose. ||| 将最新的 leila.exe 下载到所选文件夹。
+Downloads the newest victory.exe. ||| 下载最新的 victory.exe。
+Deletes the victory.exe in the game folder. ||| 删除游戏文件夹中的 victory.exe。
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| 删除 victory.exe 以及 %LOCALAPPDATA% 中的 revictory 文件夹（设置、缓存、存档）。
+Install darner.exe first (Install last or Install old). ||| 请先安装 darner.exe（Install last 或 Install old）。
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last 会下载最新的 victory.exe。Install old 可让你选择任意版本。
+No Windows fix was found in the releases. ||| 发布中未找到适用于 Windows 的修复。
+No darner.exe is in that folder yet. Click Install to download it there. ||| 该文件夹中还没有 darner.exe。点击 Install 即可下载到此处。
+No releases with a larp.zip were found. ||| 未找到包含 larp.zip 的发布。
+No releases with a leila.exe were found. ||| 未找到包含 leila.exe 的发布。
+No releases with a victory.exe were found. ||| 未找到包含 victory.exe 的发布。
+Open Release ||| 打开发布
+Open this build's test report on portwatch-vi.xyz ||| 在 portwatch-vi.xyz 上打开此版本的测试报告
+Open this project's repository ||| 打开项目仓库
+Opens portwatch-vi.xyz in your browser to report a test. ||| 在浏览器中打开 portwatch-vi.xyz 以报告测试。
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| 选择你自己放入的 victory.exe。它会被视为已下载；如果没有匹配的发布，其版本将显示为未知。
+Pick an earlier release of leila.exe. ||| 选择较早的 leila.exe 版本。
+Pick any ReVIctory release. ||| 选择任意 ReVIctory 发布。
+Pick any release. ||| 选择任意发布。
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| 选择 darner.exe 所在的文件夹（即游戏 exe 所在的文件夹）。不会下载任何内容。
+Stop the game before deleting ReVIctory. ||| 删除 ReVIctory 之前请先停止游戏。
+Stop the game before deleting victory.exe. ||| 删除 victory.exe 之前请先停止游戏。
+The file must be victory.exe. ||| 文件必须是 victory.exe。
+Wait until victory.exe has finished. ||| 请等待 victory.exe 完成。
+Choose the victory.exe you added yourself ||| 选择你自己添加的 victory.exe
+Checking victory.exe against all releases... ||| 正在将 victory.exe 与所有发布进行比对...
+Choose a release of leila.exe to download: ||| 选择要下载的 leila.exe 版本：
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| 选择 leila.exe 的文件夹（Leila 会在首次启动时设置其游戏文件夹）
+Closest effort to playable ||| 最接近可玩的程度
+CNF Mods Folder ||| CNF 模组文件夹
+CNF Save folder ||| CNF 存档文件夹
+Install "{0}" into: ||| 将“{0}”安装到：
+Top 10 of The race, from ||| The race 前 10，来自
+The options of the game's F10 menu. Each change is written to settings.ini. ||| 游戏 F10 菜单的选项。每次更改都会写入 settings.ini。
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 显示性能面板（帧率、时间、内存）；F10 显示设置菜单：超分辨率（DLSS 或 FSR）及其模式和锐化、帧生成（DLSS 或 FSR）和 Reflex，并保留到下次启动。
+Frame rate ||| 帧率
+Graphical fidelity ||| 画质
+Memory use ||| 内存占用
+GPU: N/A ||| GPU: 无
+Game executable (*.exe) ||| 游戏可执行文件 (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} 以输入尺寸渲染，并放大到输出尺寸。
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} 以此尺寸渲染，并放大到 1080p。
+by {0} ||| 作者：{0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt 尚不存在。请先启动一次 Darner，游戏会创建它。
 """;
 }

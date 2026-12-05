@@ -1033,5 +1033,17 @@ Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
 %LocalAppData%\CNF-Larp\cache ||| %LocalAppData%\CNF-Larp\cache
+(applied) ||| (اعمال شد)
+Could not load the fix releases: {0} ||| نسخه‌های وصله بارگذاری نشد: {0}
+Could not read the fix releases: {0} ||| نسخه‌های وصله خوانده نشد: {0}
+Failed to delete the CNF cache: {0} ||| کش CNF حذف نشد: {0}
+Install failed (is the game still running?): {0} ||| نصب ناموفق بود (بازی هنوز در حال اجراست؟): {0}
+Delete failed (is the game still running?): {0} ||| حذف ناموفق بود (بازی هنوز در حال اجراست؟): {0}
+No Windows fix was found in the releases. ||| هیچ وصلهٔ ویندوز در نسخه‌ها پیدا نشد.
+Top 10 of The race, from ||| ۱۰ برتر The race، از
+Frame rate ||| نرخ فریم
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} اندازهٔ ورودی را رندر می‌کند و تا اندازهٔ خروجی بزرگ می‌کند.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} این اندازه را رندر می‌کند و به 1080p بزرگ می‌کند.
+by {0} ||| توسط {0}
 """;
 }
