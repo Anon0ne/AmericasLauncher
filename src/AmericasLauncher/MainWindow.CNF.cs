@@ -287,11 +287,15 @@ public partial class MainWindow
         CnfLog($"> {script}");
         try
         {
-            // The script ends with a pause ("Press any key to continue"): the game has closed, so the cmd window is stopped.
+            // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line
+            // break, so ProcessRunner does not emit it as a line: the "exit N" line is what stops the cmd window.
             void Line(string line)
             {
                 CnfLog(line);
-                if (!autoStopped && line.Contains("Press any key to continue", StringComparison.OrdinalIgnoreCase))
+                var plain = TerminalText.StripControlSequences(line).Trim();
+                var exited = System.Text.RegularExpressions.Regex.IsMatch(plain, @"^exit\s+-?\d+$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                             || plain.Contains("Press any key", StringComparison.OrdinalIgnoreCase);
+                if (!autoStopped && exited)
                 {
                     autoStopped = true;
                     cts.Cancel();
@@ -316,6 +320,7 @@ public partial class MainWindow
             cts.Dispose();
             _cnfRunning = false;
             UpdateCnfState();
+            LoadCnfSettings();   // the game may have changed settings.ini: show what it holds now
         }
     }
 
