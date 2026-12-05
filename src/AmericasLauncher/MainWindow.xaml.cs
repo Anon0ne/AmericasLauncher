@@ -777,6 +777,30 @@ public partial class MainWindow : Window
     /// <summary>Gear > Check manually added exe: uses a darner.exe the user put in place, as if it had been downloaded.
     /// Its release is found by its SHA-256 among all releases (asset digest or a hash in the release notes); when no
     /// release has that hash, the version is "unknown".</summary>
+    /// <summary>Gear > Change folder: sets the folder darner.exe is kept in. Nothing is downloaded or moved.</summary>
+    private void NvidiaChangeFolder_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Wait until darner has finished.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new OpenFolderDialog
+        {
+            Title = Localizer.T("Choose the folder with your game files and exe"),
+            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder
+                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+
+        _config.NvidiaFolder = dlg.FolderName;
+        _configService.Save(_config);
+        if (!File.Exists(NvidiaExe))
+            LocBox.Show("No darner.exe is in that folder yet. Click Install to download it there.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+        UpdateNvidiaState();
+    }
+
     private async void NvidiaCheckManual_Click(object sender, RoutedEventArgs e)
     {
         NvidiaGearMenu.IsOpen = false;

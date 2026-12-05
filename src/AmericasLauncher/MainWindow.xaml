@@ -1265,6 +1265,8 @@
                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                     <StackPanel MinWidth="200">
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Change folder" Margin="0,0,0,6"
+                                                ToolTip="Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded." Click="NvidiaChangeFolder_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Check manually added exe"
                                                 ToolTip="Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown." Click="NvidiaCheckManual_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
