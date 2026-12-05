@@ -1445,7 +1445,7 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
@@ -1453,6 +1453,7 @@ public partial class MainWindow : Window
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }
+        if (SaveNavButton.IsChecked == true || ModsNavButton.IsChecked == true) RefreshCnfPaths();
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         NvidiaView.Visibility = NvidiaNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
@@ -1463,7 +1464,6 @@ public partial class MainWindow : Window
         if (CnfNavButton.IsChecked == true) UpdateCnfState();
         if (ReVIctoryNavButton.IsChecked == true) UpdateReVIctoryState();
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        RunnersView.Visibility = RunnersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsView.Visibility = SettingsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (Localizer.Translating) Localizer.ApplyAll();
 

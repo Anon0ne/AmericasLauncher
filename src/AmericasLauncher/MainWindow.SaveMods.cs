@@ -111,15 +111,10 @@ public partial class MainWindow
         {
             ModsOpenButton.IsEnabled = false;
             ModsPathBox.Text = _modsFolder;
-            ModsInfoText.Text = "The mods folder could not be created: " + ex.Message;
-            ModsListBox.Text = "";
             return;
         }
         ModsOpenButton.IsEnabled = true;
         ModsPathBox.Text = _modsFolder;
-        var text = FileListText(_modsFolder, out var count, filesOnly: false, topLevelOnly: true);
-        ModsInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
-        ModsListBox.Text = count == 0 ? "No mods are installed." : text;
     }
 
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
@@ -202,15 +197,10 @@ public partial class MainWindow
         {
             ModsVicOpenButton.IsEnabled = false;
             ModsVicPathBox.Text = _vicModsFolder;
-            ModsVicInfoText.Text = "The mods folder could not be created: " + ex.Message;
-            ModsVicListBox.Text = "";
             return;
         }
         ModsVicOpenButton.IsEnabled = true;
         ModsVicPathBox.Text = _vicModsFolder;
-        var text = FileListText(_vicModsFolder, out var count, filesOnly: false, topLevelOnly: true);
-        ModsVicInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
-        ModsVicListBox.Text = count == 0 ? "No mods are installed." : text;
     }
 
     private void ModsVicRefresh_Click(object sender, RoutedEventArgs e) => RefreshVictoryModsPage();

@@ -56,8 +56,7 @@ public partial class MainWindow
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
-        CnfStopSButton.IsEnabled = _cnfRunning;
-        CnfStopXButton.IsEnabled = _cnfRunning;
+        CnfStopButton.IsEnabled = _cnfRunning;
     }
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
@@ -310,6 +309,41 @@ public partial class MainWindow
     }
 
     private void CnfStop_Click(object sender, RoutedEventArgs e) => _cnfCts?.Cancel();
+
+    private static string CnfSavesPath => Path.Combine(CnfFolderPath, "saves");
+
+    private static string CnfModsPath => Path.Combine(CnfFolderPath, "mods");
+
+    /// <summary>Shows the CNF saves and mods folders on the Save and Mods pages, and creates them when missing.</summary>
+    private void RefreshCnfPaths()
+    {
+        if (CnfSavePathBox == null || CnfModsPathBox == null) return;
+        CnfSavePathBox.Text = CnfSavesPath;
+        CnfModsPathBox.Text = CnfModsPath;
+        try
+        {
+            Directory.CreateDirectory(CnfSavesPath);
+            Directory.CreateDirectory(CnfModsPath);
+            CnfModsOpenButton.IsEnabled = true;
+        }
+        catch (Exception ex)
+        {
+            CnfModsOpenButton.IsEnabled = false;
+            CnfLog("The CNF folders could not be created: " + ex.Message);
+        }
+    }
+
+    private void CnfSaveOpen_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(CnfSavesPath);
+        OpenFolder(CnfSavesPath);
+    }
+
+    private void CnfModsOpen_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(CnfModsPath);
+        OpenFolder(CnfModsPath);
+    }
 
     private void CnfInputBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
