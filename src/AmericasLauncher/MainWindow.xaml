@@ -597,7 +597,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                    <Image Source="/assets/logo.png" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
+                    <Image Source="/assets/logo.png" FlowDirection="LeftToRight" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
                     <TextBlock x:Name="TitleBarText"
                                Text="Americas Launcher"
                                FontSize="12.5"
@@ -657,7 +657,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Background picture: slightly transparent, behind everything -->
-            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.30" IsHitTestVisible="False"/>
+            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" FlowDirection="LeftToRight" Stretch="UniformToFill" Opacity="0.30" IsHitTestVisible="False"/>
 
             <!-- LEFT SIDEBAR -->
             <Border Grid.Column="0"
@@ -676,7 +676,7 @@
 
                     <!-- Top-Left Transparent Logo -->
                     <StackPanel Grid.Row="0" HorizontalAlignment="Center">
-                        <Image Source="/assets/logo.png"
+                        <Image Source="/assets/logo.png" FlowDirection="LeftToRight"
                                Width="96"
                                Height="96"
                                Stretch="Uniform"
@@ -840,6 +840,7 @@
                             <ComboBoxItem Tag="pt" Content="Português (BR)"/>
                             <ComboBoxItem Tag="zh-Hans" Content="简体中文"/>
                             <ComboBoxItem Tag="it" Content="Italiano"/>
+                            <ComboBoxItem Tag="fa" Content="فارسی"/>
                         </ComboBox>
                     </StackPanel>
                 </Grid>
@@ -1096,7 +1097,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <controls:AnsiLogBox x:Name="LogBox"
+                            <controls:AnsiLogBox x:Name="LogBox" FlowDirection="LeftToRight"
                                      Grid.Row="0"
                                      Background="Transparent"
                                      Foreground="#E2E8F0"
@@ -1113,7 +1114,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBox x:Name="LogInputBox"
+                                <TextBox x:Name="LogInputBox" FlowDirection="LeftToRight"
                                          Grid.Column="0"
                                          Background="#141822"
                                          Foreground="#F8FAFC"
@@ -1215,7 +1216,7 @@
                                             <Expander.Header>
                                                 <TextBlock Text="Release Notes" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             </Expander.Header>
-                                            <StackPanel x:Name="ReleaseNotesPanel" Margin="0,12,0,4"/>
+                                            <StackPanel x:Name="ReleaseNotesPanel" FlowDirection="LeftToRight" Margin="0,12,0,4"/>
                                         </Expander>
                                     </Border>
                                 </StackPanel>
@@ -1524,7 +1525,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <controls:AnsiLogBox x:Name="NvidiaLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                            <controls:AnsiLogBox x:Name="NvidiaLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
                                      IsReadOnly="True" VerticalScrollBarVisibility="Auto"
                                      FontFamily="Consolas" FontSize="12.5" Padding="10"/>
                             <Grid Grid.Row="1" Margin="6,4,6,6">
@@ -1532,7 +1533,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBox x:Name="NvidiaInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                                <TextBox x:Name="NvidiaInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
                                          BorderBrush="#2E3A52" BorderThickness="1" FontFamily="Consolas" FontSize="12.5" Padding="8,5"
                                          KeyDown="NvidiaInputBox_KeyDown"/>
                                 <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="14,5"
@@ -1779,7 +1780,7 @@
                                     <RowDefinition Height="*"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <controls:AnsiLogBox x:Name="ReVIctoryLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                                <controls:AnsiLogBox x:Name="ReVIctoryLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
                                          IsReadOnly="True" VerticalScrollBarVisibility="Auto"
                                          FontFamily="Consolas" FontSize="12.5" Padding="10"/>
                                 <Grid Grid.Row="1" Margin="6,4,6,6">
@@ -1787,7 +1788,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="ReVIctoryInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                                    <TextBox x:Name="ReVIctoryInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
                                              BorderBrush="#2E3A52" BorderThickness="1" FontFamily="Consolas" FontSize="12.5" Padding="8,5"
                                              KeyDown="ReVIctoryInputBox_KeyDown"/>
                                     <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="14,5"
@@ -1865,14 +1866,14 @@
                           <RowDefinition Height="*"/>
                           <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <controls:AnsiLogBox x:Name="CnfLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                        <controls:AnsiLogBox x:Name="CnfLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
                                              IsReadOnly="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12.5" Padding="10"/>
                         <Grid Grid.Row="1" Margin="6,4,6,6">
                           <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                           </Grid.ColumnDefinitions>
-                          <TextBox x:Name="CnfInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                          <TextBox x:Name="CnfInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
                                    BorderBrush="#2E3A52" BorderThickness="1" FontFamily="Consolas" FontSize="12.5" Padding="8,5" KeyDown="CnfInputBox_KeyDown"/>
                           <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="14,5" Margin="8,0,0,0" Click="CnfSend_Click"/>
                         </Grid>
@@ -1941,14 +1942,14 @@
                                         <TextBlock Text="GAME EXE (game_scarlett_master.exe)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <DockPanel>
                                             <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="12,6" Margin="8,0,0,0" Click="FoxBrowseExe_Click"/>
-                                            <TextBox x:Name="FoxGameExeBox" Style="{StaticResource ModernTextBox}"/>
+                                            <TextBox x:Name="FoxGameExeBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}"/>
                                         </DockPanel>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,0,12" Width="560" HorizontalAlignment="Left">
                                         <TextBlock Text="STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <DockPanel>
                                             <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="12,6" Margin="8,0,0,0" Click="FoxBrowseStreamline_Click"/>
-                                            <TextBox x:Name="FoxStreamlineBox" Style="{StaticResource ModernTextBox}"/>
+                                            <TextBox x:Name="FoxStreamlineBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}"/>
                                         </DockPanel>
                                     </StackPanel>
                                 </StackPanel>
@@ -1987,19 +1988,19 @@
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="VRAM LIMIT (GB, or auto)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="FoxVramBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                        <TextBox x:Name="FoxVramBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="DARK AREAS (number, e.g. 0.8)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="FoxAmbientBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                        <TextBox x:Name="FoxAmbientBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="WATER (value from launcher.ini)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="FoxWaterBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left" ToolTip="Written as it is. Use the value your launcher.ini already has."/>
+                                        <TextBox x:Name="FoxWaterBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left" ToolTip="Written as it is. Use the value your launcher.ini already has."/>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="LOG (e.g. warn)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <TextBox x:Name="FoxLogBox" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
+                                        <TextBox x:Name="FoxLogBox" FlowDirection="LeftToRight" Style="{StaticResource ModernTextBox}" Width="260" HorizontalAlignment="Left"/>
                                     </StackPanel>
                                 </WrapPanel>
                                 <WrapPanel Margin="0,6,0,0">
@@ -2034,7 +2035,7 @@
                                 <TextBlock Text="Darner Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="SavePathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="SavePathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,8">
                                     <Button x:Name="SaveOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="SaveOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="SaveRefresh_Click"/>
@@ -2048,7 +2049,7 @@
                                 <TextBlock Text="VIctory Based Runners Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="SaveVicPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="SaveVicPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,8">
                                     <Button x:Name="SaveVicOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="SaveVicOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="SaveVicRefresh_Click"/>
@@ -2061,7 +2062,7 @@
                                 <TextBlock Text="CNF Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Found automatically: %LOCALAPPDATA%\CNF-Larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="CnfSavePathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="CnfSavePathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel>
                                     <Button x:Name="CnfSaveOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="CnfSaveOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
@@ -2112,7 +2113,7 @@
                                 <TextBlock Text="Darner Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="ModsPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="ModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsRefresh_Click"/>
@@ -2126,7 +2127,7 @@
                                 <TextBlock Text="VIctory Based Runners Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="ModsVicPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="ModsVicPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsVicOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsVicOpen_Click"/>
                                     <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsVicRefresh_Click"/>
@@ -2139,7 +2140,7 @@
                                 <TextBlock Text="CNF Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="CnfModsPathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,10">
                                     <Button x:Name="CnfModsOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open mods folder" Click="CnfModsOpen_Click"/>
                                 </WrapPanel>
@@ -2265,7 +2266,7 @@
                                             Style="{StaticResource PatriotBlueButton}"
                                             Content="Select Game Folder"
                                             Click="BrowseFolder_Click"/>
-                                    <TextBox x:Name="GameFolderBox"
+                                    <TextBox x:Name="GameFolderBox" FlowDirection="LeftToRight"
                                              Grid.Column="1"
                                              Style="{StaticResource ModernTextBox}"
                                              IsReadOnly="True"
@@ -2287,7 +2288,7 @@
                                             Style="{StaticResource SecondaryButton}"
                                             Content="Select Game Exe"
                                             Click="BrowseExe_Click"/>
-                                    <TextBox x:Name="GameExeBox"
+                                    <TextBox x:Name="GameExeBox" FlowDirection="LeftToRight"
                                              Grid.Column="1"
                                              Style="{StaticResource ModernTextBox}"
                                              IsReadOnly="True"
@@ -2319,7 +2320,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="CustomRunnerUrlBox"
+                                    <TextBox x:Name="CustomRunnerUrlBox" FlowDirection="LeftToRight"
                                              Grid.Column="0"
                                              Background="#131823"
                                              Foreground="#F8FAFC"
@@ -2346,7 +2347,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="CustomRunner2UrlBox"
+                                    <TextBox x:Name="CustomRunner2UrlBox" FlowDirection="LeftToRight"
                                              Grid.Column="0"
                                              Background="#131823"
                                              Foreground="#F8FAFC"
@@ -2373,7 +2374,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="CustomRunner3UrlBox"
+                                    <TextBox x:Name="CustomRunner3UrlBox" FlowDirection="LeftToRight"
                                              Grid.Column="0"
                                              Background="#131823"
                                              Foreground="#F8FAFC"
@@ -2478,7 +2479,7 @@
                                               SelectionChanged="LaunchOptionsRunner_SelectionChanged"/>
 
                                     <TextBlock Text="EXTRA ARGUMENTS" Style="{StaticResource FieldLabel}"/>
-                                    <TextBox x:Name="LaunchOptionsArgsBox"
+                                    <TextBox x:Name="LaunchOptionsArgsBox" FlowDirection="LeftToRight"
                                              Style="{StaticResource ModernTextBox}"
                                              FontFamily="Consolas"
                                              AutomationProperties.Name="Extra arguments"
@@ -2512,7 +2513,7 @@
                                                         <ColumnDefinition Width="44"/>
                                                     </Grid.ColumnDefinitions>
                                                     <TextBox Grid.Column="0"
-                                                             Style="{StaticResource EnvRowBox}"
+                                                             Style="{StaticResource EnvRowBox}" FlowDirection="LeftToRight"
                                                              AutomationProperties.Name="Variable name"
                                                              Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
                                                     <TextBlock Grid.Column="1"
@@ -2523,7 +2524,7 @@
                                                                HorizontalAlignment="Center"
                                                                VerticalAlignment="Center"/>
                                                     <TextBox Grid.Column="2"
-                                                             Style="{StaticResource EnvRowBox}"
+                                                             Style="{StaticResource EnvRowBox}" FlowDirection="LeftToRight"
                                                              AutomationProperties.Name="Variable value"
                                                              Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"/>
                                                     <Button Grid.Column="3"
@@ -2633,7 +2634,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="Runners Folder" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
-                                            <TextBox x:Name="CustomRunnersDirBox" Grid.Column="1" Style="{StaticResource ModernTextBox}" IsReadOnly="True" Height="44" FontSize="12.5" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBox x:Name="CustomRunnersDirBox" FlowDirection="LeftToRight" Grid.Column="1" Style="{StaticResource ModernTextBox}" IsReadOnly="True" Height="44" FontSize="12.5" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
                                             <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="10,4" Margin="0,0,6,0" Click="BrowseCustomRunnersDir_Click"/>
                                             <Button Grid.Column="3" Style="{StaticResource SecondaryButton}" Content="Reset" Padding="10,4" Click="ResetCustomRunnersDir_Click"/>
                                         </Grid>
@@ -2645,7 +2646,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="Pipeline Cache" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
-                                            <TextBox x:Name="CustomCacheDirBox" Grid.Column="1" Style="{StaticResource ModernTextBox}" IsReadOnly="True" Height="44" FontSize="12.5" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBox x:Name="CustomCacheDirBox" FlowDirection="LeftToRight" Grid.Column="1" Style="{StaticResource ModernTextBox}" IsReadOnly="True" Height="44" FontSize="12.5" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
                                             <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="Browse..." Padding="10,4" Margin="0,0,6,0" Click="BrowseCustomCacheDir_Click"/>
                                             <Button Grid.Column="3" Style="{StaticResource SecondaryButton}" Content="Reset" Padding="10,4" Click="ResetCustomCacheDir_Click"/>
                                         </Grid>

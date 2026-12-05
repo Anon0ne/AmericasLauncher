@@ -13,7 +13,7 @@ using System.Windows.Threading;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Launcher language (English, Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian). The interface text is written in English in XAML and in code; this class
+/// Launcher language. The interface text is written in English in XAML and in code; this class
 /// swaps it for the translation on screen: <see cref="T"/> translates one string, and <see cref="ApplyAll"/> walks every open
 /// window and translates the text it finds (it keeps the English original, so switching back restores it). While a translation is
 /// on, a timer repeats the walk so text that code sets later is translated too. Logs and release notes stay in English.
@@ -28,23 +28,26 @@ public static partial class Localizer
     public const string Turkish = "tr";
     public const string Polish = "pl";
     public const string Portuguese = "pt";
+    public const string Persian = "fa";
     public const string SimplifiedChinese = "zh-Hans";
     public const string SimplifiedChineseRegion = "zh-CN";
 
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
 
+    public static bool RightToLeft => Language == Persian;
+
     public static string Language { get; private set; } = English;
 
     // ---------------------------------------------------------------- translation
 
     private static readonly Dictionary<string, string> Exact = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly List<(Regex Pattern, string Target)> Patterns = new();
+    private static readonly List<(Regex Pattern, string Target, int Specificity)> Patterns = new();
     private static readonly ConcurrentDictionary<string, string> Cache = new();
     private static readonly Regex Placeholder = new(@"\{(n?)(\d)\}", RegexOptions.CultureInvariant);
     private static string _loadedFor = "";
 
-    // The translation table of the language on (Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian), read again when the language changes.
+    // The translation table of the selected language, read again when the language changes.
     private static void Load()
     {
         if (_loadedFor == Language) return;
@@ -60,6 +63,7 @@ public static partial class Localizer
             Turkish => TrData,
             Polish => PlData,
             Portuguese => PtData,
+            Persian => FaData,
             SimplifiedChinese => ZhData,
             _ => RuData
         };
@@ -71,6 +75,10 @@ public static partial class Localizer
             if (at < 0) continue;
             Add(line[..at], line[(at + 5)..]);
         }
+        // A shorter pattern such as "Installed: {0}" must not swallow a longer
+        // message that also includes an update, a version, or a warning.
+        if (Language == Persian)
+            Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
     private static void Add(string english, string translation)
@@ -89,7 +97,8 @@ public static partial class Localizer
             pos = m.Index + m.Length;
         }
         sb.Append(Regex.Escape(english[pos..])).Append('$');
-        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), translation));
+        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), translation,
+            Placeholder.Replace(english, "").Length));
     }
 
     /// <summary>The text in the current language (the text itself when it has no translation or the language is English).</summary>
@@ -117,14 +126,18 @@ public static partial class Localizer
             }
         }
 
-        foreach (var (pattern, target) in Patterns)
+        foreach (var (pattern, target, _) in Patterns)
         {
             var m = pattern.Match(s);
             if (!m.Success) continue;
             return Placeholder.Replace(target, p =>
             {
                 var g = m.Groups["g" + p.Groups[2].Value];
-                return g.Success ? Translate(g.Value) : p.Value;
+                if (!g.Success) return p.Value;
+                var value = Translate(g.Value);
+                // Keep paths, version numbers and other inserted values in their own
+                // bidirectional context when they appear in Persian sentences.
+                return RightToLeft ? "\u2068" + value + "\u2069" : value;
             });
         }
 
@@ -169,7 +182,7 @@ public static partial class Localizer
     private static readonly ConditionalWeakTable<object, Entry> Entries = new();
     private static DispatcherTimer? _timer;
 
-    /// <summary>Sets the language and updates every open window. Russian keeps a timer running for text that code sets later.</summary>
+    /// <summary>Sets the language and updates every open window. Translations use a timer for text set later.</summary>
     public static void SetLanguage(string language)
     {
         Language = language switch
@@ -181,6 +194,7 @@ public static partial class Localizer
             Turkish => Turkish,
             Polish => Polish,
             Portuguese => Portuguese,
+            Persian => Persian,
             SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
             _ => English
         };
@@ -211,6 +225,15 @@ public static partial class Localizer
     /// <summary>Translates (or, in English, restores) the text under <paramref name="root"/>.</summary>
     public static void Apply(DependencyObject root)
     {
+        if (root is Window window)
+        {
+            var direction = RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            if (window.FlowDirection != direction) window.SetCurrentValue(FrameworkElement.FlowDirectionProperty, direction);
+            if (RightToLeft)
+                window.SetCurrentValue(FrameworkElement.LanguageProperty, System.Windows.Markup.XmlLanguage.GetLanguage("fa-IR"));
+            else if (window.Language.IetfLanguageTag == "fa-IR")
+                window.ClearValue(FrameworkElement.LanguageProperty);
+        }
         try { Walk(root, new HashSet<DependencyObject>()); }
         catch { /* the interface must never break over a translation */ }
     }
@@ -218,6 +241,8 @@ public static partial class Localizer
     private static void Walk(DependencyObject d, HashSet<DependencyObject> seen)
     {
         if (!seen.Add(d)) return;
+        // These are third-party output and the original release notes, not launcher UI.
+        if (d is AmericasLauncher.Controls.AnsiLogBox || d is FrameworkElement { Name: "ReleaseNotesPanel" }) return;
         // One control that can't be translated must not stop the walk: the controls after it would keep the old language.
         try { Handle(d); }
         catch { /* the interface must never break over a translation */ }
@@ -305,7 +330,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
@@ -361,8 +386,12 @@ public static partial class Localizer
 public static class LocBox
 {
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
-        MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
+        Localizer.RightToLeft
+            ? PersianMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon)
+            : MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
 
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
-        MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
+        Localizer.RightToLeft
+            ? PersianMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon)
+            : MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
 }
