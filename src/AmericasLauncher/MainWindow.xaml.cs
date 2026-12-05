@@ -683,20 +683,29 @@ public partial class MainWindow : Window
     private async Task NvidiaInstallAsync(string? releaseTag, string? downloadUrl)
     {
         if (_nvidiaBusy || _nvidiaRunning) return;
-        LocBox.Show(
-            "darner.exe must be downloaded into the folder where your game files and the game's exe are " +
-            "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
-            "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
 
-        var dlg = new OpenFolderDialog
+        // Asked only the first time: later updates reuse the folder darner.exe was saved in.
+        string folder;
+        if (!string.IsNullOrWhiteSpace(_config.NvidiaFolder) && Directory.Exists(_config.NvidiaFolder))
         {
-            Title = Localizer.T("Choose the folder with your game files and exe"),
-            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder
-                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
-        };
-        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+            folder = _config.NvidiaFolder;
+        }
+        else
+        {
+            LocBox.Show(
+                "darner.exe must be downloaded into the folder where your game files and the game's exe are " +
+                "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
+                "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
 
-        var folder = dlg.FolderName;
+            var dlg = new OpenFolderDialog
+            {
+                Title = Localizer.T("Choose the folder with your game files and exe"),
+                InitialDirectory = Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
+            };
+            if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+            folder = dlg.FolderName;
+        }
+
         var target = Path.Combine(folder, "darner.exe");
         var part = target + ".part";
         _nvidiaBusy = true;
