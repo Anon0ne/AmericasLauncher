@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Windows.Media;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,6 +27,9 @@ public partial class MainWindow
 
     private static string CnfBinPath => Path.Combine(CnfFolderPath, "bin");
 
+    /// <summary>The normal larp.exe, kept while the community fix is applied. Restored by Delete Community fix.</summary>
+    private static string CnfOriginalPath => Path.Combine(CnfBinPath, "larp-original.exe");
+
     /// <summary>The normal runner is installed when its larp.exe is in bin.</summary>
     private static bool CnfNormalRunnerInstalled => File.Exists(Path.Combine(CnfBinPath, "larp.exe"));
 
@@ -37,7 +41,9 @@ public partial class MainWindow
         var idle = !_cnfFixBusy && !_cnfRunning && !_cnfBusy;
 
         CnfFixWarningText.Visibility = normal ? Visibility.Collapsed : Visibility.Visible;
-        CnfFixAppliedText.Visibility = applied ? Visibility.Visible : Visibility.Collapsed;
+        CnfFixAppliedText.Text = applied ? "(Patch applied)" : "(Not applied, but not required)";
+        CnfFixAppliedText.Foreground = (Brush)new BrushConverter().ConvertFromString(applied ? "#4ADE80" : "#FACC15")!;
+        CnfFixDeleteButton.IsEnabled = applied && idle && File.Exists(CnfOriginalPath);
         CnfFixInstallOldButton.IsEnabled = normal && idle;
         CnfFixCheckButton.IsEnabled = idle;
 
@@ -187,6 +193,29 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
+    /// <summary>Puts the normal larp.exe back: larp-original.exe is renamed to larp.exe, over the fixed one.</summary>
+    private void CnfFixDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cnfFixBusy || _cnfRunning || _cnfBusy) return;
+        if (string.IsNullOrEmpty(_config.CnfFixTag) || !File.Exists(CnfOriginalPath)) return;
+        try
+        {
+            File.Move(CnfOriginalPath, Path.Combine(CnfBinPath, "larp.exe"), overwrite: true);
+            _config.CnfFixTag = "";
+            _configService.Save(_config);
+            _cnfFixNote = null;
+            CnfLog("Community fix deleted: the normal larp.exe is back.");
+        }
+        catch (Exception ex)
+        {
+            _cnfFixNote = "Delete failed (is the game still running?): " + ex.Message;
+        }
+        finally
+        {
+            UpdateCnfFixState();
+        }
+    }
+
     /// <summary>Downloads the release's larp.exe and puts it in place of CNF's bin\larp.exe.</summary>
     private async Task CnfFixInstallAsync(string tag, string url)
     {
@@ -215,6 +244,8 @@ public partial class MainWindow
                 if (await fs.ReadAsync(head.AsMemory(0, 2)) < 2 || head[0] != (byte)'M' || head[1] != (byte)'Z')
                     throw new InvalidDataException("the download is not a Windows program.");
 
+            // The first fix keeps the normal larp.exe as larp-original.exe. A later fix only replaces larp.exe.
+            if (string.IsNullOrEmpty(_config.CnfFixTag)) File.Copy(target, CnfOriginalPath, overwrite: true);
             File.Copy(temp, target, overwrite: true);
             _config.CnfFixTag = tag;
             _configService.Save(_config);

@@ -247,6 +247,8 @@ public partial class MainWindow
             // game-dir.txt holds the Game Folder path and nothing else.
             File.WriteAllText(Path.Combine(dir, "game-dir.txt"), _config.GameFolder);
 
+            // A normal install puts a new larp.exe in place: the saved original of the community fix is no longer needed.
+            if (File.Exists(CnfOriginalPath)) File.Delete(CnfOriginalPath);
             _config.CnfTag = tag;
             _config.CnfFixTag = "";   // the normal runner overwrites larp.exe, so the community fix is gone
             _configService.Save(_config);

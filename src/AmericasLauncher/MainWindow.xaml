@@ -1837,8 +1837,8 @@
                             <StackPanel>
                               <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="1.5. Get Community Fix" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock x:Name="CnfFixAppliedText" Text="(Patch applied)" FontSize="13" FontWeight="SemiBold" Foreground="#FACC15"
-                                           Margin="10,1,0,0" Visibility="Collapsed"/>
+                                <TextBlock x:Name="CnfFixAppliedText" Text="(Not applied, but not required)" FontSize="13" FontWeight="SemiBold" Foreground="#FACC15"
+                                           Margin="10,1,0,0"/>
                               </StackPanel>
                               <TextBlock Text="A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again."
                                          FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
@@ -1852,6 +1852,8 @@
                               <Button x:Name="CnfFixInstallOldButton" Style="{StaticResource PatriotBlueButton}" Content="Install V" Margin="0,0,10,0" Click="CnfFixInstallOld_Click"/>
                               <Button x:Name="CnfFixCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="CnfFixCheck_Click"/>
                               <Button Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" ToolTip="https://github.com/gamingwithhomie/larp" Click="CnfFixGitHub_Click"/>
+                              <Button x:Name="CnfFixDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Community fix" Margin="0,0,10,0"
+                                      ToolTip="Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied." Click="CnfFixDelete_Click"/>
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
