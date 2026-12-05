@@ -23,7 +23,7 @@ public partial class MainWindow
     /// <summary>The text for a failed CNF page request. A network failure (site blocked or down) gets a plain explanation; other errors keep their message.</summary>
     private static string CnfReadError(string what, Exception ex)
     {
-        var network = ex is HttpRequestException or TaskCanceledException or System.Net.Sockets.SocketException
+        var network = ex is System.Net.Http.HttpRequestException or System.Threading.Tasks.TaskCanceledException or System.Net.Sockets.SocketException
             || ex.InnerException is System.Net.Sockets.SocketException;
         return network ? CnfUnreachableText : what + ": " + ex.Message;
     }
