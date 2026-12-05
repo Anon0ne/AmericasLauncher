@@ -1032,5 +1032,6 @@ Puts back the normal larp.exe (larp-original.exe). Works only while the fix is a
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
+%LocalAppData%\CNF-Larp\cache ||| %LocalAppData%\CNF-Larp\cache
 """;
 }
