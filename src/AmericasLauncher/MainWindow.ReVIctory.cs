@@ -39,11 +39,14 @@ public partial class MainWindow
         var installed = ReVIctoryInstalled;
         if (_reviNote != null) ReVIctoryStatusText.Text = _reviNote;
         else if (_reviBusy) ReVIctoryStatusText.Text = "Working...";
+        else if (_reviRunning) ReVIctoryStatusText.Text = "Running...";
         else ReVIctoryStatusText.Text = installed
             ? $"Installed: {ReVIctoryExe}" + (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "" : $" (release {_config.ReVIctoryTag})")
             : "Not installed yet. Click Install.";
         ReVIctoryInstallButton.IsEnabled = !_reviBusy && !_reviRunning;
         ReVIctoryCheckButton.IsEnabled = !_reviBusy && installed;
+        ReVIctoryPlayButton.IsEnabled = !_reviBusy && !_reviRunning && installed;
+        ReVIctoryStopButton.IsEnabled = _reviRunning;
     }
 
     private static async Task<System.Text.Json.JsonElement> GetReVIctoryApiAsync(string path)
@@ -229,33 +232,158 @@ public partial class MainWindow
     private void ReVIctoryReleases_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo($"https://github.com/{ReVIctoryRepo}/releases") { UseShellExecute = true });
 
-    /// <summary>Open Launcher: starts victory.exe with no arguments, which opens its own launcher window.</summary>
-    private void ReVIctoryOpenLauncher_Click(object sender, RoutedEventArgs e) => StartReVIctoryLauncher("Opened the ReVIctory launcher.");
-
-    /// <summary>Launch Game: the settings are already saved; the launcher opens with them, where Play starts the game.</summary>
-    private void ReVIctoryLaunchGame_Click(object sender, RoutedEventArgs e) =>
-        StartReVIctoryLauncher("The launcher opens with these settings. Press Play there to start the game.");
-
-    /// <summary>The cache buttons run in the ReVIctory launcher window, so they open it.</summary>
-    private void ReVIctoryCacheOpen_Click(object sender, RoutedEventArgs e) =>
-        StartReVIctoryLauncher("The shader and pipeline cache runs in the ReVIctory launcher. It is opened.");
-
-    private void StartReVIctoryLauncher(string message)
+    /// <summary>Play: starts victory.exe in the game folder it was downloaded to.</summary>
+    private async void ReVIctoryPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (!ReVIctoryInstalled)
-        {
-            LocBox.Show("Install ReVIctory first (1. Get ReVIctory).", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
+        if (!ReVIctoryInstalled || _reviRunning || _reviBusy) return;
+        var exe = ReVIctoryExe;
+        var cts = new CancellationTokenSource();
+        _reviCts = cts;
+        _reviRunning = true;
+        _reviNote = null;
+        UpdateReVIctoryState();
         try
         {
-            Process.Start(new ProcessStartInfo(ReVIctoryExe) { WorkingDirectory = Path.GetDirectoryName(ReVIctoryExe), UseShellExecute = true });
-            ReVIctoryLog(message);
+            const string args = "";
+            ReVIctoryLog($"> {exe} {args}".TrimEnd());
+            var code = await ProcessRunner.RunInteractiveAsync(
+                exe, args, Path.GetDirectoryName(exe), ReVIctoryLog,
+                send => { _reviSend = send; },
+                cts.Token);
+            _reviNote = $"victory.exe exited with code {code}.";
+            ReVIctoryLog(_reviNote);
+        }
+        catch (OperationCanceledException)
+        {
+            _reviNote = "Stopped.";
+            ReVIctoryLog(_reviNote);
         }
         catch (Exception ex)
         {
-            LocBox.Show("Could not open ReVIctory: " + ex.Message, "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Error);
+            _reviNote = "ERROR: " + ex.Message;
+            ReVIctoryLog(_reviNote);
         }
+        finally
+        {
+            _reviSend = null;
+            _reviCts = null;
+            cts.Dispose();
+            _reviRunning = false;
+            UpdateReVIctoryState();
+        }
+    }
+
+    private void ReVIctoryStop_Click(object sender, RoutedEventArgs e) => _reviCts?.Cancel();
+
+    private static string ReVIctoryLocalFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "revictory");
+
+    private void ReVIctoryGear_Click(object sender, RoutedEventArgs e) => ReVIctoryGearMenu.IsOpen = true;
+
+    /// <summary>Gear > Check manually added exe: a victory.exe put in place by hand. Its release is found by SHA-256.</summary>
+    private async void ReVIctoryCheckManual_Click(object sender, RoutedEventArgs e)
+    {
+        ReVIctoryGearMenu.IsOpen = false;
+        if (_reviBusy || _reviRunning) { LocBox.Show("Wait until victory.exe has finished.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Choose the victory.exe you added yourself",
+            Filter = "victory.exe|victory.exe",
+            InitialDirectory = Directory.Exists(_config.ReVIctoryFolder) ? _config.ReVIctoryFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true) return;
+        var path = dlg.FileName;
+        if (!string.Equals(Path.GetFileName(path), ReVIctoryExeName, StringComparison.OrdinalIgnoreCase))
+        {
+            LocBox.Show("The file must be victory.exe.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        _reviBusy = true;
+        _reviNote = "Checking victory.exe against all releases...";
+        UpdateReVIctoryState();
+        var tag = "unknown";
+        string? problem = null;
+        try
+        {
+            using var fs = File.OpenRead(path);
+            var hash = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs)).ToLowerInvariant();
+            tag = await FindReVIctoryReleaseByHashAsync(hash) ?? "unknown";
+        }
+        catch (Exception ex) { problem = ex.Message; }
+        finally { _reviBusy = false; }
+        if (problem != null)
+        {
+            LocBox.Show("Could not check the release page: " + problem, "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Warning);
+            tag = "unknown";
+        }
+
+        _config.ReVIctoryFolder = Path.GetDirectoryName(path)!;
+        _config.ReVIctoryTag = tag;
+        _configService.Save(_config);
+        _reviNote = null;
+        UpdateReVIctoryState();
+    }
+
+    private static async Task<string?> FindReVIctoryReleaseByHashAsync(string sha256)
+    {
+        var releases = await GetReVIctoryApiAsync("releases?per_page=100");
+        if (releases.ValueKind != System.Text.Json.JsonValueKind.Array) return null;
+        foreach (var release in releases.EnumerateArray())
+        {
+            var tag = JsonText(release, "tag_name");
+            if (tag.Length == 0) continue;
+            if (release.TryGetProperty("assets", out var assets) && assets.ValueKind == System.Text.Json.JsonValueKind.Array)
+                foreach (var asset in assets.EnumerateArray())
+                {
+                    var digest = JsonText(asset, "digest");
+                    if (digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(digest[7..], sha256, StringComparison.OrdinalIgnoreCase))
+                        return tag;
+                }
+            if (JsonText(release, "body").Contains(sha256, StringComparison.OrdinalIgnoreCase)) return tag;
+        }
+        return null;
+    }
+
+    /// <summary>Gear > Delete victory.exe in folder: removes only victory.exe from the game folder.</summary>
+    private void ReVIctoryDeleteExe_Click(object sender, RoutedEventArgs e)
+    {
+        ReVIctoryGearMenu.IsOpen = false;
+        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting victory.exe.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var exe = ReVIctoryExe;
+        if (exe == "" || !File.Exists(exe)) { LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        try
+        {
+            File.Delete(exe);
+            if (File.Exists(exe + ".part")) File.Delete(exe + ".part");
+            _config.ReVIctoryTag = "";
+            _configService.Save(_config);
+        }
+        catch (Exception ex) { LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
+        UpdateReVIctoryState();
+    }
+
+    /// <summary>Gear > Delete everything about ReVIctory: victory.exe and the revictory folder in %LOCALAPPDATA%.</summary>
+    private void ReVIctoryDeleteAll_Click(object sender, RoutedEventArgs e)
+    {
+        ReVIctoryGearMenu.IsOpen = false;
+        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting ReVIctory.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        var local = ReVIctoryLocalFolder;
+        var exe = ReVIctoryExe;
+        if (exe == "" && !Directory.Exists(local)) { LocBox.Show("There is nothing to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        if (LocBox.Show("This deletes victory.exe and the whole folder " + local + ", including its settings, cache and saves. Continue?",
+                "ReVIctory", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        try
+        {
+            if (exe != "" && File.Exists(exe)) File.Delete(exe);
+            if (exe != "" && File.Exists(exe + ".part")) File.Delete(exe + ".part");
+            RunnerService.DeleteDirectorySafe(local);
+            _config.ReVIctoryTag = "";
+            _config.ReVIctoryFolder = "";
+            _configService.Save(_config);
+        }
+        catch (Exception ex) { LocBox.Show("Could not delete everything about ReVIctory: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
+        UpdateReVIctoryState();
     }
 
     private void ReVIctoryInputBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)

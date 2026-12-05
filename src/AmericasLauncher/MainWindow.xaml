@@ -1759,7 +1759,7 @@
                     </ScrollViewer>
                 </Grid>
 
-                <!-- VIEW: REVICTORY (a sub-page of Launch: Get ReVIctory, Settings, log, Open Launcher and Launch Game) -->
+                <!-- VIEW: REVICTORY (a sub-page of Launch; Get ReVIctory and Play only, no settings yet) -->
                 <ScrollViewer x:Name="ReVIctoryView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock VerticalAlignment="Center">
@@ -1816,127 +1816,12 @@
 
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <StackPanel>
-                                <TextBlock Text="2. Settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Changes are saved to the ReVIctory settings files at once. Open Launcher and Launch Game use them." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,8,0,12">
-                                    <ToggleButton x:Name="ReVTabDisplay" Tag="0" IsChecked="True" Style="{StaticResource SecondaryButton}" Content="Display and Output" Margin="0,0,8,0" Click="ReVTab_Click"/>
-                                    <ToggleButton x:Name="ReVTabUpscale" Tag="1" Style="{StaticResource SecondaryButton}" Content="Upscaling and Quality" Margin="0,0,8,0" Click="ReVTab_Click"/>
-                                    <ToggleButton x:Name="ReVTabGame" Tag="2" Style="{StaticResource SecondaryButton}" Content="Game and Cache" Click="ReVTab_Click"/>
-                                </StackPanel>
-                                <WrapPanel x:Name="ReVDisplayPanel">
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="OUTPUT RESOLUTION" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVOutputBox" Tag="output" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="" Content="3840x2160 (4K, default)"/>
-                                            <ComboBoxItem Tag="native" Content="Native (monitor)"/>
-                                            <ComboBoxItem Tag="1280x720" Content="1280x720 (720p)"/>
-                                            <ComboBoxItem Tag="1920x1080" Content="1920x1080 (1080p)"/>
-                                            <ComboBoxItem Tag="2560x1440" Content="2560x1440 (1440p)"/>
-                                            <ComboBoxItem Tag="1920x1200" Content="1920x1200 (16:10)"/>
-                                            <ComboBoxItem Tag="2560x1600" Content="2560x1600 (16:10)"/>
-                                            <ComboBoxItem Tag="2560x1080" Content="2560x1080 (21:9)"/>
-                                            <ComboBoxItem Tag="3440x1440" Content="3440x1440 (21:9)"/>
-                                            <ComboBoxItem Tag="3840x1600" Content="3840x1600 (21:9)"/>
-                                            <ComboBoxItem Tag="3840x1080" Content="3840x1080 (32:9)"/>
-                                            <ComboBoxItem Tag="5120x1440" Content="5120x1440 (32:9)"/>
-                                            <ComboBoxItem Tag="5120x2160" Content="5120x2160 (21:9 5K2K)"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="ULTRAWIDE HOR+ PATCH" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVUltrawideCheck" Tag="ultrawide" Content="Ultrawide Hor+ patch" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="FRAME CAP" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVCapBox" Tag="cap" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="33.333" Content="30 fps"/>
-                                            <ComboBoxItem Tag="25.000" Content="40 fps"/>
-                                            <ComboBoxItem Tag="16.667" Content="60 fps"/>
-                                            <ComboBoxItem Tag="0.000" Content="Uncapped"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="WINDOW" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVBorderlessCheck" Tag="borderless" Content="Borderless fullscreen" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="CONSOLE TARGET" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVConsoleBox" Tag="console" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="series-x" Content="Series X (default)"/>
-                                            <ComboBoxItem Tag="series-s" Content="Series S"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                </WrapPanel>
-                                <WrapPanel x:Name="ReVUpscalePanel" Visibility="Collapsed">
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="UPSCALER TIER" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVTierBox" Tag="tier" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="off" Content="Game's own upscaler"/>
-                                            <ComboBoxItem Tag="quality" Content="Quality (1440p to 4K)"/>
-                                            <ComboBoxItem Tag="balanced" Content="Balanced (1270p to 4K)"/>
-                                            <ComboBoxItem Tag="performance" Content="Performance (1080p to 4K)"/>
-                                            <ComboBoxItem Tag="ultra-performance" Content="Ultra Performance (720p to 4K)"/>
-                                            <ComboBoxItem Tag="native" Content="Native (100% Native AA)"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="UPSCALER ENGINE" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVEngineBox" Tag="engine" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="fsr4" Content="AMD FSR 4 (FSR 3.1 where the card has no FSR 4)"/>
-                                            <ComboBoxItem Tag="fsr3" Content="AMD FSR 3.1"/>
-                                            <ComboBoxItem Tag="dlss" Content="NVIDIA DLSS (NVIDIA cards)"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="FRAME GENERATION" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVFrameGenCheck" Tag="framegen" Content="Frame generation" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="GENERATED BY" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVGenByBox" Tag="genby" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="0" Content="AMD FSR"/>
-                                            <ComboBoxItem Tag="2" Content="DLSS 2x (RTX 40+)"/>
-                                            <ComboBoxItem Tag="3" Content="DLSS 3x (RTX 50+)"/>
-                                            <ComboBoxItem Tag="4" Content="DLSS 4x (RTX 50+)"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="RAY-TRACED LIGHTING" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVRtCheck" Tag="raytracing" Content="Ray-traced lighting" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="PC HIGH QUALITY PRESET" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVPcQualityCheck" Tag="pcquality" Content="PC High quality preset" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                </WrapPanel>
-                                <WrapPanel x:Name="ReVGamePanel" Visibility="Collapsed">
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="STARTUP" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVSkipIntroCheck" Tag="skipintro" Content="Skip starting intro" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                        <CheckBox x:Name="ReVPrepareCheck" Tag="prepare" Content="Auto-warm before playing" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="BUTTON PROMPTS" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <ComboBox x:Name="ReVPromptsBox" Tag="prompts" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="ReVControl_Changed">
-                                            <ComboBoxItem Tag="" Content="Xbox (default)"/>
-                                            <ComboBoxItem Tag="playstation" Content="PlayStation"/>
-                                            <ComboBoxItem Tag="keyboard" Content="Keyboard"/>
-                                        </ComboBox>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="270">
-                                        <TextBlock Text="PHONE WEB APPS" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <CheckBox x:Name="ReVPhoneCheck" Tag="phone" Content="Phone web apps" Foreground="#E2E8F0" FontSize="13" Checked="ReVControl_Changed" Unchecked="ReVControl_Changed"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,24,12" Width="560">
-                                        <TextBlock Text="SHADERS &amp; PIPELINE CACHE" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
-                                        <WrapPanel>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Translate shaders" Margin="0,0,10,8" ToolTip="Runs in the ReVIctory launcher window." Click="ReVIctoryCacheOpen_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Warm used" Margin="0,0,10,8" ToolTip="Runs in the ReVIctory launcher window." Click="ReVIctoryCacheOpen_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Warm all" Margin="0,0,10,8" ToolTip="Runs in the ReVIctory launcher window." Click="ReVIctoryCacheOpen_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Clear caches" Margin="0,0,10,8" ToolTip="Runs in the ReVIctory launcher window." Click="ReVIctoryCacheOpen_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,8" ToolTip="Runs in the ReVIctory launcher window." Click="ReVIctoryCacheOpen_Click"/>
-                                        </WrapPanel>
-                                    </StackPanel>
+                                <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button x:Name="ReVIctoryPlayButton" Style="{StaticResource PatriotRedButton}" Content="Launch ReVIctory"
+                                            Margin="0,0,10,0" Click="ReVIctoryPlay_Click"/>
+                                    <Button x:Name="ReVIctoryStopButton" Style="{StaticResource SecondaryButton}" Content="Stop"
+                                            Margin="0,0,10,0" IsEnabled="False" Click="ReVIctoryStop_Click"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -1962,17 +1847,6 @@
                                     <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="14,5"
                                             Margin="8,0,0,0" Click="ReVIctorySend_Click"/>
                                 </Grid>
-                            </Grid>
-                        </Border>
-                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Button x:Name="ReVIctoryOpenLauncherButton" Grid.Column="0" Style="{StaticResource PatriotRedButton}" Content="Open Launcher" Click="ReVIctoryOpenLauncher_Click"/>
-                                <Button x:Name="ReVIctoryLaunchGameButton" Grid.Column="2" Style="{StaticResource PatriotBlueButton}" Content="Launch Game" Click="ReVIctoryLaunchGame_Click"/>
                             </Grid>
                         </Border>
                     </StackPanel>
