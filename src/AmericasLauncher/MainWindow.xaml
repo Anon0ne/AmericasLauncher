@@ -2043,11 +2043,12 @@
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
                             <StackPanel>
                                 <TextBlock Text="CNF Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="%LOCALAPPDATA%\CNF-Larp\saves. The launcher creates it if it is missing. The folder cannot be changed here."
+                                <TextBlock Text="Found automatically: %LOCALAPPDATA%\CNF-Larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                 <TextBox x:Name="CnfSavePathBox" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel>
-                                    <Button Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="CnfSaveOpen_Click"/>
+                                    <Button x:Name="CnfSaveOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="CnfSaveOpen_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
