@@ -734,5 +734,6 @@ DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} desenh
 DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} desenha este tamanho e amplia para 1080p.
 by {0} ||| por {0}
 darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| O darner-settings.txt ainda não existe. Abra o Darner uma vez: o jogo o cria.
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| Não foi possível conectar a git.gtahub.st. O site pode estar bloqueado na sua rede ou indisponível no momento. Verifique sua conexão com a internet (ou tente outra rede) e tente novamente.
 """;
 }

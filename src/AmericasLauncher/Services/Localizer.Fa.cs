@@ -1045,5 +1045,6 @@ Frame rate ||| نرخ فریم
 DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} اندازهٔ ورودی را رندر می‌کند و تا اندازهٔ خروجی بزرگ می‌کند.
 DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} این اندازه را رندر می‌کند و به 1080p بزرگ می‌کند.
 by {0} ||| توسط {0}
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| اتصال به git.gtahub.st برقرار نشد. ممکن است این سایت در شبکهٔ شما مسدود باشد یا موقتاً در دسترس نباشد. اتصال اینترنت خود را بررسی کنید (یا شبکهٔ دیگری را امتحان کنید) و دوباره تلاش کنید.
 """;
 }

@@ -726,5 +726,6 @@ DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} giriş
 DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} bu boyutta çizer ve 1080p'ye ölçekler.
 by {0} ||| {0} tarafından
 darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt henüz yok. Darner'ı bir kez açın: oyun dosyayı oluşturur.
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| git.gtahub.st'e bağlanılamadı. Site ağınızda engellenmiş olabilir ya da geçici olarak erişilemiyor olabilir. İnternet bağlantınızı kontrol edin (veya başka bir ağı deneyin) ve tekrar deneyin.
 """;
 }

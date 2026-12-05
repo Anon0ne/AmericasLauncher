@@ -18,6 +18,16 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
+    private const string CnfUnreachableText = "Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again.";
+
+    /// <summary>The text for a failed CNF page request. A network failure (site blocked or down) gets a plain explanation; other errors keep their message.</summary>
+    private static string CnfReadError(string what, Exception ex)
+    {
+        var network = ex is HttpRequestException or TaskCanceledException or System.Net.Sockets.SocketException
+            || ex.InnerException is System.Net.Sockets.SocketException;
+        return network ? CnfUnreachableText : what + ": " + ex.Message;
+    }
+
     private const string CnfSite = "https://git.gtahub.st";
     private const string CnfRepo = "recklessfish/CNF-Larp";
     private const string CnfPage = CnfSite + "/" + CnfRepo + "/";
@@ -100,7 +110,7 @@ public partial class MainWindow
         {
             _cnfLatestTag = null;
             _cnfLatestUrl = null;
-            _cnfNote = "Could not read the CNF release page: " + ex.Message;
+            _cnfNote = CnfReadError("Could not read the CNF release page", ex);
             return false;
         }
     }
@@ -196,7 +206,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            _cnfNote = "Could not load the CNF releases: " + ex.Message;
+            _cnfNote = CnfReadError("Could not load the CNF releases", ex);
         }
         finally
         {
