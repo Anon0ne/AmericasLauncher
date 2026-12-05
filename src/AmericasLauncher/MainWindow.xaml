@@ -1829,6 +1829,35 @@
                         </StackPanel>
                       </Border>
 
+                      <!-- 1.5. Get Community Fix: optional, after the normal runner -->
+                      <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12"
+                              Padding="20,16,20,18" Margin="0,0,0,10">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
+                            <StackPanel>
+                              <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="1.5. Get Community Fix" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock x:Name="CnfFixAppliedText" Text="(Patch applied)" FontSize="13" FontWeight="SemiBold" Foreground="#FACC15"
+                                           Margin="10,1,0,0" Visibility="Collapsed"/>
+                              </StackPanel>
+                              <TextBlock Text="A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again."
+                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBlock x:Name="CnfFixWarningText" Visibility="Collapsed" Foreground="#FBBF24" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,10"
+                                       Text="Download the normal runner first: 1. Get the runner."/>
+                            <TextBlock x:Name="CnfFixStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <WrapPanel>
+                              <Button x:Name="CnfFixInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="CnfFixInstall_Click"/>
+                              <Button x:Name="CnfFixInstallOldButton" Style="{StaticResource PatriotBlueButton}" Content="Install old" Margin="0,0,10,0" Click="CnfFixInstallOld_Click"/>
+                              <Button x:Name="CnfFixCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="CnfFixCheck_Click"/>
+                              <Button Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" ToolTip="https://github.com/gamingwithhomie/larp" Click="CnfFixGitHub_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
+                      </Border>
+
                       <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                         <StackPanel>
                           <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>

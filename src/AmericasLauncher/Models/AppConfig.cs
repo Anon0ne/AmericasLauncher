@@ -10,6 +10,8 @@ public sealed class AppConfig
     public string FoxHoundTag { get; set; } = "";
     public string ReVIctoryTag { get; set; } = "";
     public string CnfTag { get; set; } = "";
+    /// <summary>The community fix (gamingwithhomie/larp) applied to CNF's larp.exe; empty when none. Cleared when the normal runner is installed.</summary>
+    public string CnfFixTag { get; set; } = "";
     public string ReVIctoryFolder { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>

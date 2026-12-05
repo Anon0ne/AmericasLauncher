@@ -57,6 +57,7 @@ public partial class MainWindow
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
+        UpdateCnfFixState();
     }
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
@@ -247,6 +248,7 @@ public partial class MainWindow
             File.WriteAllText(Path.Combine(dir, "game-dir.txt"), _config.GameFolder);
 
             _config.CnfTag = tag;
+            _config.CnfFixTag = "";   // the normal runner overwrites larp.exe, so the community fix is gone
             _configService.Save(_config);
             _cnfLatestTag = tag;
             _cnfNote = null;
