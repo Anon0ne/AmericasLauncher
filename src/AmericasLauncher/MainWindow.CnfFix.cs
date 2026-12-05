@@ -38,7 +38,7 @@ public partial class MainWindow
 
         CnfFixWarningText.Visibility = normal ? Visibility.Collapsed : Visibility.Visible;
         CnfFixAppliedText.Visibility = applied ? Visibility.Visible : Visibility.Collapsed;
-        CnfFixInstallButton.IsEnabled = normal && idle;
+        CnfFixInstallOldButton.IsEnabled = normal && idle;
         CnfFixCheckButton.IsEnabled = idle;
 
         if (_cnfFixNote != null) CnfFixStatusText.Text = _cnfFixNote;
@@ -130,6 +130,61 @@ public partial class MainWindow
             if (!ok) { UpdateCnfFixState(); return; }
         }
         await CnfFixInstallAsync(_cnfFixLatestTag!, _cnfFixLatestUrl!);
+    }
+
+    /// <summary>Install old: lists the releases with a larp.exe and installs the one picked.</summary>
+    private async void CnfFixInstallOld_Click(object sender, RoutedEventArgs e)
+    {
+        if (_cnfFixBusy) return;
+        _cnfFixBusy = true;
+        _cnfFixNote = "Loading releases...";
+        UpdateCnfFixState();
+        var list = new List<(string Tag, string Url)>();
+        try
+        {
+            var releases = await GetCnfFixApiAsync("releases?per_page=30");
+            if (releases.ValueKind == JsonValueKind.Array)
+                foreach (var release in releases.EnumerateArray())
+                {
+                    var tag = JsonText(release, "tag_name");
+                    var url = CnfFixAssetUrl(release);
+                    if (tag.Length > 0 && url.Length > 0) list.Add((tag, url));
+                }
+            _cnfFixNote = null;
+        }
+        catch (Exception ex)
+        {
+            _cnfFixNote = "Could not load the fix releases: " + ex.Message;
+        }
+        finally
+        {
+            _cnfFixBusy = false;
+            UpdateCnfFixState();
+        }
+        if (list.Count == 0) return;
+
+        var win = NewDialog("Install an older fix", 520, 560);
+        var stack = new StackPanel();
+        foreach (var (tag, url) in list)
+        {
+            var button = new Button
+            {
+                Content = tag + (string.Equals(tag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase) ? "  (applied)" : ""),
+                Style = (Style)FindResource("SecondaryButton"),
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Padding = new Thickness(14, 8, 14, 8),
+                Margin = new Thickness(0, 0, 0, 6)
+            };
+            button.Click += async (_, _) =>
+            {
+                win.Close();
+                await CnfFixInstallAsync(tag, url);
+            };
+            stack.Children.Add(button);
+        }
+        var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a fix release to install:", 14, "#F8FAFC"), new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }, close);
+        win.ShowDialog();
     }
 
     /// <summary>Downloads the release's larp.exe and puts it in place of CNF's bin\larp.exe.</summary>

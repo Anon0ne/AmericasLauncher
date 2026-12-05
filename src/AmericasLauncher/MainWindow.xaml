@@ -1849,7 +1849,7 @@
                                        Text="Download the normal runner first: 1. Get the runner."/>
                             <TextBlock x:Name="CnfFixStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
                             <WrapPanel>
-                              <Button x:Name="CnfFixInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="CnfFixInstall_Click"/>
+                              <Button x:Name="CnfFixInstallOldButton" Style="{StaticResource PatriotBlueButton}" Content="Install V" Margin="0,0,10,0" Click="CnfFixInstallOld_Click"/>
                               <Button x:Name="CnfFixCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="CnfFixCheck_Click"/>
                               <Button Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" ToolTip="https://github.com/gamingwithhomie/larp" Click="CnfFixGitHub_Click"/>
                             </WrapPanel>
