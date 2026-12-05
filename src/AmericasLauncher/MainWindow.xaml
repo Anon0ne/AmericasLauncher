@@ -1819,9 +1819,9 @@
                                 <TextBlock Text="2. Settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Changes are saved to the ReVIctory settings files at once. Open Launcher and Launch Game use them." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,12">
-                                    <ToggleButton x:Name="ReVTabDisplay" Tag="0" IsChecked="True" Style="{StaticResource SecondaryButton}" Content="Display and Output" Margin="0,0,8,0" Click="ReVTab_Click"/>
-                                    <ToggleButton x:Name="ReVTabUpscale" Tag="1" Style="{StaticResource SecondaryButton}" Content="Upscaling and Quality" Margin="0,0,8,0" Click="ReVTab_Click"/>
-                                    <ToggleButton x:Name="ReVTabGame" Tag="2" Style="{StaticResource SecondaryButton}" Content="Game and Cache" Click="ReVTab_Click"/>
+                                    <Button x:Name="ReVTabDisplay" Tag="0" Style="{StaticResource SecondaryButton}" Content="Display and Output" Margin="0,0,8,0" Click="ReVTab_Click"/>
+                                    <Button x:Name="ReVTabUpscale" Tag="1" Style="{StaticResource SecondaryButton}" Content="Upscaling and Quality" Margin="0,0,8,0" Click="ReVTab_Click"/>
+                                    <Button x:Name="ReVTabGame" Tag="2" Style="{StaticResource SecondaryButton}" Content="Game and Cache" Click="ReVTab_Click"/>
                                 </StackPanel>
                                 <WrapPanel x:Name="ReVDisplayPanel">
                                     <StackPanel Margin="0,0,24,12" Width="270">
