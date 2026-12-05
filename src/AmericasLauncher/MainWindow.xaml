@@ -2751,6 +2751,40 @@
                                     </Grid>
                                 </Border>
 
+                                <!-- CNF cache: %localappdata%\CNF-Larp\cache -->
+<Border Background="#182030"
+                                        BorderBrush="#2B364D"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="14,10"
+                                        Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Pipeline / shared cache for CNF" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="CnfCachePathText" Text="%LocalAppData%\CNF-Larp\cache" FontSize="11" Foreground="#94A3B8"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="CnfCacheSizeText"
+                                                   Grid.Column="1"
+                                                   Text="0 B"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#CBD5E1"
+                                                   VerticalAlignment="Center"
+                                                   Margin="16,0"/>
+                                        <Button x:Name="DeleteCnfCacheButton"
+                                                Grid.Column="2"
+                                                Style="{StaticResource PatriotRedButton}"
+                                                Content="Delete Cache"
+                                                Padding="12,6"
+                                                Click="DeleteCnfCache_Click"/>
+                                    </Grid>
+                                </Border>
+
                                 <!-- Installed Runners List -->
                                 <TextBlock Text="Installed Runners"
                                            FontSize="13"
@@ -2772,12 +2806,15 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock Grid.Column="0"
-                                                               Text="{Binding Name}"
-                                                               FontSize="13"
-                                                               FontWeight="SemiBold"
-                                                               Foreground="#F8FAFC"
-                                                               VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   FontSize="13"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding Location}"
+                                                                   FontSize="11"
+                                                                   Foreground="#94A3B8"/>
+                                                    </StackPanel>
                                                     <TextBlock Grid.Column="1"
                                                                Text="{Binding SizeText}"
                                                                FontSize="13"

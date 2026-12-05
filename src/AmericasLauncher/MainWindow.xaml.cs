@@ -1783,7 +1783,7 @@ public partial class MainWindow : Window
         LaunchOptionsStatusText.Foreground = color;
     }
 
-    private sealed record RunnerStorageItem(RunnerProfile Profile, string Name, string SizeText, bool CanDelete);
+    private sealed record RunnerStorageItem(RunnerProfile? Profile, string Name, string SizeText, bool CanDelete, string Location = "");
 
     private async void RefreshStorage_Click(object sender, RoutedEventArgs e) => await RefreshStorageAsync();
 
@@ -1806,6 +1806,14 @@ public partial class MainWindow : Window
                     exists ? RunnerService.FormatBytes(bytes) : "Not installed",
                     exists);
             }).ToList();
+            // CNF is not a profile: its row shows the folder and can't be deleted from here.
+            var cnfBytes = RunnerService.GetDirectorySize(CnfFolderPath);
+            list.Add(new RunnerStorageItem(
+                null,
+                "CNF",
+                Directory.Exists(CnfFolderPath) ? RunnerService.FormatBytes(cnfBytes) : "Not installed",
+                false,
+                "%LOCALAPPDATA%\\CNF-Larp"));
             return (cBytes, list);
         });
 
@@ -1818,6 +1826,28 @@ public partial class MainWindow : Window
         DarnerCachePathText.Text = darnerCache;
         DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
         DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
+
+        var cnfCache = CnfCacheDir;
+        var cnfCacheBytes = await Task.Run(() => RunnerService.GetDirectorySize(cnfCache));
+        CnfCachePathText.Text = cnfCache;
+        CnfCacheSizeText.Text = Directory.Exists(cnfCache) ? RunnerService.FormatBytes(cnfCacheBytes) : "0 B";
+        DeleteCnfCacheButton.IsEnabled = Directory.Exists(cnfCache);
+    }
+
+    /// <summary>%LOCALAPPDATA%\CNF-Larp\cache: the shared cache folder of CNF.</summary>
+    private static string CnfCacheDir => Path.Combine(CnfFolderPath, "cache");
+
+    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(CnfCacheDir));
+            await RefreshStorageAsync();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Failed to delete the CNF cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     /// <summary>%LOCALAPPDATA%\darner\cache: the shared cache folder inside the Darner folder.</summary>
