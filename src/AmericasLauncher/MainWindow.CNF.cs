@@ -125,6 +125,38 @@ public partial class MainWindow
         }
     }
 
+    private void CnfGear_Click(object sender, RoutedEventArgs e) => CnfGearMenu.IsOpen = true;
+
+    /// <summary>Gear > Change game folder: the picked folder becomes the Game Folder and is written to game-dir.txt.</summary>
+    private void CnfChangeGameFolder_Click(object sender, RoutedEventArgs e)
+    {
+        CnfGearMenu.IsOpen = false;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = "Choose the game folder",
+            InitialDirectory = Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+
+        _config.GameFolder = dlg.FolderName;
+        _configService.Save(_config);
+        GameFolderBox.Text = _config.GameFolder;
+
+        if (!Directory.Exists(CnfFolderPath))
+        {
+            CnfLog($"Game folder set to {_config.GameFolder}. game-dir.txt is written when CNF is installed.");
+            return;
+        }
+        // game-dir.txt holds the Game Folder path only: the old text is replaced, nothing else is written.
+        File.WriteAllText(Path.Combine(CnfFolderPath, "game-dir.txt"), _config.GameFolder);
+        CnfLog($"Game folder set to {_config.GameFolder}. game-dir.txt was updated.");
+    }
+
     private void CnfGitHub_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(CnfPage) { UseShellExecute = true });
 
