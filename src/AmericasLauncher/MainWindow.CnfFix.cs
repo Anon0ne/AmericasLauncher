@@ -286,19 +286,58 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Extracts every entry of an update zip into the folder, overwriting; the paths must stay inside it.</summary>
+    private static readonly string[] CnfKnownFolders = { "bin", "data", "mods", "cache" };
+
+    private static string CnfEntryName(ZipArchiveEntry entry) => entry.FullName.Replace('\\', '/').TrimStart('/');
+
+    /// <summary>
+    /// The wrapper folder of an update zip (for example "Larp/" when every entry sits under Larp\), or "" when there is none.
+    /// A zip whose top folder is a CNF folder (bin, data, mods, cache) has no wrapper.
+    /// </summary>
+    private static string CnfZipWrapper(ZipArchive zip)
+    {
+        string? top = null;
+        foreach (var entry in zip.Entries)
+        {
+            var name = CnfEntryName(entry);
+            if (name.Length == 0) continue;
+            var slash = name.IndexOf('/');
+            if (slash < 0) return "";
+            var first = name[..slash];
+            if (top == null) top = first;
+            else if (!string.Equals(top, first, StringComparison.OrdinalIgnoreCase)) return "";
+        }
+        if (top == null || CnfKnownFolders.Contains(top, StringComparer.OrdinalIgnoreCase)) return "";
+        return top + "/";
+    }
+
+    /// <summary>
+    /// Extracts an update zip into the CNF folder. A wrapper folder is removed, so Larp\bin\larp.exe lands in bin\larp.exe.
+    /// The zip must contain bin\larp.exe; it is checked before anything is written and compared again after extraction.
+    /// </summary>
     private static int CnfExtractUpdate(string zipPath, string folder)
     {
+        using var zip = ZipFile.OpenRead(zipPath);
+        var prefix = CnfZipWrapper(zip);
+        var larp = zip.Entries.FirstOrDefault(e => string.Equals(CnfEntryName(e), prefix + "bin/larp.exe", StringComparison.OrdinalIgnoreCase))
+            ?? throw new InvalidDataException("the update zip has no bin\\larp.exe.");
+
         Directory.CreateDirectory(folder);
         var root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
         var count = 0;
-        using var zip = ZipFile.OpenRead(zipPath);
         foreach (var entry in zip.Entries)
         {
-            var target = Path.GetFullPath(Path.Combine(folder, entry.FullName.Replace('\\', '/')));
+            var name = CnfEntryName(entry);
+            if (prefix.Length > 0)
+            {
+                if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                name = name[prefix.Length..];
+            }
+            if (name.Length == 0) continue;
+            var target = Path.GetFullPath(Path.Combine(folder, name.Replace('/', Path.DirectorySeparatorChar)));
             if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("unsafe path in the zip: " + entry.FullName);
-            if (entry.FullName.EndsWith('/') || entry.FullName.EndsWith('\\'))
+            if (name.EndsWith('/'))
             {
                 Directory.CreateDirectory(target);
                 continue;
@@ -306,6 +345,15 @@ public partial class MainWindow
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             entry.ExtractToFile(target, overwrite: true);
             count++;
+        }
+
+        var placed = Path.Combine(folder, "bin", "larp.exe");
+        using (var es = larp.Open())
+        using (var ms = new MemoryStream())
+        {
+            es.CopyTo(ms);
+            if (!ms.ToArray().AsSpan().SequenceEqual(File.ReadAllBytes(placed)))
+                throw new IOException("bin\\larp.exe was not replaced.");
         }
         return count;
     }
