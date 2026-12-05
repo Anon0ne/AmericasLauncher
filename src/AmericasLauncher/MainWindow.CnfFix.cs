@@ -1,29 +1,35 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
-using System.Windows.Media;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
 /// <summary>
-/// CNF's "1.5. Get Community Fix": the community patch (gamingwithhomie/larp releases) for larp.exe. Install downloads its
-/// larp.exe and replaces %LOCALAPPDATA%\CNF-Larp\bin\larp.exe. It needs the normal runner first. A normal runner install
-/// overwrites larp.exe, so the patch is then cleared and must be applied again.
+/// CNF's "1.5. Get Community Fix" (gamingwithhomie/larp releases). Install V lists the releases, newest first, and installs one:
+/// - an exe is put in place of bin\larp.exe;
+/// - a zip under 30 MB is an update: all of its contents are extracted into the CNF-Larp folder (not bin).
+/// Zips of 30 MB or more are full builds and are never installed. For several platforms only the Windows file is used.
+/// The first fix keeps the normal bin\larp.exe as bin\larp-original.exe; Delete Community fix puts it back.
 /// </summary>
 public partial class MainWindow
 {
     private const string CnfFixApi = "https://api.github.com/repos/gamingwithhomie/larp";
     private const string CnfFixPage = "https://github.com/gamingwithhomie/larp";
+    private const long CnfFixFullSizeLimit = 30L * 1024 * 1024;
 
     private bool _cnfFixBusy;
-    private string? _cnfFixLatestTag;
-    private string? _cnfFixLatestUrl;
     private string? _cnfFixNote;
+    private string? _cnfFixLatestTag;
+
+    /// <summary>One installable release. Kind: "exe" (replaces larp.exe) or "update" (zip, extracted into the CNF folder).</summary>
+    private sealed record CnfFixRelease(string Tag, DateTimeOffset Published, string Url, string Kind, string FileName);
 
     private static string CnfBinPath => Path.Combine(CnfFolderPath, "bin");
 
@@ -50,7 +56,7 @@ public partial class MainWindow
         if (_cnfFixNote != null) CnfFixStatusText.Text = _cnfFixNote;
         else if (_cnfFixBusy) CnfFixStatusText.Text = "Working...";
         else if (!normal) CnfFixStatusText.Text = "";
-        else if (!applied) CnfFixStatusText.Text = "Not applied yet. Click Install.";
+        else if (!applied) CnfFixStatusText.Text = "Not applied yet. Click Install V.";
         else if (_cnfFixLatestTag != null && !string.Equals(_cnfFixLatestTag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase))
             CnfFixStatusText.Text = $"Applied: {_config.CnfFixTag}. Update available: {_cnfFixLatestTag}.";
         else CnfFixStatusText.Text = $"Applied: {_config.CnfFixTag}.";
@@ -64,41 +70,61 @@ public partial class MainWindow
         return doc.RootElement.Clone();
     }
 
-    /// <summary>The release's larp.exe (else the first .exe); "" when there is none.</summary>
-    private static string CnfFixAssetUrl(JsonElement release)
+    /// <summary>
+    /// The file of a release to install, or null when there is none for Windows. An exe comes first, then a zip update.
+    /// A zip of 30 MB or more is a full build and is never picked.
+    /// </summary>
+    private static CnfFixRelease? PickCnfFix(JsonElement release)
     {
-        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
-        var fallback = "";
-        foreach (var asset in assets.EnumerateArray())
-        {
-            var name = JsonText(asset, "name");
-            var url = JsonText(asset, "browser_download_url");
-            if (!name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
-            if (string.Equals(name, "larp.exe", StringComparison.OrdinalIgnoreCase)) return url;
-            if (fallback.Length == 0) fallback = url;
-        }
-        return fallback;
+        var tag = JsonText(release, "tag_name");
+        if (tag.Length == 0) return null;
+        if (release.TryGetProperty("draft", out var draft) && draft.ValueKind == JsonValueKind.True) return null;
+
+        var published = DateTimeOffset.MinValue;
+        if (release.TryGetProperty("published_at", out var pub) && pub.ValueKind == JsonValueKind.String
+            && DateTimeOffset.TryParse(pub.GetString(), out var parsed)) published = parsed;
+
+        var exes = new List<(string Name, string Url)>();
+        var zips = new List<(string Name, string Url)>();
+        if (release.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+            foreach (var asset in assets.EnumerateArray())
+            {
+                var name = JsonText(asset, "name");
+                var url = JsonText(asset, "browser_download_url");
+                if (name.Length == 0 || url.Length == 0) continue;
+                var size = asset.TryGetProperty("size", out var sz) && sz.ValueKind == JsonValueKind.Number ? sz.GetInt64() : 0;
+                if (name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) exes.Add((name, url));
+                else if (name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) && size < CnfFixFullSizeLimit) zips.Add((name, url));
+            }
+
+        if (PickWindowsFile(exes) is { } exe) return new CnfFixRelease(tag, published, exe.Url, "exe", exe.Name);
+        if (PickWindowsFile(zips) is { } zip) return new CnfFixRelease(tag, published, zip.Url, "update", zip.Name);
+        return null;
     }
 
-    private async Task<bool> CnfFixFetchLatestAsync()
+    /// <summary>
+    /// The Windows file: the one named for Windows; else the only file, unless it is named for another platform.
+    /// </summary>
+    private static (string Name, string Url)? PickWindowsFile(List<(string Name, string Url)> files)
     {
-        try
-        {
-            var release = await GetCnfFixApiAsync("releases/latest");
-            var tag = JsonText(release, "tag_name");
-            var url = CnfFixAssetUrl(release);
-            if (tag.Length == 0 || url.Length == 0) throw new InvalidOperationException("the newest release has no larp.exe.");
-            _cnfFixLatestTag = tag;
-            _cnfFixLatestUrl = url;
-            return true;
-        }
-        catch (Exception ex)
-        {
-            _cnfFixLatestTag = null;
-            _cnfFixLatestUrl = null;
-            _cnfFixNote = "Could not read the fix releases: " + ex.Message;
-            return false;
-        }
+        var windows = files.Where(f => f.Name.Contains("windows", StringComparison.OrdinalIgnoreCase)).ToList();
+        if (windows.Count > 0) return windows[0];
+        var other = files.Where(f => f.Name.Contains("linux", StringComparison.OrdinalIgnoreCase)
+                                  || f.Name.Contains("mac", StringComparison.OrdinalIgnoreCase)
+                                  || f.Name.Contains("osx", StringComparison.OrdinalIgnoreCase)).ToList();
+        var unnamed = files.Where(f => !other.Contains(f)).ToList();
+        return unnamed.Count == 1 ? unnamed[0] : null;
+    }
+
+    /// <summary>All installable releases, newest first by publish time.</summary>
+    private static async Task<List<CnfFixRelease>> FetchCnfFixReleasesAsync()
+    {
+        var list = new List<CnfFixRelease>();
+        var releases = await GetCnfFixApiAsync("releases?per_page=30");
+        if (releases.ValueKind == JsonValueKind.Array)
+            foreach (var release in releases.EnumerateArray())
+                if (PickCnfFix(release) is { } fix) list.Add(fix);
+        return list.OrderByDescending(r => r.Published).ToList();
     }
 
     private async void CnfFixCheck_Click(object sender, RoutedEventArgs e)
@@ -109,10 +135,16 @@ public partial class MainWindow
         UpdateCnfFixState();
         try
         {
-            if (await CnfFixFetchLatestAsync())
-                _cnfFixNote = string.Equals(_cnfFixLatestTag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase) && _config.CnfFixTag.Length > 0
+            var list = await FetchCnfFixReleasesAsync();
+            _cnfFixLatestTag = list.FirstOrDefault()?.Tag;
+            _cnfFixNote = _cnfFixLatestTag == null ? "No Windows fix was found in the releases."
+                : string.Equals(_cnfFixLatestTag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase) && _config.CnfFixTag.Length > 0
                     ? $"Up to date ({_cnfFixLatestTag})."
-                    : $"Latest fix: {_cnfFixLatestTag}. Click Install to apply it.";
+                    : $"Latest fix: {_cnfFixLatestTag}. Click Install V to choose and apply it.";
+        }
+        catch (Exception ex)
+        {
+            _cnfFixNote = "Could not read the fix releases: " + ex.Message;
         }
         finally
         {
@@ -124,39 +156,18 @@ public partial class MainWindow
     private void CnfFixGitHub_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(CnfFixPage) { UseShellExecute = true });
 
-    private async void CnfFixInstall_Click(object sender, RoutedEventArgs e)
-    {
-        if (_cnfFixLatestTag == null || _cnfFixLatestUrl == null)
-        {
-            _cnfFixBusy = true;
-            _cnfFixNote = "Checking for updates...";
-            UpdateCnfFixState();
-            var ok = await CnfFixFetchLatestAsync();
-            _cnfFixBusy = false;
-            if (!ok) { UpdateCnfFixState(); return; }
-        }
-        await CnfFixInstallAsync(_cnfFixLatestTag!, _cnfFixLatestUrl!);
-    }
-
-    /// <summary>Install old: lists the releases with a larp.exe and installs the one picked.</summary>
+    /// <summary>Install V: the releases, newest first, to pick one from.</summary>
     private async void CnfFixInstallOld_Click(object sender, RoutedEventArgs e)
     {
-        if (_cnfFixBusy) return;
+        if (_cnfFixBusy || _cnfRunning || _cnfBusy) return;
         _cnfFixBusy = true;
         _cnfFixNote = "Loading releases...";
         UpdateCnfFixState();
-        var list = new List<(string Tag, string Url)>();
+        List<CnfFixRelease> list = new();
         try
         {
-            var releases = await GetCnfFixApiAsync("releases?per_page=30");
-            if (releases.ValueKind == JsonValueKind.Array)
-                foreach (var release in releases.EnumerateArray())
-                {
-                    var tag = JsonText(release, "tag_name");
-                    var url = CnfFixAssetUrl(release);
-                    if (tag.Length > 0 && url.Length > 0) list.Add((tag, url));
-                }
-            _cnfFixNote = null;
+            list = await FetchCnfFixReleasesAsync();
+            _cnfFixNote = list.Count == 0 ? "No Windows fix was found in the releases." : null;
         }
         catch (Exception ex)
         {
@@ -169,13 +180,14 @@ public partial class MainWindow
         }
         if (list.Count == 0) return;
 
-        var win = NewDialog("Install an older fix", 520, 560);
+        var win = NewDialog("Install V", 540, 560);
         var stack = new StackPanel();
-        foreach (var (tag, url) in list)
+        foreach (var fix in list)
         {
+            var applied = string.Equals(fix.Tag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase) && _config.CnfFixTag.Length > 0;
             var button = new Button
             {
-                Content = tag + (string.Equals(tag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase) ? "  (applied)" : ""),
+                Content = $"{fix.Tag}   {fix.Published:yyyy-MM-dd}   ({(fix.Kind == "exe" ? "exe" : "update zip")})" + (applied ? "   (applied)" : ""),
                 Style = (Style)FindResource("SecondaryButton"),
                 HorizontalContentAlignment = HorizontalAlignment.Left,
                 Padding = new Thickness(14, 8, 14, 8),
@@ -184,16 +196,15 @@ public partial class MainWindow
             button.Click += async (_, _) =>
             {
                 win.Close();
-                await CnfFixInstallAsync(tag, url);
+                await CnfFixInstallAsync(fix);
             };
             stack.Children.Add(button);
         }
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a fix release to install:", 14, "#F8FAFC"), new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a fix release (newest first):", 14, "#F8FAFC"), new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }, close);
         win.ShowDialog();
     }
 
-    /// <summary>Puts the normal larp.exe back: larp-original.exe is renamed to larp.exe, over the fixed one.</summary>
     private void CnfFixDelete_Click(object sender, RoutedEventArgs e)
     {
         if (_cnfFixBusy || _cnfRunning || _cnfBusy) return;
@@ -216,8 +227,8 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Downloads the release's larp.exe and puts it in place of CNF's bin\larp.exe.</summary>
-    private async Task CnfFixInstallAsync(string tag, string url)
+    /// <summary>Installs one release: an exe replaces bin\larp.exe; a zip update is extracted into the CNF folder.</summary>
+    private async Task CnfFixInstallAsync(CnfFixRelease fix)
     {
         if (_cnfFixBusy || _cnfRunning || _cnfBusy) return;
         if (!CnfNormalRunnerInstalled)
@@ -226,31 +237,42 @@ public partial class MainWindow
             return;
         }
 
-        var temp = Path.Combine(Path.GetTempPath(), "AmericasLauncher-larp-fix.exe");
+        var temp = Path.Combine(Path.GetTempPath(), "AmericasLauncher-fix-" + Guid.NewGuid().ToString("N") + Path.GetExtension(fix.FileName));
         var target = Path.Combine(CnfBinPath, "larp.exe");
         _cnfFixBusy = true;
-        _cnfFixNote = "Downloading larp.exe...";
+        _cnfFixNote = $"Downloading {fix.FileName}...";
         UpdateCnfFixState();
         try
         {
-            using (var resp = await NvidiaHttp.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
+            using (var resp = await NvidiaHttp.GetAsync(fix.Url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
             {
                 resp.EnsureSuccessStatusCode();
                 await using var fs = File.Create(temp);
                 await resp.Content.CopyToAsync(fs);
             }
-            var head = new byte[2];
-            using (var fs = File.OpenRead(temp))
-                if (await fs.ReadAsync(head.AsMemory(0, 2)) < 2 || head[0] != (byte)'M' || head[1] != (byte)'Z')
-                    throw new InvalidDataException("the download is not a Windows program.");
 
-            // The first fix keeps the normal larp.exe as larp-original.exe. A later fix only replaces larp.exe.
-            if (string.IsNullOrEmpty(_config.CnfFixTag)) File.Copy(target, CnfOriginalPath, overwrite: true);
-            File.Copy(temp, target, overwrite: true);
-            _config.CnfFixTag = tag;
+            // The first fix keeps the normal larp.exe; a later fix only replaces what it brings.
+            var firstFix = string.IsNullOrEmpty(_config.CnfFixTag);
+            if (fix.Kind == "exe")
+            {
+                var head = new byte[2];
+                using (var fs = File.OpenRead(temp))
+                    if (await fs.ReadAsync(head.AsMemory(0, 2)) < 2 || head[0] != (byte)'M' || head[1] != (byte)'Z')
+                        throw new InvalidDataException("the download is not a Windows program.");
+                if (firstFix) File.Copy(target, CnfOriginalPath, overwrite: true);
+                File.Copy(temp, target, overwrite: true);
+            }
+            else
+            {
+                if (firstFix) File.Copy(target, CnfOriginalPath, overwrite: true);
+                var count = CnfExtractUpdate(temp, CnfFolderPath);
+                CnfLog($"Update zip {fix.FileName}: {count} files put into {CnfFolderPath}.");
+            }
+
+            _config.CnfFixTag = fix.Tag;
             _configService.Save(_config);
             _cnfFixNote = null;
-            CnfLog($"Community fix {tag} applied: {target} was replaced.");
+            CnfLog($"Community fix {fix.Tag} applied ({fix.FileName}).");
         }
         catch (Exception ex)
         {
@@ -262,5 +284,29 @@ public partial class MainWindow
             try { if (File.Exists(temp)) File.Delete(temp); } catch (IOException) { }
             UpdateCnfFixState();
         }
+    }
+
+    /// <summary>Extracts every entry of an update zip into the folder, overwriting; the paths must stay inside it.</summary>
+    private static int CnfExtractUpdate(string zipPath, string folder)
+    {
+        Directory.CreateDirectory(folder);
+        var root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
+        var count = 0;
+        using var zip = ZipFile.OpenRead(zipPath);
+        foreach (var entry in zip.Entries)
+        {
+            var target = Path.GetFullPath(Path.Combine(folder, entry.FullName.Replace('\\', '/')));
+            if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("unsafe path in the zip: " + entry.FullName);
+            if (entry.FullName.EndsWith('/') || entry.FullName.EndsWith('\\'))
+            {
+                Directory.CreateDirectory(target);
+                continue;
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            entry.ExtractToFile(target, overwrite: true);
+            count++;
+        }
+        return count;
     }
 }
