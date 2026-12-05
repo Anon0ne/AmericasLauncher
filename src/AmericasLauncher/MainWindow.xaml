@@ -1370,6 +1370,16 @@
                                             <ComboBoxItem Tag="4k" Content="3840x2160"/>
                                         </ComboBox>
                                     </StackPanel>
+<StackPanel x:Name="NvAspectRow" Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="ASPECT RATIO (Series X 1440p picture)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="NvAspectBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
+                                            <ComboBoxItem Tag="" Content="16:9"/>
+                                            <ComboBoxItem Tag="16:10" Content="16:10 (2304x1440)"/>
+                                            <ComboBoxItem Tag="21:9" Content="21:9 (3440x1440)"/>
+                                            <ComboBoxItem Tag="32:9" Content="32:9 (5120x1440)"/>
+                                            <ComboBoxItem Tag="4:3" Content="4:3 (1920x1440)"/>
+                                        </ComboBox>
+                                    </StackPanel>
 <StackPanel x:Name="NvSOutRow" Margin="0,0,24,12" Width="270">
                                         <TextBlock Text="SERIES S OUTPUT" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="NvSOutBox" Style="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">

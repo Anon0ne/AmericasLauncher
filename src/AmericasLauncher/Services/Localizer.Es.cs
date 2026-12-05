@@ -616,5 +616,6 @@ Install downloads victory.exe into your Game Folder (set in Settings). Launch Re
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Primero configura la Carpeta del juego en Ajustes. victory.exe se descarga ahí.
 Delete victory.exe in folder ||| Borrar victory.exe de la carpeta
 Delete everything about ReVIctory ||| Borrar todo sobre ReVIctory
+ASPECT RATIO (Series X 1440p picture) ||| RELACIÓN DE ASPECTO (imagen 1440p de Series X)
 """;
 }

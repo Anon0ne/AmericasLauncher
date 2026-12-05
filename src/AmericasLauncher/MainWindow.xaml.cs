@@ -1057,6 +1057,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvReflexBox, Get("DARNER_REFLEX", ""), "");
             NvSelectTag(NvConsoleBox, Get("DARNER_MENU_CONSOLE", "series-x"), "series-x");
             NvSelectTag(NvXResBox, Get("DARNER_MENU_RES", "1440"), "1440");
+            NvSelectTag(NvAspectBox, Get("DARNER_ASPECT", ""), "");
             NvSelectTag(NvSResBox, dlss, "quality");   // Series S input is the DLSS mode too
             NvSelectTag(NvSOutBox, Get("DARNER_MENU_S_OUT", ""), "");
             NvSelectTag(NvModelBox, Get("DARNER_DLSS_PRESET", ""), "");
@@ -1220,6 +1221,7 @@ public partial class MainWindow : Window
         NvSOutRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
         NvXInputRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
         NvXResRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
+        NvAspectRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void NvSetting_Changed(object sender, RoutedEventArgs e)
@@ -1311,6 +1313,7 @@ public partial class MainWindow : Window
             }
             else
                 wanted.Add(("DARNER_MENU_RES", NvSelectedTag(NvXResBox), "1440"));
+                wanted.Add(("DARNER_ASPECT", NvSelectedTag(NvAspectBox), ""));
 
             wanted.AddRange(NvOtherWanted());
 
