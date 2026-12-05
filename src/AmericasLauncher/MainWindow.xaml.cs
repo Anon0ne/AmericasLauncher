@@ -69,8 +69,6 @@ public partial class MainWindow : Window
         ApplyCustomRunnerNames();
         _launchProfiles = _profiles.Where(p => !IsNvidiaProfile(p)).ToList();
         RunnerBox.ItemsSource = _launchProfiles;
-        if (RunnersDirectoryList != null)
-            RunnersDirectoryList.ItemsSource = _profiles;   // every runner, the Darner one too
         RunnerService.CustomRunnersRoot = _config.CustomRunnersDir;
         RunnerService.CustomCacheRoot = _config.CustomCacheDir;
 
@@ -2082,10 +2080,39 @@ public partial class MainWindow : Window
         UpdateRunnerLegendAndButtons(Selected);
     }
 
+    /// <summary>One line of the Runners card: the runner's name, its address and the page it opens.</summary>
+    private sealed record RunnerLink(string Name, string Description, string Url);
+
+    /// <summary>Custom Runners first, then Darner, FoxHound, ReVIctory, CNF, Leila and VIctory - SandBar.</summary>
+    private List<RunnerLink> BuildRunnerLinks()
+    {
+        var links = new List<RunnerLink>();
+        foreach (var p in _profiles.Where(p => p.IsCustom))
+        {
+            var url = (p.GitUrl ?? "").Trim();
+            links.Add(new RunnerLink(p.Name, url.Length == 0 ? "No GitHub URL set yet. Set it in Custom Runners above." : url, url));
+        }
+        foreach (var (name, url) in new[]
+        {
+            ("Darner", "https://git.gtahub.st/TrustNo1/Darner"),
+            ("FoxHound", FoxHoundPage),
+            ("ReVIctory", "https://github.com/ReTerryDavis/ReVIctory"),
+            ("CNF", CnfPage),
+            ("Leila", "https://github.com/tshadofr/Leila"),
+            ("VIctory - SandBar", "https://github.com/SandBar-developer/VIctory-SandBar"),
+        })
+            links.Add(new RunnerLink(name, url, url));
+        return links;
+    }
+
+    /// <summary>Rebuilt each time the card opens, so a custom URL or name set since then shows.</summary>
+    private void RunnersExpander_Expanded(object sender, RoutedEventArgs e) =>
+        RunnersDirectoryList.ItemsSource = BuildRunnerLinks();
+
     private void OpenRunnerGithub_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not System.Windows.Controls.Button { Tag: RunnerProfile profile }) return;
-        var url = (profile.GitUrl ?? "").Trim();
+        if (sender is not System.Windows.Controls.Button { Tag: RunnerLink link }) return;
+        var url = link.Url.Trim();
         if (string.IsNullOrWhiteSpace(url))
         {
             LocBox.Show("No GitHub URL is set for this runner yet.", "Runners", MessageBoxButton.OK, MessageBoxImage.Information);

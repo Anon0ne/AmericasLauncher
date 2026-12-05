@@ -2183,69 +2183,6 @@
                                    Foreground="#94A3B8"
                                    Margin="0,4,0,20"/>
 
-                        <!-- Runners: a list you open and close inside Settings -->
-                        <Expander Header="Runners" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"
-                                  Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1"
-                                  Padding="20,12" Margin="0,0,0,16">
-                            <Border Padding="0,12,0,0">
-                                    <Grid x:Name="RunnersView">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,16">
-                            <TextBlock Text="Runners" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
-                            <TextBlock Text="Click any runner to open its GitHub repository in your browser."
-                                       FontSize="13" Foreground="#94A3B8" Margin="0,4,0,0"/>
-                            <Button Tag="https://github.com/readmet3xt-lab/foxhound" Click="PortRepo_Click"
-                                    HorizontalContentAlignment="Stretch" Background="#212838" BorderBrush="#2E3A52"
-                                    BorderThickness="1" Padding="16,12" Margin="0,12,0,0" Cursor="Hand">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="FoxHound" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                        <TextBlock Text="Standalone program. Opens its GitHub repository." FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                    <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
-                                </Grid>
-                            </Button>
-                        </StackPanel>
-                        <ScrollViewer Grid.Row="1" MaxHeight="420" VerticalScrollBarVisibility="Auto">
-                            <ItemsControl x:Name="RunnersDirectoryList">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Button Tag="{Binding}"
-                                                Click="OpenRunnerGithub_Click"
-                                                HorizontalContentAlignment="Stretch"
-                                                Background="#212838"
-                                                BorderBrush="#2E3A52"
-                                                BorderThickness="1"
-                                                Padding="16,12"
-                                                Margin="0,0,0,10"
-                                                Cursor="Hand">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Grid.Column="0">
-                                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                                    <TextBlock Text="{Binding Notes}" FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
-                                                </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
-                                            </Grid>
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </Grid>
-                            </Border>
-                        </Expander>
-
                         <!-- Launcher Updates Card -->
                         <Border Background="#212838"
                                 BorderBrush="#2E3A52"
@@ -2445,6 +2382,42 @@
                             </Expander>
                         </Border>
 
+
+                        <!-- Runners: the GitHub addresses of the runners, after Custom Runners -->
+                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12"
+                                Padding="20,16,20,18" Margin="0,0,0,16">
+                            <Expander x:Name="RunnersExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False"
+                                      Expanded="RunnersExpander_Expanded">
+                                <Expander.Header>
+                                    <StackPanel>
+                                        <TextBlock Text="Runners" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="The GitHub addresses of the runners are here. Click a runner to open its page in your browser."
+                                                   FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Expander.Header>
+                                <ItemsControl x:Name="RunnersDirectoryList" Margin="0,12,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Tag="{Binding}" Click="OpenRunnerGithub_Click"
+                                                    HorizontalContentAlignment="Stretch" Background="#1A2030" BorderBrush="#2E3A52"
+                                                    BorderThickness="1" Padding="16,10" Margin="0,0,0,8" Cursor="Hand">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </Border>
 
 <!-- Recommended settings + Launch options in one collapsible card -->
                         <Border x:Name="LaunchOptionsCard"
