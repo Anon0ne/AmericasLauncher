@@ -587,7 +587,20 @@ public partial class MainWindow
         }
 
         var gameDir = _config.GameFolder.TrimEnd('\\');
-        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{ps1}\" -GameDir \"{gameDir}\"";
+        // Read-Host writes its question straight to the console, not to the redirected output, so the question would
+        // never reach the log. This wrapper replaces Read-Host with one that writes the question to the output and reads
+        // the answer from the input the log box sends to. The CNF scripts themselves are not changed.
+        var wrapper = Path.Combine(Path.GetTempPath(), "AmericasLauncher-configure.ps1");
+        var quotedPs1 = ps1.Replace("'", "''");
+        File.WriteAllText(wrapper,
+            "param([string]$GameDir)\r\n" +
+            "function Read-Host {\r\n" +
+            "    param([Parameter(Position = 0)][string]$Prompt, [switch]$AsSecureString)\r\n" +
+            "    Write-Host -NoNewline \"$Prompt \"\r\n" +
+            "    return [Console]::In.ReadLine()\r\n" +
+            "}\r\n" +
+            $"& '{quotedPs1}' -GameDir $GameDir\r\n");
+        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -GameDir \"{gameDir}\"";
         var cts = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
