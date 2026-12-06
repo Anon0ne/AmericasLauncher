@@ -35,8 +35,6 @@ A modern Windows launcher that sets up, updates, builds and launches the runners
 
 ![Americas Launcher - Home](docs/images/home-view.png)
 
-![Americas Launcher - CNF](docs/images/cnf-view.png)
-
 ![Americas Launcher - Settings](docs/images/settings-view.png)
 
 ## Features
@@ -79,6 +77,8 @@ Under **Launch** there are four tabs. Each one has its own page.
 - **CNF:** CNF has three models, described below.
 
 ## CNF: the three models
+
+![Americas Launcher - CNF](docs/images/cnf-view.png)
 
 The CNF page has three cards at the top, from left to right. Click a card to open its steps and log below it. Click the same card again to hide them. Only one model is open at a time.
 
