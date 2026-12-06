@@ -284,7 +284,6 @@ public partial class MainWindow
             CnfLog($"Community fix {fix.Tag} applied ({fix.FileName}).");
             // The patch is in place: run configure.cmd in the log again, as after a fresh install.
             await CnfConfigureAsync();
-            await CnfConfigureAsync();   // the patch changes the runner, so configure runs again in the log
         }
         catch (Exception ex)
         {
