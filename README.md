@@ -33,9 +33,9 @@ A modern Windows launcher that sets up, updates, builds and launches the runners
 
 ## Screenshots
 
-![Americas Launcher - Home](docs/images/home-view.png)
+Americas Launcher is a Windows launcher for the game. It sets up and updates the runners for you, starts them with your Game Folder and settings, and keeps your saves and mods in one place. Everything is managed from the sidebar: **Home**, **Launch**, **Save**, **Mods**, **Port Status** and **Settings**.
 
-![Americas Launcher - Settings](docs/images/settings-view.png)
+![Americas Launcher - Home](docs/images/home-view.png)
 
 ## Features
 
