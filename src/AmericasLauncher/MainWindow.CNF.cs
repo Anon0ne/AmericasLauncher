@@ -631,6 +631,7 @@ public partial class MainWindow
                         Directory.CreateDirectory(target);
                         continue;
                     }
+                    if (CnfIsKeptFile(entry.FullName) && File.Exists(target)) continue;
                     Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                     entry.ExtractToFile(target, overwrite: true);
                 }
@@ -652,6 +653,17 @@ public partial class MainWindow
             try { if (File.Exists(zipPath)) File.Delete(zipPath); } catch (IOException) { }
             UpdateCnfState();
         }
+    }
+
+    /// <summary>
+    /// Saves and settings (data) and the user's mods are kept: an install or update never overwrites a file
+    /// that already exists there, and never deletes anything. Only new files from the zip are added.
+    /// </summary>
+    private static bool CnfIsKeptFile(string relative)
+    {
+        var r = relative.Replace('\\', '/').TrimStart('/');
+        return r.StartsWith("data/", StringComparison.OrdinalIgnoreCase)
+            || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase);
     }
 
     private void CnfPlayS_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-s.cmd");

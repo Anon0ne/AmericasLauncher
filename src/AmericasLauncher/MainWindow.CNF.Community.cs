@@ -155,6 +155,7 @@ public partial class MainWindow
                 Directory.CreateDirectory(target);
                 continue;
             }
+            if (CnfIsKeptFile(name) && File.Exists(target)) continue;
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             entry.ExtractToFile(target, overwrite: true);
             count++;
