@@ -17,6 +17,7 @@
 - [The Launch tabs](#the-launch-tabs)
 - [CNF: the three models](#cnf-the-three-models)
 - [Recommended Runners](#recommended-runners)
+- [Runners List](#runners-list)
 - [Save and Mods](#save-and-mods)
 - [Port Status](#port-status)
 - [Settings](#settings)
@@ -104,6 +105,20 @@ The Home screen lists the runners recommended for each graphics card:
 
 - **NVIDIA:** Community CNF-Larp, Original CNF, Darner
 - **AMD:** Larp-AMD, ReVIctory, Community CNF-Larp
+
+## Runners List
+
+| Runner | Link |
+|---|---|
+| Darner (Old Nvidia-VIctory) | [git.gtahub.st/TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) |
+| FoxHound | [git.gtahub.st/github/readmet3xt-lab--foxhound](https://git.gtahub.st/github/readmet3xt-lab--foxhound) |
+| ReVIctory | [github.com/ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
+| CNF (Original) | [git.gtahub.st/recklessfish/CNF-Larp](https://git.gtahub.st/recklessfish/CNF-Larp) |
+| Community CNF-Larp | [github.com/gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) |
+| Larp-AMD | [github.com/iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd) |
+| Leila | [github.com/tshadofr/Leila](https://github.com/tshadofr/Leila) |
+| VIctory - SandBar | [github.com/SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |
+| Custom Runner 1, 2, 3 | The GitHub address you enter in Settings > Custom Runners |
 
 ## Save and Mods
 
