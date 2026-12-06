@@ -87,7 +87,14 @@ public partial class MainWindow
 
     private bool _cnfExpanded;
 
-    private bool CnfInstalled => !string.IsNullOrEmpty(CnfActiveTag) && Directory.Exists(CnfFolderPath);
+    /// <summary>CNF files are present. The launcher's own Install also records a tag in the
+    /// config, but a manual zip extract (see the manual-install hint) may not have one.</summary>
+    private bool CnfFilesPresent => Directory.Exists(CnfFolderPath)
+        && File.Exists(Path.Combine(CnfFolderPath, "series-s.cmd"))
+        && File.Exists(Path.Combine(CnfFolderPath, "bin", "larp.exe"));
+
+    private bool CnfInstalled => CnfFilesPresent
+        || (!string.IsNullOrEmpty(CnfActiveTag) && Directory.Exists(CnfFolderPath));
 
     private void CnfLog(string msg) => _cnfLogQueue.Enqueue(msg);
 
@@ -113,13 +120,14 @@ public partial class MainWindow
             }
         }
         var installed = CnfInstalled;
-        var hasUpdate = _cnfLatestTag != null && installed && !string.Equals(CnfActiveTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
+        var hasUpdate = _cnfLatestTag != null && installed && !string.IsNullOrEmpty(CnfActiveTag) && !string.Equals(CnfActiveTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
 
         if (_cnfNote != null) CnfStatusText.Text = _cnfNote;
         else if (_cnfBusy) CnfStatusText.Text = "Working...";
         else if (_cnfRunning) CnfStatusText.Text = "Running...";
         else if (!installed) CnfStatusText.Text = "Not installed yet. Click Install.";
         else if (hasUpdate) CnfStatusText.Text = $"Installed: {CnfActiveTag}. Update available: {_cnfLatestTag}.";
+        else if (string.IsNullOrEmpty(CnfActiveTag)) CnfStatusText.Text = "Installed (manual install).";
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
