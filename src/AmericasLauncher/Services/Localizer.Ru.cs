@@ -726,6 +726,7 @@ Install "{0}" into: ||| Установить «{0}» в:
 Top 10 of The race, from ||| Топ-10 в The race, с
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Параметры меню F10 игры. Каждое изменение записывается в settings.ini.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 показывает панель производительности (частота кадров и время, память); F10 — меню настроек: апскейлер (DLSS или FSR) с его режимом и резкостью, генерация кадров (через DLSS или FSR) и Reflex, сохраняются до следующего запуска.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Только при первом запуске: CNF компилирует шейдеры — это может занять десятки минут (сообщается о 30–40 мин на карте 16 ГБ); загрузки медленные, не закрывайте. Если после компиляции экран останется серым/простаивающим, один раз нажмите Enter в окне игры.
 FSR 4 (experimental) ||| FSR 4 (экспериментально)
 Frame rate ||| Частота кадров
 Graphical fidelity ||| Качество графики

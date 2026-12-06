@@ -716,6 +716,7 @@ Install "{0}" into: ||| "{0}" şuraya kurulsun:
 Top 10 of The race, from ||| The race için ilk 10, kaynak:
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Oyunun F10 menüsündeki seçenekler. Her değişiklik settings.ini'ye yazılır.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 performans panelini (kare hızı ve süre, bellek) gösterir; F10 ayarlar menüsünü: upscaler'ı (DLSS veya FSR) modu ve keskinliğiyle, kare üretimini (DLSS veya FSR ile) ve Reflex'i gösterir; bir sonraki başlatma için saklanır.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Yalnızca ilk açılışta: CNF gölgelendiricileri derler — onlarca dakika sürebilir (16 GB'lık bir kartta bildirilen yaklaşık 30–40 dk); yüklemeler yavaştır, kapatmayın. Derleme sonrası ekran gri/boşta kalırsa oyun penceresinde bir kez Enter'a basın.
 FSR 4 (experimental) ||| FSR 4 (deneysel)
 Frame rate ||| Kare hızı
 Graphical fidelity ||| Grafik kalitesi

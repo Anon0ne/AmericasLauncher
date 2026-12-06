@@ -768,6 +768,7 @@ Install "{0}" into: ||| 将“{0}”安装到：
 Top 10 of The race, from ||| The race 前 10，来自
 The options of the game's F10 menu. Each change is written to settings.ini. ||| 游戏 F10 菜单的选项。每次更改都会写入 settings.ini。
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 显示性能面板（帧率、时间、内存）；F10 显示设置菜单：超分辨率（DLSS 或 FSR）及其模式和锐化、帧生成（DLSS 或 FSR）和 Reflex，并保留到下次启动。
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| 仅首次启动时：CNF 会编译着色器——这可能需要几十分钟（16 GB 显卡上报告约 30–40 分钟）；加载缓慢，请勿关闭。若编译完成后屏幕保持灰色/空闲，请在游戏窗口中按一次回车键。
 Frame rate ||| 帧率
 Graphical fidelity ||| 画质
 Memory use ||| 内存占用
