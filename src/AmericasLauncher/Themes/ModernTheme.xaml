@@ -103,7 +103,7 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Border Margin="2"
+                    <Border Margin="-2"
                             BorderBrush="{DynamicResource Focus.Brush}"
                             BorderThickness="2"
                             CornerRadius="6"

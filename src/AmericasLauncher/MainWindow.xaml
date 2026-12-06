@@ -170,7 +170,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Grid Background="Transparent">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
                             <Border x:Name="Bd"
                                     Width="40" Height="20"
                                     CornerRadius="10"
@@ -184,7 +184,11 @@
                                          Margin="{TemplateBinding Padding}"
                                          VerticalAlignment="Center"/>
                             </Border>
-                        </Grid>
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              Margin="8,0,0,0"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{DynamicResource Text.Secondary}"/>
+                        </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Accent.Blue}"/>
