@@ -21,6 +21,7 @@ namespace AmericasLauncher.Services;
 public static partial class Localizer
 {
     public const string English = "en";
+    public const string Thai = "th";
     public const string Russian = "ru";
     public const string Spanish = "es";
     public const string Italian = "it";
@@ -58,6 +59,7 @@ public static partial class Localizer
         var data = Language switch
         {
             Spanish => EsData,
+            Thai => ThData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
@@ -77,7 +79,7 @@ public static partial class Localizer
         }
         // A shorter pattern such as "Installed: {0}" must not swallow a longer
         // message that also includes an update, a version, or a warning.
-        if (Language == Persian)
+        if (Language == Persian || Language == Thai)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
@@ -189,6 +191,7 @@ public static partial class Localizer
         {
             Russian => Russian,
             Spanish => Spanish,
+            Thai => Thai,
             Italian => Italian,
             French => French,
             Turkish => Turkish,
@@ -260,7 +263,7 @@ public static partial class Localizer
     private static void Handle(DependencyObject d)
     {
         // Text set by code or binding is set with SetCurrentValue, so a binding stays in place.
-        if (d is TextBlock tb && tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue)
+        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);
@@ -330,7 +333,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');

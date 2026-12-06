@@ -846,6 +846,7 @@
                             <ComboBoxItem Tag="zh-Hans" Content="简体中文"/>
                             <ComboBoxItem Tag="it" Content="Italiano"/>
                             <ComboBoxItem Tag="fa" Content="فارسی"/>
+                            <ComboBoxItem Tag="th" Content="ไทย"/>
                         </ComboBox>
                     </StackPanel>
                     </Grid>
