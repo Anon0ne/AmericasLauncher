@@ -233,11 +233,16 @@ public partial class MainWindow
 
         _cnfBusy = true;
         string? error = null;
+        string? leftover = null;
         try
         {
             win.Show();
             var total = await System.Threading.Tasks.Task.Run(() => CnfFolderBytes(source));
             await System.Threading.Tasks.Task.Run(() => CnfMoveTree(source, target, progress, total));
+        }
+        catch (CnfLeftoverException ex)
+        {
+            leftover = ex.Message;
         }
         catch (Exception ex)
         {
@@ -254,7 +259,13 @@ public partial class MainWindow
             LocBox.Show("Could not move CNF-Larp: " + error, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
+        // The copy in the new place is complete, so the new place is the active CNF folder either way.
         CnfSetFolder(target);
+        if (leftover != null)
+        {
+            LocBox.Show("CNF-Larp was copied to " + target + ", and CNF now uses that folder. " + leftover, "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         LocBox.Show($"CNF-Larp was moved to: {target}", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -284,7 +295,37 @@ public partial class MainWindow
             if (Directory.Exists(target)) Directory.Delete(target, true);
             throw;
         }
-        Directory.Delete(source, true);
+        CnfDeleteOldFolder(source);
+    }
+
+    /// <summary>Thrown when the new copy is complete but the old folder could not be fully removed.</summary>
+    private sealed class CnfLeftoverException : IOException
+    {
+        public CnfLeftoverException(string message) : base(message) { }
+    }
+
+    private static void CnfDeleteOldFolder(string folder)
+    {
+        var problems = new List<string>();
+        foreach (var file in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+        {
+            try
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+                File.Delete(file);
+            }
+            catch (Exception ex)
+            {
+                problems.Add(file + " (" + ex.Message + ")");
+            }
+        }
+        if (problems.Count == 0)
+        {
+            try { Directory.Delete(folder, true); }
+            catch (Exception ex) { problems.Add(folder + " (" + ex.Message + ")"); }
+        }
+        if (problems.Count > 0)
+            throw new CnfLeftoverException($"The old folder still has {problems.Count} item(s), for example: {problems[0]}. Delete it by hand.");
     }
 
     private static void CnfCopyDirectory(string from, string to, IProgress<(long Done, long Total)> progress, long total, long[] done)
