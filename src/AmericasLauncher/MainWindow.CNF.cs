@@ -568,15 +568,16 @@ public partial class MainWindow
     private void CnfPlayX_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-x.cmd");
 
     /// <summary>
-    /// Runs configure.cmd in the log below. Its first question gets the Game Folder and Enter automatically;
-    /// every other question is answered by the user in the box under the log.
+    /// Runs the CNF setup (bin\configure.ps1, the script configure.cmd starts) in the log below, with the Game Folder
+    /// passed as -GameDir, so its first question is never asked. Its other questions are answered in the box under the log.
+    /// configure.cmd itself is not used: its final pause waits for a key that nobody can press here.
     /// </summary>
     private async Task CnfConfigureAsync()
     {
-        var script = Path.Combine(CnfFolderPath, "configure.cmd");
-        if (!File.Exists(script))
+        var ps1 = Path.Combine(CnfFolderPath, "bin", "configure.ps1");
+        if (!File.Exists(ps1))
         {
-            CnfLog("configure.cmd is not in the CNF folder, so nothing was configured.");
+            CnfLog("bin\\configure.ps1 is not in the CNF folder, so nothing was configured.");
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
@@ -585,6 +586,8 @@ public partial class MainWindow
             return;
         }
 
+        var gameDir = _config.GameFolder.TrimEnd('\\');
+        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{ps1}\" -GameDir \"{gameDir}\"";
         var cts = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
@@ -592,7 +595,6 @@ public partial class MainWindow
         _cnfNote = null;
         UpdateCnfState();
         CnfLog("> configure.cmd");
-        var answered = false;
         string? lastShown = null;
         try
         {
@@ -602,19 +604,14 @@ public partial class MainWindow
                 if (plain.Length == 0 || plain == lastShown) return;
                 lastShown = plain;
                 CnfLog(plain);
-                if (!answered && _cnfSend != null && plain.Contains("Folder of the game", StringComparison.OrdinalIgnoreCase))
-                {
-                    answered = true;
-                    _cnfSend(_config.GameFolder);
-                }
             }
-            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", "/c configure.cmd", CnfFolderPath, CnfLog,
+            var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, CnfFolderPath, CnfLog,
                 send => { _cnfSend = send; }, cts.Token, partial: Partial);
-            CnfLog($"configure.cmd finished with code {code}.");
+            CnfLog($"configure finished with code {code}.");
         }
         catch (OperationCanceledException)
         {
-            CnfLog("configure.cmd stopped.");
+            CnfLog("configure stopped.");
         }
         catch (Exception ex)
         {
