@@ -665,7 +665,12 @@
                     BorderBrush="#252E42"
                     BorderThickness="0,0,1,0"
                     Padding="18,20">
-                <Grid>
+                <!-- Scrollable sidebar: at the minimum window height (or at high display scaling) the fixed
+                     sections are taller than the sidebar, which squeezed the * row to nothing and clipped
+                     Port Status / Settings out of view (#241). The MinHeight below keeps the pinned-to-bottom
+                     layout on tall windows, while a short sidebar can be scrolled instead. -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid MinHeight="{Binding RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, Path=ViewportHeight}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="28"/>
@@ -843,7 +848,8 @@
                             <ComboBoxItem Tag="fa" Content="فارسی"/>
                         </ComboBox>
                     </StackPanel>
-                </Grid>
+                    </Grid>
+                </ScrollViewer>
             </Border>
 
             <!-- RIGHT CONTENT AREA -->
