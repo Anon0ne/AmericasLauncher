@@ -13,7 +13,7 @@ namespace AmericasLauncher;
 
 /// <summary>
 /// CNF (git.gtahub.st/recklessfish/CNF-Larp), a sub-page of Launch after ReVIctory. Install downloads larp.zip from a
-/// release, extracts it into %LOCALAPPDATA%\CNF-Larp and writes game-dir.txt there with the Game Folder path only.
+/// release, extracts it into %LOCALAPPDATA%\CNF-Larp and then runs configure.cmd in the log.
 /// Play Series S / Play Series X run series-s.cmd / series-x.cmd in that folder, and their output shows in the log.
 /// </summary>
 public partial class MainWindow
@@ -35,6 +35,7 @@ public partial class MainWindow
 
     private bool _cnfBusy;
     private bool _cnfRunning;
+    private bool _cnfConfiguring;
     private string? _cnfNote;
     private string? _cnfLatestTag;
     private string? _cnfLatestUrl;
@@ -57,6 +58,12 @@ public partial class MainWindow
     private void UpdateCnfState()
     {
         if (CnfStatusText == null) return;
+        if (CnfConfigureHintText != null)
+        {
+            CnfConfigureHintText.Visibility = _cnfConfiguring ? Visibility.Visible : Visibility.Collapsed;
+            if (_cnfConfiguring && CnfConfigureHintText.Text.Length == 0)
+                CnfConfigureHintText.Text = Localizer.T("Please continue from the log below.");
+        }
         if (CnfManualHintText != null)
         {
             var unreachable = _cnfNote == CnfUnreachableText;
@@ -156,7 +163,6 @@ public partial class MainWindow
 
     private void CnfGear_Click(object sender, RoutedEventArgs e) => CnfGearMenu.IsOpen = true;
 
-    /// <summary>Gear > Change game folder: the picked folder becomes the Game Folder and is written to game-dir.txt.</summary>
     /// <summary>Remembers the CNF folder (the default one is stored as empty) and refreshes everything that uses it.</summary>
     private void CnfSetFolder(string folder)
     {
@@ -391,35 +397,6 @@ public partial class MainWindow
         CnfSetFolder(CnfDefaultFolder);
     }
 
-    private void CnfChangeGameFolder_Click(object sender, RoutedEventArgs e)
-    {
-        CnfGearMenu.IsOpen = false;
-        if (_cnfBusy || _cnfRunning)
-        {
-            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var dlg = new Microsoft.Win32.OpenFolderDialog
-        {
-            Title = "Choose the game folder",
-            InitialDirectory = Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
-        };
-        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
-
-        _config.GameFolder = dlg.FolderName;
-        _configService.Save(_config);
-        GameFolderBox.Text = _config.GameFolder;
-
-        if (!Directory.Exists(CnfFolderPath))
-        {
-            CnfLog($"Game folder set to {_config.GameFolder}. game-dir.txt is written when CNF is installed.");
-            return;
-        }
-        // game-dir.txt holds the Game Folder path only: the old text is replaced, nothing else is written.
-        File.WriteAllText(Path.Combine(CnfFolderPath, "game-dir.txt"), _config.GameFolder);
-        CnfLog($"Game folder set to {_config.GameFolder}. game-dir.txt was updated.");
-    }
-
     private void CnfGitHub_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(CnfPage) { UseShellExecute = true });
 
@@ -498,7 +475,7 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
-    /// <summary>Downloads larp.zip, extracts it into the CNF folder, and writes game-dir.txt with the Game Folder path.</summary>
+    /// <summary>Downloads larp.zip, extracts it into the CNF folder, then runs configure.cmd.</summary>
     /// <summary>A large, bold warning window, so the user cannot miss it.</summary>
     private void CnfShowBigWarning(string text)
     {
@@ -533,12 +510,6 @@ public partial class MainWindow
             UpdateCnfState();
             return;
         }
-        if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
-        {
-            CnfShowBigWarning("Set the Game Folder in Settings first. game-dir.txt is written with it.");
-            return;
-        }
-
         var zipPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-larp.zip");
         var dir = CnfFolderPath;
         _cnfBusy = true;
@@ -570,9 +541,6 @@ public partial class MainWindow
                     entry.ExtractToFile(target, overwrite: true);
                 }
             }
-            // game-dir.txt holds the Game Folder path and nothing else.
-            File.WriteAllText(Path.Combine(dir, "game-dir.txt"), _config.GameFolder);
-
             // A normal install puts a new larp.exe in place: the saved original of the community fix is no longer needed.
             if (File.Exists(CnfOriginalPath)) File.Delete(CnfOriginalPath);
             _config.CnfTag = tag;
@@ -580,7 +548,8 @@ public partial class MainWindow
             _configService.Save(_config);
             _cnfLatestTag = tag;
             _cnfNote = null;
-            CnfLog($"Installed CNF {tag} into {dir}. game-dir.txt: {_config.GameFolder}");
+            CnfLog($"Installed CNF {tag} into {dir}.");
+            await CnfConfigureAsync();
         }
         catch (Exception ex)
         {
@@ -597,6 +566,71 @@ public partial class MainWindow
     private void CnfPlayS_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-s.cmd");
 
     private void CnfPlayX_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-x.cmd");
+
+    /// <summary>
+    /// Runs configure.cmd in the log below. Its first question gets the Game Folder and Enter automatically;
+    /// every other question is answered by the user in the box under the log.
+    /// </summary>
+    private async Task CnfConfigureAsync()
+    {
+        var script = Path.Combine(CnfFolderPath, "configure.cmd");
+        if (!File.Exists(script))
+        {
+            CnfLog("configure.cmd is not in the CNF folder, so nothing was configured.");
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
+        {
+            CnfShowBigWarning("Set the Game Folder in Settings first. configure.cmd asks for it as its first question.");
+            return;
+        }
+
+        var cts = new CancellationTokenSource();
+        _cnfCts = cts;
+        _cnfRunning = true;
+        _cnfConfiguring = true;
+        _cnfNote = null;
+        UpdateCnfState();
+        CnfLog("> configure.cmd");
+        var answered = false;
+        string? lastShown = null;
+        try
+        {
+            void Partial(string text)
+            {
+                var plain = TerminalText.StripControlSequences(text).Trim();
+                if (plain.Length == 0 || plain == lastShown) return;
+                lastShown = plain;
+                CnfLog(plain);
+                if (!answered && _cnfSend != null && plain.Contains("Folder of the game", StringComparison.OrdinalIgnoreCase))
+                {
+                    answered = true;
+                    _cnfSend(_config.GameFolder);
+                }
+            }
+            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", "/c configure.cmd", CnfFolderPath, CnfLog,
+                send => { _cnfSend = send; }, cts.Token, partial: Partial);
+            CnfLog($"configure.cmd finished with code {code}.");
+        }
+        catch (OperationCanceledException)
+        {
+            CnfLog("configure.cmd stopped.");
+        }
+        catch (Exception ex)
+        {
+            CnfLog("ERROR: " + ex.Message);
+        }
+        finally
+        {
+            _cnfSend = null;
+            _cnfCts = null;
+            cts.Dispose();
+            _cnfRunning = false;
+            _cnfConfiguring = false;
+            UpdateCnfState();
+            LoadCnfSettings();
+        }
+    }
 
     /// <summary>Runs one of the .cmd files in the CNF folder; its output goes to the log below.</summary>
     private async Task CnfRunAsync(string script)

@@ -115,7 +115,8 @@ public static class ProcessRunner
         Action<string> log, Action<Action<string>?> setInputSender,
         CancellationToken ct = default,
         IReadOnlyDictionary<string, string?>? environment = null,
-        bool closeInput = false)
+        bool closeInput = false,
+        Action<string>? partial = null)
     {
         var psi = new ProcessStartInfo
         {
@@ -234,6 +235,7 @@ public static class ProcessRunner
                     else if (c == '\n') EndLine();
                     else line.Append(c);
                 }
+                if (partial != null && line.Length > 0) partial(line.ToString());
             }
             if (line.Length > 0) log(Tidy(line.ToString(), out _));
         }

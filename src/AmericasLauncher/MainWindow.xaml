@@ -1813,7 +1813,7 @@
                         <Run Text="CNF" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <Run Text="  by recklessfish" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
                       </TextBlock>
-                      <TextBlock Text="Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd." FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                      <TextBlock Text="Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd." FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
                       <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                         <Grid>
@@ -1825,8 +1825,6 @@
                                  HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                             <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                               <StackPanel MinWidth="200">
-                                <Button Style="{StaticResource SecondaryButton}" Content="Change game folder"
-                                        ToolTip="Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it." Click="CnfChangeGameFolder_Click"/>
                                 <Button Style="{StaticResource SecondaryButton}" Content="Check manually added CNF" Margin="0,6,0,0"
                                         ToolTip="Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder." Click="CnfCheckFolder_Click"/>
                                 <Button Style="{StaticResource SecondaryButton}" Content="Move CNF folder" Margin="0,6,0,0"
@@ -1841,6 +1839,7 @@
                           <TextBlock x:Name="CnfStatusText"
  Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
                           <TextBlock x:Name="CnfManualHintText" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+                          <TextBlock x:Name="CnfConfigureHintText" FontSize="13" FontWeight="Bold" Foreground="#FACC15" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
                           <WrapPanel>
                             <Button x:Name="CnfInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="CnfInstall_Click"/>
                             <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding ElementName=CnfInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">

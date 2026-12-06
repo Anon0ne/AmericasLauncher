@@ -781,6 +781,9 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| 检查手动添加的 CNF
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| 选择你自己放置的 CNF-Larp 文件夹。之后的更新、共享缓存和存档都将使用该文件夹。
 Move CNF folder ||| 移动 CNF 文件夹
+Please continue from the log below. ||| 请继续查看下方日志。
+Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，然后在下方日志中运行 configure.cmd。Play 会运行 series-s.cmd 或 series-x.cmd。
+Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| 请先在设置中设置 Game Folder。configure.cmd 会把它作为第一个问题询问。
 Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| 请手动下载，然后点击右上角的齿轮图标选择 CNF 文件夹进行设置。
 (please extract the file from the zip) ||| （请先从 zip 中解压文件）
 Set default folder ||| 设置默认文件夹
