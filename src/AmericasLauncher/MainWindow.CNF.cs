@@ -175,7 +175,7 @@ public partial class MainWindow
         _ = RefreshStorageAsync();
     }
 
-    private void CnfCheckFolder_Click(object sender, RoutedEventArgs e)
+    private async void CnfCheckFolder_Click(object sender, RoutedEventArgs e)
     {
         CnfGearMenu.IsOpen = false;
         if (_cnfBusy || _cnfRunning)
@@ -219,6 +219,14 @@ public partial class MainWindow
             folder = renamed;
         }
         CnfSetFolder(folder);
+        // A folder added by hand counts as a first install: Play needs a tag, and configure.cmd runs in the log.
+        if (string.IsNullOrEmpty(_config.CnfTag))
+        {
+            _config.CnfTag = "manual";
+            _configService.Save(_config);
+            UpdateCnfState();
+        }
+        await CnfConfigureAsync();
     }
 
     private async void CnfMoveFolder_Click(object sender, RoutedEventArgs e)
