@@ -738,6 +738,7 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Verificar CNF adicionado manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Escolha uma pasta CNF-Larp que você colocou no lugar. Atualizações, o cache compartilhado e os saves passarão a usar essa pasta.
 Move CNF folder ||| Mover pasta do CNF
+Broken for now. It will be fixed later. ||| Está quebrado no momento. Será corrigido depois.
 Please continue from the log below. ||| Continue pelo log abaixo.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install baixa o larp.zip, extrai e depois executa o configure.cmd no log abaixo. Play executa series-s.cmd ou series-x.cmd.
 Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| Defina primeiro a Game Folder nas Configurações. O configure.cmd a pede como primeira pergunta.

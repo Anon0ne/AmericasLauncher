@@ -58,17 +58,8 @@ public partial class MainWindow
             CnfFixAppliedText.Text = applied ? "(Patch applied)" : "(Not applied, but not required)";
             CnfFixAppliedText.Foreground = (Brush)new BrushConverter().ConvertFromString(applied ? "#4ADE80" : "#FACC15")!;
         }
-        CnfFixDeleteButton.IsEnabled = applied && idle && File.Exists(CnfOriginalPath);
-        CnfFixInstallOldButton.IsEnabled = normal && idle;
-        CnfFixCheckButton.IsEnabled = idle;
-
-        if (_cnfFixNote != null) CnfFixStatusText.Text = _cnfFixNote;
-        else if (_cnfFixBusy) CnfFixStatusText.Text = "Working...";
-        else if (!normal) CnfFixStatusText.Text = "";
-        else if (!applied) CnfFixStatusText.Text = "Not applied yet. Click Install V.";
-        else if (_cnfFixLatestTag != null && !string.Equals(_cnfFixLatestTag, _config.CnfFixTag, StringComparison.OrdinalIgnoreCase))
-            CnfFixStatusText.Text = $"Applied: {_config.CnfFixTag}. Update available: {_cnfFixLatestTag}.";
-        else CnfFixStatusText.Text = $"Applied: {_config.CnfFixTag}.";
+        // The community fix is broken for now: its buttons stay disabled (set in the XAML) until it is fixed.
+        CnfFixStatusText.Text = Localizer.T("Broken for now. It will be fixed later.");
     }
 
     private static async Task<JsonElement> GetCnfFixApiAsync(string path)
