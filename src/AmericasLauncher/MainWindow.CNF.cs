@@ -417,7 +417,12 @@ public partial class MainWindow
     /// <summary>Downloads larp.zip, extracts it into the CNF folder, and writes game-dir.txt with the Game Folder path.</summary>
     private async Task CnfInstallAsync(string tag, string url)
     {
-        if (_cnfBusy || _cnfRunning) return;
+        if (_cnfBusy || _cnfRunning)
+        {
+            _cnfNote = $"Install skipped: CNF is busy (busy={_cnfBusy}, running={_cnfRunning}).";
+            UpdateCnfState();
+            return;
+        }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
         {
             LocBox.Show("Set the Game Folder in Settings first. game-dir.txt is written with it.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
