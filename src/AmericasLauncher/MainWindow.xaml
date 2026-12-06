@@ -2267,12 +2267,13 @@
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
                         <TextBlock Text="Mods" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
 
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="Darner Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="Darner Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."
-                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                           </Expander.Header>
                           <StackPanel Margin="0,12,0,0">
@@ -2284,13 +2285,15 @@
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
+                        </Border>
 
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="VIctory Based Runners Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="VIctory Based Runners Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here."
-                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                           </Expander.Header>
                           <StackPanel Margin="0,12,0,0">
@@ -2302,13 +2305,15 @@
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
+                        </Border>
 
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="Original CNF Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="Original CNF Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
-                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                               <TextBlock Text="Mods for Original CNF do not work yet. This has not been tested."
                                          FontSize="13" FontWeight="SemiBold" Foreground="#EF4444" TextWrapping="Wrap" Margin="0,6,0,0"/>
                             </StackPanel>
@@ -2322,13 +2327,15 @@
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
+                        </Border>
 
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="Community CNF-Larp Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="Community CNF-Larp Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
-                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                           </Expander.Header>
                           <StackPanel Margin="0,12,0,0">
@@ -2340,13 +2347,15 @@
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
+                        </Border>
 
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Margin="0,0,0,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="Larp-AMD Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="Larp-AMD Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here."
-                                         FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                           </Expander.Header>
                           <StackPanel Margin="0,12,0,0">
@@ -2358,6 +2367,7 @@
                             </WrapPanel>
                           </StackPanel>
                         </Expander>
+                        </Border>
                     </StackPanel>
 
                         <!-- Auto Mod Installer: a list of mods (see MainWindow.WorldSmith.cs) -->
