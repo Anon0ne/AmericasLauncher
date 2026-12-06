@@ -1969,7 +1969,7 @@ public partial class MainWindow : Window
         CheckLauncherUpdateButton.IsEnabled = false;
         OpenReleaseButton.Visibility = Visibility.Collapsed;
         LauncherUpdateStatusText.Text = "Checking for updates...";
-        LauncherUpdateStatusText.Foreground = Brushes.LightSlateGray;
+        LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x9A, 0xA9, 0xBC)); // Text.Secondary
 
         try
         {
@@ -1978,7 +1978,7 @@ public partial class MainWindow : Window
             LauncherUpdateStatusText.Text = res.Message;
             LauncherUpdateStatusText.Foreground = res.IsUpdateAvailable
                 ? Brushes.Orange
-                : res.HasRelease ? Brushes.LimeGreen : Brushes.LightSlateGray;
+                : res.HasRelease ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(0x9A, 0xA9, 0xBC)); // Text.Secondary
 
             _latestReleaseUrl = res.ReleaseUrl;
             _latestUpdate = res.IsUpdateAvailable ? res : null;
@@ -1991,7 +1991,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             LauncherUpdateStatusText.Text = "Could not check for updates: " + ex.Message;
-            LauncherUpdateStatusText.Foreground = Brushes.IndianRed;
+            LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0xF8, 0x71, 0x71)); // Status.Danger
         }
         finally
         {
@@ -2016,7 +2016,7 @@ public partial class MainWindow : Window
             {
                 LauncherUpdateService.LogProblem($"manual update to {update.LatestVersion} failed: " + ex);
                 LauncherUpdateStatusText.Text = "Update failed: " + ex.Message;
-                LauncherUpdateStatusText.Foreground = Brushes.IndianRed;
+                LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0xF8, 0x71, 0x71)); // Status.Danger
                 CheckLauncherUpdateButton.IsEnabled = true;
                 OpenReleaseButton.IsEnabled = true;
             }
