@@ -742,5 +742,8 @@ CNF-Larp was moved to: {0} ||| CNF-Larp şuraya taşındı: {0}
 Pick a place outside the CNF-Larp folder. ||| CNF-Larp klasörünün dışında bir yer seçin.
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasörü içinde otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp klasörü içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+Community Fix ||| Community Fix
+CNF Community Fix ||| CNF Community Fix
+Optional patch for CNF's larp.exe. Install V picks a release; Check for updates looks for a newer one. ||| CNF'in larp.exe'si için isteğe bağlı yama. Install V bir sürüm seçer; Check for updates daha yeni bir sürüm arar.
 """;
 }
