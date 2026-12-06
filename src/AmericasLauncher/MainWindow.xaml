@@ -1260,12 +1260,13 @@
                                         <StackPanel>
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  CNF"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  FoxHound"/>
                                             <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Foxhound"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>

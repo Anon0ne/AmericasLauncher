@@ -741,6 +741,9 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Проверить вручную добавленный CNF
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Выберите папку CNF-Larp, которую вы разместили сами. Обновления, общий кэш и сохранения будут использовать эту папку.
 Move CNF folder ||| Переместить папку CNF
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Папка сохранений оригинального CNF
 Community CNF-Larp save folder ||| Папка сохранений CNF-Larp от сообщества
 Larp-AMD save folder ||| Папка сохранений Larp-AMD
