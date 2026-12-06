@@ -183,7 +183,7 @@ public partial class MainWindow
         CnfSetFolder(folder);
     }
 
-    private void CnfMoveFolder_Click(object sender, RoutedEventArgs e)
+    private async void CnfMoveFolder_Click(object sender, RoutedEventArgs e)
     {
         CnfGearMenu.IsOpen = false;
         if (_cnfBusy || _cnfRunning)
@@ -217,40 +217,94 @@ public partial class MainWindow
             return;
         }
 
+        // Progress window: a percentage line and a bar that fills while the folder moves.
+        var label = Txt(Localizer.T("Preparing the move..."), 13, "#F8FAFC");
+        var bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 18, Margin = new Thickness(0, 4, 0, 0) };
+        var win = NewDialog(Localizer.T("Move CNF folder"), 460, 150);
+        win.ResizeMode = ResizeMode.NoResize;
+        win.Content = DialogLayout(new UIElement[] { label, bar });
+        var template = Localizer.T("Moving CNF-Larp: {0}% ({1} of {2})");
+        var progress = new Progress<(long Done, long Total)>(p =>
+        {
+            var pct = p.Total <= 0 ? 100 : (int)Math.Min(100, p.Done * 100 / p.Total);
+            bar.Value = pct;
+            label.Text = string.Format(template, pct, RunnerService.FormatBytes(p.Done), RunnerService.FormatBytes(p.Total));
+        });
+
+        _cnfBusy = true;
+        string? error = null;
         try
         {
-            try
-            {
-                Directory.Move(source, target);
-            }
-            catch (IOException)
-            {
-                // The new place is on another drive: copy everything, then remove the old folder.
-                try { CnfCopyDirectory(source, target); }
-                catch
-                {
-                    if (Directory.Exists(target)) Directory.Delete(target, true);
-                    throw;
-                }
-                Directory.Delete(source, true);
-            }
+            win.Show();
+            var total = await System.Threading.Tasks.Task.Run(() => CnfFolderBytes(source));
+            await System.Threading.Tasks.Task.Run(() => CnfMoveTree(source, target, progress, total));
         }
         catch (Exception ex)
         {
-            LocBox.Show("Could not move CNF-Larp: " + ex.Message, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
+            error = ex.Message;
+        }
+        finally
+        {
+            _cnfBusy = false;
+            win.Close();
+        }
+
+        if (error != null)
+        {
+            LocBox.Show("Could not move CNF-Larp: " + error, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
         CnfSetFolder(target);
         LocBox.Show($"CNF-Larp was moved to: {target}", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
-    private static void CnfCopyDirectory(string from, string to)
+    private static long CnfFolderBytes(string folder) =>
+        Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f =>
+        {
+            try { return new FileInfo(f).Length; }
+            catch { return 0L; }
+        });
+
+    private static void CnfMoveTree(string source, string target, IProgress<(long Done, long Total)> progress, long total)
+    {
+        try
+        {
+            Directory.Move(source, target);
+            progress.Report((total, total));
+            return;
+        }
+        catch (IOException)
+        {
+            // The new place is on another drive: copy everything, then remove the old folder.
+        }
+        var done = new long[1];
+        try { CnfCopyDirectory(source, target, progress, total, done); }
+        catch
+        {
+            if (Directory.Exists(target)) Directory.Delete(target, true);
+            throw;
+        }
+        Directory.Delete(source, true);
+    }
+
+    private static void CnfCopyDirectory(string from, string to, IProgress<(long Done, long Total)> progress, long total, long[] done)
     {
         Directory.CreateDirectory(to);
+        var buffer = new byte[1 << 20];
         foreach (var file in Directory.GetFiles(from))
-            File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
+        {
+            using var input = File.OpenRead(file);
+            using var output = File.Create(Path.Combine(to, Path.GetFileName(file)));
+            int read;
+            while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                output.Write(buffer, 0, read);
+                done[0] += read;
+                progress.Report((done[0], total));
+            }
+        }
         foreach (var dir in Directory.GetDirectories(from))
-            CnfCopyDirectory(dir, Path.Combine(to, Path.GetFileName(dir)));
+            CnfCopyDirectory(dir, Path.Combine(to, Path.GetFileName(dir)), progress, total, done);
     }
 
     private void CnfChangeGameFolder_Click(object sender, RoutedEventArgs e)

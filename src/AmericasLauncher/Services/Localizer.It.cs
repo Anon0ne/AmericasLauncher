@@ -750,6 +750,8 @@ A folder named CNF-Larp already exists in {0}. Pick another place. ||| In {0} es
 Could not move CNF-Larp: {0} ||| Impossibile spostare CNF-Larp: {0}
 CNF-Larp was moved to: {0} ||| CNF-Larp è stato spostato in: {0}
 Pick a place outside the CNF-Larp folder. ||| Scegli un posto fuori dalla cartella CNF-Larp.
+Preparing the move... ||| Preparazione dello spostamento...
+Moving CNF-Larp: {0}% ({1} of {2}) ||| Spostamento di CNF-Larp: {0}% ({1} di {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trovata automaticamente nella cartella CNF-Larp: data\<TITLE_ID>\saves. L'ID del titolo è diverso su ogni computer, quindi il launcher lo cerca per te. La cartella non si può cambiare qui.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| La cartella dei mod dentro la cartella CNF-Larp. Il launcher la crea se manca. La cartella non si può cambiare qui.
 """;
