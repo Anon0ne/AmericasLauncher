@@ -598,14 +598,21 @@ public partial class MainWindow
         string? lastShown = null;
         try
         {
+            // A finished line goes to the log once. The unfinished line (a question waiting for an answer) is shown in
+            // the yellow line above the input box, so it is never logged twice.
+            void Line(string line)
+            {
+                CnfLog(line);
+                SetCnfPrompt("");
+            }
             void Partial(string text)
             {
                 var plain = TerminalText.StripControlSequences(text).Trim();
-                if (plain.Length == 0 || plain == lastShown) return;
+                if (plain == lastShown) return;
                 lastShown = plain;
-                CnfLog(plain);
+                SetCnfPrompt(plain);
             }
-            var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, CnfFolderPath, CnfLog,
+            var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token, partial: Partial);
             CnfLog($"configure finished with code {code}.");
         }
@@ -624,10 +631,19 @@ public partial class MainWindow
             cts.Dispose();
             _cnfRunning = false;
             _cnfConfiguring = false;
+            SetCnfPrompt("");
             UpdateCnfState();
             LoadCnfSettings();
         }
     }
+
+    /// <summary>Shows the question the script is waiting on (empty hides it). Called from the reading thread.</summary>
+    private void SetCnfPrompt(string text) => Dispatcher.BeginInvoke(() =>
+    {
+        if (CnfPromptText == null) return;
+        CnfPromptText.Text = text;
+        CnfPromptText.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+    });
 
     /// <summary>Runs one of the .cmd files in the CNF folder; its output goes to the log below.</summary>
     private async Task CnfRunAsync(string script)
