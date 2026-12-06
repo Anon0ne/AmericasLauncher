@@ -740,6 +740,8 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Comprobar CNF añadido manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Elige una carpeta CNF-Larp que hayas puesto tú mismo. Las actualizaciones, la caché compartida y las partidas usarán esa carpeta.
 Move CNF folder ||| Mover carpeta de CNF
+Set default folder ||| Usar carpeta predeterminada
+Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| Volver a usar la carpeta estándar de CNF-Larp en AppData. Los archivos no se mueven.
 Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Mueve toda la carpeta CNF-Larp a otro lugar. Las actualizaciones, la caché compartida y las partidas usarán el nuevo lugar.
 Choose the CNF-Larp folder ||| Elige la carpeta CNF-Larp
 Choose where to move CNF-Larp ||| Elige dónde mover CNF-Larp

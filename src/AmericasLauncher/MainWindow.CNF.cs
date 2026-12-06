@@ -69,6 +69,8 @@ public partial class MainWindow
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
+        if (CnfSetDefaultFolderButton != null)
+            CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
@@ -346,6 +348,17 @@ public partial class MainWindow
         }
         foreach (var dir in Directory.GetDirectories(from))
             CnfCopyDirectory(dir, Path.Combine(to, Path.GetFileName(dir)), progress, total, done);
+    }
+
+    private void CnfSetDefaultFolder_Click(object sender, RoutedEventArgs e)
+    {
+        CnfGearMenu.IsOpen = false;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        CnfSetFolder(CnfDefaultFolder);
     }
 
     private void CnfChangeGameFolder_Click(object sender, RoutedEventArgs e)
