@@ -828,10 +828,7 @@ public partial class MainWindow
     private void RefreshCnfPaths()
     {
         if (CnfSavePathBox == null || CnfModsPathBox == null) return;
-        var saves = CnfSavesPath;
-        CnfSavePathBox.Text = saves ?? Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
-        CnfSavePathBox.FlowDirection = saves == null && Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        CnfSaveOpenButton.IsEnabled = saves != null;
+        RefreshCnfSavePaths();
         CnfModsPathBox.Text = CnfModsPath;
         try
         {
@@ -845,12 +842,39 @@ public partial class MainWindow
         }
     }
 
-    private void CnfSaveOpen_Click(object sender, RoutedEventArgs e)
+    /// <summary>The Original CNF folder: the custom folder when one is set, else the default CNF-Larp folder.</summary>
+    private static string CnfOriginalFolder =>
+        string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride;
+
+    /// <summary>Shows the saves folder of each CNF runner on the Save page. Each box shows its own runner's folder.</summary>
+    private void RefreshCnfSavePaths()
     {
-        if (CnfSavesPath is string saves) OpenFolder(saves);
+        SetCnfSaveBox(CnfSavePathBox, CnfSaveOpenButton, CnfOriginalFolder);
+        SetCnfSaveBox(CnfCommunitySavePathBox, CnfCommunitySaveOpenButton, CnfCommunityFolder);
+        SetCnfSaveBox(CnfAmdSavePathBox, CnfAmdSaveOpenButton, CnfAmdFolder);
     }
 
-    private void CnfSaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfPaths();
+    private static void SetCnfSaveBox(TextBox? box, Button? open, string folder)
+    {
+        if (box == null || open == null) return;
+        var saves = FindSavesFolderIn(Path.Combine(folder, "data"));
+        box.Text = saves ?? Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
+        box.FlowDirection = saves == null && Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        open.IsEnabled = saves != null;
+    }
+
+    private static void OpenCnfSaves(string folder)
+    {
+        if (FindSavesFolderIn(Path.Combine(folder, "data")) is string saves) OpenFolder(saves);
+    }
+
+    private void CnfSaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfOriginalFolder);
+
+    private void CnfCommunitySaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfCommunityFolder);
+
+    private void CnfAmdSaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfAmdFolder);
+
+    private void CnfSaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfSavePaths();
 
     private void CnfModsOpen_Click(object sender, RoutedEventArgs e)
     {
