@@ -830,24 +830,14 @@ public partial class MainWindow
     /// <summary>The CNF saves folder: %LOCALAPPDATA%\CNF-Larp\data\TITLE_ID\saves, or null until the game has made it.</summary>
     private static string? CnfSavesPath => FindSavesFolderIn(Path.Combine(CnfFolderPath, "data"));
 
-    private static string CnfModsPath => Path.Combine(CnfFolderPath, "mods");
+    private static string CnfModsPath => Path.Combine(CnfOriginalFolder, "mods");
 
     /// <summary>Shows the CNF saves and mods folders on the Save and Mods pages. The mods folder is created when missing.</summary>
     private void RefreshCnfPaths()
     {
-        if (CnfSavePathBox == null || CnfModsPathBox == null) return;
+        if (CnfSavePathBox == null) return;
         RefreshCnfSavePaths();
-        CnfModsPathBox.Text = CnfModsPath;
-        try
-        {
-            Directory.CreateDirectory(CnfModsPath);
-            CnfModsOpenButton.IsEnabled = true;
-        }
-        catch (Exception ex)
-        {
-            CnfModsOpenButton.IsEnabled = false;
-            CnfLog("The CNF folders could not be created: " + ex.Message);
-        }
+        RefreshCnfModsBoxes();
     }
 
     /// <summary>The Original CNF folder: the custom folder when one is set, else the default CNF-Larp folder.</summary>
@@ -889,6 +879,7 @@ public partial class MainWindow
         Directory.CreateDirectory(CnfModsPath);
         OpenFolder(CnfModsPath);
     }
+
 
     private void CnfInputBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {

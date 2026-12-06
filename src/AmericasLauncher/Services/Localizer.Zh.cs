@@ -782,6 +782,18 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| 检查手动添加的 CNF
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| 选择你自己放置的 CNF-Larp 文件夹。之后的更新、共享缓存和存档都将使用该文件夹。
 Move CNF folder ||| 移动 CNF 文件夹
+Downloads the newest worldsmith.dll. ||| 下载最新的 worldsmith.dll。
+Original CNF Mods Folder ||| Original CNF 模组文件夹
+Mods for Original CNF do not work yet. This has not been tested. ||| Original CNF 的模组暂时无法使用，尚未经过测试。
+Community CNF-Larp Mods Folder ||| Community CNF-Larp 模组文件夹
+The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Community CNF-Larp 文件夹内的模组文件夹。缺失时启动器会自动创建。此处无法更改该文件夹。
+Larp-AMD Mods Folder ||| Larp-AMD 模组文件夹
+The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Larp-AMD 文件夹内的模组文件夹。缺失时启动器会自动创建。此处无法更改该文件夹。
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| 将 worldsmith.dll 安装到您选择的运行器：Darner、VIctory Based Runners、Community CNF-Larp 和 Larp-AMD。不包括 Original CNF。
+Choose a World Smith Trainer VI version to download: ||| 选择要下载的 World Smith Trainer VI 版本：
+Install an older World Smith Trainer VI ||| 安装旧版 World Smith Trainer VI
+Could not read the World Smith Trainer VI releases: {0} ||| 无法读取 World Smith Trainer VI 发布版本：{0}
+No World Smith Trainer VI release with a worldsmith.dll was found. ||| 未找到包含 worldsmith.dll 的 World Smith Trainer VI 发布版本。
 •  Community CNF-Larp ||| •  Community CNF-Larp
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD

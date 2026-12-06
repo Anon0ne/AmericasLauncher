@@ -741,6 +741,18 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Comprobar CNF añadido manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Elige una carpeta CNF-Larp que hayas puesto tú mismo. Las actualizaciones, la caché compartida y las partidas usarán esa carpeta.
 Move CNF folder ||| Mover carpeta de CNF
+Downloads the newest worldsmith.dll. ||| Descarga el worldsmith.dll más reciente.
+Original CNF Mods Folder ||| Carpeta de mods de Original CNF
+Mods for Original CNF do not work yet. This has not been tested. ||| Los mods de Original CNF todavía no funcionan. No se ha probado.
+Community CNF-Larp Mods Folder ||| Carpeta de mods de Community CNF-Larp
+The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Carpeta de mods dentro de la carpeta de Community CNF-Larp. El lanzador la crea si falta. La carpeta no se puede cambiar aquí.
+Larp-AMD Mods Folder ||| Carpeta de mods de Larp-AMD
+The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Carpeta de mods dentro de la carpeta de Larp-AMD. El lanzador la crea si falta. La carpeta no se puede cambiar aquí.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instala worldsmith.dll en los runners que elijas: Darner, VIctory Based Runners, Community CNF-Larp y Larp-AMD. Original CNF no está incluido.
+Choose a World Smith Trainer VI version to download: ||| Elige una versión de World Smith Trainer VI para descargar:
+Install an older World Smith Trainer VI ||| Instalar una versión anterior de World Smith Trainer VI
+Could not read the World Smith Trainer VI releases: {0} ||| No se pudieron leer las versiones de World Smith Trainer VI: {0}
+No World Smith Trainer VI release with a worldsmith.dll was found. ||| No se encontró ninguna versión de World Smith Trainer VI con worldsmith.dll.
 •  Community CNF-Larp ||| •  Community CNF-Larp
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
