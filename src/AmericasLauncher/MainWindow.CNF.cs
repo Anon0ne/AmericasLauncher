@@ -209,6 +209,16 @@ public partial class MainWindow
     /// Shows the runner's sections and log under the cards. Clicking the shown runner again hides them.
     /// The sections, the log and the settings then work on this runner's folder.
     /// </summary>
+    /// <summary>The card of the open runner is blue; the others, and every card when all are closed, keep the normal color.</summary>
+    private void UpdateCnfCards()
+    {
+        var normal = Hex("#E0212838");
+        var selected = Hex("#2563EB");
+        CnfCardOriginal.Background = _cnfExpanded && CnfActive == CnfRunner.Original ? selected : normal;
+        CnfCardCommunity.Background = _cnfExpanded && CnfActive == CnfRunner.Community ? selected : normal;
+        CnfCardAmd.Background = _cnfExpanded && CnfActive == CnfRunner.Amd ? selected : normal;
+    }
+
     private void CnfSelectRunner(CnfRunner runner)
     {
         if (_cnfBusy || _cnfRunning)
@@ -222,6 +232,7 @@ public partial class MainWindow
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
         CnfDetailPanel.Visibility = _cnfExpanded ? Visibility.Visible : Visibility.Collapsed;
+        UpdateCnfCards();
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
             CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
