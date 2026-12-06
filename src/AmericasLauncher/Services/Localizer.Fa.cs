@@ -1046,24 +1046,5 @@ DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} اند
 DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} این اندازه را رندر می‌کند و به 1080p بزرگ می‌کند.
 by {0} ||| توسط {0}
 Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| اتصال به git.gtahub.st برقرار نشد. ممکن است این سایت در شبکهٔ شما مسدود باشد یا موقتاً در دسترس نباشد. اتصال اینترنت خود را بررسی کنید (یا شبکهٔ دیگری را امتحان کنید) و دوباره تلاش کنید.
-Check manually added CNF ||| بررسی CNF که دستی اضافه شده
-Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| یک پوشهٔ CNF-Larp را که خودتان گذاشته‌اید انتخاب کنید. به‌روزرسانی‌ها، کش مشترک و ذخیره‌ها از آن پوشه استفاده می‌کنند.
-Move CNF folder ||| انتقال پوشهٔ CNF
-Set default folder ||| تنظیم پوشهٔ پیش‌فرض
-Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| دوباره از پوشهٔ استاندارد CNF-Larp در AppData استفاده کنید. فایل‌ها منتقل نمی‌شوند.
-Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| کل پوشهٔ CNF-Larp را به جای دیگری منتقل کنید. به‌روزرسانی‌ها، کش مشترک و ذخیره‌ها از محل جدید استفاده می‌کنند.
-Choose the CNF-Larp folder ||| پوشهٔ CNF-Larp را انتخاب کنید
-Choose where to move CNF-Larp ||| انتخاب کنید CNF-Larp کجا منتقل شود
-This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| این پوشه شبیه CNF-Larp نیست. پوشه‌ای را انتخاب کنید که bin\larp.exe یا series-s.cmd یا series-x.cmd در آن است.
-The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| پوشهٔ CNF-Larp به جای جدیدی منتقل می‌شود. انتقال ممکن است تنظیمات سیستم را که به پوشهٔ قدیمی اشاره می‌کنند خراب کند، مثلاً میانبرها یا پیوندها. با احتیاط ادامه می‌دهید؟
-CNF is not installed here, so there is nothing to move. ||| CNF اینجا نصب نیست، پس چیزی برای انتقال وجود ندارد.
-A folder named CNF-Larp already exists in {0}. Pick another place. ||| پوشهٔ CNF-Larp از قبل در {0} وجود دارد. محل دیگری را انتخاب کنید.
-Could not move CNF-Larp: {0} ||| انتقال CNF-Larp ممکن نشد: {0}
-CNF-Larp was moved to: {0} ||| CNF-Larp به این مکان منتقل شد: {0}
-Pick a place outside the CNF-Larp folder. ||| محلی خارج از پوشهٔ CNF-Larp انتخاب کنید.
-Preparing the move... ||| در حال آماده‌سازی انتقال...
-Moving CNF-Larp: {0}% ({1} of {2}) ||| در حال انتقال CNF-Larp: {0}% ({1} از {2})
-Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه فرق دارد، پس لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
-The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ CNF-Larp. اگر نباشد لانچر آن را می‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
 """;
 }

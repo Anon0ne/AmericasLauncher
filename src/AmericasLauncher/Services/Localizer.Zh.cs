@@ -778,24 +778,5 @@ DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} 以此尺寸渲�
 by {0} ||| 作者：{0}
 darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt 尚不存在。请先启动一次 Darner，游戏会创建它。
 Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| 无法连接到 git.gtahub.st。该网站可能在你的网络中被屏蔽，或暂时无法访问。请检查网络连接（或尝试其他网络）后重试。
-Check manually added CNF ||| 检查手动添加的 CNF
-Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| 选择你自己放置的 CNF-Larp 文件夹。之后的更新、共享缓存和存档都将使用该文件夹。
-Move CNF folder ||| 移动 CNF 文件夹
-Set default folder ||| 设置默认文件夹
-Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| 重新使用 AppData 中的标准 CNF-Larp 文件夹。文件不会被移动。
-Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| 将整个 CNF-Larp 文件夹移动到其他位置。之后的更新、共享缓存和存档都将使用新位置。
-Choose the CNF-Larp folder ||| 选择 CNF-Larp 文件夹
-Choose where to move CNF-Larp ||| 选择 CNF-Larp 的移动位置
-This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| 此文件夹看起来不像 CNF-Larp。请选择包含 bin\larp.exe、series-s.cmd 或 series-x.cmd 的文件夹。
-The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| CNF-Larp 文件夹将被移动到新位置。移动可能会破坏指向旧文件夹的系统设置，例如快捷方式或链接。请谨慎继续吗？
-CNF is not installed here, so there is nothing to move. ||| 此处未安装 CNF，因此没有可移动的内容。
-A folder named CNF-Larp already exists in {0}. Pick another place. ||| {0} 中已存在名为 CNF-Larp 的文件夹。请选择其他位置。
-Could not move CNF-Larp: {0} ||| 无法移动 CNF-Larp：{0}
-CNF-Larp was moved to: {0} ||| CNF-Larp 已移动到：{0}
-Pick a place outside the CNF-Larp folder. ||| 请选择 CNF-Larp 文件夹之外的位置。
-Preparing the move... ||| 正在准备移动...
-Moving CNF-Larp: {0}% ({1} of {2}) ||| 正在移动 CNF-Larp：{0}%（{1} / {2}）
-Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找于 CNF-Larp 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
-The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp 文件夹内的模组文件夹。如果缺失，启动器会创建它。此处无法更改该文件夹。
 """;
 }

@@ -53,7 +53,6 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
-        CnfFolderOverride = _config.CnfFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -1814,7 +1813,7 @@ public partial class MainWindow : Window
                 "CNF",
                 Directory.Exists(CnfFolderPath) ? RunnerService.FormatBytes(cnfBytes) : "Not installed",
                 false,
-                CnfFolderPath));
+                "%LOCALAPPDATA%\\CNF-Larp"));
             return (cBytes, list);
         });
 
