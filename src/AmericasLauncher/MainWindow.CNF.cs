@@ -469,6 +469,32 @@ public partial class MainWindow
     }
 
     /// <summary>Downloads larp.zip, extracts it into the CNF folder, and writes game-dir.txt with the Game Folder path.</summary>
+    /// <summary>A large, bold warning window, so the user cannot miss it.</summary>
+    private void CnfShowBigWarning(string text)
+    {
+        var win = NewDialog("CNF", 560, 260);
+        var message = new TextBlock
+        {
+            Text = Localizer.T(text),
+            FontSize = 22,
+            FontWeight = FontWeights.Bold,
+            Foreground = Hex("#FCA5A5"),
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, 10)
+        };
+        var ok = new Button
+        {
+            Content = Localizer.T("OK"),
+            Style = (Style)FindResource("PatriotBlueButton"),
+            Padding = new Thickness(22, 8, 22, 8),
+            IsDefault = true,
+            IsCancel = true
+        };
+        ok.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[] { message }, ok);
+        win.ShowDialog();
+    }
+
     private async Task CnfInstallAsync(string tag, string url)
     {
         if (_cnfBusy || _cnfRunning)
@@ -479,7 +505,7 @@ public partial class MainWindow
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
         {
-            LocBox.Show("Set the Game Folder in Settings first. game-dir.txt is written with it.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            CnfShowBigWarning("Set the Game Folder in Settings first. game-dir.txt is written with it.");
             return;
         }
 
