@@ -42,7 +42,7 @@ A modern Windows launcher that automatically sets up, updates, builds, and launc
 
 ## Features
 
-- **Modern UI:** Clean dark navy & patriot-themed interface with custom window controls and selectable runners.
+- **Modern UI:** Clean dark navy & patriot-themed interface with custom window controls and 8 selectable runner cards.
 - **One-Click Install / Update:**
   - Automatically checks and installs missing dependencies via `winget` (Git, Visual Studio C++ Build Tools, Rust).
   - Clones and updates each source-based runner with `git`, then compiles it locally. Leila and Darner download a prebuilt exe from their releases instead.
@@ -107,12 +107,6 @@ Most runners follow the steps above. These four work differently:
   - **Install** downloads the FoxHound zip from its latest release and unpacks it for you.
   - **Open FoxHound** starts `Foxhound.exe`. It has its own settings window.
   - In the game, press **F1** for FoxHound's settings.
-
-- **CNF:** CNF has its own page under **Launch**, and its runner is downloaded as a prebuilt `larp.zip`, so nothing is built.
-  - **Install** downloads the newest `larp.zip` into the CNF folder (`%LOCALAPPDATA%\CNF-Larp` by default) and writes `game-dir.txt` with your Game Folder.
-  - **Play Series S / Play Series X** start the matching `series-s.cmd` or `series-x.cmd`. **Game settings** writes each change to `settings.ini` at once.
-  - The gear on **1. Get the runner** lets you change the Game Folder, pick a CNF folder you put in place yourself, or **move the whole CNF folder** to another place.
-  - **Community Fix** is its own sub-page under **Launch**, after CNF. It is an optional community patch for `larp.exe`. **Install V** picks a release, newest first, and applies it. The patch has to be applied again after you update the normal runner.
 - **Leila:** Leila is downloaded as a ready-made `leila.exe`, so nothing is built.
   - Use **Install last** (the newest release) or **Install old** (pick an earlier one) on the Launch tab. You choose the folder where `leila.exe` should go.
   - **Launch** starts `leila.exe` with no extra options. Leila sets up its own game folder and settings.
@@ -145,16 +139,15 @@ The **Release Notes** are on the right side of Home, and the **Planned / Future 
 
 ## Supported Runners
 
-Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). On the **Launch** screen, Leila, VIctory - SandBar and the three Custom Runner slots are runner cards. Darner, FoxHound, ReVIctory and CNF each have their own sub-page under **Launch**. The "Best with" column is the hint shown for each runner.
+Runners are configured in [`src/AmericasLauncher/Data/runners.json`](src/AmericasLauncher/Data/runners.json). Click any of the runner cards on the **Launch** screen to switch between them (five built-in runners and three Custom Runner slots). The "Best with" column is the hint shown on each card.
 
 | Runner | Based On | Best with | Repository |
 |---|---|---|---|
-| **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia), own page under Launch | Nvidia | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) (git.gtahub.st) |
-| **FoxHound** | Standalone program (zip download), own page under Launch | Nvidia | [readmet3xt-lab/foxhound](https://git.gtahub.st/github/readmet3xt-lab--foxhound) (git.gtahub.st) |
-| **ReVIctory** | VIctory fork (AMD RDNA 4), own page under Launch | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
-| **CNF** | Prebuilt `larp.zip` (nothing is built), own page under Launch with the Community Fix sub-page | Nvidia | [recklessfish/CNF-Larp](https://git.gtahub.st/recklessfish/CNF-Larp) (git.gtahub.st) |
+| **XCL** | Independent Xbox Series compatibility layer | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
+| **Darner (Old Nvidia-VIctory)** | VIctory fork (Nvidia) | Nvidia | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) (git.gtahub.st) |
+| **CGBJ - Victory Based** | VIctory fork | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
+| **ReVIctory** | VIctory fork (AMD RDNA 4) | Both | [ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | **Leila** | Independent (prebuilt `leila.exe`, nothing is built) | Unknown | [tshadofr/Leila](https://github.com/tshadofr/Leila) |
-| **VIctory - SandBar** | VIctory fork | Unknown | [SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |
 | **Custom Runner 1 / 2 / 3** | Your own repository (builds like a VIctory fork) | Unknown | The GitHub URL you enter in **Settings > Custom Runners** |
 
 Runners are third-party projects that the launcher builds from source on your PC. Review a runner's code before you run it. This includes Custom Runners: you choose the repository, so check its code first.

@@ -793,8 +793,5 @@ CNF-Larp was moved to: {0} ||| CNF-Larp 已移动到：{0}
 Pick a place outside the CNF-Larp folder. ||| 请选择 CNF-Larp 文件夹之外的位置。
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找于 CNF-Larp 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp 文件夹内的模组文件夹。如果缺失，启动器会创建它。此处无法更改该文件夹。
-Community Fix ||| 社区补丁
-CNF Community Fix ||| CNF 社区补丁
-Optional patch for CNF's larp.exe. Install V picks a release; Check for updates looks for a newer one. ||| CNF larp.exe 的可选补丁。Install V 选择版本；Check for updates 检查是否有更新的版本。
 """;
 }

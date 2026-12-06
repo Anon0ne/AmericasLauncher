@@ -752,8 +752,5 @@ CNF-Larp was moved to: {0} ||| CNF-Larp è stato spostato in: {0}
 Pick a place outside the CNF-Larp folder. ||| Scegli un posto fuori dalla cartella CNF-Larp.
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trovata automaticamente nella cartella CNF-Larp: data\<TITLE_ID>\saves. L'ID del titolo è diverso su ogni computer, quindi il launcher lo cerca per te. La cartella non si può cambiare qui.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| La cartella dei mod dentro la cartella CNF-Larp. Il launcher la crea se manca. La cartella non si può cambiare qui.
-Community Fix ||| Community Fix
-CNF Community Fix ||| Community Fix di CNF
-Optional patch for CNF's larp.exe. Install V picks a release; Check for updates looks for a newer one. ||| Patch facoltativa per larp.exe di CNF. Install V sceglie una release; Check for updates cerca una più recente.
 """;
 }

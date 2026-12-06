@@ -1061,8 +1061,5 @@ CNF-Larp was moved to: {0} ||| CNF-Larp به این مکان منتقل شد: {0
 Pick a place outside the CNF-Larp folder. ||| محلی خارج از پوشهٔ CNF-Larp انتخاب کنید.
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه فرق دارد، پس لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ CNF-Larp. اگر نباشد لانچر آن را می‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
-Community Fix ||| Community Fix
-CNF Community Fix ||| Community Fix برای CNF
-Optional patch for CNF's larp.exe. Install V picks a release; Check for updates looks for a newer one. ||| وصلهٔ اختیاری برای larp.exe مربوط به CNF. Install V یک نسخه انتخاب می‌کند؛ Check for updates دنبال نسخهٔ جدیدتر می‌گردد.
 """;
 }
