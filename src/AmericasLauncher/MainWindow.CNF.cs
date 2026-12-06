@@ -780,12 +780,14 @@ public partial class MainWindow
             return;
         }
         var cts = new CancellationTokenSource();
+        var watch = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
         var autoStopped = false;
         _cnfNote = null;
         UpdateCnfState();
         CnfLog($"> {script}");
+        if (CnfIsCommunity) WatchCnfGameExit(CnfFolderPath, watch.Token);
         try
         {
             // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line
@@ -818,6 +820,7 @@ public partial class MainWindow
         {
             _cnfSend = null;
             _cnfCts = null;
+            watch.Cancel();
             cts.Dispose();
             _cnfRunning = false;
             UpdateCnfState();
