@@ -10,86 +10,92 @@
         TextBox, ComboBox, Expander, ScrollBar, ... inherits them with no extra markup,
         while explicit local values (and the launcher's own keyed styles) still win.
 
-        Design tokens
-          Surfaces (darkest to lightest): Window #191E29 - Sidebar #171C29 to #12161F
-            (subtle vertical sheen) - Card #212838 - Elevated #252E42 - Inset #182030
-            - Input #131823 - Log #0F131C
-          Text: Primary #F8FAFC (>=14:1 on cards) - Secondary #9AA9BC - Tertiary #8C9BB2
-            (both >= 4.5:1 on every surface they sit on)
-          Accents: Patriot Red #B22234 (primary action / "Launch") and Old Glory Blue
-            #2E5AA8 (secondary action). Both used sparingly; neutrals do most of the work.
-          Accent policy: red is reserved for primary CTAs (Play/Launch/Open); destructive
-            actions intentionally use the neutral SecondaryButton pending a dedicated
-            destructive token (deferral documented per review).
-          Radius scale: 6 (chips/rows) - 8 (buttons, inputs) - 12 (cards) - pill (toggles)
+        Design tokens (Windows 11 Fluent, dark)
+          Surfaces (Mica-like layering): Window #202020 to #232323 (subtle vertical
+            gradient) - Sidebar #2B2B2B to #242424 (lighter sheen) - Card #2B2B2B -
+            Raised #323232 - Inset #252525 - Input #1F1F1F - Log #171717
+          Text: Primary #FFFFFF (>=12:1 on raised) - Secondary #C8C8C8 - Tertiary #A3A3A3
+            (all >= 4.5:1 on every surface they sit on)
+          Accents: Windows system blue #0067C0 (hover #1473C4, pressed #005A9E; white
+            text >= 4.9:1 in every state) with AccentLight #4CC2FF for focus rings,
+            links, nav indicator and progress.
+          Accent policy: Fluent red #C42B1C is reserved for primary CTAs (Play/Launch/
+            Open); destructive actions intentionally use the neutral SecondaryButton
+            pending a dedicated destructive token (deferral documented per review).
+            Gold stays on the update affordance only.
+          Radius scale: 6 (controls) - 8 (inputs, popups) - 12 (cards) - pill (toggles)
           Spacing scale (4pt): 4 - 8 - 12 - 16 - 20 - 24
-          Type scale: 11 caption - 12 small - 13 body - 14 subheading - 16 section -
-            22 page title - 36 hero
+          Type scale: 11 caption - 12 secondary - 13 body - 14 subheading - 16 section -
+            28 page title - 36 hero
     -->
 
-    <FontFamily x:Key="Font.Ui">Segoe UI</FontFamily>
+    <FontFamily x:Key="Font.Ui">Segoe UI Variable Text, Segoe UI</FontFamily>
 
     <!-- ============================== Colour tokens ============================== -->
 
-    <!-- Surfaces -->
-    <SolidColorBrush x:Key="Surface.Window" Color="#191E29"/>
-    <LinearGradientBrush x:Key="Surface.Sidebar" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#171C29" Offset="0"/>
-        <GradientStop Color="#12161F" Offset="1"/>
+    <!-- Surfaces (Fluent / Mica-like layering) -->
+    <LinearGradientBrush x:Key="Surface.Window" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#202020" Offset="0"/>
+        <GradientStop Color="#232323" Offset="1"/>
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="Surface.Card" Color="#212838"/>
-    <SolidColorBrush x:Key="Surface.CardAlt" Color="#1A2030"/>
-    <SolidColorBrush x:Key="Surface.Elevated" Color="#252E42"/>
-    <SolidColorBrush x:Key="Surface.Inset" Color="#182030"/>
-    <SolidColorBrush x:Key="Surface.Input" Color="#131823"/>
-    <SolidColorBrush x:Key="Surface.InputAlt" Color="#141822"/>
-    <SolidColorBrush x:Key="Surface.Log" Color="#0F131C"/>
-    <SolidColorBrush x:Key="Surface.Hover" Color="#273044"/>
-    <SolidColorBrush x:Key="Surface.Selected" Color="#24304A"/>
-    <SolidColorBrush x:Key="Surface.Pressed" Color="#161C2B"/>
+    <LinearGradientBrush x:Key="Surface.Sidebar" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2B2B2B" Offset="0"/>
+        <GradientStop Color="#242424" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Surface.Card" Color="#2B2B2B"/>
+    <SolidColorBrush x:Key="Surface.CardAlt" Color="#282828"/>
+    <SolidColorBrush x:Key="Surface.Elevated" Color="#323232"/>
+    <SolidColorBrush x:Key="Surface.Inset" Color="#252525"/>
+    <SolidColorBrush x:Key="Surface.Input" Color="#1F1F1F"/>
+    <SolidColorBrush x:Key="Surface.InputAlt" Color="#252525"/>
+    <SolidColorBrush x:Key="Surface.Log" Color="#171717"/>
+    <SolidColorBrush x:Key="Surface.Hover" Color="#2E2E2E"/>
+    <SolidColorBrush x:Key="Surface.Selected" Color="#323232"/>
+    <SolidColorBrush x:Key="Surface.Pressed" Color="#1C1C1C"/>
 
     <!-- Borders -->
-    <SolidColorBrush x:Key="Border.Subtle" Color="#2E3A52"/>
-    <SolidColorBrush x:Key="Border.Strong" Color="#3B4963"/>
-    <SolidColorBrush x:Key="Border.Input" Color="#2F3B52"/>
-    <SolidColorBrush x:Key="Border.InputHover" Color="#46577A"/>
-    <SolidColorBrush x:Key="Border.Selected" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="Border.Subtle" Color="#3A3A3A"/>
+    <SolidColorBrush x:Key="Border.Strong" Color="#4A4A4A"/>
+    <SolidColorBrush x:Key="Border.Input" Color="#3A3A3A"/>
+    <SolidColorBrush x:Key="Border.InputHover" Color="#4A4A4A"/>
+    <SolidColorBrush x:Key="Border.Selected" Color="#4CC2FF"/>
 
     <!-- Text -->
-    <SolidColorBrush x:Key="Text.Primary" Color="#F8FAFC"/>
-    <SolidColorBrush x:Key="Text.Secondary" Color="#9AA9BC"/>
-    <SolidColorBrush x:Key="Text.Tertiary" Color="#8C9BB2"/>
+    <SolidColorBrush x:Key="Text.Primary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Text.Secondary" Color="#C8C8C8"/>
+    <SolidColorBrush x:Key="Text.Tertiary" Color="#A3A3A3"/>
     <SolidColorBrush x:Key="Text.OnAccent" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Text.Link" Color="#60A5FA"/>
+    <SolidColorBrush x:Key="Text.Link" Color="#4CC2FF"/>
 
-    <!-- Accents -->
-    <SolidColorBrush x:Key="Accent.Blue" Color="#2E5AA8"/>
-    <SolidColorBrush x:Key="Accent.BlueHover" Color="#3F6FC4"/>
-    <SolidColorBrush x:Key="Accent.BluePressed" Color="#264C8D"/>
-    <SolidColorBrush x:Key="Accent.BlueSoft" Color="#1E3A8A"/>
-    <SolidColorBrush x:Key="Accent.Red" Color="#B22234"/>
-    <SolidColorBrush x:Key="Accent.RedHover" Color="#C42B3D"/>
-    <SolidColorBrush x:Key="Accent.RedPressed" Color="#8C1A28"/>
+    <!-- Accents (Windows system blue + Fluent red) -->
+    <SolidColorBrush x:Key="Accent.Blue" Color="#0067C0"/>
+    <SolidColorBrush x:Key="Accent.BlueHover" Color="#1473C4"/>
+    <SolidColorBrush x:Key="Accent.BluePressed" Color="#005A9E"/>
+    <SolidColorBrush x:Key="Accent.BlueSoft" Color="#143A5A"/>
+    <SolidColorBrush x:Key="Accent.Light" Color="#4CC2FF"/>
+    <SolidColorBrush x:Key="Accent.Red" Color="#C42B1C"/>
+    <SolidColorBrush x:Key="Accent.RedHover" Color="#D4382A"/>
+    <SolidColorBrush x:Key="Accent.RedPressed" Color="#A02216"/>
     <SolidColorBrush x:Key="Accent.Gold" Color="#FBBF24"/>
 
     <!-- Status -->
-    <SolidColorBrush x:Key="Status.Success" Color="#4ADE80"/>
+    <SolidColorBrush x:Key="Status.Success" Color="#6CCB5F"/>
     <SolidColorBrush x:Key="Status.Warning" Color="#FBBF24"/>
     <SolidColorBrush x:Key="Status.Danger" Color="#F87171"/>
-    <SolidColorBrush x:Key="Status.Info" Color="#60A5FA"/>
+    <SolidColorBrush x:Key="Status.Info" Color="#4CC2FF"/>
 
     <!-- Interaction -->
-    <SolidColorBrush x:Key="Focus.Brush" Color="#A6C1EE"/>
+    <SolidColorBrush x:Key="Focus.Brush" Color="#4CC2FF"/>
     <SolidColorBrush x:Key="Button.HoverOverlay" Color="#14FFFFFF"/>
     <SolidColorBrush x:Key="Button.PressedOverlay" Color="#29000000"/>
-    <SolidColorBrush x:Key="Nav.Hover" Color="#1B2232"/>
-    <SolidColorBrush x:Key="Nav.Checked" Color="#1F2940"/>
-    <SolidColorBrush x:Key="Item.Hover" Color="#1F2940"/>
-    <SolidColorBrush x:Key="Item.Selected" Color="#24304A"/>
-    <SolidColorBrush x:Key="Scrollbar.Thumb" Color="#66789A"/>
-    <SolidColorBrush x:Key="Scrollbar.ThumbHover" Color="#8A9BB8"/>
-    <SolidColorBrush x:Key="Toggle.TrackOff" Color="#3A4557"/>
-    <SolidColorBrush x:Key="Selection.Brush" Color="#2A4674"/>
+    <SolidColorBrush x:Key="Nav.Hover" Color="#2E2E2E"/>
+    <SolidColorBrush x:Key="Nav.Checked" Color="#323232"/>
+    <SolidColorBrush x:Key="Item.Hover" Color="#2E2E2E"/>
+    <SolidColorBrush x:Key="Item.Selected" Color="#323232"/>
+    <SolidColorBrush x:Key="Scrollbar.Thumb" Color="#5A5A5A"/>
+    <SolidColorBrush x:Key="Scrollbar.ThumbHover" Color="#7A7A7A"/>
+    <SolidColorBrush x:Key="Toggle.TrackOff" Color="#4A4A4A"/>
+    <SolidColorBrush x:Key="Selection.Brush" Color="#0067C0"/>
 
     <!-- ============================ Focus visual ring ============================ -->
     <!-- Shown only for keyboard focus (WPF focus visuals), never on mouse click. -->
@@ -142,7 +148,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -152,12 +158,12 @@
                              the style's own Background is, so every button keeps its own hue. -->
                         <Border x:Name="HoverOverlay"
                                 Background="{DynamicResource Button.HoverOverlay}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
                         <Border x:Name="PressedOverlay"
                                 Background="{DynamicResource Button.PressedOverlay}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
                     </Grid>
@@ -198,7 +204,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="8"
+                            CornerRadius="6"
                             SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Margin="{TemplateBinding Padding}"
@@ -209,7 +215,7 @@
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Border.InputHover}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.BlueHover}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.Light}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
@@ -261,9 +267,10 @@
                                             Background="{TemplateBinding Background}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
                                             BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="8"
+                                            CornerRadius="6"
                                             SnapsToDevicePixels="True">
-                                        <Path Data="M0,0 L4.5,4.5 L9,0"
+                                        <Path x:Name="Chevron"
+                                              Data="M0,0 L4.5,4.5 L9,0"
                                               Stroke="{DynamicResource Text.Secondary}"
                                               StrokeThickness="1.6"
                                               HorizontalAlignment="Right"
@@ -275,7 +282,8 @@
                                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Border.InputHover}"/>
                                         </Trigger>
                                         <Trigger Property="IsChecked" Value="True">
-                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.BlueHover}"/>
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.Light}"/>
+                                            <Setter TargetName="Chevron" Property="Stroke" Value="{DynamicResource Accent.Light}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -310,7 +318,7 @@
                             <Border Background="{DynamicResource Surface.CardAlt}"
                                     BorderBrush="{DynamicResource Border.Subtle}"
                                     BorderThickness="1"
-                                    CornerRadius="8"
+                                    CornerRadius="6"
                                     Margin="0,4,0,0"
                                     MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
@@ -498,7 +506,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -506,12 +514,12 @@
                         </Border>
                         <Border x:Name="HoverOverlay"
                                 Background="{DynamicResource Button.HoverOverlay}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
                         <Border x:Name="PressedOverlay"
                                 Background="{DynamicResource Button.PressedOverlay}"
-                                CornerRadius="8"
+                                CornerRadius="6"
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
                     </Grid>
@@ -546,7 +554,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Expander}">
-                    <Border Background="{DynamicResource Surface.Inset}" CornerRadius="8" Padding="12">
+                    <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="12">
                         <DockPanel>
                             <ToggleButton x:Name="HeaderToggle"
                                       DockPanel.Dock="Top"
@@ -636,8 +644,8 @@
                             <ControlTemplate TargetType="{x:Type Thumb}">
                                 <Border x:Name="ThumbBorder"
                                         Background="{DynamicResource Scrollbar.Thumb}"
-                                        CornerRadius="3"
-                                        Margin="2,0"/>
+                                        CornerRadius="4"
+                                        Margin="1,0"/>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource Scrollbar.ThumbHover}"/>
@@ -681,8 +689,8 @@
                             <ControlTemplate TargetType="{x:Type Thumb}">
                                 <Border x:Name="ThumbBorder"
                                         Background="{DynamicResource Scrollbar.Thumb}"
-                                        CornerRadius="3"
-                                        Margin="0,2"/>
+                                        CornerRadius="4"
+                                        Margin="0,1"/>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource Scrollbar.ThumbHover}"/>
@@ -711,13 +719,13 @@
     <Style TargetType="{x:Type ScrollBar}">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
-        <Setter Property="Width" Value="10"/>
+        <Setter Property="Width" Value="8"/>
         <Setter Property="Height" Value="Auto"/>
         <Setter Property="Template" Value="{StaticResource ScrollBar.Vertical.Template}"/>
         <Style.Triggers>
             <Trigger Property="Orientation" Value="Horizontal">
                 <Setter Property="Width" Value="Auto"/>
-                <Setter Property="Height" Value="10"/>
+                <Setter Property="Height" Value="8"/>
                 <Setter Property="Template" Value="{StaticResource ScrollBar.Horizontal.Template}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
@@ -740,7 +748,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="5"
+                            CornerRadius="4"
                             SnapsToDevicePixels="True">
                         <Grid x:Name="PART_Track" ClipToBounds="True">
                             <Border x:Name="PART_Indicator"
@@ -812,7 +820,7 @@
                     <Border Background="{DynamicResource Surface.Elevated}"
                             BorderBrush="{DynamicResource Border.Strong}"
                             BorderThickness="1"
-                            CornerRadius="8"
+                            CornerRadius="6"
                             Padding="12,8"
                             MaxWidth="420">
                         <ContentPresenter/>
@@ -841,7 +849,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="8"
+                            CornerRadius="6"
                             Padding="{TemplateBinding Padding}">
                         <ScrollViewer Focusable="False" CanContentScroll="True">
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
@@ -904,7 +912,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="8"
+                            CornerRadius="6"
                             SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Focusable="False"
@@ -912,7 +920,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.BlueHover}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent.Light}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
