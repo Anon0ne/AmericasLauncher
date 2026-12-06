@@ -726,6 +726,7 @@ Install "{0}" into: ||| Instalar "{0}" en:
 Top 10 of The race, from ||| Top 10 de The race, desde
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Las opciones del menú F10 del juego. Cada cambio se guarda en settings.ini.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 muestra el panel de rendimiento (tasa de fotogramas y tiempo, memoria); F10 el menú de ajustes: el reescalador (DLSS o FSR) con su modo y nitidez, la generación de fotogramas (con DLSS o FSR) y Reflex, que se mantienen para el próximo inicio.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Solo en el primer inicio: CNF compila shaders; puede tardar decenas de minutos (unos 30–40 min en una tarjeta de 16 GB); las cargas son lentas, no lo cierres. Si la pantalla queda gris/inactiva tras compilar, pulsa Enter en la ventana del juego una vez.
 FSR 4 (experimental) ||| FSR 4 (experimental)
 Frame rate ||| Tasa de fotogramas
 Graphical fidelity ||| Fidelidad gráfica
