@@ -42,8 +42,13 @@ public partial class MainWindow
     private CancellationTokenSource? _cnfCts;
     private readonly ConcurrentQueue<string> _cnfLogQueue = new();
 
-    private static string CnfFolderPath =>
+    /// <summary>The folder the user chose or moved CNF to. Empty means the default folder.</summary>
+    internal static string CnfFolderOverride = "";
+
+    private static string CnfDefaultFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CNF-Larp");
+
+    private static string CnfFolderPath => string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride;
 
     private bool CnfInstalled => !string.IsNullOrEmpty(_config.CnfTag) && Directory.Exists(CnfFolderPath);
 
@@ -64,6 +69,8 @@ public partial class MainWindow
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
+        if (CnfSetDefaultFolderButton != null)
+            CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
@@ -138,6 +145,222 @@ public partial class MainWindow
     private void CnfGear_Click(object sender, RoutedEventArgs e) => CnfGearMenu.IsOpen = true;
 
     /// <summary>Gear > Change game folder: the picked folder becomes the Game Folder and is written to game-dir.txt.</summary>
+    /// <summary>Remembers the CNF folder (the default one is stored as empty) and refreshes everything that uses it.</summary>
+    private void CnfSetFolder(string folder)
+    {
+        CnfFolderOverride = string.Equals(folder.TrimEnd('\\'), CnfDefaultFolder, StringComparison.OrdinalIgnoreCase) ? "" : folder;
+        _config.CnfFolder = CnfFolderOverride;
+        _configService.Save(_config);
+        RefreshCnfPaths();
+        UpdateCnfState();
+        LoadCnfSettings();
+        _ = RefreshStorageAsync();
+    }
+
+    private void CnfCheckFolder_Click(object sender, RoutedEventArgs e)
+    {
+        CnfGearMenu.IsOpen = false;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = "Choose the CNF-Larp folder",
+            InitialDirectory = Directory.Exists(CnfFolderPath) ? CnfFolderPath : ""
+        };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+
+        var folder = dlg.FolderName;
+        var looksLikeCnf = File.Exists(Path.Combine(folder, "bin", "larp.exe"))
+            || File.Exists(Path.Combine(folder, "series-s.cmd"))
+            || File.Exists(Path.Combine(folder, "series-x.cmd"));
+        if (!looksLikeCnf)
+        {
+            LocBox.Show("This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd.",
+                "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        CnfSetFolder(folder);
+    }
+
+    private async void CnfMoveFolder_Click(object sender, RoutedEventArgs e)
+    {
+        CnfGearMenu.IsOpen = false;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var source = CnfFolderPath.TrimEnd('\\');
+        if (!Directory.Exists(source))
+        {
+            LocBox.Show("CNF is not installed here, so there is nothing to move.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (LocBox.Show("The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully?",
+                "CNF", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Choose where to move CNF-Larp" };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+
+        var parent = dlg.FolderName.TrimEnd('\\');
+        if (string.Equals(parent, source, StringComparison.OrdinalIgnoreCase)
+            || parent.StartsWith(source + "\\", StringComparison.OrdinalIgnoreCase))
+        {
+            LocBox.Show("Pick a place outside the CNF-Larp folder.", "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var target = Path.Combine(parent, "CNF-Larp");
+        if (Directory.Exists(target) || File.Exists(target))
+        {
+            LocBox.Show($"A folder named CNF-Larp already exists in {parent}. Pick another place.", "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        // Progress window: a percentage line and a bar that fills while the folder moves.
+        var label = Txt(Localizer.T("Preparing the move..."), 13, "#F8FAFC");
+        var bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 18, Margin = new Thickness(0, 4, 0, 0) };
+        var win = NewDialog(Localizer.T("Move CNF folder"), 460, 150);
+        win.ResizeMode = ResizeMode.NoResize;
+        win.Content = DialogLayout(new UIElement[] { label, bar });
+        var template = Localizer.T("Moving CNF-Larp: {0}% ({1} of {2})");
+        var progress = new Progress<(long Done, long Total)>(p =>
+        {
+            var pct = p.Total <= 0 ? 100 : (int)Math.Min(100, p.Done * 100 / p.Total);
+            bar.Value = pct;
+            label.Text = string.Format(template, pct, RunnerService.FormatBytes(p.Done), RunnerService.FormatBytes(p.Total));
+        });
+
+        _cnfBusy = true;
+        string? error = null;
+        string? leftover = null;
+        try
+        {
+            win.Show();
+            var total = await System.Threading.Tasks.Task.Run(() => CnfFolderBytes(source));
+            await System.Threading.Tasks.Task.Run(() => CnfMoveTree(source, target, progress, total));
+        }
+        catch (CnfLeftoverException ex)
+        {
+            leftover = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            _cnfBusy = false;
+            win.Close();
+        }
+
+        if (error != null)
+        {
+            LocBox.Show("Could not move CNF-Larp: " + error, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        // The copy in the new place is complete, so the new place is the active CNF folder either way.
+        CnfSetFolder(target);
+        if (leftover != null)
+        {
+            LocBox.Show("CNF-Larp was copied to " + target + ", and CNF now uses that folder. " + leftover, "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        LocBox.Show($"CNF-Larp was moved to: {target}", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private static long CnfFolderBytes(string folder) =>
+        Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Sum(f =>
+        {
+            try { return new FileInfo(f).Length; }
+            catch { return 0L; }
+        });
+
+    private static void CnfMoveTree(string source, string target, IProgress<(long Done, long Total)> progress, long total)
+    {
+        try
+        {
+            Directory.Move(source, target);
+            progress.Report((total, total));
+            return;
+        }
+        catch (IOException)
+        {
+            // The new place is on another drive: copy everything, then remove the old folder.
+        }
+        var done = new long[1];
+        try { CnfCopyDirectory(source, target, progress, total, done); }
+        catch
+        {
+            if (Directory.Exists(target)) Directory.Delete(target, true);
+            throw;
+        }
+        CnfDeleteOldFolder(source);
+    }
+
+    /// <summary>Thrown when the new copy is complete but the old folder could not be fully removed.</summary>
+    private sealed class CnfLeftoverException : IOException
+    {
+        public CnfLeftoverException(string message) : base(message) { }
+    }
+
+    private static void CnfDeleteOldFolder(string folder)
+    {
+        var problems = new List<string>();
+        foreach (var file in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+        {
+            try
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+                File.Delete(file);
+            }
+            catch (Exception ex)
+            {
+                problems.Add(file + " (" + ex.Message + ")");
+            }
+        }
+        if (problems.Count == 0)
+        {
+            try { Directory.Delete(folder, true); }
+            catch (Exception ex) { problems.Add(folder + " (" + ex.Message + ")"); }
+        }
+        if (problems.Count > 0)
+            throw new CnfLeftoverException($"The old folder still has {problems.Count} item(s), for example: {problems[0]}. Delete it by hand.");
+    }
+
+    private static void CnfCopyDirectory(string from, string to, IProgress<(long Done, long Total)> progress, long total, long[] done)
+    {
+        Directory.CreateDirectory(to);
+        var buffer = new byte[1 << 20];
+        foreach (var file in Directory.GetFiles(from))
+        {
+            using var input = File.OpenRead(file);
+            using var output = File.Create(Path.Combine(to, Path.GetFileName(file)));
+            int read;
+            while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                output.Write(buffer, 0, read);
+                done[0] += read;
+                progress.Report((done[0], total));
+            }
+        }
+        foreach (var dir in Directory.GetDirectories(from))
+            CnfCopyDirectory(dir, Path.Combine(to, Path.GetFileName(dir)), progress, total, done);
+    }
+
+    private void CnfSetDefaultFolder_Click(object sender, RoutedEventArgs e)
+    {
+        CnfGearMenu.IsOpen = false;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        CnfSetFolder(CnfDefaultFolder);
+    }
+
     private void CnfChangeGameFolder_Click(object sender, RoutedEventArgs e)
     {
         CnfGearMenu.IsOpen = false;
@@ -248,7 +471,12 @@ public partial class MainWindow
     /// <summary>Downloads larp.zip, extracts it into the CNF folder, and writes game-dir.txt with the Game Folder path.</summary>
     private async Task CnfInstallAsync(string tag, string url)
     {
-        if (_cnfBusy || _cnfRunning) return;
+        if (_cnfBusy || _cnfRunning)
+        {
+            _cnfNote = $"Install skipped: CNF is busy (busy={_cnfBusy}, running={_cnfRunning}).";
+            UpdateCnfState();
+            return;
+        }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
         {
             LocBox.Show("Set the Game Folder in Settings first. game-dir.txt is written with it.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
