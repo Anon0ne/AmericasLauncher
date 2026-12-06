@@ -91,7 +91,7 @@
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="Root"
                                 Background="Transparent"
-                                CornerRadius="8"
+                                CornerRadius="10"
                                 BorderThickness="1"
                                 BorderBrush="Transparent"
                                 Padding="14,0">
@@ -103,7 +103,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Border x:Name="Indicator"
                                         Grid.Column="0"
-                                        Width="3"
+                                        Width="4"
                                         Height="16"
                                         CornerRadius="2"
                                         Background="Transparent"
@@ -136,7 +136,7 @@
 
         <!-- Primary Patriot Blue Button -->
         <Style x:Key="PatriotBlueButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Background" Value="{DynamicResource Accent.Blue}"/>
+            <Setter Property="Background" Value="{DynamicResource Accent.BlueFill}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Accent.BlueHover}"/>
             <Setter Property="Foreground" Value="{DynamicResource Text.OnAccent}"/>
         </Style>
@@ -346,7 +346,7 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6">
+                                CornerRadius="8">
                             <ScrollViewer x:Name="PART_ContentHost"
                                           Margin="{TemplateBinding Padding}"
                                           Focusable="False"/>
@@ -489,7 +489,7 @@
                                                 Background="{DynamicResource Surface.InputAlt}"
                                                 BorderBrush="{DynamicResource Border.Input}"
                                                 BorderThickness="1"
-                                                CornerRadius="6">
+                                                CornerRadius="8">
                                             <Path Data="M0,0 L4.5,4.5 L9,0"
                                                   Stroke="{DynamicResource Text.Secondary}"
                                                   StrokeThickness="1.6"
@@ -605,10 +605,10 @@
                                 Background="{DynamicResource Surface.Card}"
                                 BorderBrush="{DynamicResource Border.Subtle}"
                                 BorderThickness="1"
-                                CornerRadius="12"
+                                CornerRadius="16"
                                 Padding="12,8">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25" Color="#000000"/>
+                                <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.35" Color="#000000"/>
                             </Border.Effect>
                             <ContentPresenter/>
                         </Border>
@@ -1198,8 +1198,8 @@
                     <Grid>
                     <StackPanel>
 
-                            <!-- Home hero: 36pt size and Margin 0,6,150,8 are retained upstream layout (the margin clears the floating coffee button). -->
-                            <TextBlock Text="Welcome to Americas Launcher" FontSize="36" FontWeight="Bold" Foreground="#F8FAFC"
+                            <!-- Home hero: 32pt size and Margin 0,6,150,8 are retained upstream layout (the margin clears the floating coffee button). -->
+                            <TextBlock Text="Welcome to Americas Launcher" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
                             <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="13.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,20"/>
@@ -1634,7 +1634,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                            <TextBlock Text="Port Status" FontSize="28" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Port Status" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,0">
                                 <Run Text="Top 10 of The race, from "/>
                                 <Hyperlink NavigateUri="https://portwatch-vi.xyz/"
@@ -2138,7 +2138,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
-                        <TextBlock Text="Save" FontSize="28" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock Text="Save" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <TextBlock Text="All Victory-based runners support this page."
                                    FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,6,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
@@ -2218,7 +2218,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
-                        <TextBlock Text="Mods" FontSize="28" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
+                        <TextBlock Text="Mods" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
                             <StackPanel>
                                 <TextBlock Text="Darner Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
