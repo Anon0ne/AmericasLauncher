@@ -47,8 +47,17 @@ public partial class MainWindow
         var idle = !_cnfFixBusy && !_cnfRunning && !_cnfBusy;
 
         CnfFixWarningText.Visibility = normal ? Visibility.Collapsed : Visibility.Visible;
-        CnfFixAppliedText.Text = applied ? "(Patch applied)" : "(Not applied, but not required)";
-        CnfFixAppliedText.Foreground = (Brush)new BrushConverter().ConvertFromString(applied ? "#4ADE80" : "#FACC15")!;
+        if (_cnfConfiguring)
+        {
+            // configure.cmd is running in the log: say where to continue instead of the patch state.
+            CnfFixAppliedText.Text = Localizer.T("Please continue from the log below.");
+            CnfFixAppliedText.Foreground = (Brush)new BrushConverter().ConvertFromString("#FACC15")!;
+        }
+        else
+        {
+            CnfFixAppliedText.Text = applied ? "(Patch applied)" : "(Not applied, but not required)";
+            CnfFixAppliedText.Foreground = (Brush)new BrushConverter().ConvertFromString(applied ? "#4ADE80" : "#FACC15")!;
+        }
         CnfFixDeleteButton.IsEnabled = applied && idle && File.Exists(CnfOriginalPath);
         CnfFixInstallOldButton.IsEnabled = normal && idle;
         CnfFixCheckButton.IsEnabled = idle;
@@ -273,6 +282,8 @@ public partial class MainWindow
             _configService.Save(_config);
             _cnfFixNote = null;
             CnfLog($"Community fix {fix.Tag} applied ({fix.FileName}).");
+            // The patch is in place: run configure.cmd in the log again, as after a fresh install.
+            await CnfConfigureAsync();
             await CnfConfigureAsync();   // the patch changes the runner, so configure runs again in the log
         }
         catch (Exception ex)
