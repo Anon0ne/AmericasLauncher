@@ -345,6 +345,10 @@
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.5"/>
                             </Trigger>
+                            <Trigger Property="IsReadOnly" Value="True">
+                                <Setter Property="BorderBrush" Value="{DynamicResource Border.Input}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -1175,6 +1179,7 @@
                     <Grid>
                     <StackPanel>
 
+                            <!-- Home hero: 36pt size and Margin 0,6,150,8 are retained upstream layout (the margin clears the floating coffee button). -->
                             <TextBlock Text="Welcome to Americas Launcher" FontSize="36" FontWeight="Bold" Foreground="#F8FAFC"
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
                             <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
