@@ -286,6 +286,8 @@ public partial class MainWindow
         }
     }
 
+    private static string CnfEntryName(ZipArchiveEntry entry) => entry.FullName.Replace('\\', '/').TrimStart('/');
+
     /// <summary>
     /// The folder that holds bin\larp.exe inside an update zip, as a prefix such as "Larp/" (or "" when bin is at the root).
     /// The zip may keep bin in a folder and have other files beside it; only the folder that holds bin is used.
