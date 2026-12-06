@@ -38,7 +38,6 @@ Launcher สำหรับ Windows ยุคใหม่ ที่ช่วย�
 
 ![Americas Launcher - หน้า Home](../docs/images/home-view.png)
 
-![Americas Launcher - หน้า Launch](../docs/images/launch-view.png)
 
 ## ฟีเจอร์
 
@@ -66,7 +65,6 @@ Launcher สำหรับ Windows ยุคใหม่ ที่ช่วย�
 
 หน้า **Nvidia - VIctory** (ใต้เมนู **Launch**):
 
-![Americas Launcher - หน้า Nvidia - VIctory](../docs/images/nvidia-view.png)
 
 ## วิธีใช้งาน
 
