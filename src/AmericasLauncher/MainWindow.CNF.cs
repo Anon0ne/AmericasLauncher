@@ -57,6 +57,18 @@ public partial class MainWindow
     private void UpdateCnfState()
     {
         if (CnfStatusText == null) return;
+        if (CnfManualHintText != null)
+        {
+            var unreachable = _cnfNote == CnfUnreachableText;
+            CnfManualHintText.Visibility = unreachable ? Visibility.Visible : Visibility.Collapsed;
+            if (unreachable && CnfManualHintText.Inlines.Count == 0)
+            {
+                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually and set it up by choosing the CNF folder with the gear icon at the top right."))
+                    { Foreground = Hex("#FACC15") });
+                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(" " + Localizer.T("(please extract the file from the zip)"))
+                    { Foreground = Hex("#94A3B8") });
+            }
+        }
         var installed = CnfInstalled;
         var hasUpdate = _cnfLatestTag != null && installed && !string.Equals(_config.CnfTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
 
@@ -181,6 +193,24 @@ public partial class MainWindow
             LocBox.Show("This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd.",
                 "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
+        }
+        // The chosen folder is always used as CNF-Larp: rename it when it has another name.
+        if (!string.Equals(Path.GetFileName(folder.TrimEnd('\\')), "CNF-Larp", StringComparison.OrdinalIgnoreCase))
+        {
+            var parent = Path.GetDirectoryName(folder.TrimEnd('\\'))!;
+            var renamed = Path.Combine(parent, "CNF-Larp");
+            if (Directory.Exists(renamed) || File.Exists(renamed))
+            {
+                LocBox.Show($"A folder named CNF-Larp already exists in {parent}. Rename or move it first.", "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            try { Directory.Move(folder, renamed); }
+            catch (Exception ex)
+            {
+                LocBox.Show("Could not rename the folder to CNF-Larp: " + ex.Message, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            folder = renamed;
         }
         CnfSetFolder(folder);
     }

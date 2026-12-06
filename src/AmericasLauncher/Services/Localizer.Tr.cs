@@ -730,6 +730,8 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Elle eklenen CNF'yi kontrol et
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Kendiniz yerleştirdiğiniz bir CNF-Larp klasörünü seçin. Güncellemeler, ortak önbellek ve kayıtlar bu klasörü kullanır.
 Move CNF folder ||| CNF klasörünü taşı
+Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| Manuel olarak indirip sağ üstteki çark simgesinden CNF klasörünü seçerek ayarlayabilirsiniz.
+(please extract the file from the zip) ||| (lütfen zipten dosyayı çıkarın)
 Set default folder ||| Varsayılan klasörü ayarla
 Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| AppData içindeki standart CNF-Larp klasörünü yeniden kullan. Dosyalar taşınmaz.
 Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Tüm CNF-Larp klasörünü başka bir yere taşıyın. Güncellemeler, ortak önbellek ve kayıtlar yeni yeri kullanır.

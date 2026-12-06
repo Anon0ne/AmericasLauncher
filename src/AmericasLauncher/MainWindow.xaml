@@ -1840,6 +1840,7 @@
                           <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
                           <TextBlock x:Name="CnfStatusText"
  Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                          <TextBlock x:Name="CnfManualHintText" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
                           <WrapPanel>
                             <Button x:Name="CnfInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="CnfInstall_Click"/>
                             <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding ElementName=CnfInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
