@@ -735,5 +735,20 @@ DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} desenha este tam
 by {0} ||| por {0}
 darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| O darner-settings.txt ainda não existe. Abra o Darner uma vez: o jogo o cria.
 Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| Não foi possível conectar a git.gtahub.st. O site pode estar bloqueado na sua rede ou indisponível no momento. Verifique sua conexão com a internet (ou tente outra rede) e tente novamente.
+Check manually added CNF ||| Verificar CNF adicionado manualmente
+Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Escolha uma pasta CNF-Larp que você colocou no lugar. Atualizações, o cache compartilhado e os saves passarão a usar essa pasta.
+Move CNF folder ||| Mover pasta do CNF
+Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Mova toda a pasta CNF-Larp para outro lugar. Atualizações, o cache compartilhado e os saves passarão a usar o novo lugar.
+Choose the CNF-Larp folder ||| Escolha a pasta CNF-Larp
+Choose where to move CNF-Larp ||| Escolha para onde mover o CNF-Larp
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| Esta pasta não parece ser CNF-Larp. Escolha a pasta que contém bin\larp.exe, series-s.cmd ou series-x.cmd.
+The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| A pasta CNF-Larp será movida para outro lugar. Isso pode quebrar configurações do sistema que apontam para a pasta antiga, como atalhos ou links. Continuar com cuidado?
+CNF is not installed here, so there is nothing to move. ||| O CNF não está instalado aqui, então não há nada para mover.
+A folder named CNF-Larp already exists in {0}. Pick another place. ||| Já existe uma pasta CNF-Larp em {0}. Escolha outro lugar.
+Could not move CNF-Larp: {0} ||| Não foi possível mover o CNF-Larp: {0}
+CNF-Larp was moved to: {0} ||| O CNF-Larp foi movido para: {0}
+Pick a place outside the CNF-Larp folder. ||| Escolha um lugar fora da pasta CNF-Larp.
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrado automaticamente na pasta CNF-Larp: data\<TITLE_ID>\saves. O ID do título é diferente em cada computador, por isso o launcher o procura para você. A pasta não pode ser alterada aqui.
+The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| A pasta de mods dentro da pasta CNF-Larp. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
 """;
 }

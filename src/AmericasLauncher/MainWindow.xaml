@@ -1827,6 +1827,10 @@
                               <StackPanel MinWidth="200">
                                 <Button Style="{StaticResource SecondaryButton}" Content="Change game folder"
                                         ToolTip="Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it." Click="CnfChangeGameFolder_Click"/>
+                                <Button Style="{StaticResource SecondaryButton}" Content="Check manually added CNF" Margin="0,6,0,0"
+                                        ToolTip="Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder." Click="CnfCheckFolder_Click"/>
+                                <Button Style="{StaticResource SecondaryButton}" Content="Move CNF folder" Margin="0,6,0,0"
+                                        ToolTip="Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place." Click="CnfMoveFolder_Click"/>
                               </StackPanel>
                             </Border>
                           </Popup>
@@ -2112,7 +2116,7 @@
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
                             <StackPanel>
                                 <TextBlock Text="CNF Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Found automatically: %LOCALAPPDATA%\CNF-Larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
+                                <TextBlock Text="Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                 <TextBox x:Name="CnfSavePathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel>
@@ -2190,7 +2194,7 @@
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
                             <StackPanel>
                                 <TextBlock Text="CNF Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here."
+                                <TextBlock Text="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                 <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,10">
