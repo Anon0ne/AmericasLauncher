@@ -406,6 +406,7 @@ public partial class MainWindow : Window
                 Path.Combine(localAppData, "darner"),
                 Path.Combine(localAppData, "victory"),   // the folder before the rename, if still there
                 Path.Combine(localAppData, "xcl"),
+                Path.Combine(localAppData, "revictory"),
                 CnfDefaultFolder,      // CNF (original), incl. the folder after a move
                 CnfCommunityFolder,    // Community CNF-Larp
                 CnfAmdFolder           // Larp-AMD
