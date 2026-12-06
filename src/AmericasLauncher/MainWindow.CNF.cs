@@ -528,7 +528,7 @@ public partial class MainWindow
                 foreach (var release in releases.EnumerateArray())
                 {
                     var tag = JsonText(release, "tag_name");
-                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
+                    var url = CnfIsCommunity ? CommunityPickerUrl(CnfActive, release, tag) : CnfAssetUrl(release);
                     if (tag.Length == 0 || url.Length == 0) continue;
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == System.Text.Json.JsonValueKind.True;
                     list.Add((tag, url, pre));
