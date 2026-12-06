@@ -1833,7 +1833,7 @@
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
-                        <Border Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Opacity="0.6" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12">
+                        <Border x:Name="CnfCardAmd" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardAmd_Click">
                           <StackPanel>
                             <TextBlock Text="Larp-AMD" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community Larp for AMD Gpu" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>

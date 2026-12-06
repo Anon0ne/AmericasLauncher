@@ -49,24 +49,38 @@ public partial class MainWindow
     private static string CnfDefaultFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CNF-Larp");
 
-    private static string CnfFolderPath => CnfActive == CnfRunner.Community ? CnfCommunityFolder
+    private static string CnfFolderPath => CnfIsCommunity ? CnfRunnerFolder
         : string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride;
 
-    /// <summary>Which runner the CNF page shows: the original CNF or the Community CNF-Larp.</summary>
-    internal enum CnfRunner { Original, Community }
+    /// <summary>Which runner the CNF page shows: the original CNF, the Community CNF-Larp or the Larp-AMD.</summary>
+    internal enum CnfRunner { Original, Community, Amd }
+
+    /// <summary>True for the community runners (their own folder, releases and settings path).</summary>
+    private static bool CnfIsCommunity => CnfActive != CnfRunner.Original;
 
     private static CnfRunner CnfActive = CnfRunner.Original;
 
     private static string CnfCommunityFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CNF-Larp-Community");
 
+    private static string CnfAmdFolder =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CNF-Larp-AMD");
+
+    private static string CnfRunnerFolder => CnfActive == CnfRunner.Amd ? CnfAmdFolder : CnfCommunityFolder;
+
     /// <summary>The installed tag of the runner that is shown.</summary>
     private string CnfActiveTag
     {
-        get => CnfActive == CnfRunner.Community ? _config.CnfCommunityTag : _config.CnfTag;
+        get => CnfActive switch
+        {
+            CnfRunner.Community => _config.CnfCommunityTag,
+            CnfRunner.Amd => _config.CnfAmdTag,
+            _ => _config.CnfTag,
+        };
         set
         {
             if (CnfActive == CnfRunner.Community) _config.CnfCommunityTag = value;
+            else if (CnfActive == CnfRunner.Amd) _config.CnfAmdTag = value;
             else _config.CnfTag = value;
         }
     }
@@ -171,7 +185,7 @@ public partial class MainWindow
         UpdateCnfState();
         try
         {
-            if (await (CnfActive == CnfRunner.Community ? CommunityFetchLatestAsync() : CnfFetchLatestAsync()))
+            if (await (CnfIsCommunity ? CommunityFetchLatestAsync() : CnfFetchLatestAsync()))
                 _cnfNote = string.IsNullOrEmpty(CnfActiveTag) ? $"Latest release: {_cnfLatestTag}. Click Install to download it."
                     : string.Equals(_cnfLatestTag, CnfActiveTag, StringComparison.OrdinalIgnoreCase) ? $"Up to date ({_cnfLatestTag})."
                     : $"A new release is available ({CnfActiveTag} -> {_cnfLatestTag}). Click Install to update.";
@@ -188,6 +202,8 @@ public partial class MainWindow
     private void CnfCardOriginal_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Original);
 
     private void CnfCardCommunity_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Community);
+
+    private void CnfCardAmd_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Amd);
 
     /// <summary>
     /// Shows the runner's sections and log under the cards. Clicking the shown runner again hides them.
@@ -206,9 +222,12 @@ public partial class MainWindow
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
         CnfDetailPanel.Visibility = _cnfExpanded ? Visibility.Visible : Visibility.Collapsed;
-        CnfHeaderDescription.Text = Localizer.T(runner == CnfRunner.Community
-            ? "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd."
-            : "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.");
+        CnfHeaderDescription.Text = Localizer.T(runner switch
+        {
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+        });
         RefreshCnfPaths();
         LoadCnfSettings();
         UpdateCnfState();
@@ -457,7 +476,7 @@ public partial class MainWindow
     }
 
     private void CnfGitHub_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo(CnfActive == CnfRunner.Community ? CommunityPage : CnfPage) { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage) { UseShellExecute = true });
 
     private void CnfInstall_Click(object sender, RoutedEventArgs e) => CnfInstallMenu.IsOpen = true;
 
@@ -466,7 +485,7 @@ public partial class MainWindow
         CnfInstallMenu.IsOpen = false;
         if (_cnfLatestTag == null || _cnfLatestUrl == null)
         {
-            var found = CnfActive == CnfRunner.Community ? await CommunityFetchLatestAsync() : await CnfFetchLatestAsync();
+            var found = CnfIsCommunity ? await CommunityFetchLatestAsync() : await CnfFetchLatestAsync();
             if (!found) { UpdateCnfState(); return; }
         }
         await CnfInstallAsync(_cnfLatestTag!, _cnfLatestUrl!);
@@ -483,14 +502,14 @@ public partial class MainWindow
         var list = new List<(string Tag, string Url, bool Pre)>();
         try
         {
-            var releases = CnfActive == CnfRunner.Community
-                ? await GetCommunityApiAsync("releases?per_page=30")
+            var releases = CnfIsCommunity
+                ? await GetCommunityApiAsync(CnfActive, "releases?per_page=30")
                 : await GetCnfApiAsync("releases?limit=30");
             if (releases.ValueKind == System.Text.Json.JsonValueKind.Array)
                 foreach (var release in releases.EnumerateArray())
                 {
                     var tag = JsonText(release, "tag_name");
-                    var url = CnfActive == CnfRunner.Community ? CommunityFullUrl(release) : CnfAssetUrl(release);
+                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
                     if (tag.Length == 0 || url.Length == 0) continue;
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == System.Text.Json.JsonValueKind.True;
                     list.Add((tag, url, pre));
@@ -573,7 +592,7 @@ public partial class MainWindow
             return;
         }
         var zipPath = Path.Combine(Path.GetTempPath(),
-            CnfActive == CnfRunner.Community ? CommunityFileName(url) : "AmericasLauncher-larp.zip");
+            CnfIsCommunity ? CommunityFileName(url) : "AmericasLauncher-larp.zip");
         var dir = CnfFolderPath;
         _cnfBusy = true;
         _cnfNote = "Downloading larp.zip...";
@@ -588,7 +607,7 @@ public partial class MainWindow
             }
             Directory.CreateDirectory(dir);
             var root = Path.GetFullPath(dir) + Path.DirectorySeparatorChar;
-            if (CnfActive == CnfRunner.Community) CnfExtractUpdate(zipPath, dir);
+            if (CnfIsCommunity) CnfExtractUpdate(zipPath, dir);
             else using (var zip = ZipFile.OpenRead(zipPath))
             {
                 foreach (var entry in zip.Entries)

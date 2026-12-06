@@ -1049,6 +1049,7 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| بررسی CNF که دستی اضافه شده
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| یک پوشهٔ CNF-Larp را که خودتان گذاشته‌اید انتخاب کنید. به‌روزرسانی‌ها، کش مشترک و ذخیره‌ها از آن پوشه استفاده می‌کنند.
 Move CNF folder ||| انتقال پوشهٔ CNF
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ zip را از github.com/iceboerg00/larp-amd دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
 Original CNF ||| CNF اصلی
 original CNF build ||| نسخهٔ اصلی CNF
 Community CNF-Larp ||| CNF-Larp جامعه

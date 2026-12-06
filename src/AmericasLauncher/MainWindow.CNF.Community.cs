@@ -10,17 +10,23 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// The Community CNF-Larp runner (gamingwithhomie/larp releases). Only the FULL builds are used:
-/// a zip named ...nvidia-FULL.zip or ...amd-FULL.zip. Update zips are never downloaded.
+/// The community runners. Community CNF-Larp (gamingwithhomie/larp) uses only the FULL builds:
+/// a zip named ...nvidia-FULL.zip or ...amd-FULL.zip; update zips are never downloaded.
+/// Larp-AMD (iceboerg00/larp-amd) downloads its release zip, skipping update zips.
 /// </summary>
 public partial class MainWindow
 {
     private const string CommunityApi = "https://api.github.com/repos/gamingwithhomie/larp";
     private const string CommunityPage = "https://github.com/gamingwithhomie/larp";
+    private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
+    private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
 
-    private static async Task<JsonElement> GetCommunityApiAsync(string path)
+    private static string CommunityPageFor(CnfRunner runner) => runner == CnfRunner.Amd ? AmdPage : CommunityPage;
+
+    private static async Task<JsonElement> GetCommunityApiAsync(CnfRunner runner, string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"{CommunityApi}/{path}");
+        var api = runner == CnfRunner.Amd ? AmdApi : CommunityApi;
+        using var resp = await NvidiaHttp.GetAsync($"{api}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();
@@ -43,22 +49,42 @@ public partial class MainWindow
         return found.TryGetValue("amd", out var amd) ? amd : "";
     }
 
-    /// <summary>Finds the newest release that has a FULL build and keeps its tag and download.</summary>
+    /// <summary>
+    /// The download of a Larp-AMD release: its first zip that is not an update zip; "" when there is none.
+    /// </summary>
+    private static string AmdZipUrl(JsonElement release)
+    {
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
+        foreach (var asset in assets.EnumerateArray())
+        {
+            var name = JsonText(asset, "name");
+            if (!name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) continue;
+            if (name.Contains("update", StringComparison.OrdinalIgnoreCase)) continue;
+            return JsonText(asset, "browser_download_url");
+        }
+        return "";
+    }
+
+    /// <summary>The download that Install uses for a release of the given community runner.</summary>
+    private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release) =>
+        runner == CnfRunner.Amd ? AmdZipUrl(release) : CommunityFullUrl(release);
+
+    /// <summary>Finds the newest release that has a downloadable zip and keeps its tag and download.</summary>
     private async Task<bool> CommunityFetchLatestAsync()
     {
         try
         {
-            var releases = await GetCommunityApiAsync("releases?per_page=30");
+            var releases = await GetCommunityApiAsync(CnfActive, "releases?per_page=30");
             if (releases.ValueKind == JsonValueKind.Array)
                 foreach (var release in releases.EnumerateArray())
                 {
-                    var url = CommunityFullUrl(release);
+                    var url = CommunityDownloadUrl(CnfActive, release);
                     if (url.Length == 0) continue;
                     _cnfLatestTag = JsonText(release, "tag_name");
                     _cnfLatestUrl = url;
                     return true;
                 }
-            throw new InvalidOperationException("no release has a nvidia-FULL or amd-FULL zip.");
+            throw new InvalidOperationException("no release has a downloadable zip.");
         }
         catch (Exception ex)
         {
