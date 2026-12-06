@@ -273,6 +273,7 @@ public partial class MainWindow
             _configService.Save(_config);
             _cnfFixNote = null;
             CnfLog($"Community fix {fix.Tag} applied ({fix.FileName}).");
+            await CnfConfigureAsync();   // the patch changes the runner, so configure runs again in the log
         }
         catch (Exception ex)
         {
