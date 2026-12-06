@@ -405,8 +405,12 @@ public partial class MainWindow : Window
                 RunnerService.PipelineCacheDir,
                 Path.Combine(localAppData, "darner"),
                 Path.Combine(localAppData, "victory"),   // the folder before the rename, if still there
-                Path.Combine(localAppData, "xcl")
+                Path.Combine(localAppData, "xcl"),
+                CnfDefaultFolder,      // CNF (original), incl. the folder after a move
+                CnfCommunityFolder,    // Community CNF-Larp
+                CnfAmdFolder           // Larp-AMD
             ];
+            if (!string.IsNullOrWhiteSpace(CnfFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfFolderOverride).ToArray();
 
             foreach (var dir in dirsToDelete.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -415,6 +419,14 @@ public partial class MainWindow : Window
             }
 
             _config.InstalledVersions.Clear();
+            _config.CnfFolder = "";
+            _config.CnfTag = "";
+            _config.CnfCommunityTag = "";
+            _config.CnfAmdTag = "";
+            CnfFolderOverride = "";
+            _cnfExpanded = false;
+            CnfDetailPanel.Visibility = Visibility.Collapsed;
+            UpdateCnfCards();
             _config.CustomRunnersDir = "";
             _config.CustomCacheDir = "";
             RunnerService.CustomRunnersRoot = "";
@@ -423,6 +435,7 @@ public partial class MainWindow : Window
 
             UpdateCustomDirBoxes();
             RefreshStorage_Click(this, new RoutedEventArgs());
+            UpdateCnfState();
             _ = CheckAllRunnersHealthAsync();
             _ = RefreshVersionAsync();
             LocBox.Show("Cool Start complete. All runners and local files have been reset.", "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
