@@ -730,6 +730,12 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Elle eklenen CNF'yi kontrol et
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Kendiniz yerleştirdiğiniz bir CNF-Larp klasörünü seçin. Güncellemeler, ortak önbellek ve kayıtlar bu klasörü kullanır.
 Move CNF folder ||| CNF klasörünü taşı
+Original CNF ||| Orijinal CNF
+original CNF build ||| orijinal CNF derlemesi
+Community CNF-Larp ||| Topluluk CNF-Larp
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| AMD Gpu için topluluk Larp'ı
+Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, github.com/gamingwithhomie/larp üzerinden nvidia-FULL veya amd-FULL sürümünü indirir, ardından aşağıdaki logda configure.cmd çalıştırır. Play, series-s.cmd veya series-x.cmd çalıştırır.
 Broken for now. It will be fixed later. ||| Şu an bozuk. İleride düzeltilecek.
 Please continue from the log below. ||| Lütfen aşağıdaki logdan ilerleyiniz.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve ardından aşağıdaki logda configure.cmd'yi çalıştırır. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.

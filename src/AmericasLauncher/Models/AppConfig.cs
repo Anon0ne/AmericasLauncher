@@ -10,6 +10,7 @@ public sealed class AppConfig
     public string FoxHoundTag { get; set; } = "";
     public string ReVIctoryTag { get; set; } = "";
     public string CnfTag { get; set; } = "";
+    public string CnfCommunityTag { get; set; } = "";
     /// <summary>The community fix (gamingwithhomie/larp) applied to CNF's larp.exe; empty when none. Cleared when the normal runner is installed.</summary>
     public string CnfFixTag { get; set; } = "";
     /// <summary>The CNF-Larp folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp.</summary>

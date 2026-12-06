@@ -740,6 +740,12 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Comprobar CNF añadido manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Elige una carpeta CNF-Larp que hayas puesto tú mismo. Las actualizaciones, la caché compartida y las partidas usarán esa carpeta.
 Move CNF folder ||| Mover carpeta de CNF
+Original CNF ||| CNF original
+original CNF build ||| compilación original de CNF
+Community CNF-Larp ||| CNF-Larp de la comunidad
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| Larp comunitario para GPU AMD
+Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga la versión nvidia-FULL o amd-FULL de github.com/gamingwithhomie/larp, luego ejecuta configure.cmd en el registro de abajo. Play ejecuta series-s.cmd o series-x.cmd.
 Broken for now. It will be fixed later. ||| Por ahora está roto. Se arreglará más adelante.
 Please continue from the log below. ||| Continúe desde el registro de abajo.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga larp.zip, lo extrae y luego ejecuta configure.cmd en el registro de abajo. Play ejecuta series-s.cmd o series-x.cmd.
