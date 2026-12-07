@@ -333,6 +333,10 @@ Failed to delete {0}: {1} ||| {0} silinemedi: {1}
 No GitHub URL is set for this runner yet. ||| Bu runner için henüz bir GitHub adresi ayarlanmadı.
 Could not open browser: {0} ||| Tarayıcı açılamadı: {0}
 Before you launch ||| Başlatmadan önce
+Show Pre-launch Tips: ON ||| Oyun öncesi ipuçlarını göster: AÇIK
+Show Pre-launch Tips: OFF ||| Oyun öncesi ipuçlarını göster: KAPALI
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| İpuçlarını oyun başlamadan önce gösterir. Bu pencereyi atlamak için kapatın; buradan istediğiniz zaman tekrar açabilirsiniz.
+Don't show this again ||| Bunu bir daha gösterme
 Before the game starts: ||| Oyun başlamadan önce:
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • Pipeline seçeneği artık yok. Oyun önbelleğini oynarken zaten toplar. İkinci veya üçüncü oynayışta pipeline'lar oluşturulmuş olur.
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Xbox Series S / X seçeneği bazı runner'larla çalışmaz. Siyah ekran veya çökme alırsanız diğer Xbox Series sürümünü deneyin.

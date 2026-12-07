@@ -343,6 +343,10 @@ Failed to delete {0}: {1} ||| Не удалось удалить {0}: {1}
 No GitHub URL is set for this runner yet. ||| Для этого раннера ещё не задан URL GitHub.
 Could not open browser: {0} ||| Не удалось открыть браузер: {0}
 Before you launch ||| Перед запуском
+Show Pre-launch Tips: ON ||| Показывать советы перед запуском: ВКЛ
+Show Pre-launch Tips: OFF ||| Показывать советы перед запуском: ВЫКЛ
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| Показывает советы перед запуском игры. Выключите, чтобы пропускать это окно; включить снова можно здесь в любой момент.
+Don't show this again ||| Больше не показывать
 Before the game starts: ||| Перед запуском игры:
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • Параметра «Pipeline» больше нет. Игра сама собирает кэш во время игры. К второму-третьему запуску конвейеры будут построены.
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Параметр Xbox Series S / X не работает с некоторыми раннерами. Если появляется чёрный экран или происходит сбой, попробуйте другую версию Xbox Series.
