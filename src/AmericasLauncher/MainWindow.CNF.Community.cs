@@ -76,11 +76,37 @@ public partial class MainWindow
     private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release) =>
         runner == CnfRunner.Amd ? AmdZipUrl(release) : CommunityFullUrl(release);
 
-    // The version picker also lists explicitly tagged AMD previews. Never use them for Install latest.
-    private static string CommunityPickerUrl(CnfRunner runner, JsonElement release, string tag) =>
-        runner == CnfRunner.Community && tag.Contains("-amd", StringComparison.OrdinalIgnoreCase)
-            ? CommunityFullUrl(release, amd: true)
-            : CommunityDownloadUrl(runner, release);
+    /// <summary>The Linux FULL zip of a Community CNF-Larp release, "" when there is none.</summary>
+    private static string CommunityLinuxUrl(JsonElement release)
+    {
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
+        foreach (var asset in assets.EnumerateArray())
+        {
+            if (asset.ValueKind != JsonValueKind.Object) continue;
+            var name = JsonText(asset, "name");
+            var url = JsonText(asset, "browser_download_url");
+            if (string.IsNullOrWhiteSpace(url)) continue;
+            if (name.Contains("linux", StringComparison.OrdinalIgnoreCase) && name.EndsWith("FULL.zip", StringComparison.OrdinalIgnoreCase))
+                return url;
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// Install old for Community CNF-Larp: one entry per build of a release, as on its release page:
+    /// "Windows" (NVIDIA or Windows FULL), "Linux" and "Windows AMD". Builds the release does not have are left out.
+    /// </summary>
+    private static List<(string Label, string Url)> CommunityBuilds(JsonElement release)
+    {
+        var builds = new List<(string Label, string Url)>();
+        var windows = CommunityFullUrl(release);
+        var linux = CommunityLinuxUrl(release);
+        var amd = CommunityFullUrl(release, amd: true);
+        if (windows.Length > 0) builds.Add(("Windows", windows));
+        if (linux.Length > 0) builds.Add(("Linux", linux));
+        if (amd.Length > 0) builds.Add(("Windows AMD", amd));
+        return builds;
+    }
 
     /// <summary>Finds the newest release that has a downloadable zip and keeps its tag and download.</summary>
     private async Task<bool> CommunityFetchLatestAsync()

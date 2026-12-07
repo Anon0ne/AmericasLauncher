@@ -723,10 +723,11 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| ตรวจสอบ CNF ที่เพิ่มเอง
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| เลือกโฟลเดอร์ CNF-Larp ที่คุณนำมาวางเอง จากนั้นระบบอัปเดต แคชที่ใช้ร่วมกัน และเซฟเกมจะใช้โฟลเดอร์นั้น
 Move CNF folder ||| ย้ายโฟลเดอร์ CNF
+Larpcity (Community) ||| Larpcity (Community)
 Downloads the newest worldsmith.dll. ||| ดาวน์โหลด worldsmith.dll เวอร์ชันล่าสุด
 Original CNF Mods Folder ||| โฟลเดอร์ม็อด Original CNF
 Mods for Original CNF do not work yet. This has not been tested. ||| ม็อดของ Original CNF ยังใช้งานไม่ได้ ยังไม่ได้ทดสอบ
-Community CNF-Larp Mods Folder ||| โฟลเดอร์ม็อด Community CNF-Larp
+Larpcity (Community) Mods Folder ||| โฟลเดอร์ม็อด Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| โฟลเดอร์ม็อดที่อยู่ในโฟลเดอร์ Community CNF-Larp ตัวเปิดจะสร้างให้หากไม่มี ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้จากที่นี่
 Larp-AMD Mods Folder ||| โฟลเดอร์ม็อด Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| โฟลเดอร์ม็อดที่อยู่ในโฟลเดอร์ Larp-AMD ตัวเปิดจะสร้างให้หากไม่มี ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้จากที่นี่
@@ -1084,11 +1085,11 @@ ultra ||| สูงสุด (ultra)
 •  CNF ||| •  CNF
 ■  Stop Game ||| ■  หยุดเกม
 Original CNF save folder ||| โฟลเดอร์เซฟของ CNF ดั้งเดิม
-Community CNF-Larp save folder ||| โฟลเดอร์เซฟของ CNF-Larp ของชุมชน
+Larpcity (Community) save folder ||| โฟลเดอร์เซฟของ CNF-Larp ของชุมชน
 Larp-AMD save folder ||| โฟลเดอร์เซฟของ Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-Community: data\<TITLE_ID>\saves รหัสเกมต่างกันในแต่ละคอมพิวเตอร์ ตัวเรียกใช้จึงค้นหาให้ คุณเปลี่ยนโฟลเดอร์นี้ที่นี่ไม่ได้
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-AMD: data\<TITLE_ID>\saves รหัสเกมต่างกันในแต่ละคอมพิวเตอร์ ตัวเรียกใช้จึงค้นหาให้ คุณเปลี่ยนโฟลเดอร์นี้ที่นี่ไม่ได้
-•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Larpcity (Community) ||| •  Larpcity (Community)
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
 """;

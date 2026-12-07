@@ -162,7 +162,7 @@ public partial class MainWindow
     private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
 
     private void ModsCommunityClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(CnfCommunityModsPath, "Community CNF-Larp", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity));
+        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity));
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {

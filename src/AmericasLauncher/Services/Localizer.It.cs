@@ -741,10 +741,11 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Controlla CNF aggiunto manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Scegli una cartella CNF-Larp che hai sistemato tu. Aggiornamenti, cache condivisa e salvataggi useranno quella cartella.
 Move CNF folder ||| Sposta cartella CNF
+Larpcity (Community) ||| Larpcity (Community)
 Downloads the newest worldsmith.dll. ||| Scarica il worldsmith.dll più recente.
 Original CNF Mods Folder ||| Cartella mod di Original CNF
 Mods for Original CNF do not work yet. This has not been tested. ||| I mod per Original CNF non funzionano ancora. Non è stato testato.
-Community CNF-Larp Mods Folder ||| Cartella mod di Community CNF-Larp
+Larpcity (Community) Mods Folder ||| Cartella mod di Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Cartella dei mod dentro la cartella Community CNF-Larp. Il launcher la crea se manca. La cartella non può essere modificata qui.
 Larp-AMD Mods Folder ||| Cartella mod di Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Cartella dei mod dentro la cartella Larp-AMD. Il launcher la crea se manca. La cartella non può essere modificata qui.
@@ -753,11 +754,11 @@ Choose a World Smith Trainer VI version to download: ||| Scegli una versione di 
 Install an older World Smith Trainer VI ||| Installa una versione precedente di World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| Impossibile leggere le release di World Smith Trainer VI: {0}
 No World Smith Trainer VI release with a worldsmith.dll was found. ||| Nessuna release di World Smith Trainer VI con worldsmith.dll trovata.
-•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Larpcity (Community) ||| •  Larpcity (Community)
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Cartella dei salvataggi di CNF originale
-Community CNF-Larp save folder ||| Cartella dei salvataggi di CNF-Larp della community
+Larpcity (Community) save folder ||| Cartella dei salvataggi di CNF-Larp della community
 Larp-AMD save folder ||| Cartella dei salvataggi di Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trovata automaticamente nella cartella CNF-Larp-Community: data\<TITLE_ID>\saves. L'ID del titolo cambia su ogni computer, quindi il launcher lo cerca per te. La cartella non può essere modificata qui.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trovata automaticamente nella cartella CNF-Larp-AMD: data\<TITLE_ID>\saves. L'ID del titolo cambia su ogni computer, quindi il launcher lo cerca per te. La cartella non può essere modificata qui.

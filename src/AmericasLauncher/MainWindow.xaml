@@ -1260,13 +1260,13 @@
                                         <StackPanel>
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
                                             <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -1865,7 +1865,6 @@
                     <StackPanel>
                       <TextBlock VerticalAlignment="Center">
                         <Run Text="CNF" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <Run Text="  by recklessfish" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
                       </TextBlock>
                       <TextBlock x:Name="CnfHeaderDescription" Text="Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd." FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
@@ -1883,7 +1882,7 @@
                         </Border>
                         <Border x:Name="CnfCardCommunity" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardCommunity_Click">
                           <StackPanel>
-                            <TextBlock Text="Community CNF-Larp" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
@@ -2198,7 +2197,7 @@
                         <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
                             <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                 <Expander.Header>
-                                    <TextBlock Text="Community CNF-Larp save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                                    <TextBlock Text="Larpcity (Community) save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                                 </Expander.Header>
                                 <StackPanel>
                                                                 <TextBlock Text="Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
@@ -2333,7 +2332,7 @@
                         <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                           <Expander.Header>
                             <StackPanel>
-                              <TextBlock Text="Community CNF-Larp Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="Larpcity (Community) Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                               <TextBlock Text="The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
                                          FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>

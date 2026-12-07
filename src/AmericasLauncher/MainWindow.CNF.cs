@@ -518,7 +518,7 @@ public partial class MainWindow
         _cnfBusy = true;
         _cnfNote = "Loading releases...";
         UpdateCnfState();
-        var list = new List<(string Tag, string Url, bool Pre)>();
+        var list = new List<(string Tag, string Url, bool Pre, string Label)>();
         try
         {
             var releases = CnfIsCommunity
@@ -528,10 +528,17 @@ public partial class MainWindow
                 foreach (var release in releases.EnumerateArray())
                 {
                     var tag = JsonText(release, "tag_name");
-                    var url = CnfIsCommunity ? CommunityPickerUrl(CnfActive, release, tag) : CnfAssetUrl(release);
-                    if (tag.Length == 0 || url.Length == 0) continue;
+                    if (tag.Length == 0) continue;
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == System.Text.Json.JsonValueKind.True;
-                    list.Add((tag, url, pre));
+                    if (CnfActive == CnfRunner.Community)
+                    {
+                        foreach (var (build, buildUrl) in CommunityBuilds(release))
+                            list.Add((tag, buildUrl, pre, tag + " " + build));
+                        continue;
+                    }
+                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
+                    if (url.Length == 0) continue;
+                    list.Add((tag, url, pre, tag));
                 }
         }
         catch (Exception ex)
@@ -552,9 +559,12 @@ public partial class MainWindow
 
         var win = NewDialog("Install an older version", 520, 560);
         var stack = new StackPanel();
-        foreach (var (tag, url, pre) in list)
+        foreach (var (tag, url, pre, baseLabel) in list)
         {
-            var label = tag + (pre ? "  (experimental)" : "") + (string.Equals(tag, CnfActiveTag, StringComparison.OrdinalIgnoreCase) ? "  (installed)" : "");
+            // The installed mark goes on the Windows build of the installed tag only.
+            var isInstalled = string.Equals(tag, CnfActiveTag, StringComparison.OrdinalIgnoreCase)
+                              && (baseLabel == tag || baseLabel.EndsWith(" Windows", StringComparison.Ordinal));
+            var label = baseLabel + (pre ? "  (experimental)" : "") + (isInstalled ? "  (installed)" : "");
             var button = new Button
             {
                 Content = label,

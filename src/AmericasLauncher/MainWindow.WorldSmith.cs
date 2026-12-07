@@ -33,7 +33,7 @@ public partial class MainWindow
     private static string WorldSmithRunnerName(string key) => key switch
     {
         WorldSmithKeyDarner => "Darner",
-        WorldSmithKeyCommunity => "Community CNF-Larp",
+        WorldSmithKeyCommunity => "Larpcity (Community)",
         WorldSmithKeyAmd => "Larp-AMD",
         _ => "VIctory Based Runners"
     };
@@ -179,7 +179,7 @@ public partial class MainWindow
         };
         var darnerBox = RunnerBox("Darner", WorldSmithKeyDarner);
         var victoryBox = RunnerBox("VIctory Based Runners", WorldSmithKeyVictory);
-        var communityBox = RunnerBox("Community CNF-Larp", WorldSmithKeyCommunity);
+        var communityBox = RunnerBox("Larpcity (Community)", WorldSmithKeyCommunity);
         var amdBox = RunnerBox("Larp-AMD", WorldSmithKeyAmd);
         var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
