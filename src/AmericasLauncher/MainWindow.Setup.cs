@@ -271,7 +271,7 @@ public partial class MainWindow
         var win = NewDialog("CNF setup", 460, 300);
         Button Choice(string text, CnfRunner r)
         {
-            var b = new Button { Content = text, Style = (Style)FindResource("PatriotBlueButton"), Height = 56, Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 0, 10), FontSize = 15 };
+            var b = new Button { Content = text, Style = (Style)FindResource("PatriotBlueButton"), Height = 28, Padding = new Thickness(18, 0, 18, 0), Margin = new Thickness(0, 0, 0, 8), FontSize = 14 };
             b.Click += (_, _) => { chosen = r; win.Close(); };
             return b;
         }
