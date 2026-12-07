@@ -142,7 +142,6 @@ Stop ||| Zatrzymaj
 3. DLSS settings ||| 3. Ustawienia DLSS
 The same settings as the game's F1 menu, saved to darner-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| Te same ustawienia co w menu F1 gry, zapisywane w darner-settings.txt (zmieniane są tylko one; reszta pliku pozostaje bez zmian). Stosowane przy następnym uruchomieniu.
 To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs. ||| Aby zmienić te ustawienia, zainstaluj runnera Darner i uruchom grę raz. Plik ustawień tworzy się automatycznie przy uruchomieniu.
-FRAME GENERATION ||| GENEROWANIE KLATEK
 FRAME GEN TYPE ||| TYP GENEROWANIA KLATEK
 FRAME RATE CAP ||| LIMIT KLATEK
 CONSOLE ||| KONSOLA
@@ -238,7 +237,6 @@ Open folder ||| Otwórz folder
 Could not open the folder: {0} ||| Nie udało się otworzyć folderu: {0}
 # ---- settings
 Configure your game directory, executable path, storage, and launcher updates. ||| Skonfiguruj folder gry, ścieżkę do pliku wykonywalnego, pamięć i aktualizacje launchera.
-Check for Updates ||| Sprawdź aktualizacje
 Auto Update: OFF ||| Autoaktualizacja: WYŁ
 Auto Update: ON ||| Autoaktualizacja: WŁ
 Discord RPC: OFF ||| Discord RPC: WYŁ
@@ -421,9 +419,7 @@ Join parts ||| Łączenie części
 How many parts of the game work are sent to the card as one. 8 sends fewer, bigger pieces: Less CPU time. ||| Ile części pracy gry jest wysyłanych do karty jako jedna. 8 wysyła mniej, większych porcji: mniej czasu procesora.
 Async submit (frame gen without thin) ||| Wysyłanie asynchroniczne (gen. klatek bez cienkich list)
 On: Work for the card is sent from a thread of ours, in order. Lets frame generation run with thin lists off. ||| Wł.: praca dla karty jest wysyłana z naszego wątku, po kolei. Pozwala generowaniu klatek działać przy wyłączonych cienkich listach.
-Controls and display ||| Sterowanie i ekran
 Frame generation ||| Generowanie klatek
-Performance (advanced) ||| Wydajność (zaawansowane)
 Picture ||| Obraz
 Hardware ray tracing ||| Sprzętowe śledzenie promieni
 The rays of the game on the ray tracing cores of the card. A trial: in place of Ray tracing above, not with it. The ray tracing shaders are translated again. ||| Promienie gry na rdzeniach śledzenia promieni karty. Próba: zamiast Śledzenia promieni powyżej, nie razem z nim. Shadery śledzenia promieni są tłumaczone ponownie.
@@ -454,10 +450,8 @@ DISPLAY ||| EKRAN
 DLAA (native) ||| DLAA (natywny)
 Default ||| Domyślny
 Downloads foxhound-windows-x64.zip from the latest release and unpacks it. ||| Pobiera foxhound-windows-x64.zip z najnowszego wydania i rozpakowuje go.
-FRAME RATE ||| LICZBA KLATEK
 FSR 3 (older cards) ||| FSR 3 (starsze karty)
 Full (default) ||| Pełna (domyślnie)
-GAME EXE (game_scarlett_master.exe) ||| EXE GRY (game_scarlett_master.exe)
 Half ||| Połowiczna
 High ||| Wysoka
 Install ||| Zainstaluj
@@ -488,7 +482,7 @@ Americas Launcher crashed ||| Americas Launcher uległ awarii
 Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. ||| Włącz „Mysz i klawiatura” i zapisz. W grze naciśnij F1 > Key bindings (mouse and keyboard), aby zmienić klawisze.
 Could not save: ||| Nie udało się zapisać:
 Downloading FoxHound... ||| Pobieranie FoxHound...
-Game exe (game_scarlett_master.exe) ||| Exe gry (game_scarlett_master.exe)
+Game exe (game_scarlett_master.exe) ||| Plik exe gry (game_scarlett_master.exe)
 Run Foxhound.exe once first: the settings file is created then. ||| Najpierw uruchom Foxhound.exe raz: wtedy tworzony jest plik ustawień.
 Saved. FoxHound uses them the next time it starts. ||| Zapisano. FoxHound użyje ich przy następnym uruchomieniu.
 Streamline folder (bin\x64) ||| Folder Streamline (bin\x64)
@@ -527,8 +521,6 @@ AMD ||| AMD
 Auto Mod Installer ||| Automatyczny instalator modów
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
-Check for updates ||| Sprawdź aktualizacje
-Delete ||| Usuń
 Clear all mods ||| Usuń wszystkie mody
 Darner Mods Folder ||| Folder modów Darner
 VIctory Based Runners Mods Folder ||| Folder modów runnerów opartych na VIctory
@@ -571,7 +563,6 @@ Open darner-settings.txt ||| Otwórz darner-settings.txt
 Preloads the shaders once, for this start only, then launches the game. ||| Wczytuje shadery jednorazowo, tylko przy tym uruchomieniu, a potem uruchamia grę.
 Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| Pobieranie: każdy przycisk otwiera okno uruchamiające polecenie Darner (darner get-dlss lub darner get-fsr), które pozostaje otwarte, dopóki go nie zamkniesz.
 Pipeline / shared cache for Darner ||| Pipeline / wspólna pamięć podręczna dla Darner
-Storage & Cache ||| Pamięć i pamięć podręczna
 Auto Save ||| Automatyczny zapis
 Re-Save ||| Przywróć zapis
 Darner Save folder ||| Folder zapisów Darner
@@ -804,7 +795,7 @@ Quality of water. Takes effect at once. ||| Jakość wody. Działa od razu.
 Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| Jakość światła przez cienkie powierzchnie (liście, tkaniny). Działa od razu.
 Quality of the ray-tracing structures. Takes effect at once. ||| Jakość struktur ray tracingu. Działa od razu.
 Damage models of vehicles and objects. Takes effect at once. ||| Modele uszkodzeń pojazdów i obiektów. Działa od razu.
-Quality of decals. Takes effect at once. ||| Jakość naklejek. Działa od razu.
+Quality of decals. Takes effect at once. ||| Jakość śladów i detali powierzchni (decals). Działa od razu.
 Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| Jakość głębokich powierzchni (śnieg, błoto, piasek, który się odkształca). Działa od razu: gra ponownie tworzy zasoby renderowania.
 Quality of the sun's screen-space shadows. Takes effect at once. ||| Jakość cieni słońca w przestrzeni ekranu. Działa od razu.
 Quality of fur. Takes effect at once. ||| Jakość sierści. Działa od razu.
@@ -856,7 +847,7 @@ Lens flare ||| Flara obiektywu
 Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| Flara obiektywu. Wyłączone ją usuwa. Modyfikuje plik wykonywalny 1.0.2.1; inna wersja pozostaje bez zmian. Włączone to efekt gry. Wymaga ponownego uruchomienia.
 Depth of field ||| Głębia ostrości
 The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| Rozmycie tego, co jest bliżej lub dalej niż ostrość. Wyłączone je usuwa. Włączone to efekt gry. Wymaga ponownego uruchomienia.
-The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| Ray tracing gry: światło, cienie, odbicia. Wyłączone: zastępuje go szacowanie światła. Oprogramowanie: ray tracing gry, wolniejszy i wymagający więcej pamięci karty. Sprzęt: promienie działają na rdzeniach ray tracingu karty. Próba.
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| Ray tracing gry: światło, cienie, odbicia. Wyłączone: zastępuje go szacowanie światła. Oprogramowanie: ray tracing gry, wolniejszy i wymagający więcej pamięci karty. Sprzęt: promienie działają na rdzeniach ray tracingu karty. Funkcja eksperymentalna.
 Hardware ||| Sprzęt
 Software ||| Oprogramowanie
 Installing {0}... ||| Instalowanie {0}...
@@ -961,14 +952,14 @@ The original CNF file is flagged as a virus due to a false positive. It is actua
 Mods for CNF may not work yet. This has not been tested. ||| Mody do CNF mogą jeszcze nie działać. Nie zostało to przetestowane.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Launcher tworzy go, jeśli go brakuje. Folderu nie można tu zmienić.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowane automatycznie: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID tytułu jest na każdym komputerze inne, więc launcher wyszukuje je za Ciebie. Folderu nie można tu zmienić.
-Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Jeszcze nie znaleziono. Uruchom CNF raz, aby utworzyć folder data\TITLE_ID\saves, a potem kliknij Refresh.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Jeszcze nie znaleziono. Uruchom CNF raz, aby utworzyć folder data\TITLE_ID\saves, a potem kliknij Odśwież.
 Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Jeszcze nie znaleziono. Uruchom CNF raz, aby utworzyć folder data\TITLE_ID, a potem ponownie otwórz tę stronę.
 Play Series S ||| Graj Series S
 Play Series X ||| Graj Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Tutaj są adresy GitHub runnerów. Kliknij runner, aby otworzyć jego stronę w przeglądarce.
 Which runner's saves do you want to bring back? ||| Zapisy którego runnera chcesz przywrócić?
-There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Nie ma jeszcze kopii saves.old do przywrócenia. Kopia powstaje za pierwszym razem, gdy klikniesz Install.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save przywraca zapisy sprzed Install dla: {0}. Obecny folder zapisów zostanie usunięty. Kontynuować?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Nie ma jeszcze kopii saves.old do przywrócenia. Kopia powstaje za pierwszym razem, gdy klikniesz Zainstaluj.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save przywraca zapisy sprzed instalacji dla: {0}. Obecny folder zapisów zostanie usunięty. Kontynuować?
 Re-Saved: {0}. ||| Przywrócono: {0}.
 Installed {0} into {1}. ||| Zainstalowano {0} w {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Najpierw uruchom {0} raz, aby utworzyć folder zapisów (data\<TITLE_ID>\saves). Nic tam nie zostało zainstalowane.
@@ -1022,7 +1013,7 @@ Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache,
 Install darner.exe first (Install last or Install old). ||| Najpierw zainstaluj darner.exe (Install last lub Install old).
 Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last pobiera najnowszy victory.exe. Install old pozwala wybrać dowolne wydanie.
 No Windows fix was found in the releases. ||| Nie znaleziono poprawki dla Windows w wydaniach.
-No darner.exe is in that folder yet. Click Install to download it there. ||| W tym folderze nie ma jeszcze darner.exe. Kliknij Install, aby go tam pobrać.
+No darner.exe is in that folder yet. Click Install to download it there. ||| W tym folderze nie ma jeszcze darner.exe. Kliknij Zainstaluj, aby go tam pobrać.
 No releases with a larp.zip were found. ||| Nie znaleziono wydań z larp.zip.
 No releases with a leila.exe were found. ||| Nie znaleziono wydań z leila.exe.
 No releases with a victory.exe were found. ||| Nie znaleziono wydań z victory.exe.
@@ -1050,7 +1041,7 @@ Install "{0}" into: ||| Zainstalować „{0}” w:
 Top 10 of The race, from ||| Top 10 w The race, z
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Opcje menu F10 gry. Każda zmiana jest zapisywana w settings.ini.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 pokazuje panel wydajności (liczba klatek i czas, pamięć); F10 menu ustawień: upscaler (DLSS lub FSR) z trybem i ostrością, generowanie klatek (przez DLSS lub FSR) i Reflex, zachowane do następnego uruchomienia.
-First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Tylko przy pierwszym uruchomieniu: CNF kompiluje shadery — może to potrwać dziesiątki minut (zgłaszane ok. 30–40 min na karcie 16 GB); ładowanie jest wolne, nie zamykaj go. Jeśli po kompilacji ekran pozostanie szary/bezczynny, naciśnij raz Enter w oknie gry.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Tylko przy pierwszym uruchomieniu: CNF kompiluje shadery — może to potrwać kilkadziesiąt minut (zgłaszane ok. 30–40 min na karcie 16 GB); ładowanie trwa długo, nie zamykaj okna. Jeśli po kompilacji ekran pozostanie szary lub bezczynny, naciśnij raz Enter w oknie gry.
 FSR 4 (experimental) ||| FSR 4 (eksperymentalne)
 Frame rate ||| Liczba klatek
 Graphical fidelity ||| Jakość grafiki
@@ -1115,5 +1106,16 @@ Preparing the move... ||| Przygotowywanie przenoszenia...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| Przenoszenie CNF-Larp: {0}% ({1} z {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowane automatycznie w folderze CNF-Larp: data\<TITLE_ID>\saves. ID tytułu jest na każdym komputerze inne, więc launcher wyszukuje je za Ciebie. Folderu nie można tu zmienić.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Folder modów wewnątrz folderu CNF-Larp. Launcher tworzy go, jeśli go brakuje. Folderu nie można tu zmienić.
+%LocalAppData%\CNF-Larp\cache ||| %LocalAppData%\CNF-Larp\cache
+Choose the Game Folder and the Game Executable in Settings first. ||| Najpierw wybierz folder gry oraz plik wykonywalny gry w Ustawieniach.
+Please select the required information from the log. ||| Wybierz wymagane informacje w logu poniżej.
+Setup completed. ||| Konfiguracja zakończona.
+Wait until the CNF runner has finished, then delete it. ||| Poczekaj, aż runner CNF się zakończy, a potem go usuń.
+Delete {0}? Its whole folder is removed, including everything saved in it. ||| Usunąć {0}? Cały jego folder zostanie usunięty wraz ze wszystkim, co w nim zapisano.
+Failed to delete the {0} cache: {1} ||| Nie udało się usunąć pamięci podręcznej {0}: {1}
+Could not rename the folder to CNF-Larp: {0} ||| Nie udało się zmienić nazwy folderu na CNF-Larp: {0}
+A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| W {0} istnieje już folder o nazwie CNF-Larp. Najpierw zmień jego nazwę lub go przenieś.
+A folder named {0} already exists in {1}. Pick another place. ||| W {1} istnieje już folder o nazwie {0}. Wybierz inne miejsce.
+CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| Skopiowano CNF-Larp do {0} i CNF korzysta teraz z tego folderu. {1}
 """;
 }
