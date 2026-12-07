@@ -3,135 +3,169 @@
 
 [English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | **Polski** | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md) | [ไทย](README.th.md)
 
+**Wersja Windows:** ✅ Działa &nbsp;·&nbsp;
+
+**Wersja Linux:** 🚧 W trakcie prac &nbsp;·&nbsp; Źródło: [AmericasLauncher-linux](https://github.com/isaac-btw/AmericasLauncher-linux), otwarte na pull requesty &nbsp;·&nbsp;
+
+**Wersja Mac:** ✅ Wspierana, utrzymywana przez [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
+
 ## Spis treści
 
+- [Zrzuty ekranu](#zrzuty-ekranu)
 - [Funkcje](#funkcje)
 - [Jak korzystać](#jak-korzystać)
-  - [1. Skonfiguruj grę](#1-skonfiguruj-grę)
-  - [2. Wybierz runner](#2-wybierz-runner)
-  - [3. Zainstaluj (pobierz i zbuduj) runner](#3-zainstaluj-pobierz-i-zbuduj-runner)
-  - [4. Uruchom grę](#4-uruchom-grę)
-  - [Jak działają poszczególne runnery](#jak-działają-poszczególne-runnery)
-  - [Własne runnery](#własne-runnery)
-  - [Quick Play na ekranie Home](#quick-play-na-ekranie-home)
-- [Obsługiwane runnery](#obsługiwane-runnery)
-- [Użycie](#użycie)
+- [Zakładki Launch](#zakładki-launch)
+- [CNF: trzy modele](#cnf-trzy-modele)
+- [Polecane runnery](#polecane-runnery)
+- [Lista runnerów](#lista-runnerów)
+- [Zapisy i mody](#zapisy-i-mody)
+- [Status portu](#status-portu)
+- [Ustawienia](#ustawienia)
+- [Wymagania](#wymagania)
+- [Kompilacja launchera](#kompilacja-launchera)
 - [Licencja](#licencja)
+- [Zastrzeżenie](#zastrzeżenie)
 
 # Americas Launcher
 
-Nowoczesny launcher dla systemu Windows, który automatycznie konfiguruje, aktualizuje, kompiluje i uruchamia warstwy zgodności Xbox Series X|S (GDK) na Windowsie — z wbudowanym śledzeniem postępu portu na żywo.
+Nowoczesny launcher dla systemu Windows, który konfiguruje, aktualizuje, buduje i uruchamia runnery gry na Twoim komputerze, z wbudowanym śledzeniem postępu portu na żywo.
 
 > Ten projekt jest przeznaczony **wyłącznie do gier, które legalnie posiadasz**, rozpakowanych na własnym komputerze. Americas Launcher **nie** zawiera, nie pobiera ani nie rozpowszechnia gier, kluczy ani plików SDK konsoli.
 
-![Americas Launcher - Home](../docs/images/home-view.png)
+## Zrzuty ekranu
 
+Americas Launcher to launcher dla Windows do tej gry. Konfiguruje i aktualizuje runnery za Ciebie, uruchamia je z Twoim folderem gry i ustawieniami oraz trzyma zapisy i mody w jednym miejscu. Wszystkim zarządzasz z paska bocznego: **Home**, **Launch**, **Save**, **Mods**, **Port Status** oraz **Settings**.
+
+![Americas Launcher - Home](../docs/images/home-view.png)
 
 ## Funkcje
 
-- **Nowoczesny interfejs 720p:** Ciemny interfejs z 8 kartami runnerów do wyboru.
-- **Instalacja / Aktualizacja jednym kliknięciem:** Automatyczne sprawdzanie i instalacja brakujących zależności przez `winget` (Git, Visual Studio C++ Build Tools, Rust) oraz lokalna kompilacja runnerów.
-- **Zintegrowana konsola:** Wyjście runnera i logi kompilacji shaderów/pipeline są wyświetlane bezpośrednio w oknie launchera.
-- **Stop Game:** Przycisk uruchamiania zmienia się w **Stop Game**, pozwalając zatrzymać grę lub kompilację w dowolnym momencie.
-- **Ustawienia runnera:** Osobne opcje **Pipeline**, **Xbox Series X/S** oraz **Rozdzielczości** (`540p`, `720p`, `1080p`, `2K`, `4K`) dla każdego runnera.
-- **Status portu na żywo:** Śledzenie postępu przez [Portwatch VI](https://portwatch-vi.xyz/).
-- **Custom Runnery:** w **Settings > Custom Runners** możesz dodać do trzech własnych runnerów (Custom Runner 1, 2 i 3): wklej adres repozytorium GitHub (bez `.git`), a launcher sklonuje, zbuduje i uruchomi go jak każdy inny runner. Repozytorium musi budować się jak fork VIctory (`cargo build --release`, `target\release\victory.exe`). Możesz je przemianować na stronie Launch ołówkiem na karcie.
-- **Home:** launcher otwiera się na stronie Home: **Quick Play** (skonfiguruj runner raz, potem Check Update, Build i Play), Release Notes oraz lista Planned / Future Updates.
-- **Strona Nvidia - VIctory:** osobna strona w sekcji Launch: Install / Check for updates, Play with Framegen, ustawienia DLSS, mysz i klawiatura oraz własny log.
-- **Save i Mods (tylko Nvidia - VIctory):** pokazują folder zapisów gry i folder modów (`%LOCALAPPDATA%\victory\mods`) i pozwalają je otworzyć.
-- **Auto Update:** po włączeniu w Settings nowe wersje launchera instalują się przy starcie, bez klikania.
+- **Home:** Launcher otwiera się na stronie głównej. Po lewej jest **Quick Play**, a pod nim lista **Planned / Future Updates**. **Recommended Runners for now** pokazuje polecane runnery dla danej karty graficznej, a po prawej stronie znajdują się **Release Notes** (otwarte domyślnie).
+- **Launch:** Cztery zakładki pod **Launch** na pasku bocznym: **Darner**, **FoxHound**, **ReVIctory** i **CNF**. Każda ma własną stronę. Zobacz [Zakładki Launch](#zakładki-launch).
+- **Zapisy i mody:** Pokazuje foldery zapisów i modów każdego runnera. Zobacz [Zapisy i mody](#zapisy-i-mody).
+- **Port Status:** Postęp na żywo z serwisu [Portwatch VI](https://portwatch-vi.xyz/).
+- **Settings:** Folder gry, aktualizacje, linki do runnerów, Custom Runners, zalecane ustawienia, pamięć i pamięć podręczna. Zobacz [Ustawienia](#ustawienia).
+- **Zintegrowany log:** Wyjście runnera wyświetla się w polu logu wewnątrz launchera. Nie wyskakuje osobne okno konsoli.
+- **Powiadomienie o aktualizacji:** Przy starcie launcher sprawdza aktualizacje i pokazuje „New Update available” obok tytułu. Opcjonalny przełącznik **Auto Update** instaluje nowe wersje od razu po otwarciu launchera.
+- **Język:** angielski, rosyjski (Русский), hiszpański (Español), francuski (Français), turecki (Türkçe), polski (Polski), portugalski (Português BR), chiński uproszczony (简体中文), włoski (Italiano), perski (فارسی) oraz tajski (ไทย). Wybierz język na dole paska bocznego. Perski używa układu od prawej do lewej (RTL). Logi i informacje o wydaniach pozostają po angielsku.
 
 ## Jak korzystać
-
-Ta część wyjaśnia krok po kroku, jak używać launchera, z myślą o osobach, które nigdy go nie używały.
 
 ### 1. Skonfiguruj grę
 
 1. Otwórz **Settings** w lewym pasku bocznym.
-2. Wybierz swój **Game Folder** (folder z rozpakowanymi plikami gry) oraz **Game Executable** (`Game.exe`).
+2. Wybierz swój **Game Folder** (folder z rozpakowanymi plikami gry) oraz **Game Executable**.
 
 ### 2. Wybierz runner
 
-*Runner* to program, który uruchamia twoją grę. Przejdź do **Launch** i kliknij kartę runnera, którego chcesz użyć. Wybrana karta jest podświetlona, a wszystkie przyciski na tej stronie działają z nią.
+Otwórz **Launch** na pasku bocznym i wybierz zakładkę, której chcesz użyć: **Darner**, **FoxHound**, **ReVIctory** lub **CNF**.
 
-### 3. Zainstaluj (pobierz i zbuduj) runner
+### 3. Zainstaluj i graj
 
-Kliknij **Install / Update** na stronie Launch. Launcher robi wszystko za ciebie:
+Każda zakładka ma własne przyciski **Install** / **Check for updates** oraz **Play**. Czytaj pole logu na dole strony, aby śledzić, co robi launcher. Kliknij **Stop** (lub **Stop Game**), aby zamknąć grę.
 
-- Sprawdza narzędzia potrzebne runnerowi (Git, Visual Studio C++ Build Tools i Rust) i instaluje brakujące przez `winget`. Za pierwszym razem może to potrwać kilka minut.
-- Większość runnerów to **projekty źródłowe**: launcher pobiera kod z GitHub lub git.gtahub.st przez `git` i **buduje** go na twoim komputerze. Każdy krok widać w polu logu na dole.
-- Po zakończeniu karta pokazuje, że runner jest zainstalowany. Później **Check Update / Update** pobiera najnowszą wersję.
+### 4. Quick Play (opcjonalnie)
 
-### 4. Uruchom grę
+Na ekranie **Home** funkcja **Quick Play** pozwala skonfigurować wybrany runner raz, a następnie korzystać z przycisków **Check Update / Update**, **Build** i **Play** bezpośrednio ze strony głównej. Koło zębate zawiera opcje **Change Settings**, **New Setup** oraz **Delete Setup**.
 
-Kliknij **Launch Game**. Najpierw pojawi się krótkie ostrzeżenie. Kliknij **Stop Game** (ten sam przycisk), aby zamknąć grę. Przy pierwszym uruchomieniu gra tworzy pamięć podręczną shaderów, dlatego drugi i trzeci start są płynniejsze.
+## Zakładki Launch
 
-### Jak działają poszczególne runnery
+Pod **Launch** znajdują się cztery zakładki. Każda ma własną stronę.
 
-Większość działa według powyższych kroków. Te cztery działają inaczej:
+- **Darner:** Darner (dawniej Nvidia-VIctory) ma własną stronę z opcjami **Install last** (najnowszy `darner.exe` z [wydań](https://git.gtahub.st/TrustNo1/Darner/releases)) oraz **Install old** (wybór starszego wydania). **Check for updates** informuje o nowej wersji, a **Play with Framegen** uruchamia grę. W grze naciśnij **F1**, aby otworzyć menu ustawień gry.
+- **FoxHound:** FoxHound działa jako osobny program. **Install** pobiera archiwum zip z najnowszego wydania i je rozpakowuje. **Open FoxHound** uruchamia `Foxhound.exe`, który ma własne okno ustawień.
+- **ReVIctory:** ReVIctory ma własną stronę pod **Launch**, z tymi samymi krokami instalacji, aktualizacji i uruchamiania co pozostałe zakładki.
+- **CNF:** CNF ma trzy modele opisane poniżej.
 
-- **Darner (Old Nvidia-VIctory):** ma własną stronę w **Launch** zamiast zwykłej karty.
-  - **Install last** pobiera najnowszy `darner.exe` z [wydań na git.gtahub.st](https://git.gtahub.st/TrustNo1/Darner/releases). **Install old** pozwala wybrać starsze wydanie, na przykład gdy najnowsze sprawia problemy.
-  - Oba najpierw pytają o folder z plikami gry.
-  - **Check for updates** informuje, czy jest nowsza wersja.
-  - **Play with Framegen** uruchamia grę. Jej wyjście i pole wejściowe pojawiają się na stronie.
-  - W grze naciśnij **F1**, aby otworzyć menu ustawień gry.
-- **FoxHound:** działa samodzielnie, jako osobny program. To podstrona **Launch**, a nie karta runnera.
-  - **Install** pobiera zip FoxHound z najnowszego wydania i rozpakowuje go.
-  - **Open FoxHound** uruchamia `Foxhound.exe`, który ma własne okno ustawień.
-  - W grze naciśnij **F1**, aby otworzyć ustawienia FoxHound.
-- **Leila:** pobierany jest gotowy `leila.exe`, więc nic nie jest budowane.
-  - Na karcie Launch użyj **Install last** (najnowsze wydanie) lub **Install old** (wybierz starsze). Sam wybierasz folder, w którym ma się znaleźć `leila.exe`.
-  - **Launch** uruchamia `leila.exe` bez dodatkowych opcji. Leila sama tworzy swój folder gry i ustawienia.
-  - Przyciski GPU i Console dla Leili są wyłączone i nie można ich zmienić, bo Leila ich nie używa.
-- **XCL:** uruchamia grę bezpośrednio z rozpakowanego folderu gry. Pliki gry nigdy nie są zmieniane. Pierwszy start przygotowuje shadery gry w osobnym oknie, więc trwa dłużej; kolejne są szybsze.
+## CNF: trzy modele
 
-### Własne runnery
+![Americas Launcher - CNF](../docs/images/cnf-view.png)
 
-Możesz dodać do trzech własnych runnerów (**Custom Runner 1, 2 i 3**):
+Strona CNF ma trzy karty na górze, od lewej do prawej. Kliknij kartę, aby otworzyć jej kroki i log poniżej. Kliknij tę samą kartę ponownie, aby je ukryć. Naraz otwarty jest tylko jeden model.
 
-1. Otwórz **Settings > Custom Runners**.
-2. Wklej adres GitHub projektu (bez `.git`).
-3. Launcher pobierze, zbuduje i uruchomi go jak każdy inny runner.
-4. Aby nadać mu nazwę, kliknij ołówek na jego karcie na stronie Launch.
+- **Original CNF** (`original CNF build`): Oryginalna kompilacja CNF. Jej domyślny folder to `%LOCALAPPDATA%\CNF-Larp`.
+- **Community CNF-Larp** (`Community CNF-Larp`): Osobny runner w `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** wybiera paczkę Windows NVIDIA z [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (`-windows-nvidia-FULL.zip` lub od v1.2.0 `-windows-FULL.zip`). Gdy ta wersja jest już zainstalowana, **Install last** pobiera zamiast tego małą paczkę `-UPDATE.zip` i nakłada ją na instalację, a w razie problemów wraca do pobrania paczki FULL. Użyj **Install old**, aby wybrać starsze wydanie albo kompilację Linux lub Windows AMD — ta opcja zawsze pobiera paczkę FULL.
+- **Larp-AMD** (`Community Larp for AMD Gpu`): Osobny runner w `%LOCALAPPDATA%\CNF-Larp-AMD`. Instaluje paczkę zip wydania z [iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd). Paczki aktualizacyjne są pomijane.
 
-Projekt musi się budować jak fork VIctory: `cargo build --release`, który tworzy `target\release\victory.exe`. W przeciwnym razie budowanie się nie powiedzie.
+Każdy model ma te same trzy kroki:
 
-### Quick Play na ekranie Home
+1. **Pobierz runnera:** **Install** (najnowsze wydanie lub **Install old**, aby wybrać wcześniejsze), **Check for updates** oraz przycisk **GitHub**. Ikona koła zębatego w prawym górnym rogu zawiera opcje **Move CNF folder**, **Set default folder** oraz **Check manually added CNF**.
+2. **Graj:** **Play Series S**, **Play Series X** i **Stop**. Uruchamiają one `series-s.cmd` lub `series-x.cmd` w folderze runnera.
+3. **Ustawienia gry:** Opcje z menu F10 gry. Każda zmiana jest od razu zapisywana w `settings.ini`.
 
-Ekran **Home** otwiera się jako pierwszy, a po lewej stronie jest **Quick Play**.
+Pod krokami znajduje się pole logu z wierszem wpisywania na dole, dzięki czemu możesz odpowiadać działającej grze.
 
-1. Kliknij **koło zębate** runnera i skonfiguruj go raz. Jego ustawienia otworzą się w wyskakującym oknie.
-2. Potem użyj trzech przycisków:
-   - **Check Update / Update** pobiera najnowszą wersję runnera.
-   - **Build** buduje go ponownie, na przykład po aktualizacji.
-   - **Play** uruchamia grę tym runnerem.
-3. Koło zębate ma też **Change Settings**, **New Setup** (konfiguracja od nowa) i **Delete Setup** (usunięcie zapisanej konfiguracji).
+Każda instalacja modelu CNF uruchamia potem `configure.cmd` i automatycznie uzupełnia Folder gry. Instalacja zachowuje też Twoje zapisy: istniejące pliki w `data` i `mods` nigdy nie są nadpisywane ani usuwane. Dodawane są tylko nowe pliki z archiwum zip.
 
-**Release Notes** są po prawej stronie Home, a lista **Planned / Future Updates** pod Quick Play.
+Zapisy znajdują się na stronie **Save**, na osobnej karcie dla każdego modelu (domyślnie zamkniętej). Każda karta pokazuje folder zapisów swojego modelu.
 
-## Obsługiwane runnery
+## Polecane runnery
 
-| Runner | Baza | Najlepszy dla | Repozytorium |
-|---|---|---|---|
-| **XCL** | Niezależna warstwa zgodności Xbox Series | Both | [xcl-dev/xcl](https://github.com/xcl-dev/xcl) |
-| **Dexnom - VIctory Based** | Fork VIctory | Both | [DexNom/VIctory](https://github.com/DexNom/VIctory) |
-| **KLBF-LAB** | Fork VIctory | AMD | [PastiiJay/klbf-lab](https://github.com/PastiiJay/klbf-lab) |
-| **VIctory(Original)** | Oryginalna warstwa zgodności VIctory | Unknown | [Marvisak/VIctory](https://github.com/Marvisak/VIctory) |
-| **hyphenn - VIctory Based** | Fork VIctory | Unknown | [fxceless/victory-fork](https://github.com/fxceless/victory-fork) |
-| **Nvidia - VIctory Based** | Fork VIctory (oparty na AvatarManz) | Nvidia | [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA) |
-| **CGBJ - Victory Based** | Fork VIctory | Nvidia | [DoubleGhosty/cool_fox](https://github.com/DoubleGhosty/cool_fox) |
-| **Custom Runner 1 / 2 / 3** | Twoje własne repozytorium (buduje się jak fork VIctory) | Unknown | Adres URL wpisany w Settings > Custom Runners |
+Ekran główny wyświetla runnery polecane dla każdej karty graficznej:
 
-_Custom Runnery to projekty osób trzecich, które dodajesz sam; sprawdź ich kod przed uruchomieniem._
+- **NVIDIA:** Community CNF-Larp, Original CNF, Darner
+- **AMD:** Larp-AMD, ReVIctory, Community CNF-Larp
 
-## Użycie
+## Lista runnerów
 
-1. Otwórz **Settings** i wybierz **Game Folder** oraz **Game Executable** (`Game.exe`).
-2. Przejdź do **Launch** i wybierz kartę runnera.
-3. Kliknij **Install / Update**, aby zainstalować zależności i skompilować runnera.
-4. Kliknij **Launch Game**.
+| Runner | Link |
+|---|---|
+| Darner (Old Nvidia-VIctory) | [git.gtahub.st/TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) |
+| FoxHound | [git.gtahub.st/github/readmet3xt-lab--foxhound](https://git.gtahub.st/github/readmet3xt-lab--foxhound) |
+| ReVIctory | [github.com/ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
+| CNF (Original) | [git.gtahub.st/recklessfish/CNF-Larp](https://git.gtahub.st/recklessfish/CNF-Larp) |
+| Community CNF-Larp | [github.com/gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) |
+| Larp-AMD | [github.com/iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd) |
+| Leila | [github.com/tshadofr/Leila](https://github.com/tshadofr/Leila) |
+| VIctory - SandBar | [github.com/SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |
+| Custom Runner 1, 2, 3 | Adres GitHub podany w Settings > Custom Runners |
+
+## Zapisy i mody
+
+- **Save** pokazuje folder zapisów każdego runnera. Darner oraz runnery oparte na VIctory mają własne karty, a każdy model CNF ma swoją kartę. Karty są domyślnie zamknięte. Folder jest wyszukiwany automatycznie, a przycisk **Open save folder** go otwiera.
+- **Mods** pokazuje folder modów runnera CNF oraz jego zawartość.
+
+## Status portu
+
+Zakładka **Port Status** pobiera dane na żywo z **[Portwatch VI](https://portwatch-vi.xyz/)** ([`4lwayz/portwatch-vi`](https://github.com/4lwayz/portwatch-vi)). Pokazuje ogólny postęp, kamienie milowe oraz najnowsze śledzone aktualizacje.
+
+## Ustawienia
+
+![Americas Launcher - Settings](../docs/images/settings-view.png)
+
+- **Check for Updates:** Sprawdza w GitHub Releases, czy dostępna jest nowsza wersja launchera. **Auto Update** instaluje nowe wersje przy uruchomieniu launchera.
+- **Game Folder i Game Executable:** Wybierz folder gry oraz plik `.exe` raz — launcher je zapamięta.
+- **Custom Runners:** Dodaj maksymalnie trzy własne runnery. Wklej adres URL repozytorium GitHub (bez `.git`). Repozytorium musi budować się jak fork VIctory (`cargo build --release`, `target\release\victory.exe`).
+- **Runners:** Adresy GitHub poszczególnych runnerów. Kliknij dowolny, aby otworzyć jego stronę w przeglądarce.
+- **Recommended Settings i Launch Options:** Ustawienia zalecane przez projekt danego runnera dla GPU wybranego na stronie Launch. Twoje własne opcje uruchamiania mają pierwszeństwo przed zalecanymi.
+- **Storage & Cache:** Pokazuje miejsce na dysku zajęte przez zainstalowane runnery i pamięć podręczną shaderów. **Cool Start (Reset)** usuwa wszystkie zainstalowane runnery, pamięć podręczną pipeline, foldery runnerów CNF oraz folder ReVIctory i czyści zapisany stan instalacji. Ustawienia Folderu gry i Pliku wykonywalnego pozostają zachowane.
+- **Review Before Build:** Rozdziela Install / Update na dwa kroki: **Update Source** pobiera kod runnera bez budowania, a **Build** kompiluje pobrany kod. Pozwala to przejrzeć kod przed kompilacją.
+
+## Wymagania
+
+- Windows 10/11 (64-bit) z [winget](https://learn.microsoft.com/windows/package-manager/) (Instalator aplikacji)
+- Karta graficzna z obsługą D3D12
+- Kilka GB wolnego miejsca na dysku oraz połączenie z internetem do pierwszej konfiguracji
+- [.NET 8 SDK](https://dotnet.microsoft.com/download) do kompilacji launchera ze źródeł lub gotowe wydanie z Releases
+
+## Kompilacja launchera
+
+```powershell
+git clone https://github.com/isaac-btw/AmericasLauncher.git
+cd AmericasLauncher/src/AmericasLauncher
+dotnet run
+```
+
+Aby utworzyć kompilację wydaniową (release):
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained false -o publish
+```
 
 ## Licencja
 
 [GNU GPL v3](../LICENSE) (`GPL-3.0-only`).
+
+## Zastrzeżenie
+
+Americas Launcher jest niezależnym projektem open-source i **nie ma żadnego powiązania, stowarzyszenia, autoryzacji, wsparcia ani związku z Grand Theft Auto (GTA), Rockstar Games ani Take-Two Interactive**. Nie jest również powiązany z twórcami VIctory, ReVIctory ani Portwatch VI — projekty te rozwijane są niezależnie na własnych licencjach. Korzystanie z pirackich lub wyciekłych materiałów nie jest wspierane.
