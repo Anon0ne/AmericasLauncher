@@ -237,25 +237,31 @@ public partial class MainWindow
                 return;
         }
 
+        // CNF is one more entry in the list; choosing it asks which CNF version (PickCnfQuickRunner).
+        var items = new List<object>(_profiles);
+        items.Add(new CnfListItem());
         var list = new ListBox
         {
-            ItemsSource = _profiles.ToList(), DisplayMemberPath = "Name", Background = Hex("#131823"), Foreground = Hex("#F8FAFC"),
+            ItemsSource = items, DisplayMemberPath = "Name", Background = Hex("#131823"), Foreground = Hex("#F8FAFC"),
             BorderBrush = Hex("#2E3A52"), FontSize = 13, Height = 260, SelectedIndex = 0
         };
-        RunnerProfile? picked = null;
-        var cnfChosen = false;
+        object? picked = null;
         var win = NewDialog("New Setup", 460, 440);
         var next = new Button { Content = "Next", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
-        var cnf = new Button { Content = "CNF (Larp)", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 0) };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        next.Click += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
-        cnf.Click += (_, _) => { cnfChosen = true; win.Close(); };
+        next.Click += (_, _) => { picked = list.SelectedItem; if (picked != null) win.Close(); };
         cancel.Click += (_, _) => win.Close();
-        list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
-        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cnf, cancel);
+        list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem; if (picked != null) win.Close(); };
+        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cancel);
         win.ShowDialog();
-        if (cnfChosen) { PickCnfQuickRunner(); return; }
-        if (picked != null) ShowRunnerSettingsPopup(picked, finishSetup: true);
+        if (picked is CnfListItem) { PickCnfQuickRunner(); return; }
+        if (picked is RunnerProfile profile) ShowRunnerSettingsPopup(profile, finishSetup: true);
+    }
+
+    /// <summary>The CNF entry in the New Setup list (its name is shown; the three CNF versions are asked next).</summary>
+    public sealed record CnfListItem
+    {
+        public string Name => "CNF (Larp)";
     }
 
     /// <summary>New Setup > CNF: which CNF version Quick Play uses. Each choice is a button.</summary>
@@ -265,7 +271,7 @@ public partial class MainWindow
         var win = NewDialog("CNF setup", 460, 300);
         Button Choice(string text, CnfRunner r)
         {
-            var b = new Button { Content = text, Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 10, 18, 10), Margin = new Thickness(0, 0, 0, 8), FontSize = 14 };
+            var b = new Button { Content = text, Style = (Style)FindResource("PatriotBlueButton"), Height = 56, Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 0, 10), FontSize = 15 };
             b.Click += (_, _) => { chosen = r; win.Close(); };
             return b;
         }
