@@ -39,6 +39,8 @@ public partial class MainWindow
     private string? _cnfNote;
     private string? _cnfLatestTag;
     private string? _cnfLatestUrl;
+    /// <summary>The UPDATE zip of the newest Community CNF-Larp release, null when it has none.</summary>
+    private string? _cnfLatestUpdateUrl;
     private Action<string>? _cnfSend;
     private CancellationTokenSource? _cnfCts;
     private readonly ConcurrentQueue<string> _cnfLogQueue = new();
@@ -267,6 +269,7 @@ public partial class MainWindow
         _cnfNote = null;
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
+        _cnfLatestUpdateUrl = null;
         CnfDetailPanel.Visibility = _cnfExpanded ? Visibility.Visible : Visibility.Collapsed;
         UpdateCnfCards();
         CnfHeaderDescription.Text = Localizer.T(runner switch
@@ -557,7 +560,19 @@ public partial class MainWindow
             var found = CnfIsCommunity ? await CommunityFetchLatestAsync() : await CnfFetchLatestAsync();
             if (!found) { UpdateCnfState(); return; }
         }
-        await CnfInstallAsync(_cnfLatestTag!, _cnfLatestUrl!);
+        // An installed Windows NVIDIA build of Community CNF-Larp takes the small UPDATE zip. A first install, another
+        // build, or a folder that misses the files the update does not carry, takes the FULL zip, and so does an
+        // update that failed. Install old always takes the FULL zip.
+        var tag = _cnfLatestTag!;
+        var fullUrl = _cnfLatestUrl!;
+        if (CnfActive == CnfRunner.Community && _cnfLatestUpdateUrl != null && CommunityCanUpdate(CnfFolderPath))
+        {
+            CnfLog($"Updating to {tag} with the UPDATE zip. The files it does not carry are kept.");
+            if (await CnfInstallAsync(tag, _cnfLatestUpdateUrl)) return;
+            if (_cnfBusy || _cnfRunning) return;
+            CnfLog($"The UPDATE zip could not be installed ({_cnfNote}). Installing the FULL zip instead.");
+        }
+        await CnfInstallAsync(tag, fullUrl);
     }
 
     /// <summary>Install old: lists the releases with a larp.zip and installs the one picked.</summary>
@@ -635,7 +650,6 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
-    /// <summary>Downloads larp.zip, extracts it into the CNF folder, then runs configure.cmd.</summary>
     /// <summary>A large, bold warning window, so the user cannot miss it.</summary>
     private void CnfShowBigWarning(string text)
     {
@@ -662,14 +676,19 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
-    private async Task CnfInstallAsync(string tag, string url)
+    /// <summary>
+    /// Downloads the zip, extracts it into the CNF folder, then runs configure.cmd.
+    /// Returns true once the files and the tag are in place, also when configure.cmd fails after that.
+    /// </summary>
+    private async Task<bool> CnfInstallAsync(string tag, string url)
     {
         if (_cnfBusy || _cnfRunning)
         {
             _cnfNote = $"Install skipped: CNF is busy (busy={_cnfBusy}, running={_cnfRunning}).";
             UpdateCnfState();
-            return;
+            return false;
         }
+        var installed = false;
         var zipPath = Path.Combine(Path.GetTempPath(),
             CnfIsCommunity ? CommunityFileName(url) : "AmericasLauncher-larp.zip");
         var dir = CnfFolderPath;
@@ -708,6 +727,7 @@ public partial class MainWindow
             _configService.Save(_config);
             _cnfLatestTag = tag;
             _cnfNote = null;
+            installed = true;
             CnfLog($"Installed CNF {tag} into {dir}.");
             await CnfConfigureAsync();
         }
@@ -721,6 +741,7 @@ public partial class MainWindow
             try { if (File.Exists(zipPath)) File.Delete(zipPath); } catch (IOException) { }
             UpdateCnfState();
         }
+        return installed;
     }
 
     /// <summary>
