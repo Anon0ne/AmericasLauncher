@@ -89,6 +89,94 @@ public partial class MainWindow
 
     // ---- Home > Quick Play --------------------------------------------------------------------------------------
 
+    // Quick Play for the CNF runners: the setup stores "cnf:original", "cnf:community" or "cnf:amd" as the runner id.
+    private static CnfRunner? QuickCnfRunner(string id) => id switch
+    {
+        "cnf:original" => CnfRunner.Original,
+        "cnf:community" => CnfRunner.Community,
+        "cnf:amd" => CnfRunner.Amd,
+        _ => null
+    };
+
+    private static string QuickCnfId(CnfRunner r) => r switch
+    {
+        CnfRunner.Community => "cnf:community",
+        CnfRunner.Amd => "cnf:amd",
+        _ => "cnf:original"
+    };
+
+    private static string QuickCnfName(CnfRunner r) => r switch
+    {
+        CnfRunner.Community => "Larpcity (Community)",
+        CnfRunner.Amd => "Larp-AMD",
+        _ => "Original CNF"
+    };
+
+    private CnfRunner? OneClickCnf => QuickCnfRunner(_config.OneClickRunnerId);
+
+    /// <summary>The Game Folder and the Game Executable are both chosen in Settings.</summary>
+    private bool GameSetupDone => !string.IsNullOrWhiteSpace(_config.GameFolder) && !string.IsNullOrWhiteSpace(_config.GameExe);
+
+    /// <summary>Settings: the label and the Game Folder card turn red while the Game Folder or the Game Executable is missing.</summary>
+    private void UpdateGameSetupIndicators()
+    {
+        if (SettingsNavLabel == null || GameSetupCard == null) return;
+        if (GameSetupDone)
+        {
+            SettingsNavLabel.ClearValue(TextBlock.ForegroundProperty);
+            GameSetupCard.BorderBrush = Hex("#2E3A52");
+            GameSetupCard.BorderThickness = new Thickness(1);
+        }
+        else
+        {
+            SettingsNavLabel.Foreground = Hex("#EF4444");
+            GameSetupCard.BorderBrush = Hex("#EF4444");
+            GameSetupCard.BorderThickness = new Thickness(2);
+        }
+    }
+
+    /// <summary>The game picture (xbs_logo_480.png in the Game Folder): shown above Quick Play once its setup is done.</summary>
+    private void UpdateQuickPlayImage()
+    {
+        if (QuickPlayImage == null) return;
+        var setupDone = OneClickProfile != null || OneClickCnf != null;
+        string? file = null;
+        string hint;
+        if (!GameSetupDone)
+            hint = "Choose the Game Folder and the Game Executable in Settings. The game picture (xbs_logo_480.png) will show here once Quick Play is set up.";
+        else if (!setupDone)
+            hint = "The game picture (xbs_logo_480.png) will show here after the Quick Play setup.";
+        else
+        {
+            file = Path.Combine(_config.GameFolder, "xbs_logo_480.png");
+            if (!File.Exists(file)) { file = null; hint = "xbs_logo_480.png was not found in the Game Folder."; }
+            else hint = "";
+        }
+        if (file != null)
+        {
+            try
+            {
+                var bmp = new System.Windows.Media.Imaging.BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
+                bmp.UriSource = new Uri(file, UriKind.Absolute);
+                bmp.EndInit();
+                QuickPlayImage.Source = bmp;
+                QuickPlayImage.Visibility = Visibility.Visible;
+                QuickPlayImageHint.Visibility = Visibility.Collapsed;
+                return;
+            }
+            catch (Exception)
+            {
+                hint = "xbs_logo_480.png could not be read.";
+            }
+        }
+        QuickPlayImage.Source = null;
+        QuickPlayImage.Visibility = Visibility.Collapsed;
+        QuickPlayImageHint.Text = hint;
+        QuickPlayImageHint.Visibility = Visibility.Visible;
+    }
+
     private bool _oneClickUpdateReady;   // the button says "Update" (a check found something)
 
     private RunnerProfile? OneClickProfile =>
@@ -98,19 +186,25 @@ public partial class MainWindow
     {
         if (OneClickInfoText == null) return;
         var p = OneClickProfile;
-        var has = p != null;
+        var cnf = OneClickCnf;
+        var has = p != null || cnf != null;
         var nvidia = p != null && IsNvidiaProfile(p);
         OneClickInfoText.Text = has
-            ? $"Runner: {p!.Name}. Check Update, Build, then Play."
+            ? cnf is { } c
+                ? $"Runner: {QuickCnfName(c)}. Check Update, then Play Series S or Series X."
+                : $"Runner: {p!.Name}. Check Update, Build, then Play."
             : "Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play.";
         OneClickSetupButton.Visibility = has ? Visibility.Collapsed : Visibility.Visible;
-        OneClickCheckButton.Visibility = OneClickBuildButton.Visibility = OneClickPlayButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
+        OneClickCheckButton.Visibility = OneClickPlayButton.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
+        OneClickBuildButton.Visibility = has && cnf == null ? Visibility.Visible : Visibility.Collapsed;
         OneClickCheckButton.Content = _oneClickUpdateReady ? "Update" : "Check Update";
         OneClickBuildButton.IsEnabled = has && !nvidia;
         OneClickBuildButton.ToolTip = nvidia ? "Darner has nothing to build: Update downloads darner.exe." : null;
-        OneClickChangeButton.IsEnabled = has;
+        OneClickChangeButton.IsEnabled = p != null;
         OneClickDeleteButton.IsEnabled = has;
         if (!has) OneClickStatusText.Text = "";
+        UpdateQuickPlayImage();
+        UpdateGameSetupIndicators();
     }
 
     private void OneClickGear_Click(object sender, RoutedEventArgs e) => OneClickMenu.IsOpen = !OneClickMenu.IsOpen;
@@ -133,13 +227,15 @@ public partial class MainWindow
         if (OneClickProfile is { } p) ShowRunnerSettingsPopup(p, finishSetup: false);
     }
 
-    /// <summary>New Setup: pick a runner, then its settings in a pop-up; Save finishes the setup.</summary>
+    /// <summary>New Setup: pick a runner (or CNF, which asks for its version), then its settings in a pop-up; Save finishes the setup.</summary>
     private void OneClickNewSetup_Click(object sender, RoutedEventArgs e)
     {
         OneClickMenu.IsOpen = false;
-        if (OneClickProfile != null &&
-            LocBox.Show("Start a new setup? It replaces the current one.", "New Setup", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
-            return;
+        if (OneClickProfile != null || OneClickCnf != null)
+        {
+            if (LocBox.Show("Start a new setup? It replaces the current one.", "New Setup", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
+                return;
+        }
 
         var list = new ListBox
         {
@@ -147,15 +243,91 @@ public partial class MainWindow
             BorderBrush = Hex("#2E3A52"), FontSize = 13, Height = 260, SelectedIndex = 0
         };
         RunnerProfile? picked = null;
+        var cnfChosen = false;
         var win = NewDialog("New Setup", 460, 440);
         var next = new Button { Content = "Next", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cnf = new Button { Content = "CNF (Larp)", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 0) };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         next.Click += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
+        cnf.Click += (_, _) => { cnfChosen = true; win.Close(); };
         cancel.Click += (_, _) => win.Close();
         list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
-        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cancel);
+        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cnf, cancel);
         win.ShowDialog();
+        if (cnfChosen) { PickCnfQuickRunner(); return; }
         if (picked != null) ShowRunnerSettingsPopup(picked, finishSetup: true);
+    }
+
+    /// <summary>New Setup > CNF: which CNF version Quick Play uses. Each choice is a button.</summary>
+    private void PickCnfQuickRunner()
+    {
+        CnfRunner? chosen = null;
+        var win = NewDialog("CNF setup", 460, 300);
+        Button Choice(string text, CnfRunner r)
+        {
+            var b = new Button { Content = text, Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 10, 18, 10), Margin = new Thickness(0, 0, 0, 8), FontSize = 14 };
+            b.Click += (_, _) => { chosen = r; win.Close(); };
+            return b;
+        }
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[]
+        {
+            Txt("Which CNF version should Quick Play use?", 14, "#F8FAFC"),
+            Choice("Original CNF", CnfRunner.Original),
+            Choice("Larpcity (Community)", CnfRunner.Community),
+            Choice("Larp-AMD", CnfRunner.Amd),
+        }, cancel);
+        win.ShowDialog();
+        if (chosen is { } r) StartCnfQuickSetup(r);
+    }
+
+    /// <summary>The CNF setup started from Quick Play; it is finished when its configure ends.</summary>
+    private CnfRunner? _quickSetupCnf;
+
+    /// <summary>Installs the chosen CNF version (when it is not there yet); its configure then finishes the setup.</summary>
+    private void StartCnfQuickSetup(CnfRunner r)
+    {
+        if (!GameSetupDone)
+        {
+            LocBox.Show("Choose the Game Folder and the Game Executable in Settings first.", "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information);
+            SettingsNavButton.IsChecked = true;
+            return;
+        }
+        CnfActive = r;
+        CnfNavButton.IsChecked = true;
+        if (CnfFilesPresent)
+        {
+            FinishQuickSetupCnf(r);   // already installed: nothing to download or configure
+            return;
+        }
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until CNF has finished.", "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        _quickSetupCnf = r;
+        CnfInstallLast_Click(this, new RoutedEventArgs());
+    }
+
+    /// <summary>Called when the CNF configure starts: Original CNF needs its answers from the log, so the user is pointed there.</summary>
+    private void QuickSetupCnfConfiguring()
+    {
+        if (_quickSetupCnf != CnfRunner.Original) return;
+        Dispatcher.BeginInvoke(new Action(() =>
+            LocBox.Show("Please select the required information from the log.", "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information)));
+    }
+
+    /// <summary>Saves the CNF version as the Quick Play runner, says the setup is completed and goes back to Home.</summary>
+    private void FinishQuickSetupCnf(CnfRunner r)
+    {
+        _quickSetupCnf = null;
+        _config.OneClickRunnerId = QuickCnfId(r);
+        _configService.Save(_config);
+        _oneClickUpdateReady = false;
+        UpdateOneClickState();
+        LocBox.Show("Setup completed.", "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information);
+        HomeNavButton.IsChecked = true;
     }
 
     /// <summary>
@@ -262,6 +434,13 @@ public partial class MainWindow
 
     private async void OneClickCheck_Click(object sender, RoutedEventArgs e)
     {
+        if (OneClickCnf is { } cr)
+        {
+            CnfActive = cr;
+            CnfNavButton.IsChecked = true;   // the CNF page checks for the update and shows the result there
+            CnfCheck_Click(this, new RoutedEventArgs());
+            return;
+        }
         if (OneClickProfile is not { } p) return;
 
         if (_oneClickUpdateReady)
@@ -336,6 +515,11 @@ public partial class MainWindow
 
     private void OneClickPlay_Click(object sender, RoutedEventArgs e)
     {
+        if (OneClickCnf != null)
+        {
+            OneClickPlayMenu.IsOpen = !OneClickPlayMenu.IsOpen;   // Play Series S / Play Series X
+            return;
+        }
         if (OneClickProfile is not { } p) return;
         if (IsNvidiaProfile(p))
         {
@@ -346,5 +530,20 @@ public partial class MainWindow
         RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
         LaunchNavButton.IsChecked = true;
         Launch_Click(this, new RoutedEventArgs());
+    }
+
+    private void OneClickPlayS_Click(object sender, RoutedEventArgs e) => PlayOneClickCnf(true);
+
+    private void OneClickPlayX_Click(object sender, RoutedEventArgs e) => PlayOneClickCnf(false);
+
+    /// <summary>Starts Series S or Series X of the Quick Play CNF version, on the CNF page so its log is visible.</summary>
+    private void PlayOneClickCnf(bool seriesS)
+    {
+        OneClickPlayMenu.IsOpen = false;
+        if (OneClickCnf is not { } r) return;
+        CnfActive = r;
+        CnfNavButton.IsChecked = true;
+        if (seriesS) CnfPlayS_Click(this, new RoutedEventArgs());
+        else CnfPlayX_Click(this, new RoutedEventArgs());
     }
 }

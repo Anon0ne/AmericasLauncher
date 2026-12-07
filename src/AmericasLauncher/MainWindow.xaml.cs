@@ -1477,10 +1477,12 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
+        if (HomeNavButton.IsChecked == true) UpdateOneClickState();
+        ReleaseNotesView.Visibility = ReleaseNotesNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (ReleaseNotesNavButton.IsChecked == true) LoadReleaseNotes();
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -2480,6 +2482,7 @@ public partial class MainWindow : Window
         {
             GameFolderBox.Text = _config.GameFolder = dlg.FolderName;
             _configService.Save(_config);
+            UpdateOneClickState();   // the Settings highlight and the game picture follow the Game Folder
             UpdateMissingPathsBanner();
         }
     }
@@ -2497,6 +2500,7 @@ public partial class MainWindow : Window
         if (dlg.ShowDialog() == true)
         {
             GameExeBox.Text = _config.GameExe = dlg.FileName;
+            UpdateOneClickState();
 
             // Convenience: if no folder was chosen yet, use the exe's folder.
             if (string.IsNullOrWhiteSpace(_config.GameFolder))

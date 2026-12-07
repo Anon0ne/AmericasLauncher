@@ -844,6 +844,16 @@
 
                     <!-- Port Status, Runners and Settings: at the bottom, just above the links (Settings lowest) -->
                     <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Margin="0,0,0,10">
+                        <!-- Release Notes -->
+                        <RadioButton x:Name="ReleaseNotesNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📝" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
                         <!-- Port Status -->
                         <RadioButton x:Name="PortStatusNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
@@ -859,7 +869,7 @@
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="⚙" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SettingsNavLabel" Text="Settings" VerticalAlignment="Center"/>
                                 <Ellipse x:Name="SettingsUpdateDot" Width="9" Height="9" Fill="#EAB308"
                                          Margin="8,1,0,0" VerticalAlignment="Center" Visibility="Collapsed"
                                          ToolTip="A new launcher update is available"/>
@@ -1211,6 +1221,13 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
+                                    <!-- Game picture (xbs_logo_480.png from the Game Folder): a fixed slot above Quick Play -->
+                                    <Border x:Name="QuickPlayImageCard" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,0,16">
+                                        <StackPanel>
+                                            <Image x:Name="QuickPlayImage" Stretch="Uniform" MaxHeight="260" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                    </Border>
                                     <!-- Quick Play: set up once, then check for updates, build and play -->
                                     <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,0">
                                         <Grid>
@@ -1233,6 +1250,15 @@
                                                     Padding="10,4" ToolTip="Quick Play settings" Click="OneClickGear_Click">
                                                 <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
                                             </Button>
+                                            <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
+                                                   StaysOpen="False" AllowsTransparency="True">
+                                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                                    <StackPanel MinWidth="170">
+                                                        <Button x:Name="OneClickPlaySButton" Style="{StaticResource PatriotBlueButton}" Content="Play Series S" Margin="0,0,0,6" Click="OneClickPlayS_Click"/>
+                                                        <Button x:Name="OneClickPlayXButton" Style="{StaticResource PatriotBlueButton}" Content="Play Series X" Click="OneClickPlayX_Click"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Popup>
                                             <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
                                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
@@ -1245,18 +1271,10 @@
                                             </Popup>
                                         </Grid>
                                     </Border>
-                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
-                                        <StackPanel>
-                                            <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available)."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                                    
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,0">
                                         <StackPanel>
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
@@ -1269,16 +1287,18 @@
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
                                         </StackPanel>
                                     </Border>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2">
-                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="14,8">
-                                        <Expander x:Name="ReleaseNotesExpander" IsExpanded="True" Foreground="#F8FAFC">
-                                            <Expander.Header>
-                                                <TextBlock Text="Release Notes" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                            </Expander.Header>
-                                            <StackPanel x:Name="ReleaseNotesPanel" FlowDirection="LeftToRight" Margin="0,12,0,4"/>
-                                        </Expander>
+                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available)."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
+                                        </StackPanel>
                                     </Border>
+                                
                                 </StackPanel>
                             </Grid>
                     </StackPanel>
@@ -1620,6 +1640,16 @@
                         </Grid>
                     </Border>
                 </Grid>
+
+                <!-- VIEW: RELEASE NOTES (moved here from the Home page) -->
+                <ScrollViewer x:Name="ReleaseNotesView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="28,24">
+                        <TextBlock Text="Release Notes" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,16"/>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="16,10">
+                            <StackPanel x:Name="ReleaseNotesPanel" FlowDirection="LeftToRight" Margin="0,8,0,8"/>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
 
                 <!-- VIEW 2: PORT STATUS (the top 10 of "The race" on portwatch-vi.xyz) -->
                 <Grid x:Name="PortStatusView" Visibility="Collapsed">
@@ -2487,7 +2517,7 @@
                             </Grid>
                         </Border>
 
-                        <Border Background="#212838"
+                        <Border x:Name="GameSetupCard" Background="#212838"
                                 BorderBrush="#2E3A52"
                                 BorderThickness="1"
                                 CornerRadius="12"

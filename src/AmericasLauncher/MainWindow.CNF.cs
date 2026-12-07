@@ -709,10 +709,13 @@ public partial class MainWindow
             _cnfLatestTag = tag;
             _cnfNote = null;
             CnfLog($"Installed CNF {tag} into {dir}.");
+            QuickSetupCnfConfiguring();
             await CnfConfigureAsync();
+            if (_quickSetupCnf is { } quick) FinishQuickSetupCnf(quick);
         }
         catch (Exception ex)
         {
+            _quickSetupCnf = null;
             _cnfNote = "Install failed: " + ex.Message;
         }
         finally
