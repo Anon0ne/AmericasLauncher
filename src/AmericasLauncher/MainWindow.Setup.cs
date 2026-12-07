@@ -300,8 +300,7 @@ public partial class MainWindow
             SettingsNavButton.IsChecked = true;
             return;
         }
-        CnfActive = r;
-        CnfNavButton.IsChecked = true;
+        OpenCnfSection(r);
         if (CnfFilesPresent)
         {
             FinishQuickSetupCnf(r);   // already installed: nothing to download or configure
@@ -442,8 +441,7 @@ public partial class MainWindow
     {
         if (OneClickCnf is { } cr)
         {
-            CnfActive = cr;
-            CnfNavButton.IsChecked = true;   // the CNF page checks for the update and shows the result there
+            OpenCnfSection(cr);   // the CNF page checks for the update and shows the result there
             CnfCheck_Click(this, new RoutedEventArgs());
             return;
         }
@@ -547,8 +545,7 @@ public partial class MainWindow
     {
         OneClickPlayMenu.IsOpen = false;
         if (OneClickCnf is not { } r) return;
-        CnfActive = r;
-        CnfNavButton.IsChecked = true;
+        OpenCnfSection(r);
         if (seriesS) CnfPlayS_Click(this, new RoutedEventArgs());
         else CnfPlayX_Click(this, new RoutedEventArgs());
     }

@@ -256,6 +256,28 @@ public partial class MainWindow
         CnfCardAmd.Background = _cnfExpanded && CnfActive == CnfRunner.Amd ? selected : normal;
     }
 
+    /// <summary>Opens the given CNF section on the CNF page (as clicking its card does), so Quick Play works in that section.</summary>
+    private void OpenCnfSection(CnfRunner runner)
+    {
+        CnfActive = runner;
+        _cnfExpanded = true;
+        _cnfNote = null;
+        _cnfLatestTag = null;
+        _cnfLatestUrl = null;
+        CnfDetailPanel.Visibility = Visibility.Visible;
+        UpdateCnfCards();
+        CnfHeaderDescription.Text = Localizer.T(runner switch
+        {
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+        });
+        RefreshCnfPaths();
+        LoadCnfSettings();
+        UpdateCnfState();
+        CnfNavButton.IsChecked = true;
+    }
+
     private void CnfSelectRunner(CnfRunner runner)
     {
         if (_cnfBusy || _cnfRunning)
