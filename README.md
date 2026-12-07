@@ -84,7 +84,7 @@ Under **Launch** there are four tabs. Each one has its own page.
 The CNF page has three cards at the top, from left to right. Click a card to open its steps and log below it. Click the same card again to hide them. Only one model is open at a time.
 
 - **Original CNF** (`original CNF build`): The original CNF build. Its folder is `%LOCALAPPDATA%\CNF-Larp` by default.
-- **Community CNF-Larp** (`Community CNF-Larp`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** selects the Windows NVIDIA package from [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (either `-windows-nvidia-FULL.zip` or `-windows-FULL.zip`). Use **Install old** to select an explicitly tagged `-amd` preview. The launcher skips Linux and UPDATE archives.
+- **Community CNF-Larp** (`Community CNF-Larp`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** selects the Windows NVIDIA package from [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (either `-windows-nvidia-FULL.zip` or `-windows-FULL.zip`). When that build is already installed, **Install last** downloads the release's small `-UPDATE.zip` over it instead, and falls back to the FULL zip if the update cannot be applied. Use **Install old** to select an older release or its Linux or Windows AMD build; it always downloads a FULL zip.
 - **Larp-AMD** (`Community Larp for AMD Gpu`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-AMD`. It installs the release zip from [iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd). Update zips are skipped.
 
 Each model has the same three steps:
