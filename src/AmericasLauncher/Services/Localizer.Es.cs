@@ -343,6 +343,10 @@ Failed to delete {0}: {1} ||| No se pudo eliminar {0}: {1}
 No GitHub URL is set for this runner yet. ||| Este runner aún no tiene URL de GitHub.
 Could not open browser: {0} ||| No se pudo abrir el navegador: {0}
 Before you launch ||| Antes de lanzar
+Show Pre-launch Tips: ON ||| Mostrar consejos antes de jugar: SÍ
+Show Pre-launch Tips: OFF ||| Mostrar consejos antes de jugar: NO
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| Muestra los consejos antes de que empiece el juego. Desactívalo para saltar ese diálogo; puedes volver a activarlo aquí cuando quieras.
+Don't show this again ||| No volver a mostrar
 Before the game starts: ||| Antes de iniciar el juego:
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • La opción Pipeline ya no existe. El juego recopila su caché mientras juegas. Para la segunda o tercera vez que juegues, los pipelines ya estarán construidos.
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • La opción Xbox Series S / X no funciona con algunos runners. Si ves una pantalla negra o se cierra el juego, prueba la otra versión de Xbox Series.

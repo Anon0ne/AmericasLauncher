@@ -3053,6 +3053,35 @@
                             </Grid>
                         </Border>
 
+                        <!-- Pre-launch tips: the "Before you launch" dialog, turned off from the dialog itself -->
+                        <Border Background="#212838"
+                                BorderBrush="#2E3A52"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="ShowPreLaunchTipsToggle"
+                                              Grid.Column="0"
+                                              Style="{StaticResource SwitchToggleStyle}"
+                                              Content="Show Pre-launch Tips: ON"
+                                              IsChecked="True"
+                                              Checked="ShowPreLaunchTips_Changed"
+                                              Unchecked="ShowPreLaunchTips_Changed"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="16,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="#94A3B8"
+                                           TextWrapping="Wrap"
+                                           Text="Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time."/>
+                            </Grid>
+                        </Border>
+
                     </StackPanel>
                 </ScrollViewer>
 
