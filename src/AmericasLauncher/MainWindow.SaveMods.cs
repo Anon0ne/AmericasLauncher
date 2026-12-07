@@ -33,13 +33,23 @@ public partial class MainWindow
         try
         {
             if (!Directory.Exists(data)) return null;
+            // A new empty saves folder (a new title ID, a second profile) must not hide an older
+            // folder that still holds the saves: a folder with files wins over an empty one.
             return Directory.EnumerateDirectories(data)
                 .Select(d => Path.Combine(d, "saves"))
                 .Where(Directory.Exists)
-                .OrderByDescending(Directory.GetLastWriteTimeUtc)
+                .OrderByDescending(HasFiles)
+                .ThenByDescending(Directory.GetLastWriteTimeUtc)
                 .FirstOrDefault();
         }
         catch { return null; }
+    }
+
+    /// <summary>True when the folder has something in it. A folder that cannot be read counts as empty.</summary>
+    private static bool HasFiles(string folder)
+    {
+        try { return Directory.EnumerateFileSystemEntries(folder).Any(); }
+        catch { return false; }
     }
 
     private static string? FindSavesFolder()
