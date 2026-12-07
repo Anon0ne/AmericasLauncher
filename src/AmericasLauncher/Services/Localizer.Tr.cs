@@ -629,6 +629,321 @@ Choose a CNF release to download: ||| İndirmek için bir CNF sürümü seçin:
 Download the normal runner first: 1. Get the runner. ||| Önce normal runner'ı indirin: 1. Get the runner.
 Not applied yet. Click Install V. ||| Henüz uygulanmadı. Install V'ye tıklayın.
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Normal larp.exe'yi geri koyar (larp-original.exe). Yalnızca fix uygulanmışken çalışır.
+Launch options could not be opened ({0}). Changes will not be saved until the launcher is restarted. ||| Başlatma seçenekleri açılamadı ({0}). Launcher yeniden başlatılana kadar değişiklikler kaydedilmeyecek.
+Launch options could not be read ({0}). Changes will not be saved until the launcher is restarted. ||| Başlatma seçenekleri okunamadı ({0}). Launcher yeniden başlatılana kadar değişiklikler kaydedilmeyecek.
+Launch options could not be read ({0}). The file was kept as {1}. ||| Başlatma seçenekleri okunamadı ({0}). Dosya {1} olarak saklandı.
+The launch options file was damaged; it was kept as {0} and rewritten. ||| Başlatma seçenekleri dosyası bozuktu; {0} olarak saklandı ve yeniden yazıldı.
+Unknown error ||| Bilinmeyen hata
+2x ||| 2x
+3x ||| 3x
+4x ||| 4x
+5x ||| 5x
+1920x1080 (DLAA) ||| 1920x1080 (DLAA)
+Memory ||| Bellek
+Tools ||| Araçlar
+Keyboard ||| Klavye
+Gamepad ||| Gamepad
+DualSense (native) ||| DualSense (yerel)
+Left out ||| Dışarıda bırakıldı
+Run (slower, smears) ||| Çalıştır (daha yavaş, bulanıklık)
+Every frame ||| Her kare
+Every 4 frames ||| Her 4 karede bir
+0% (off) ||| %0 (kapalı)
+10% ||| %10
+20% ||| %20
+30% ||| %30
+40% ||| %40
+50% ||| %50
+60% ||| %60
+70% ||| %70
+80% ||| %80
+90% ||| %90
+100% (max) ||| %100 (maks.)
+1 (off) ||| 1 (kapalı)
+0 (off) ||| 0 (kapalı)
+Saved in {0}. FoxHound reads them when it starts. Keys this page does not show are kept as they are. ||| {0} konumuna kaydedildi. FoxHound bunları başlarken okur. Bu sayfada gösterilmeyen anahtarlar olduğu gibi kalır.
+No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here. ||| Henüz FoxHound ayarı yok. Foxhound.exe'yi bir kez çalıştırın ve oyun klasörünü seçin; sonra bu ayarlar burada görünür.
+GPU: AMD ||| GPU: AMD
+GPU: Nvidia ||| GPU: Nvidia
+GitHub ↗ ||| GitHub ↗
+•  CNF ||| •  CNF
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for: {0}. ||| Mevcut kayıt, kayıtlar klasörünün yanındaki saves.old adlı yedek klasörde saklandı: {0}.
+This backup stays the same from now on, however often you install. To bring your current save back, press Re-Save. ||| Bu yedek bundan sonra değişmez, kaç kez kurarsanız kurun. Mevcut kaydı geri getirmek için Re-Save'e basın.
+VIctory Based Runners ||| VIctory tabanlı runner'lar
+There is no victory.exe to delete yet. Install the runner first. ||| Henüz silinecek victory.exe yok. Önce runner'ı kurun.
+{0} is not in the CNF folder. Install CNF again. ||| {0} CNF klasöründe değil. CNF'yi yeniden kurun.
+Delete everything in the mods folder of {0}? ||| {0} mod klasöründeki her şey silinsin mi?
+Some files could not be deleted: ||| Bazı dosyalar silinemedi:
+Frame-rate cap ||| Kare hızı sınırı
+Upscaler ||| Upscaler
+Upscaler mode ||| Upscaler modu
+Upscaler sharpening ||| Upscaler keskinliği
+Frame generator ||| Kare üretici
+Texture detail ||| Doku ayrıntısı
+Render scale (title's) ||| Render ölçeği (oyunun)
+Temporal anti-aliasing ||| Zamansal kenar yumuşatma
+Motion blur ||| Hareket bulanıklığı
+Motion blur limit ||| Hareket bulanıklığı sınırı
+Motion blur scale ||| Hareket bulanıklığı ölçeği
+Gamma ||| Gama
+Sync interval ||| Senkron aralığı
+Desired frame rate ||| İstenen kare hızı
+Sun shadow quality ||| Güneş gölge kalitesi
+Global illumination quality ||| Global aydınlatma kalitesi
+Graphics quality preset ||| Grafik kalitesi hazır ayarı
+Lighting quality ||| Aydınlatma kalitesi
+Local shadow quality ||| Yerel gölge kalitesi
+Mirror quality ||| Ayna kalitesi
+Particle quality ||| Parçacık kalitesi
+Reflection quality ||| Yansıma kalitesi
+Subsurface scattering ||| Yüzey altı saçılımı
+Tessellation ||| Tessellation
+Texture quality ||| Doku kalitesi
+Volumetrics quality ||| Hacimsel efekt kalitesi
+Water quality ||| Su kalitesi
+Asynchronous compute ||| Eşzamansız hesaplama
+Light through thin surfaces ||| İnce yüzeylerden ışık geçişi
+Ray-tracing structure quality ||| Işın izleme yapı kalitesi
+Damage models ||| Hasar modelleri
+Decal quality ||| Çıkartma kalitesi
+Decoration texture shift ||| Süsleme doku kaydırması
+Deep surface quality ||| Derin yüzey kalitesi
+Sun screen-space shadows ||| Güneş ekran alanı gölgeleri
+Fur display quality ||| Kürk gösterim kalitesi
+Grass detail distance ||| Çimen ayrıntı mesafesi
+Hair memory budget ||| Saç bellek bütçesi
+Hair simulation quality ||| Saç simülasyon kalitesi
+Object detail distance ||| Nesne ayrıntı mesafesi
+Texture distance, all ||| Doku mesafesi, tümü
+Texture distance, high mat ||| Doku mesafesi, yüksek malzeme
+Texture distance, medium mat ||| Doku mesafesi, orta malzeme
+Texture distance, low mat ||| Doku mesafesi, düşük malzeme
+Texture distance, buildings ||| Doku mesafesi, binalar
+Texture distance, objects ||| Doku mesafesi, nesneler
+Texture distance, HD models ||| Doku mesafesi, HD modeller
+Texture distance, lone HD ||| Doku mesafesi, tek HD
+Texture distance, distant ||| Doku mesafesi, uzak
+Texture distance, far 1 ||| Doku mesafesi, uzak 1
+Texture distance, far 2 ||| Doku mesafesi, uzak 2
+Texture distance, far 3 ||| Doku mesafesi, uzak 3
+Texture distance, far 4 ||| Doku mesafesi, uzak 4
+Small object cull size ||| Küçük nesne eleme boyutu
+Texture upgrades a frame ||| Kare başına doku yükseltmesi
+Texture streaming quality ||| Doku akış kalitesi
+Lens flare resolution shift ||| Lens flare çözünürlük kaydırması
+People texture limit ||| İnsan doku sınırı
+People props texture limit ||| İnsan rekvizit doku sınırı
+Parallax occlusion quality ||| Paralaks oklüzyon kalitesi
+Ray-traced sun shadows ||| Işın izlemeli güneş gölgeleri
+Ray-traced local shadows ||| Işın izlemeli yerel gölgeler
+Ray-traced distant lights ||| Işın izlemeli uzak ışıklar
+Ray-traced moving shadows ||| Işın izlemeli hareketli gölgeler
+See-through shadow quality ||| Geçirgen yüzey gölge kalitesi
+Tinted see-through shadows ||| Renkli geçirgen yüzey gölgeleri
+Grass shadows ||| Çimen gölgeleri
+Long shadows ||| Uzun gölgeler
+Particle shadows ||| Parçacık gölgeleri
+Soft shadows ||| Yumuşak gölgeler
+Sharpening strength (adv.) ||| Keskinleştirme gücü (gelişmiş)
+Screen-space samples ||| Ekran alanı örnekleri
+Transfer queues ||| Aktarım kuyrukları
+Tree quality ||| Ağaç kalitesi
+Tree tessellation ||| Ağaç tessellation'ı
+Imposter quality ||| Taklitçi kalitesi
+Vehicle detail bias ||| Araç ayrıntı sapması
+Vehicle texture limit ||| Araç doku sınırı
+High-detail vehicles ||| Yüksek ayrıntılı araçlar
+Volumetric lighting quality ||| Hacimsel aydınlatma kalitesi
+Volumetric full resolution ||| Hacimsel efektler tam çözünürlükte
+Water lighting quality ||| Su aydınlatma kalitesi
+Water reflection width ||| Su yansıma genişliği
+Water reflection height ||| Su yansıma yüksekliği
+Water screen-space reflection ||| Su ekran alanı yansıması
+Water simulation quality ||| Su simülasyon kalitesi
+Water wave simulation ||| Su dalgası simülasyonu
+Water tessellation ||| Su tessellation'ı
+Weapon texture limit ||| Silah doku sınırı
+Height-map shadow quality ||| Yükseklik haritası gölge kalitesi
+Map multisampling ||| Harita çoklu örnekleme
+Variable-rate shading ||| Değişken oranlı gölgelendirme
+Time-of-day quality ||| Gün zamanı kalitesi
+Texture level bias ||| Doku seviye sapması
+Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it). Takes effect at the next start (the title makes its window and back buffers at this size once, at start). ||| Oyunun render ettiği çıktı boyutu: penceresi, arka tamponları ve çıktıya göre boyutlandırılan hedefler (render boyutu bunun bir parçası). Bir sonraki başlatmada uygulanır (oyun penceresini ve arka tamponlarını başlangıçta bu boyutta bir kez oluşturur).
+Frames a second the title aims for: the frame interval it asks for and the least step of its game clock. Takes effect at once. ||| Oyunun hedeflediği saniyedeki kare sayısı: istediği kare aralığı ve oyun saatinin en küçük adımı. Hemen uygulanır.
+What upscales the picture: NVIDIA DLSS, or AMD FSR (FSR 4 on the AMD cards that have it, else FSR 3.1), in place of the title's own, which renders at two thirds of the output size (off). Takes effect at once: the title makes its renderer's resources again. ||| Görüntüyü ölçekleyen: NVIDIA DLSS veya AMD FSR (destekleyen AMD kartlarda FSR 4, yoksa FSR 3.1); oyunun kendi ölçekleyicisi yerine, o da çıktı boyutunun üçte ikisinde render eder (kapalı). Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Render size while DLSS or FSR upscales, each side as a part of the output's: quality 0.667, balanced 0.58, performance 0.5, ultra performance 0.333, to the nearest multiple of 16 pixels. Takes effect at once: the title makes its renderer's resources again. ||| DLSS veya FSR ölçeklerken render boyutu, her kenar çıktının bir parçası olarak: kalite 0,667, dengeli 0,58, performans 0,5, ultra performans 0,333; en yakın 16 piksel katına yuvarlanır. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| Büyütülmüş görüntünün keskinliği: FSR ile FSR'nin, DLSS ile NVIDIA Image Scaling'in; oyunun kendi ölçekleyicisiyle hiçbiri. Oyunun kendi keskinliği bir ölçekleyiciyle asla çalışmaz. Hemen uygulanır.
+Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| Oyunun kareleri arasında üretilen kareler: her biri için bir, iki veya üç (2x–4x; FSR bir tane üretir). DLSS veya FSR ölçeklemesi gerekir. Hemen uygulanır.
+What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| Oyunun kareleri arasındaki kareleri üreten: NVIDIA DLSS kare üretimi veya AMD FSR'ninki. İkisi de her ölçekleyiciyle çalışır. Hemen uygulanır.
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Sürücü, her karenin oyun tikini kartın kaldırabildiği kadar geç başlatır; böylece pedin yaptığı şey daha erken görünür. Boost ayrıca kartı en yüksek saatinde tutar. NVIDIA kartlar. Hemen uygulanır.
+Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| Oyunun istediğinden bir veya iki seviye daha kaba akıtılan dokular, her mesafede: her bir seviye düşüş, karttaki en yakın dokuların belleğinin yaklaşık dörtte üçünü azaltır. Belleği dolan kartlar için (panelin VRAM satırı, F9). Hemen uygulanır.
+The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| Oyunun zamansal kenar yumuşatması: 0 kapatır, 0'ın üzerinde açar (1 oyunun varsayılanıdır). Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| En uzun bulanıklık, hareket bulanıklığının uzunluk sınırı (oyunun varsayılanı 16). Hemen uygulanır.
+Strength of the motion blur, a factor on its length (the title's default is 1). Takes effect at once. ||| Hareket bulanıklığının gücü, uzunluğu üzerinde bir çarpan (oyunun varsayılanı 1). Hemen uygulanır.
+Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0. Takes effect at once: the title makes its renderer's resources again. ||| Ekran yenileme hızı bir kareyi belirler; kare hızını yalnızca kare sınırı 0 iken ayarlar. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the sun's shadows. Takes effect at once: the title makes its renderer's resources again. ||| Güneş gölgelerinin kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the global illumination. Takes effect at once: the title makes its renderer's resources again. ||| Global aydınlatmanın kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+The title's graphics preset number; no reader of it was found. Takes effect at once. ||| Oyunun grafik hazır ayar numarası; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
+Quality of the lighting. Takes effect at once. ||| Aydınlatmanın kalitesi. Hemen uygulanır.
+Quality of mirror reflections. Takes effect at once: the title makes its renderer's resources again. ||| Ayna yansımalarının kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of particles. Takes effect at once. ||| Parçacıkların kalitesi. Hemen uygulanır.
+Quality of reflections. Takes effect at once: the title makes its renderer's resources again. ||| Yansımaların kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of subsurface scattering (skin and the like). Takes effect at once: the title makes its renderer's resources again. ||| Yüzey altı saçılımının kalitesi (deri ve benzerleri). Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Tessellation level. Takes effect at once. ||| Tessellation seviyesi. Hemen uygulanır.
+Texture quality; no reader of it was found. Takes effect at once. ||| Doku kalitesi; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
+Quality of volumetric effects (fog, light shafts). Takes effect at once. ||| Hacimsel efektlerin kalitesi (sis, ışık huzmeleri). Hemen uygulanır.
+Quality of water. Takes effect at once. ||| Su kalitesi. Hemen uygulanır.
+Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| İnce yüzeylerden (yapraklar, kumaş) geçen ışığın kalitesi. Hemen uygulanır.
+Quality of the ray-tracing structures. Takes effect at once. ||| Işın izleme yapılarının kalitesi. Hemen uygulanır.
+Damage models of vehicles and objects. Takes effect at once. ||| Araç ve nesnelerin hasar modelleri. Hemen uygulanır.
+Quality of decals. Takes effect at once. ||| Çıkartmaların kalitesi. Hemen uygulanır.
+Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| Derin yüzeylerin kalitesi (kar, çamur, deforme olan kum). Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the sun's screen-space shadows. Takes effect at once. ||| Güneşin ekran alanı gölgelerinin kalitesi. Hemen uygulanır.
+Quality of fur. Takes effect at once. ||| Kürk kalitesi. Hemen uygulanır.
+Distance scale of grass detail. Takes effect at once. ||| Çimen ayrıntısının mesafe ölçeği. Hemen uygulanır.
+Memory budget of hair on the card. Takes effect at once. ||| Kart üzerindeki saç bellek bütçesi. Hemen uygulanır.
+Quality of the hair simulation. Takes effect at once. ||| Saç simülasyonunun kalitesi. Hemen uygulanır.
+Distance scale of object detail. Takes effect at once. ||| Nesne ayrıntısının mesafe ölçeği. Hemen uygulanır.
+Size under which small objects are not drawn. Takes effect at once. ||| Küçük nesnelerin çizilmediği boyut. Hemen uygulanır.
+Quality of texture streaming. Takes effect at once. ||| Doku akışının kalitesi. Hemen uygulanır.
+Quality of parallax occlusion mapping. Takes effect at once. ||| Paralaks oklüzyon eşlemesinin kalitesi. Hemen uygulanır.
+Ray-traced shadows of the sun. Takes effect at once. ||| Işın izlemeli güneş gölgeleri. Hemen uygulanır.
+Ray-traced shadows of local lights. Takes effect at once. ||| Işın izlemeli yerel ışık gölgeleri. Hemen uygulanır.
+Ray-traced shadows of distant lights. Takes effect at once. ||| Işın izlemeli uzak ışık gölgeleri. Hemen uygulanır.
+Ray-traced shadows of moving objects. Takes effect at once. ||| Işın izlemeli hareketli nesne gölgeleri. Hemen uygulanır.
+Quality of shadows of see-through surfaces. Takes effect at once. ||| Geçirgen yüzeylerin gölgelerinin kalitesi. Hemen uygulanır.
+Tinted shadows of see-through surfaces. Takes effect at once. ||| Geçirgen yüzeylerin renkli gölgeleri. Hemen uygulanır.
+Quality of grass shadows. Takes effect at once. ||| Çimen gölgelerinin kalitesi. Hemen uygulanır.
+Long shadows. Takes effect at once. ||| Uzun gölgeler. Hemen uygulanır.
+Shadows of particles. Takes effect at once. ||| Parçacık gölgeleri. Hemen uygulanır.
+Soft shadows. Takes effect at once: the title makes its renderer's resources again. ||| Yumuşak gölgeler. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Samples of the screen-space reflection and occlusion. Takes effect at once. ||| Ekran alanı yansıma ve oklüzyonunun örnekleri. Hemen uygulanır.
+Quality of trees. Takes effect at once. ||| Ağaçların kalitesi. Hemen uygulanır.
+Tessellation of trees. Takes effect at once. ||| Ağaçların tessellation'ı. Hemen uygulanır.
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| İmposterlerin (uzak nesneler için düz vekiller) kalitesi. Hemen uygulanır.
+Detail bias of vehicles. Takes effect at once. ||| Araçların ayrıntı sapması. Hemen uygulanır.
+Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| Hacimsel efektlerin aydınlatma kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| Su aydınlatmasının kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Width of the water reflection. Takes effect at once. ||| Su yansımasının genişliği. Hemen uygulanır.
+Height of the water reflection. Takes effect at once. ||| Su yansımasının yüksekliği. Hemen uygulanır.
+Screen-space reflections on water. Takes effect at once. ||| Suda ekran alanı yansımaları. Hemen uygulanır.
+Quality of the water simulation. Takes effect at once: the title makes its renderer's resources again. ||| Su simülasyonunun kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the water surface wave simulation. Takes effect at once. ||| Su yüzeyi dalga simülasyonunun kalitesi. Hemen uygulanır.
+Tessellation of water. Takes effect at once. ||| Su tessellation'ı. Hemen uygulanır.
+Quality of the world height-map shadows. Takes effect at once. ||| Dünyanın yükseklik haritası gölgelerinin kalitesi. Hemen uygulanır.
+Multisampling of the map. Takes effect at once. ||| Haritanın çoklu örneklemesi. Hemen uygulanır.
+Variable-rate shading. Takes effect at once. ||| Değişken oranlı gölgelendirme. Hemen uygulanır.
+Quality of the time-of-day effects. Takes effect at once. ||| Gün zamanı efektlerinin kalitesi. Hemen uygulanır.
+Texture level bias added by hand (below 0 sharper, above 0 blurrier). Takes effect at once. ||| Elle eklenen doku seviyesi sapması (0'ın altı daha keskin, üstü daha bulanık). Hemen uygulanır.
+Screen effects ||| Ekran efektleri
+Vignette ||| Vinyet
+The picture's own vignette. Off removes it. On is the game's own. Needs a restart. ||| Görüntünün kendi vinyeti. Kapalı kaldırır. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+Aim and speed vignette ||| Nişan ve hız vinyeti
+The darker vignette when aiming or moving fast. Off removes it; the exposure metering then stays as it is in those moments. On is the game's own. Needs a restart. ||| Nişan alırken veya hızlı hareket ederken daha koyu vinyet. Kapalı kaldırır; o anlarda pozlama ölçümü olduğu gibi kalır. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+Dark screen edges ||| Karanlık ekran kenarları
+The darkening at the top, bottom and sides. Off removes it. On is the game's own. Needs a restart. ||| Üst, alt ve yanlardaki karartma. Kapalı kaldırır. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+Screen overlay ||| Ekran kaplaması
+The full-screen texture over the picture. Off removes it. On is the game's own. Needs a restart. ||| Görüntünün üzerindeki tam ekran doku. Kapalı kaldırır. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+Lens flare ||| Lens flare
+Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| Lens flare. Kapalı kaldırır. 1.0.2.1 çalıştırılabilir dosyasını yamalar; başka sürümlere dokunulmaz. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+Depth of field ||| Alan derinliği
+The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| Odak noktasından daha yakın veya uzak olanların bulanıklığı. Kapalı kaldırır. Açık oyunun kendisidir. Yeniden başlatma gerekir.
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| Oyunun ray tracing'i: ışık, gölgeler, yansımalar. Kapalı: ışık tahmini devreye girer. Yazılım: oyunun kendi ray tracing'i, daha yavaş ve daha fazla kart belleği gerektirir. Donanım: ışınları kartın ray tracing çekirdeklerinde çalışır. Deneme.
+Hardware ||| Donanım
+Software ||| Yazılım
+Installing {0}... ||| {0} kuruluyor...
+{0} = {1} written to settings.ini. ||| {0} = {1} settings.ini dosyasına yazıldı.
+Installed for: {0} ||| Şunun için kuruldu: {0}
+Update available: {0} ||| Güncelleme var: {0}
+Latest version: {0} ||| Son sürüm: {0}
+Up to date ({0}). ||| Güncel ({0}).
+Installed: {0}. Update available: {1}. ||| Kurulu: {0}. Güncelleme var: {1}.
+Installed: {0} (up to date). ||| Kurulu: {0} (güncel).
+Latest release: {0}. Click Install to download it. ||| Son sürüm: {0}. İndirmek için Kur'a tıklayın.
+Input: {0} ||| Girdi: {0}
+Output: {0} ||| Çıktı: {0}
+■  Stop Game ||| ■  Oyunu durdur
+Updated ||| Güncellendi
+Updated: {0} ||| Güncellendi: {0}
+1 level down ||| 1 seviye düşük
+2 levels down ||| 2 seviye düşük
+boost ||| boost
+full ||| tam
+ultra ||| ultra
+{0}  (experimental) ||| {0}  (deneysel)
+Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set. ||| Temizlendi. GitHub adresi ayarlanana kadar bu özel runner'ın düğmeleri devre dışı.
+Saved: {0} ||| Kaydedildi: {0}
+This runner has no console selection. ||| Bu runner'da konsol seçimi yok.
+the latest release has no darner.exe. ||| son sürümde darner.exe yok.
+the latest release has no {0}. ||| son sürümde {0} yok.
+the latest release has no {0}. Use the Releases page. ||| son sürümde {0} yok. Sürümler sayfasını kullanın.
+Foxhound.exe was not found in the zip. ||| Foxhound.exe zip dosyasında bulunamadı.
+Installed in {0} ||| {0} içine kuruldu
+The installed version is unknown. Latest release: {0}. Click Install to get it. ||| Kurulu sürüm bilinmiyor. Son sürüm: {0}. Almak için Kur'a tıklayın.
+Add variable ||| Değişken ekle
+No GitHub URL set yet. Set it in Custom Runners above. ||| Henüz GitHub adresi yok. Yukarıdaki Özel Runner'lardan ayarlayın.
+Exe runs ||| Exe çalışıyor
+First frame ||| İlk kare
+Main menu ||| Ana menü
+In the world ||| Dünyada
+Playable ||| Oynanabilir
+Complete ||| Tamamlandı
+Groundwork ||| Temel çalışma
+RT on ||| RT açık
+RT off ||| RT kapalı
+{n0} testers · {n1} with evidence ||| {n0} test eden · {n1} kanıtlı
+All files ||| Tüm dosyalar
+1080p class: Series S (lightest) ||| 1080p sınıfı: Series S (en hafif)
+1440p: Series X (tested) ||| 1440p: Series X (test edildi)
+4K: Series X profile ||| 4K: Series X profili
+Fullscreen (borderless) ||| Tam ekran (kenarlıksız)
+Borderless window ||| Kenarlıksız pencere
+Window with a title bar ||| Başlık çubuklu pencere
+30 fps (the title's own) ||| 30 fps (oyunun kendi değeri)
+60 fps (experimental) ||| 60 fps (deneysel)
+Detail on demand ||| İsteğe bağlı ayrıntı
+All detail loaded ||| Tüm ayrıntılar yüklendi
+Normal ||| Normal
+Above normal ||| Normalin üstü
+Profile 1 ||| Profil 1
+Profile 2 ||| Profil 2
+Profile 3 ||| Profil 3
+Profile 4 ||| Profil 4
+The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead. Takes effect at once: the title makes its renderer's resources again. ||| Oyunun kendi render boyutu, çıkış boyutunun bir parçası olarak; DLSS veya FSR ölçeklerken onun boyutu kullanılır. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Quality of the shadows of local lights. Takes effect at once: the title makes its renderer's resources again. ||| Yerel ışık gölgelerinin kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Lets the title run work on its asynchronous compute queue. Takes effect at once. ||| Oyunun eşzamansız hesaplama kuyruğunda iş yapmasına izin verir. Hemen uygulanır.
+Resolution of decoration textures, as a power-of-two shift down. Takes effect at once: the title makes its renderer's resources again. ||| Süsleme dokularının çözünürlüğü, ikinin kuvvetiyle aşağı kaydırma olarak. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Texture detail distance scale, all textures. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, tüm dokular. Hemen uygulanır.
+Texture detail distance scale, high-detail materials. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, yüksek ayrıntılı malzemeler. Hemen uygulanır.
+Texture detail distance scale, medium-detail materials. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, orta ayrıntılı malzemeler. Hemen uygulanır.
+Texture detail distance scale, low-detail materials. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, düşük ayrıntılı malzemeler. Hemen uygulanır.
+Texture detail distance scale, buildings. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, binalar. Hemen uygulanır.
+Texture detail distance scale, objects. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, nesneler. Hemen uygulanır.
+Texture detail distance scale, high-detail models. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, yüksek ayrıntılı modeller. Hemen uygulanır.
+Texture detail distance scale, high-detail models without a parent. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, üst öğesi olmayan yüksek ayrıntılı modeller. Hemen uygulanır.
+Texture detail distance scale, distant models. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, uzak modeller. Hemen uygulanır.
+Texture detail distance scale, far models, level 1. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, uzak modeller, seviye 1. Hemen uygulanır.
+Texture detail distance scale, far models, level 2. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, uzak modeller, seviye 2. Hemen uygulanır.
+Texture detail distance scale, far models, level 3. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, uzak modeller, seviye 3. Hemen uygulanır.
+Texture detail distance scale, far models, level 4. Takes effect at once. ||| Doku ayrıntısının mesafe ölçeği, uzak modeller, seviye 4. Hemen uygulanır.
+Texture detail upgrades the streamer makes a frame at most. Takes effect at once. ||| Akışçının bir karede en fazla yaptığı doku ayrıntısı yükseltmeleri. Hemen uygulanır.
+Resolution of lens flares, as a power-of-two division of the screen. Takes effect at once. ||| Lens flare çözünürlüğü, ekranın ikinin kuvvetiyle bölünmesi olarak. Hemen uygulanır.
+Highest texture quality of people. Takes effect at once. ||| İnsanların en yüksek doku kalitesi. Hemen uygulanır.
+Highest texture quality of people's props. Takes effect at once. ||| İnsan rekvizitlerinin en yüksek doku kalitesi. Hemen uygulanır.
+Lets the title use its transfer queues. Takes effect at once. ||| Oyunun kendi aktarım kuyruklarını kullanmasına izin verir. Hemen uygulanır.
+Highest texture quality of vehicles. Takes effect at once. ||| Araçların en yüksek doku kalitesi. Hemen uygulanır.
+Vehicles in high detail at once. Takes effect at once. ||| Aynı anda yüksek ayrıntılı araçlar. Hemen uygulanır.
+Ray marching of volumetric effects at an unclamped resolution. Takes effect at once: the title makes its renderer's resources again. ||| Hacimsel efektlerin sınırsız çözünürlükte ray marching'i. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+Highest texture quality of weapons. Takes effect at once. ||| Silahların en yüksek doku kalitesi. Hemen uygulanır.
+  by ReTerryDavis ||| ReTerryDavis tarafından
+  by readmet3xt-lab ||| readmet3xt-lab tarafından
+  by recklessfish ||| recklessfish tarafından
+Top 10 of The race, from  ||| The race ilk 10, kaynak:
+The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| Oyunun hareket bulanıklığı. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
+The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| Görüntünün gama değeri; oyunun varsayılan 15 değerinde 2,4 (gamma x 0,0533 + 1,6). Hemen uygulanır.
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Oyunun sınırın yanında tuttuğu bir kare hızı; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
+A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Gelişmiş bölümdeki ikinci keskinleştirme gücü; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
+Installed in {0} (release {1}) ||| {0} konumuna kuruldu (sürüm {1})
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

@@ -681,6 +681,271 @@ Choose a CNF release to download: ||| 选择要下载的 CNF 版本：
 Download the normal runner first: 1. Get the runner. ||| 请先下载普通 runner：1. 获取 runner。
 Not applied yet. Click Install V. ||| 尚未应用。请点击“安装 V”。
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| 恢复普通的 larp.exe（larp-original.exe）。仅在已应用补丁时可用。
+GPU: AMD ||| GPU: AMD
+GPU: Nvidia ||| GPU: Nvidia
+GitHub ↗ ||| GitHub ↗
+•  CNF ||| •  CNF
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for: {0}. ||| 您当前的存档已保存在存档文件夹旁的备份文件夹 saves.old 中，用于：{0}。
+This backup stays the same from now on, however often you install. To bring your current save back, press Re-Save. ||| 此后无论安装多少次，此备份都保持不变。要恢复当前存档，请按 Re-Save。
+VIctory Based Runners ||| 基于 VIctory 的运行器
+There is no victory.exe to delete yet. Install the runner first. ||| 还没有可删除的 victory.exe。请先安装运行器。
+{0} is not in the CNF folder. Install CNF again. ||| {0} 不在 CNF 文件夹中。请重新安装 CNF。
+Delete everything in the mods folder of {0}? ||| 删除 {0} 的 mods 文件夹中的所有内容？
+Some files could not be deleted: ||| 部分文件无法删除：
+Frame-rate cap ||| 帧率上限
+Upscaler ||| 超分辨率
+Upscaler mode ||| 超分辨率模式
+Upscaler sharpening ||| 超分辨率锐化
+Frame generator ||| 帧生成器
+Texture detail ||| 纹理细节
+Render scale (title's) ||| 渲染缩放（游戏自身）
+Temporal anti-aliasing ||| 时间抗锯齿
+Motion blur ||| 运动模糊
+Motion blur limit ||| 运动模糊上限
+Motion blur scale ||| 运动模糊缩放
+Gamma ||| 伽马
+Sync interval ||| 同步间隔
+Desired frame rate ||| 期望帧率
+Sun shadow quality ||| 太阳阴影质量
+Global illumination quality ||| 全局光照质量
+Graphics quality preset ||| 画质预设
+Lighting quality ||| 光照质量
+Local shadow quality ||| 局部阴影质量
+Mirror quality ||| 镜面质量
+Particle quality ||| 粒子质量
+Reflection quality ||| 反射质量
+Subsurface scattering ||| 次表面散射
+Tessellation ||| 曲面细分
+Texture quality ||| 纹理质量
+Volumetrics quality ||| 体积效果质量
+Water quality ||| 水面质量
+Asynchronous compute ||| 异步计算
+Light through thin surfaces ||| 透过薄表面的光
+Ray-tracing structure quality ||| 光线追踪结构质量
+Damage models ||| 损伤模型
+Decal quality ||| 贴花质量
+Decoration texture shift ||| 装饰纹理偏移
+Deep surface quality ||| 深层表面质量
+Sun screen-space shadows ||| 太阳屏幕空间阴影
+Fur display quality ||| 毛发显示质量
+Grass detail distance ||| 草地细节距离
+Hair memory budget ||| 头发内存预算
+Hair simulation quality ||| 头发模拟质量
+Object detail distance ||| 物体细节距离
+Texture distance, all ||| 纹理距离（全部）
+Texture distance, high mat ||| 纹理距离（高细节材质）
+Texture distance, medium mat ||| 纹理距离（中细节材质）
+Texture distance, low mat ||| 纹理距离（低细节材质）
+Texture distance, buildings ||| 纹理距离（建筑）
+Texture distance, objects ||| 纹理距离（物体）
+Texture distance, HD models ||| 纹理距离（HD 模型）
+Texture distance, lone HD ||| 纹理距离（孤立 HD）
+Texture distance, distant ||| 纹理距离（远处）
+Texture distance, far 1 ||| 纹理距离（远 1）
+Texture distance, far 2 ||| 纹理距离（远 2）
+Texture distance, far 3 ||| 纹理距离（远 3）
+Texture distance, far 4 ||| 纹理距离（远 4）
+Small object cull size ||| 小物体剔除大小
+Texture upgrades a frame ||| 每帧纹理升级数
+Texture streaming quality ||| 纹理流送质量
+Lens flare resolution shift ||| 镜头光晕分辨率偏移
+People texture limit ||| 人物纹理上限
+People props texture limit ||| 人物道具纹理上限
+Parallax occlusion quality ||| 视差遮蔽质量
+Ray-traced sun shadows ||| 光线追踪太阳阴影
+Ray-traced local shadows ||| 光线追踪局部阴影
+Ray-traced distant lights ||| 光线追踪远处光源
+Ray-traced moving shadows ||| 光线追踪移动阴影
+See-through shadow quality ||| 透视表面阴影质量
+Tinted see-through shadows ||| 有色透视表面阴影
+Grass shadows ||| 草地阴影
+Long shadows ||| 长阴影
+Particle shadows ||| 粒子阴影
+Soft shadows ||| 柔和阴影
+Sharpening strength (adv.) ||| 锐化强度（高级）
+Screen-space samples ||| 屏幕空间采样
+Transfer queues ||| 传输队列
+Tree quality ||| 树木质量
+Tree tessellation ||| 树木曲面细分
+Imposter quality ||| 替身模型质量
+Vehicle detail bias ||| 载具细节偏差
+Vehicle texture limit ||| 载具纹理上限
+High-detail vehicles ||| 高细节载具
+Volumetric lighting quality ||| 体积光照质量
+Volumetric full resolution ||| 全分辨率体积效果
+Water lighting quality ||| 水面光照质量
+Water reflection width ||| 水面反射宽度
+Water reflection height ||| 水面反射高度
+Water screen-space reflection ||| 水面屏幕空间反射
+Water simulation quality ||| 水面模拟质量
+Water wave simulation ||| 水波模拟
+Water tessellation ||| 水面曲面细分
+Weapon texture limit ||| 武器纹理上限
+Height-map shadow quality ||| 高度图阴影质量
+Map multisampling ||| 地图多重采样
+Variable-rate shading ||| 可变速率着色
+Time-of-day quality ||| 昼夜效果质量
+Texture level bias ||| 纹理级别偏移
+Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it). Takes effect at the next start (the title makes its window and back buffers at this size once, at start). ||| 游戏渲染的输出尺寸：其窗口、后备缓冲以及根据输出尺寸调整的目标（渲染尺寸是其中的一部分）。在下次启动时生效（游戏会在启动时以此尺寸创建一次窗口和后备缓冲）。
+Frames a second the title aims for: the frame interval it asks for and the least step of its game clock. Takes effect at once. ||| 游戏瞄准的每秒帧数：它请求的帧间隔以及其游戏时钟的最小步长。立即生效。
+What upscales the picture: NVIDIA DLSS, or AMD FSR (FSR 4 on the AMD cards that have it, else FSR 3.1), in place of the title's own, which renders at two thirds of the output size (off). Takes effect at once: the title makes its renderer's resources again. ||| 放大图像的方式：NVIDIA DLSS 或 AMD FSR（支持的 AMD 显卡使用 FSR 4，否则使用 FSR 3.1），取代游戏自带的放大方式（游戏以输出尺寸的三分之二渲染，关闭时）。立即生效：游戏会重新创建其渲染资源。
+Render size while DLSS or FSR upscales, each side as a part of the output's: quality 0.667, balanced 0.58, performance 0.5, ultra performance 0.333, to the nearest multiple of 16 pixels. Takes effect at once: the title makes its renderer's resources again. ||| DLSS 或 FSR 放大时的渲染尺寸，每条边占输出的比例：质量 0.667、平衡 0.58、性能 0.5、超级性能 0.333，并取最接近的 16 像素倍数。立即生效：游戏会重新创建其渲染资源。
+Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| 放大图像的锐化：使用 FSR 时为 FSR 自带锐化，使用 DLSS 时为 NVIDIA Image Scaling 锐化，使用游戏自带放大时无锐化。游戏自带的锐化在使用放大时从不运行。立即生效。
+Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| 游戏帧之间生成的画面：每帧一、二或三张（2 倍至 4 倍；FSR 只生成一张）。需要 DLSS 或 FSR 放大。立即生效。
+What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| 在游戏帧之间生成画面的方式：NVIDIA DLSS 帧生成或 AMD FSR 帧生成。两者都可与任一放大方式配合使用。立即生效。
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| 驱动程序会在显卡能承受的最晚时刻开始每帧的游戏时钟，因此手柄的操作会更快显示。Boost 还会让显卡保持在最高频率。NVIDIA 显卡。立即生效。
+Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| 流送纹理比游戏请求的低一到两级，适用于所有距离：每降一级，显卡上最近纹理的内存约减少四分之三。适用于显存会被占满的显卡（面板中的 VRAM 行，F9）。立即生效。
+The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| 游戏的时间抗锯齿：0 为关闭，大于 0 为开启（1 为游戏默认值）。立即生效：游戏会重新创建其渲染资源。
+Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| 最长模糊，即运动模糊长度的上限（游戏默认值为 16）。立即生效。
+Strength of the motion blur, a factor on its length (the title's default is 1). Takes effect at once. ||| 运动模糊强度，作用于其长度的系数（游戏默认值为 1）。立即生效。
+Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0. Takes effect at once: the title makes its renderer's resources again. ||| 屏幕刷新率决定一帧的时长；仅当帧率上限为 0 时才设置帧率。立即生效：游戏会重新创建其渲染资源。
+Quality of the sun's shadows. Takes effect at once: the title makes its renderer's resources again. ||| 太阳阴影的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of the global illumination. Takes effect at once: the title makes its renderer's resources again. ||| 全局光照的质量。立即生效：游戏会重新创建其渲染资源。
+The title's graphics preset number; no reader of it was found. Takes effect at once. ||| 游戏的画质预设编号；未找到读取它的程序。立即生效。
+Quality of the lighting. Takes effect at once. ||| 光照质量。立即生效。
+Quality of mirror reflections. Takes effect at once: the title makes its renderer's resources again. ||| 镜面反射的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of particles. Takes effect at once. ||| 粒子的质量。立即生效。
+Quality of reflections. Takes effect at once: the title makes its renderer's resources again. ||| 反射的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of subsurface scattering (skin and the like). Takes effect at once: the title makes its renderer's resources again. ||| 次表面散射的质量（皮肤等）。立即生效：游戏会重新创建其渲染资源。
+Tessellation level. Takes effect at once. ||| 曲面细分级别。立即生效。
+Texture quality; no reader of it was found. Takes effect at once. ||| 纹理质量；未找到读取它的程序。立即生效。
+Quality of volumetric effects (fog, light shafts). Takes effect at once. ||| 体积效果（雾、光束）的质量。立即生效。
+Quality of water. Takes effect at once. ||| 水面的质量。立即生效。
+Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| 光线透过薄表面（树叶、布料）的质量。立即生效。
+Quality of the ray-tracing structures. Takes effect at once. ||| 光线追踪结构的质量。立即生效。
+Damage models of vehicles and objects. Takes effect at once. ||| 载具和物体的损伤模型。立即生效。
+Quality of decals. Takes effect at once. ||| 贴花的质量。立即生效。
+Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| 深层表面（雪、泥、会变形的沙）的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of the sun's screen-space shadows. Takes effect at once. ||| 太阳屏幕空间阴影的质量。立即生效。
+Quality of fur. Takes effect at once. ||| 毛发的质量。立即生效。
+Distance scale of grass detail. Takes effect at once. ||| 草地细节的距离比例。立即生效。
+Memory budget of hair on the card. Takes effect at once. ||| 显卡上头发的内存预算。立即生效。
+Quality of the hair simulation. Takes effect at once. ||| 头发模拟的质量。立即生效。
+Distance scale of object detail. Takes effect at once. ||| 物体细节的距离比例。立即生效。
+Size under which small objects are not drawn. Takes effect at once. ||| 低于此尺寸的小物体将不绘制。立即生效。
+Quality of texture streaming. Takes effect at once. ||| 纹理流送的质量。立即生效。
+Quality of parallax occlusion mapping. Takes effect at once. ||| 视差遮蔽映射的质量。立即生效。
+Ray-traced shadows of the sun. Takes effect at once. ||| 光线追踪的太阳阴影。立即生效。
+Ray-traced shadows of local lights. Takes effect at once. ||| 光线追踪的局部光源阴影。立即生效。
+Ray-traced shadows of distant lights. Takes effect at once. ||| 光线追踪的远处光源阴影。立即生效。
+Ray-traced shadows of moving objects. Takes effect at once. ||| 光线追踪的移动物体阴影。立即生效。
+Quality of shadows of see-through surfaces. Takes effect at once. ||| 透视表面阴影的质量。立即生效。
+Tinted shadows of see-through surfaces. Takes effect at once. ||| 透视表面的有色阴影。立即生效。
+Quality of grass shadows. Takes effect at once. ||| 草地阴影的质量。立即生效。
+Long shadows. Takes effect at once. ||| 长阴影。立即生效。
+Shadows of particles. Takes effect at once. ||| 粒子阴影。立即生效。
+Soft shadows. Takes effect at once: the title makes its renderer's resources again. ||| 柔和阴影。立即生效：游戏会重新创建其渲染资源。
+Samples of the screen-space reflection and occlusion. Takes effect at once. ||| 屏幕空间反射与遮蔽的采样数。立即生效。
+Quality of trees. Takes effect at once. ||| 树木的质量。立即生效。
+Tessellation of trees. Takes effect at once. ||| 树木的曲面细分。立即生效。
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| 替身（远处物体的平面替代）的质量。立即生效。
+Detail bias of vehicles. Takes effect at once. ||| 载具的细节偏差。立即生效。
+Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| 体积效果光照的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| 水面光照的质量。立即生效：游戏会重新创建其渲染资源。
+Width of the water reflection. Takes effect at once. ||| 水面反射的宽度。立即生效。
+Height of the water reflection. Takes effect at once. ||| 水面反射的高度。立即生效。
+Screen-space reflections on water. Takes effect at once. ||| 水面上的屏幕空间反射。立即生效。
+Quality of the water simulation. Takes effect at once: the title makes its renderer's resources again. ||| 水面模拟的质量。立即生效：游戏会重新创建其渲染资源。
+Quality of the water surface wave simulation. Takes effect at once. ||| 水面波浪模拟的质量。立即生效。
+Tessellation of water. Takes effect at once. ||| 水面的曲面细分。立即生效。
+Quality of the world height-map shadows. Takes effect at once. ||| 世界高度图阴影的质量。立即生效。
+Multisampling of the map. Takes effect at once. ||| 地图的多重采样。立即生效。
+Variable-rate shading. Takes effect at once. ||| 可变速率着色。立即生效。
+Quality of the time-of-day effects. Takes effect at once. ||| 昼夜效果的质量。立即生效。
+Texture level bias added by hand (below 0 sharper, above 0 blurrier). Takes effect at once. ||| 手动添加的纹理级别偏移（低于 0 更清晰，高于 0 更模糊）。立即生效。
+Screen effects ||| 屏幕效果
+Vignette ||| 暗角
+The picture's own vignette. Off removes it. On is the game's own. Needs a restart. ||| 画面自带的暗角。关闭即移除，开启为游戏自带效果。需要重启。
+Aim and speed vignette ||| 瞄准与速度暗角
+The darker vignette when aiming or moving fast. Off removes it; the exposure metering then stays as it is in those moments. On is the game's own. Needs a restart. ||| 瞄准或快速移动时更暗的暗角。关闭即移除，此时曝光测量保持不变。开启为游戏自带效果。需要重启。
+Dark screen edges ||| 屏幕暗边
+The darkening at the top, bottom and sides. Off removes it. On is the game's own. Needs a restart. ||| 顶部、底部和两侧的变暗效果。关闭即移除，开启为游戏自带效果。需要重启。
+Screen overlay ||| 屏幕叠加
+The full-screen texture over the picture. Off removes it. On is the game's own. Needs a restart. ||| 画面上方的全屏纹理。关闭即移除，开启为游戏自带效果。需要重启。
+Lens flare ||| 镜头光晕
+Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| 镜头光晕。关闭即移除。会修补 1.0.2.1 可执行文件；其他版本不受影响。开启为游戏自带效果。需要重启。
+Depth of field ||| 景深
+The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| 焦点前后物体的模糊效果。关闭即移除，开启为游戏自带效果。需要重启。
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| 游戏的光线追踪：光照、阴影、反射。关闭：由光照估算代替。软件：游戏自带的光线追踪，较慢且需要更多显卡内存。硬件：光线在显卡的光线追踪核心上运行。试验性功能。
+Hardware ||| 硬件
+Software ||| 软件
+Installing {0}... ||| 正在安装 {0}...
+{0} = {1} written to settings.ini. ||| {0} = {1} 已写入 settings.ini。
+Installed for: {0} ||| 已安装到：{0}
+Update available: {0} ||| 有可用更新：{0}
+Latest version: {0} ||| 最新版本：{0}
+Up to date ({0}). ||| 已是最新（{0}）。
+Installed: {0}. Update available: {1}. ||| 已安装：{0}。有可用更新：{1}。
+Installed: {0} (up to date). ||| 已安装：{0}（已是最新）。
+Latest release: {0}. Click Install to download it. ||| 最新版本：{0}。点击“安装”即可下载。
+Input: {0} ||| 输入：{0}
+Output: {0} ||| 输出：{0}
+■  Stop Game ||| ■  停止游戏
+Updated ||| 已更新
+Updated: {0} ||| 已更新：{0}
+1 level down ||| 低 1 级
+2 levels down ||| 低 2 级
+boost ||| 提升
+full ||| 完整
+ultra ||| 超
+{0}  (experimental) ||| {0}  （实验性）
+Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set. ||| 已清除。在设置 GitHub 网址之前，此自定义运行器的按钮处于禁用状态。
+Saved: {0} ||| 已保存：{0}
+This runner has no console selection. ||| 此运行器没有控制台选项。
+the latest release has no darner.exe. ||| 最新版本没有 darner.exe。
+the latest release has no {0}. ||| 最新版本没有 {0}。
+the latest release has no {0}. Use the Releases page. ||| 最新版本没有 {0}。请使用发布页面。
+Foxhound.exe was not found in the zip. ||| 压缩包中未找到 Foxhound.exe。
+Installed in {0} ||| 已安装到 {0}
+The installed version is unknown. Latest release: {0}. Click Install to get it. ||| 已安装版本未知。最新版本：{0}。点击“安装”获取。
+Add variable ||| 添加变量
+No GitHub URL set yet. Set it in Custom Runners above. ||| 尚未设置 GitHub 网址。请在上方的“自定义运行器”中设置。
+Exe runs ||| 程序运行
+First frame ||| 首帧
+Main menu ||| 主菜单
+In the world ||| 进入世界
+Playable ||| 可游玩
+Complete ||| 完成
+Groundwork ||| 基础工作
+RT on ||| RT 开
+RT off ||| RT 关
+{n0} testers · {n1} with evidence ||| {n0} 名测试者 · {n1} 名提供证据
+All files ||| 所有文件
+The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead. Takes effect at once: the title makes its renderer's resources again. ||| 游戏自身的渲染尺寸作为输出尺寸的一部分；当 DLSS 或 FSR 进行放大时，则改用其尺寸。立即生效：游戏会重新创建其渲染资源。
+Quality of the shadows of local lights. Takes effect at once: the title makes its renderer's resources again. ||| 局部光源阴影的质量。立即生效：游戏会重新创建其渲染资源。
+Lets the title run work on its asynchronous compute queue. Takes effect at once. ||| 允许游戏在其异步计算队列上运行工作。立即生效。
+Resolution of decoration textures, as a power-of-two shift down. Takes effect at once: the title makes its renderer's resources again. ||| 装饰纹理的分辨率，以二的幂次向下位移表示。立即生效：游戏会重新创建其渲染资源。
+Texture detail distance scale, all textures. Takes effect at once. ||| 纹理细节距离比例，所有纹理。立即生效。
+Texture detail distance scale, high-detail materials. Takes effect at once. ||| 纹理细节距离比例，高细节材质。立即生效。
+Texture detail distance scale, medium-detail materials. Takes effect at once. ||| 纹理细节距离比例，中细节材质。立即生效。
+Texture detail distance scale, low-detail materials. Takes effect at once. ||| 纹理细节距离比例，低细节材质。立即生效。
+Texture detail distance scale, buildings. Takes effect at once. ||| 纹理细节距离比例，建筑。立即生效。
+Texture detail distance scale, objects. Takes effect at once. ||| 纹理细节距离比例，物体。立即生效。
+Texture detail distance scale, high-detail models. Takes effect at once. ||| 纹理细节距离比例，高细节模型。立即生效。
+Texture detail distance scale, high-detail models without a parent. Takes effect at once. ||| 纹理细节距离比例，无父级的高细节模型。立即生效。
+Texture detail distance scale, distant models. Takes effect at once. ||| 纹理细节距离比例，远处模型。立即生效。
+Texture detail distance scale, far models, level 1. Takes effect at once. ||| 纹理细节距离比例，远景模型，等级 1。立即生效。
+Texture detail distance scale, far models, level 2. Takes effect at once. ||| 纹理细节距离比例，远景模型，等级 2。立即生效。
+Texture detail distance scale, far models, level 3. Takes effect at once. ||| 纹理细节距离比例，远景模型，等级 3。立即生效。
+Texture detail distance scale, far models, level 4. Takes effect at once. ||| 纹理细节距离比例，远景模型，等级 4。立即生效。
+Texture detail upgrades the streamer makes a frame at most. Takes effect at once. ||| 流送器每帧最多执行的纹理细节升级。立即生效。
+Resolution of lens flares, as a power-of-two division of the screen. Takes effect at once. ||| 镜头光晕的分辨率，为屏幕的二的幂次分之一。立即生效。
+Highest texture quality of people. Takes effect at once. ||| 人物的最高纹理质量。立即生效。
+Highest texture quality of people's props. Takes effect at once. ||| 人物道具的最高纹理质量。立即生效。
+Lets the title use its transfer queues. Takes effect at once. ||| 允许游戏使用其传输队列。立即生效。
+Highest texture quality of vehicles. Takes effect at once. ||| 载具的最高纹理质量。立即生效。
+Vehicles in high detail at once. Takes effect at once. ||| 同时以高细节显示的载具。立即生效。
+Ray marching of volumetric effects at an unclamped resolution. Takes effect at once: the title makes its renderer's resources again. ||| 以不受限分辨率进行体积效果的光线步进。立即生效：游戏会重新创建其渲染资源。
+Highest texture quality of weapons. Takes effect at once. ||| 武器的最高纹理质量。立即生效。
+  by ReTerryDavis ||| 作者：ReTerryDavis
+  by readmet3xt-lab ||| 作者：readmet3xt-lab
+  by recklessfish ||| 作者：recklessfish
+Top 10 of The race, from  ||| The race 前 10，来自
+The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| 游戏的运动模糊。立即生效：游戏会重新创建其渲染资源。
+The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| 画面伽马值，在游戏默认值 15 时为 2.4（gamma x 0.0533 + 1.6）。立即生效。
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| 游戏在上限旁保持的帧率；未找到读取它的程序。立即生效。
+A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| 高级部分的第二个锐化强度；未找到读取它的程序。立即生效。
+Installed in {0} (release {1}) ||| 已安装于 {0}（版本 {1}）
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

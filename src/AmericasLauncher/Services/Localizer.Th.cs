@@ -622,6 +622,11 @@ Choose a CNF release to download: ||| เลือกเวอร์ชัน CN
 Download the normal runner first: 1. Get the runner. ||| ดาวน์โหลด Runner ปกติก่อน: 1. ดาวน์โหลด Runner
 Not applied yet. Click Install V. ||| ยังไม่ได้ลงแพตช์ คลิกติดตั้ง V
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| คืนค่า larp.exe ปกติ (larp-original.exe) ใช้ได้เฉพาะเมื่อลงแพตช์อยู่
+  by ReTerryDavis ||| โดย ReTerryDavis
+  by readmet3xt-lab ||| โดย readmet3xt-lab
+  by recklessfish ||| โดย recklessfish
+  by TrustNo1-Coder ||| โดย TrustNo1-Coder
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| เฉพาะการเปิดครั้งแรก: CNF คอมไพล์เชเดอร์ อาจใช้เวลาหลายสิบนาที (รายงานราว 30–40 นาทีบนการ์ด 16 GB) การโหลดจะช้า อย่าปิดโปรแกรม หากหน้าจอค้างเป็นสีเทาหรือไม่ขยับหลังคอมไพล์ ให้กด Enter ในหน้าต่างเกมหนึ่งครั้ง
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

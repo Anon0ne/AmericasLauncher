@@ -639,6 +639,321 @@ Choose a CNF release to download: ||| Выберите релиз CNF для з�
 Download the normal runner first: 1. Get the runner. ||| Сначала скачайте обычный runner: 1. Получить runner.
 Not applied yet. Click Install V. ||| Ещё не применён. Нажмите «Установить V».
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Возвращает обычный larp.exe (larp-original.exe). Работает, только пока фикс применён.
+Launch options could not be opened ({0}). Changes will not be saved until the launcher is restarted. ||| Не удалось открыть параметры запуска ({0}). Изменения не будут сохранены, пока лаунчер не будет перезапущен.
+Launch options could not be read ({0}). Changes will not be saved until the launcher is restarted. ||| Не удалось прочитать параметры запуска ({0}). Изменения не будут сохранены, пока лаунчер не будет перезапущен.
+Launch options could not be read ({0}). The file was kept as {1}. ||| Не удалось прочитать параметры запуска ({0}). Файл сохранён как {1}.
+The launch options file was damaged; it was kept as {0} and rewritten. ||| Файл параметров запуска был повреждён; он сохранён как {0} и записан заново.
+Unknown error ||| Неизвестная ошибка
+2x ||| 2x
+3x ||| 3x
+4x ||| 4x
+5x ||| 5x
+1920x1080 (DLAA) ||| 1920x1080 (DLAA)
+Memory ||| Память
+Tools ||| Инструменты
+Keyboard ||| Клавиатура
+Gamepad ||| Геймпад
+DualSense (native) ||| DualSense (нативный)
+Left out ||| Отключено
+Run (slower, smears) ||| Выполнять (медленнее, размытие)
+Every frame ||| Каждый кадр
+Every 4 frames ||| Каждые 4 кадра
+0% (off) ||| 0% (выкл.)
+10% ||| 10%
+20% ||| 20%
+30% ||| 30%
+40% ||| 40%
+50% ||| 50%
+60% ||| 60%
+70% ||| 70%
+80% ||| 80%
+90% ||| 90%
+100% (max) ||| 100% (макс.)
+1 (off) ||| 1 (выкл.)
+0 (off) ||| 0 (выкл.)
+Saved in {0}. FoxHound reads them when it starts. Keys this page does not show are kept as they are. ||| Сохранено в {0}. FoxHound читает их при запуске. Ключи, которых нет на этой странице, остаются без изменений.
+No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here. ||| Настроек FoxHound пока нет. Запустите Foxhound.exe один раз и выберите папку игры; тогда настройки появятся здесь.
+GPU: AMD ||| GPU: AMD
+GPU: Nvidia ||| GPU: Nvidia
+GitHub ↗ ||| GitHub ↗
+•  CNF ||| •  CNF
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for: {0}. ||| Ваше текущее сохранение сохранено в резервной папке saves.old рядом с папкой сохранений, для: {0}.
+This backup stays the same from now on, however often you install. To bring your current save back, press Re-Save. ||| Эта резервная копия теперь не меняется, сколько бы раз вы ни устанавливали. Чтобы вернуть текущее сохранение, нажмите Re-Save.
+VIctory Based Runners ||| Раннеры на основе VIctory
+There is no victory.exe to delete yet. Install the runner first. ||| Файла victory.exe для удаления пока нет. Сначала установите раннер.
+{0} is not in the CNF folder. Install CNF again. ||| {0} нет в папке CNF. Установите CNF снова.
+Delete everything in the mods folder of {0}? ||| Удалить всё из папки модов {0}?
+Some files could not be deleted: ||| Некоторые файлы не удалось удалить:
+Frame-rate cap ||| Ограничение частоты кадров
+Upscaler ||| Апскейлер
+Upscaler mode ||| Режим апскейлера
+Upscaler sharpening ||| Резкость апскейлера
+Frame generator ||| Генератор кадров
+Texture detail ||| Детализация текстур
+Render scale (title's) ||| Масштаб рендеринга (игры)
+Temporal anti-aliasing ||| Временное сглаживание
+Motion blur ||| Размытие в движении
+Motion blur limit ||| Предел размытия в движении
+Motion blur scale ||| Масштаб размытия в движении
+Gamma ||| Гамма
+Sync interval ||| Интервал синхронизации
+Desired frame rate ||| Желаемая частота кадров
+Sun shadow quality ||| Качество теней от солнца
+Global illumination quality ||| Качество глобального освещения
+Graphics quality preset ||| Пресет качества графики
+Lighting quality ||| Качество освещения
+Local shadow quality ||| Качество локальных теней
+Mirror quality ||| Качество зеркал
+Particle quality ||| Качество частиц
+Reflection quality ||| Качество отражений
+Subsurface scattering ||| Подповерхностное рассеивание
+Tessellation ||| Тесселяция
+Texture quality ||| Качество текстур
+Volumetrics quality ||| Качество объёмных эффектов
+Water quality ||| Качество воды
+Asynchronous compute ||| Асинхронные вычисления
+Light through thin surfaces ||| Свет сквозь тонкие поверхности
+Ray-tracing structure quality ||| Качество структур трассировки лучей
+Damage models ||| Модели повреждений
+Decal quality ||| Качество декалей
+Decoration texture shift ||| Сдвиг текстур декораций
+Deep surface quality ||| Качество глубоких поверхностей
+Sun screen-space shadows ||| Экранные тени от солнца
+Fur display quality ||| Качество отображения шерсти
+Grass detail distance ||| Дистанция детализации травы
+Hair memory budget ||| Бюджет памяти волос
+Hair simulation quality ||| Качество симуляции волос
+Object detail distance ||| Дистанция детализации объектов
+Texture distance, all ||| Дистанция текстур, все
+Texture distance, high mat ||| Дистанция текстур, высокие материалы
+Texture distance, medium mat ||| Дистанция текстур, средние материалы
+Texture distance, low mat ||| Дистанция текстур, низкие материалы
+Texture distance, buildings ||| Дистанция текстур, здания
+Texture distance, objects ||| Дистанция текстур, объекты
+Texture distance, HD models ||| Дистанция текстур, модели HD
+Texture distance, lone HD ||| Дистанция текстур, одиночные HD
+Texture distance, distant ||| Дистанция текстур, дальние
+Texture distance, far 1 ||| Дистанция текстур, дальние 1
+Texture distance, far 2 ||| Дистанция текстур, дальние 2
+Texture distance, far 3 ||| Дистанция текстур, дальние 3
+Texture distance, far 4 ||| Дистанция текстур, дальние 4
+Small object cull size ||| Размер отсечения мелких объектов
+Texture upgrades a frame ||| Улучшений текстур за кадр
+Texture streaming quality ||| Качество потоковой загрузки текстур
+Lens flare resolution shift ||| Сдвиг разрешения бликов
+People texture limit ||| Лимит текстур людей
+People props texture limit ||| Лимит текстур предметов людей
+Parallax occlusion quality ||| Качество параллакс-окклюзии
+Ray-traced sun shadows ||| Тени от солнца с трассировкой
+Ray-traced local shadows ||| Локальные тени с трассировкой
+Ray-traced distant lights ||| Дальние источники света с трассировкой
+Ray-traced moving shadows ||| Движущиеся тени с трассировкой
+See-through shadow quality ||| Качество теней полупрозрачных поверхностей
+Tinted see-through shadows ||| Тонированные тени полупрозрачных поверхностей
+Grass shadows ||| Тени травы
+Long shadows ||| Длинные тени
+Particle shadows ||| Тени частиц
+Soft shadows ||| Мягкие тени
+Sharpening strength (adv.) ||| Сила резкости (расш.)
+Screen-space samples ||| Выборки экранного пространства
+Transfer queues ||| Очереди передачи
+Tree quality ||| Качество деревьев
+Tree tessellation ||| Тесселяция деревьев
+Imposter quality ||| Качество имитаций
+Vehicle detail bias ||| Смещение детализации транспорта
+Vehicle texture limit ||| Лимит текстур транспорта
+High-detail vehicles ||| Транспорт высокой детализации
+Volumetric lighting quality ||| Качество объёмного освещения
+Volumetric full resolution ||| Объёмные эффекты в полном разрешении
+Water lighting quality ||| Качество освещения воды
+Water reflection width ||| Ширина отражения воды
+Water reflection height ||| Высота отражения воды
+Water screen-space reflection ||| Экранные отражения воды
+Water simulation quality ||| Качество симуляции воды
+Water wave simulation ||| Симуляция волн воды
+Water tessellation ||| Тесселяция воды
+Weapon texture limit ||| Лимит текстур оружия
+Height-map shadow quality ||| Качество теней карты высот
+Map multisampling ||| Мультисэмплинг карты
+Variable-rate shading ||| Шейдинг с переменной частотой
+Time-of-day quality ||| Качество смены времени суток
+Texture level bias ||| Смещение уровня текстур
+Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it). Takes effect at the next start (the title makes its window and back buffers at this size once, at start). ||| Размер вывода, в котором игра рендерит: её окно, задние буферы и цели по размеру вывода (размер рендеринга — его часть). Действует при следующем запуске (игра один раз создаёт окно и задние буферы этого размера при старте).
+Frames a second the title aims for: the frame interval it asks for and the least step of its game clock. Takes effect at once. ||| Кадров в секунду, к которым стремится игра: интервал кадров, который она запрашивает, и минимальный шаг её игрового таймера. Действует сразу.
+What upscales the picture: NVIDIA DLSS, or AMD FSR (FSR 4 on the AMD cards that have it, else FSR 3.1), in place of the title's own, which renders at two thirds of the output size (off). Takes effect at once: the title makes its renderer's resources again. ||| Что масштабирует изображение: NVIDIA DLSS или AMD FSR (FSR 4 на картах AMD, которые его поддерживают, иначе FSR 3.1) вместо собственного апскейлера игры, который рендерит в две трети размера вывода (выкл.). Действует сразу: игра заново создаёт свои ресурсы рендеринга.
+Render size while DLSS or FSR upscales, each side as a part of the output's: quality 0.667, balanced 0.58, performance 0.5, ultra performance 0.333, to the nearest multiple of 16 pixels. Takes effect at once: the title makes its renderer's resources again. ||| Размер рендеринга при апскейле DLSS или FSR, каждая сторона как часть вывода: качество 0,667, сбалансированный 0,58, производительность 0,5, ультра-производительность 0,333, до ближайшего кратного 16 пикселям. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| Резкость увеличенного изображения: собственная FSR при FSR, NVIDIA Image Scaling при DLSS, отсутствует при собственном апскейлере игры. Собственная резкость игры с апскейлером не работает. Действует сразу.
+Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| Кадры, генерируемые между кадрами игры: один, два или три на каждый (2x–4x; FSR делает один). Требует апскейла DLSS или FSR. Действует сразу.
+What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| Что генерирует кадры между кадрами игры: генерация кадров NVIDIA DLSS или AMD FSR. Любая работает с любым апскейлером. Действует сразу.
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Драйвер запускает игровой такт каждого кадра как можно позже, на которое способна карта, поэтому действия геймпада отображаются раньше. Boost также удерживает карту на максимальной частоте. Карты NVIDIA. Действует сразу.
+Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| Потоковые текстуры на один или два уровня грубее, чем запрашивает игра, на любом расстоянии: каждый уровень ниже убирает около трёх четвертей памяти ближайших текстур на карте. Для карты, память которой заполняется (строка VRAM в панели, F9). Действует сразу.
+The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| Временное сглаживание игры: 0 выключает, выше 0 включает (1 — значение игры по умолчанию). Действует сразу: игра заново создаёт ресурсы рендеринга.
+Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| Максимальное размытие, предел длины размытия в движении (значение игры по умолчанию — 16). Действует сразу.
+Strength of the motion blur, a factor on its length (the title's default is 1). Takes effect at once. ||| Сила размытия в движении, коэффициент его длины (значение игры по умолчанию — 1). Действует сразу.
+Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0. Takes effect at once: the title makes its renderer's resources again. ||| Частота обновления экрана задаёт кадр; она определяет частоту кадров, только когда ограничение кадров равно 0. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the sun's shadows. Takes effect at once: the title makes its renderer's resources again. ||| Качество теней от солнца. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the global illumination. Takes effect at once: the title makes its renderer's resources again. ||| Качество глобального освещения. Действует сразу: игра заново создаёт ресурсы рендеринга.
+The title's graphics preset number; no reader of it was found. Takes effect at once. ||| Номер графического пресета игры; читатель его не найден. Действует сразу.
+Quality of the lighting. Takes effect at once. ||| Качество освещения. Действует сразу.
+Quality of mirror reflections. Takes effect at once: the title makes its renderer's resources again. ||| Качество зеркальных отражений. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of particles. Takes effect at once. ||| Качество частиц. Действует сразу.
+Quality of reflections. Takes effect at once: the title makes its renderer's resources again. ||| Качество отражений. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of subsurface scattering (skin and the like). Takes effect at once: the title makes its renderer's resources again. ||| Качество подповерхностного рассеивания (кожа и подобное). Действует сразу: игра заново создаёт ресурсы рендеринга.
+Tessellation level. Takes effect at once. ||| Уровень тесселяции. Действует сразу.
+Texture quality; no reader of it was found. Takes effect at once. ||| Качество текстур; читатель его не найден. Действует сразу.
+Quality of volumetric effects (fog, light shafts). Takes effect at once. ||| Качество объёмных эффектов (туман, световые лучи). Действует сразу.
+Quality of water. Takes effect at once. ||| Качество воды. Действует сразу.
+Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| Качество света сквозь тонкие поверхности (листья, ткань). Действует сразу.
+Quality of the ray-tracing structures. Takes effect at once. ||| Качество структур трассировки лучей. Действует сразу.
+Damage models of vehicles and objects. Takes effect at once. ||| Модели повреждений транспорта и объектов. Действует сразу.
+Quality of decals. Takes effect at once. ||| Качество декалей. Действует сразу.
+Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| Качество глубоких поверхностей (снег, грязь, деформируемый песок). Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the sun's screen-space shadows. Takes effect at once. ||| Качество экранных теней от солнца. Действует сразу.
+Quality of fur. Takes effect at once. ||| Качество шерсти. Действует сразу.
+Distance scale of grass detail. Takes effect at once. ||| Масштаб дистанции детализации травы. Действует сразу.
+Memory budget of hair on the card. Takes effect at once. ||| Бюджет памяти волос на карте. Действует сразу.
+Quality of the hair simulation. Takes effect at once. ||| Качество симуляции волос. Действует сразу.
+Distance scale of object detail. Takes effect at once. ||| Масштаб дистанции детализации объектов. Действует сразу.
+Size under which small objects are not drawn. Takes effect at once. ||| Размер, ниже которого мелкие объекты не отрисовываются. Действует сразу.
+Quality of texture streaming. Takes effect at once. ||| Качество потоковой загрузки текстур. Действует сразу.
+Quality of parallax occlusion mapping. Takes effect at once. ||| Качество параллакс-окклюзии. Действует сразу.
+Ray-traced shadows of the sun. Takes effect at once. ||| Тени от солнца с трассировкой лучей. Действует сразу.
+Ray-traced shadows of local lights. Takes effect at once. ||| Тени от локальных источников света с трассировкой лучей. Действует сразу.
+Ray-traced shadows of distant lights. Takes effect at once. ||| Тени от дальних источников света с трассировкой лучей. Действует сразу.
+Ray-traced shadows of moving objects. Takes effect at once. ||| Тени движущихся объектов с трассировкой лучей. Действует сразу.
+Quality of shadows of see-through surfaces. Takes effect at once. ||| Качество теней полупрозрачных поверхностей. Действует сразу.
+Tinted shadows of see-through surfaces. Takes effect at once. ||| Окрашенные тени полупрозрачных поверхностей. Действует сразу.
+Quality of grass shadows. Takes effect at once. ||| Качество теней травы. Действует сразу.
+Long shadows. Takes effect at once. ||| Длинные тени. Действует сразу.
+Shadows of particles. Takes effect at once. ||| Тени частиц. Действует сразу.
+Soft shadows. Takes effect at once: the title makes its renderer's resources again. ||| Мягкие тени. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Samples of the screen-space reflection and occlusion. Takes effect at once. ||| Выборки экранных отражений и окклюзии. Действует сразу.
+Quality of trees. Takes effect at once. ||| Качество деревьев. Действует сразу.
+Tessellation of trees. Takes effect at once. ||| Тесселяция деревьев. Действует сразу.
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| Качество имитаций (плоских заменителей дальних объектов). Действует сразу.
+Detail bias of vehicles. Takes effect at once. ||| Смещение детализации транспорта. Действует сразу.
+Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| Качество освещения объёмных эффектов. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| Качество освещения воды. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Width of the water reflection. Takes effect at once. ||| Ширина отражения воды. Действует сразу.
+Height of the water reflection. Takes effect at once. ||| Высота отражения воды. Действует сразу.
+Screen-space reflections on water. Takes effect at once. ||| Экранные отражения на воде. Действует сразу.
+Quality of the water simulation. Takes effect at once: the title makes its renderer's resources again. ||| Качество симуляции воды. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the water surface wave simulation. Takes effect at once. ||| Качество симуляции волн на поверхности воды. Действует сразу.
+Tessellation of water. Takes effect at once. ||| Тесселяция воды. Действует сразу.
+Quality of the world height-map shadows. Takes effect at once. ||| Качество теней карты высот мира. Действует сразу.
+Multisampling of the map. Takes effect at once. ||| Мультисэмплинг карты. Действует сразу.
+Variable-rate shading. Takes effect at once. ||| Шейдинг с переменной частотой. Действует сразу.
+Quality of the time-of-day effects. Takes effect at once. ||| Качество эффектов смены времени суток. Действует сразу.
+Texture level bias added by hand (below 0 sharper, above 0 blurrier). Takes effect at once. ||| Смещение уровня текстур, задаваемое вручную (ниже 0 — резче, выше 0 — мягче). Действует сразу.
+Screen effects ||| Экранные эффекты
+Vignette ||| Виньетирование
+The picture's own vignette. Off removes it. On is the game's own. Needs a restart. ||| Собственное виньетирование изображения. Выкл. убирает его. Вкл. — виньетирование игры. Нужен перезапуск.
+Aim and speed vignette ||| Виньетирование при прицеливании и скорости
+The darker vignette when aiming or moving fast. Off removes it; the exposure metering then stays as it is in those moments. On is the game's own. Needs a restart. ||| Более тёмное виньетирование при прицеливании или быстром движении. Выкл. убирает его; экспозиция в такие моменты остаётся прежней. Вкл. — виньетирование игры. Нужен перезапуск.
+Dark screen edges ||| Тёмные края экрана
+The darkening at the top, bottom and sides. Off removes it. On is the game's own. Needs a restart. ||| Затемнение сверху, снизу и по бокам. Выкл. убирает его. Вкл. — затемнение игры. Нужен перезапуск.
+Screen overlay ||| Экранное наложение
+The full-screen texture over the picture. Off removes it. On is the game's own. Needs a restart. ||| Полноэкранная текстура поверх изображения. Выкл. убирает её. Вкл. — текстура игры. Нужен перезапуск.
+Lens flare ||| Блики объектива
+Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| Блики объектива. Выкл. убирает их. Меняет исполняемый файл 1.0.2.1; другие сборки не трогаются. Вкл. — эффект игры. Нужен перезапуск.
+Depth of field ||| Глубина резкости
+The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| Размытие того, что ближе или дальше фокуса. Выкл. убирает его. Вкл. — эффект игры. Нужен перезапуск.
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| Трассировка лучей в игре: свет, тени, отражения. Выкл.: вместо неё работает оценка света. Программная: собственная трассировка игры, медленнее и требует больше памяти карты. Аппаратная: лучи выполняются на RT-ядрах карты. Пробный режим.
+Hardware ||| Аппаратный
+Software ||| Программный
+Installing {0}... ||| Установка {0}...
+{0} = {1} written to settings.ini. ||| {0} = {1} записано в settings.ini.
+Installed for: {0} ||| Установлено для: {0}
+Update available: {0} ||| Доступно обновление: {0}
+Latest version: {0} ||| Последняя версия: {0}
+Up to date ({0}). ||| Актуально ({0}).
+Installed: {0}. Update available: {1}. ||| Установлено: {0}. Доступно обновление: {1}.
+Installed: {0} (up to date). ||| Установлено: {0} (актуально).
+Latest release: {0}. Click Install to download it. ||| Последний релиз: {0}. Нажмите «Установить», чтобы скачать.
+Input: {0} ||| Вход: {0}
+Output: {0} ||| Выход: {0}
+■  Stop Game ||| ■  Остановить игру
+Updated ||| Обновлено
+Updated: {0} ||| Обновлено: {0}
+1 level down ||| На 1 уровень ниже
+2 levels down ||| На 2 уровня ниже
+boost ||| буст
+full ||| полный
+ultra ||| ультра
+{0}  (experimental) ||| {0}  (экспериментальная)
+Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set. ||| Очищено. Кнопки этого пользовательского раннера отключены, пока не задан адрес GitHub.
+Saved: {0} ||| Сохранено: {0}
+This runner has no console selection. ||| У этого раннера нет выбора консоли.
+the latest release has no darner.exe. ||| в последнем релизе нет darner.exe.
+the latest release has no {0}. ||| в последнем релизе нет {0}.
+the latest release has no {0}. Use the Releases page. ||| в последнем релизе нет {0}. Используйте страницу релизов.
+Foxhound.exe was not found in the zip. ||| Foxhound.exe не найден в zip-архиве.
+Installed in {0} ||| Установлено в {0}
+The installed version is unknown. Latest release: {0}. Click Install to get it. ||| Установленная версия неизвестна. Последний релиз: {0}. Нажмите «Установить», чтобы получить его.
+Add variable ||| Добавить переменную
+No GitHub URL set yet. Set it in Custom Runners above. ||| Адрес GitHub пока не задан. Задайте его в разделе «Пользовательские раннеры» выше.
+Exe runs ||| Exe запущен
+First frame ||| Первый кадр
+Main menu ||| Главное меню
+In the world ||| В мире
+Playable ||| Можно играть
+Complete ||| Завершено
+Groundwork ||| Подготовка
+RT on ||| RT вкл.
+RT off ||| RT выкл.
+{n0} testers · {n1} with evidence ||| {n0} тестировщиков · {n1} с доказательствами
+All files ||| Все файлы
+1080p class: Series S (lightest) ||| Класс 1080p: Series S (самый лёгкий)
+1440p: Series X (tested) ||| 1440p: Series X (проверено)
+4K: Series X profile ||| 4K: профиль Series X
+Fullscreen (borderless) ||| Полноэкранный (без рамки)
+Borderless window ||| Окно без рамки
+Window with a title bar ||| Окно с заголовком
+30 fps (the title's own) ||| 30 fps (родной для игры)
+60 fps (experimental) ||| 60 fps (экспериментально)
+Detail on demand ||| Детализация по запросу
+All detail loaded ||| Вся детализация загружена
+Normal ||| Обычный
+Above normal ||| Выше обычного
+Profile 1 ||| Профиль 1
+Profile 2 ||| Профиль 2
+Profile 3 ||| Профиль 3
+Profile 4 ||| Профиль 4
+The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead. Takes effect at once: the title makes its renderer's resources again. ||| Собственный размер рендеринга игры как часть выходного размера; пока DLSS или FSR масштабируют изображение, вместо него используется его размер. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Quality of the shadows of local lights. Takes effect at once: the title makes its renderer's resources again. ||| Качество теней от локальных источников света. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Lets the title run work on its asynchronous compute queue. Takes effect at once. ||| Позволяет игре выполнять работу в своей асинхронной очереди вычислений. Действует сразу.
+Resolution of decoration textures, as a power-of-two shift down. Takes effect at once: the title makes its renderer's resources again. ||| Разрешение декоративных текстур, как сдвиг степени двойки вниз. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Texture detail distance scale, all textures. Takes effect at once. ||| Масштаб дистанции детализации текстур, все текстуры. Действует сразу.
+Texture detail distance scale, high-detail materials. Takes effect at once. ||| Масштаб дистанции детализации текстур, материалы высокой детализации. Действует сразу.
+Texture detail distance scale, medium-detail materials. Takes effect at once. ||| Масштаб дистанции детализации текстур, материалы средней детализации. Действует сразу.
+Texture detail distance scale, low-detail materials. Takes effect at once. ||| Масштаб дистанции детализации текстур, материалы низкой детализации. Действует сразу.
+Texture detail distance scale, buildings. Takes effect at once. ||| Масштаб дистанции детализации текстур, здания. Действует сразу.
+Texture detail distance scale, objects. Takes effect at once. ||| Масштаб дистанции детализации текстур, объекты. Действует сразу.
+Texture detail distance scale, high-detail models. Takes effect at once. ||| Масштаб дистанции детализации текстур, модели высокой детализации. Действует сразу.
+Texture detail distance scale, high-detail models without a parent. Takes effect at once. ||| Масштаб дистанции детализации текстур, модели высокой детализации без родителя. Действует сразу.
+Texture detail distance scale, distant models. Takes effect at once. ||| Масштаб дистанции детализации текстур, удалённые модели. Действует сразу.
+Texture detail distance scale, far models, level 1. Takes effect at once. ||| Масштаб дистанции детализации текстур, дальние модели, уровень 1. Действует сразу.
+Texture detail distance scale, far models, level 2. Takes effect at once. ||| Масштаб дистанции детализации текстур, дальние модели, уровень 2. Действует сразу.
+Texture detail distance scale, far models, level 3. Takes effect at once. ||| Масштаб дистанции детализации текстур, дальние модели, уровень 3. Действует сразу.
+Texture detail distance scale, far models, level 4. Takes effect at once. ||| Масштаб дистанции детализации текстур, дальние модели, уровень 4. Действует сразу.
+Texture detail upgrades the streamer makes a frame at most. Takes effect at once. ||| Максимум улучшений детализации текстур за кадр, которые делает стример. Действует сразу.
+Resolution of lens flares, as a power-of-two division of the screen. Takes effect at once. ||| Разрешение бликов, как деление экрана на степень двойки. Действует сразу.
+Highest texture quality of people. Takes effect at once. ||| Максимальное качество текстур людей. Действует сразу.
+Highest texture quality of people's props. Takes effect at once. ||| Максимальное качество текстур предметов людей. Действует сразу.
+Lets the title use its transfer queues. Takes effect at once. ||| Позволяет игре использовать свои очереди передачи. Действует сразу.
+Highest texture quality of vehicles. Takes effect at once. ||| Максимальное качество текстур транспорта. Действует сразу.
+Vehicles in high detail at once. Takes effect at once. ||| Транспорт высокой детализации одновременно. Действует сразу.
+Ray marching of volumetric effects at an unclamped resolution. Takes effect at once: the title makes its renderer's resources again. ||| Ray marching объёмных эффектов в неограниченном разрешении. Действует сразу: игра заново создаёт ресурсы рендеринга.
+Highest texture quality of weapons. Takes effect at once. ||| Максимальное качество текстур оружия. Действует сразу.
+  by ReTerryDavis ||| от ReTerryDavis
+  by readmet3xt-lab ||| от readmet3xt-lab
+  by recklessfish ||| от recklessfish
+Top 10 of The race, from  ||| Топ-10 The race, с
+The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| Размытие движения игры. Действует сразу: игра заново создаёт ресурсы рендеринга.
+The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| Гамма изображения: 2,4 при значении игры по умолчанию 15 (gamma x 0,0533 + 1,6). Действует сразу.
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Частота кадров, которую игра держит рядом с ограничением; читатель не найден. Действует сразу.
+A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Вторая сила резкости из расширенной части; читатель не найден. Действует сразу.
+Installed in {0} (release {1}) ||| Установлено в {0} (версия {1})
 Pipeline / shared cache for CNF ||| Pipeline / общий кэш для CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / общий кэш для Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Larpcity

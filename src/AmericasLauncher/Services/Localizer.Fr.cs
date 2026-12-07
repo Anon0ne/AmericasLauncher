@@ -639,6 +639,321 @@ Choose a CNF release to download: ||| Choisissez une version de CNF à télécha
 Download the normal runner first: 1. Get the runner. ||| Téléchargez d'abord le runner normal : 1. Obtenir le runner.
 Not applied yet. Click Install V. ||| Pas encore appliqué. Cliquez sur Installer V.
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Remet le larp.exe normal (larp-original.exe). Ne fonctionne que tant que le fix est appliqué.
+Launch options could not be opened ({0}). Changes will not be saved until the launcher is restarted. ||| Impossible d'ouvrir les options de lancement ({0}). Les modifications ne seront pas enregistrées tant que le lanceur n'est pas redémarré.
+Launch options could not be read ({0}). Changes will not be saved until the launcher is restarted. ||| Impossible de lire les options de lancement ({0}). Les modifications ne seront pas enregistrées tant que le lanceur n'est pas redémarré.
+Launch options could not be read ({0}). The file was kept as {1}. ||| Impossible de lire les options de lancement ({0}). Le fichier a été conservé sous le nom {1}.
+The launch options file was damaged; it was kept as {0} and rewritten. ||| Le fichier des options de lancement était endommagé ; il a été conservé sous le nom {0} puis réécrit.
+Unknown error ||| Erreur inconnue
+2x ||| 2x
+3x ||| 3x
+4x ||| 4x
+5x ||| 5x
+1920x1080 (DLAA) ||| 1920x1080 (DLAA)
+Memory ||| Mémoire
+Tools ||| Outils
+Keyboard ||| Clavier
+Gamepad ||| Manette
+DualSense (native) ||| DualSense (natif)
+Left out ||| Non utilisé
+Run (slower, smears) ||| Exécuter (plus lent, traînée)
+Every frame ||| Chaque image
+Every 4 frames ||| Toutes les 4 images
+0% (off) ||| 0 % (désactivé)
+10% ||| 10 %
+20% ||| 20 %
+30% ||| 30 %
+40% ||| 40 %
+50% ||| 50 %
+60% ||| 60 %
+70% ||| 70 %
+80% ||| 80 %
+90% ||| 90 %
+100% (max) ||| 100 % (max)
+1 (off) ||| 1 (désactivé)
+0 (off) ||| 0 (désactivé)
+Saved in {0}. FoxHound reads them when it starts. Keys this page does not show are kept as they are. ||| Enregistré dans {0}. FoxHound les lit au démarrage. Les clés que cette page n'affiche pas sont conservées telles quelles.
+No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here. ||| Aucun paramètre FoxHound pour l'instant. Lancez Foxhound.exe une fois et choisissez son dossier de jeu ; ces paramètres apparaîtront alors ici.
+GPU: AMD ||| GPU : AMD
+GPU: Nvidia ||| GPU : Nvidia
+GitHub ↗ ||| GitHub ↗
+•  CNF ||| •  CNF
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for: {0}. ||| Votre sauvegarde actuelle a été conservée dans un dossier de sauvegarde nommé saves.old, à côté du dossier des sauvegardes, pour : {0}.
+This backup stays the same from now on, however often you install. To bring your current save back, press Re-Save. ||| Cette sauvegarde reste identique désormais, quel que soit le nombre d'installations. Pour restaurer votre sauvegarde actuelle, appuyez sur Re-Save.
+VIctory Based Runners ||| Runners basés sur VIctory
+There is no victory.exe to delete yet. Install the runner first. ||| Il n'y a pas encore de victory.exe à supprimer. Installez d'abord le runner.
+{0} is not in the CNF folder. Install CNF again. ||| {0} n'est pas dans le dossier CNF. Réinstallez CNF.
+Delete everything in the mods folder of {0}? ||| Supprimer tout le contenu du dossier mods de {0} ?
+Some files could not be deleted: ||| Certains fichiers n'ont pas pu être supprimés :
+Frame-rate cap ||| Limite de fréquence d'images
+Upscaler ||| Upscaler
+Upscaler mode ||| Mode de l'upscaler
+Upscaler sharpening ||| Netteté de l'upscaler
+Frame generator ||| Générateur d'images
+Texture detail ||| Détail des textures
+Render scale (title's) ||| Échelle de rendu (du jeu)
+Temporal anti-aliasing ||| Anticrénelage temporel
+Motion blur ||| Flou de mouvement
+Motion blur limit ||| Limite du flou de mouvement
+Motion blur scale ||| Échelle du flou de mouvement
+Gamma ||| Gamma
+Sync interval ||| Intervalle de synchronisation
+Desired frame rate ||| Fréquence d'images souhaitée
+Sun shadow quality ||| Qualité des ombres du soleil
+Global illumination quality ||| Qualité de l'éclairage global
+Graphics quality preset ||| Préréglage de qualité graphique
+Lighting quality ||| Qualité de l'éclairage
+Local shadow quality ||| Qualité des ombres locales
+Mirror quality ||| Qualité des miroirs
+Particle quality ||| Qualité des particules
+Reflection quality ||| Qualité des reflets
+Subsurface scattering ||| Diffusion sous-surface
+Tessellation ||| Tessellation
+Texture quality ||| Qualité des textures
+Volumetrics quality ||| Qualité des volumétriques
+Water quality ||| Qualité de l'eau
+Asynchronous compute ||| Calcul asynchrone
+Light through thin surfaces ||| Lumière à travers les surfaces fines
+Ray-tracing structure quality ||| Qualité des structures de ray tracing
+Damage models ||| Modèles de dégâts
+Decal quality ||| Qualité des décalques
+Decoration texture shift ||| Décalage des textures de décoration
+Deep surface quality ||| Qualité des surfaces profondes
+Sun screen-space shadows ||| Ombres du soleil en espace écran
+Fur display quality ||| Qualité d'affichage de la fourrure
+Grass detail distance ||| Distance de détail de l'herbe
+Hair memory budget ||| Budget mémoire des cheveux
+Hair simulation quality ||| Qualité de la simulation des cheveux
+Object detail distance ||| Distance de détail des objets
+Texture distance, all ||| Distance des textures, toutes
+Texture distance, high mat ||| Distance des textures, matériaux élevés
+Texture distance, medium mat ||| Distance des textures, matériaux moyens
+Texture distance, low mat ||| Distance des textures, matériaux bas
+Texture distance, buildings ||| Distance des textures, bâtiments
+Texture distance, objects ||| Distance des textures, objets
+Texture distance, HD models ||| Distance des textures, modèles HD
+Texture distance, lone HD ||| Distance des textures, HD isolé
+Texture distance, distant ||| Distance des textures, lointain
+Texture distance, far 1 ||| Distance des textures, lointain 1
+Texture distance, far 2 ||| Distance des textures, lointain 2
+Texture distance, far 3 ||| Distance des textures, lointain 3
+Texture distance, far 4 ||| Distance des textures, lointain 4
+Small object cull size ||| Taille de suppression des petits objets
+Texture upgrades a frame ||| Améliorations de textures par image
+Texture streaming quality ||| Qualité du streaming de textures
+Lens flare resolution shift ||| Décalage de résolution des reflets de lentille
+People texture limit ||| Limite des textures des personnes
+People props texture limit ||| Limite des textures des accessoires des personnes
+Parallax occlusion quality ||| Qualité de l'occlusion de parallaxe
+Ray-traced sun shadows ||| Ombres du soleil en ray tracing
+Ray-traced local shadows ||| Ombres locales en ray tracing
+Ray-traced distant lights ||| Lumières lointaines en ray tracing
+Ray-traced moving shadows ||| Ombres mobiles en ray tracing
+See-through shadow quality ||| Qualité des ombres des surfaces translucides
+Tinted see-through shadows ||| Ombres teintées des surfaces translucides
+Grass shadows ||| Ombres de l'herbe
+Long shadows ||| Ombres longues
+Particle shadows ||| Ombres des particules
+Soft shadows ||| Ombres douces
+Sharpening strength (adv.) ||| Force de la netteté (avancé)
+Screen-space samples ||| Échantillons en espace écran
+Transfer queues ||| Files de transfert
+Tree quality ||| Qualité des arbres
+Tree tessellation ||| Tessellation des arbres
+Imposter quality ||| Qualité des imposteurs
+Vehicle detail bias ||| Biais de détail des véhicules
+Vehicle texture limit ||| Limite des textures des véhicules
+High-detail vehicles ||| Véhicules haute définition
+Volumetric lighting quality ||| Qualité de l'éclairage volumétrique
+Volumetric full resolution ||| Volumétriques en pleine résolution
+Water lighting quality ||| Qualité de l'éclairage de l'eau
+Water reflection width ||| Largeur du reflet de l'eau
+Water reflection height ||| Hauteur du reflet de l'eau
+Water screen-space reflection ||| Reflet de l'eau en espace écran
+Water simulation quality ||| Qualité de la simulation de l'eau
+Water wave simulation ||| Simulation des vagues de l'eau
+Water tessellation ||| Tessellation de l'eau
+Weapon texture limit ||| Limite des textures des armes
+Height-map shadow quality ||| Qualité des ombres en carte de hauteur
+Map multisampling ||| Multimuestreo del mapa
+Variable-rate shading ||| Ombrage à débit variable
+Time-of-day quality ||| Qualité du cycle jour/nuit
+Texture level bias ||| Biais de niveau de texture
+Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it). Takes effect at the next start (the title makes its window and back buffers at this size once, at start). ||| Taille de sortie à laquelle le jeu rend : sa fenêtre, ses tampons arrière et les cibles dimensionnées selon la sortie (la taille de rendu en fait partie). Prend effet au prochain démarrage (le jeu crée sa fenêtre et ses tampons arrière à cette taille une fois, au démarrage).
+Frames a second the title aims for: the frame interval it asks for and the least step of its game clock. Takes effect at once. ||| Images par seconde visées par le jeu : l'intervalle d'images qu'il demande et le plus petit pas de son horloge de jeu. Prend effet immédiatement.
+What upscales the picture: NVIDIA DLSS, or AMD FSR (FSR 4 on the AMD cards that have it, else FSR 3.1), in place of the title's own, which renders at two thirds of the output size (off). Takes effect at once: the title makes its renderer's resources again. ||| Ce qui upscale l'image : NVIDIA DLSS ou AMD FSR (FSR 4 sur les cartes AMD qui le supportent, sinon FSR 3.1), à la place de celui du jeu, qui rend aux deux tiers de la taille de sortie (désactivé). Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Render size while DLSS or FSR upscales, each side as a part of the output's: quality 0.667, balanced 0.58, performance 0.5, ultra performance 0.333, to the nearest multiple of 16 pixels. Takes effect at once: the title makes its renderer's resources again. ||| Taille de rendu pendant l'upscaling DLSS ou FSR, chaque côté en fraction de celle de sortie : qualité 0,667, équilibré 0,58, performance 0,5, performance maximale 0,333, arrondi au multiple de 16 pixels le plus proche. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| Netteté de l'image agrandie : celle de FSR avec FSR, celle de NVIDIA Image Scaling avec DLSS, aucune avec l'upscaler du jeu. La netteté propre au jeu ne s'applique jamais avec un upscaler. Prend effet immédiatement.
+Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| Images générées entre les images du jeu : une, deux ou trois par image (2x à 4x ; FSR en fait une). Nécessite l'upscaling DLSS ou FSR. Prend effet immédiatement.
+What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| Ce qui génère les images entre celles du jeu : la génération d'images NVIDIA DLSS ou celle d'AMD FSR. L'une ou l'autre fonctionne avec l'un ou l'autre upscaler. Prend effet immédiatement.
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Le pilote lance le tick de jeu de chaque image aussi tard que la carte peut la prendre, ainsi ce que fait la manette s'affiche plus tôt. Boost maintient aussi la carte à sa fréquence la plus haute. Cartes NVIDIA. Prend effet immédiatement.
+Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| Textures en streaming une ou deux échelles plus grossières que ce que demande le jeu, à toutes les distances : chaque niveau en moins retire environ les trois quarts de la mémoire des textures les plus proches sur la carte. Pour une carte dont la mémoire se remplit (la ligne VRAM du panneau, F9). Prend effet immédiatement.
+The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| L'anticrénelage temporel du jeu : 0 le désactive, au-dessus de 0 il est activé (1 est la valeur par défaut du jeu). Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| Flou le plus long, la limite de la longueur du flou de mouvement (la valeur par défaut du jeu est 16). Prend effet immédiatement.
+Strength of the motion blur, a factor on its length (the title's default is 1). Takes effect at once. ||| Force du flou de mouvement, un facteur appliqué à sa longueur (la valeur par défaut du jeu est 1). Prend effet immédiatement.
+Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0. Takes effect at once: the title makes its renderer's resources again. ||| La fréquence de rafraîchissement de l'écran définit une image ; elle ne fixe la fréquence d'images que lorsque la limite de fréquence est à 0. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the sun's shadows. Takes effect at once: the title makes its renderer's resources again. ||| Qualité des ombres du soleil. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the global illumination. Takes effect at once: the title makes its renderer's resources again. ||| Qualité de l'éclairage global. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+The title's graphics preset number; no reader of it was found. Takes effect at once. ||| Numéro de préréglage graphique du jeu ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
+Quality of the lighting. Takes effect at once. ||| Qualité de l'éclairage. Prend effet immédiatement.
+Quality of mirror reflections. Takes effect at once: the title makes its renderer's resources again. ||| Qualité des reflets miroir. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of particles. Takes effect at once. ||| Qualité des particules. Prend effet immédiatement.
+Quality of reflections. Takes effect at once: the title makes its renderer's resources again. ||| Qualité des reflets. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of subsurface scattering (skin and the like). Takes effect at once: the title makes its renderer's resources again. ||| Qualité de la diffusion sous-surface (peau et similaires). Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Tessellation level. Takes effect at once. ||| Niveau de tessellation. Prend effet immédiatement.
+Texture quality; no reader of it was found. Takes effect at once. ||| Qualité des textures ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
+Quality of volumetric effects (fog, light shafts). Takes effect at once. ||| Qualité des effets volumétriques (brouillard, rais de lumière). Prend effet immédiatement.
+Quality of water. Takes effect at once. ||| Qualité de l'eau. Prend effet immédiatement.
+Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| Qualité de la lumière à travers les surfaces fines (feuilles, tissus). Prend effet immédiatement.
+Quality of the ray-tracing structures. Takes effect at once. ||| Qualité des structures de ray tracing. Prend effet immédiatement.
+Damage models of vehicles and objects. Takes effect at once. ||| Modèles de dégâts des véhicules et des objets. Prend effet immédiatement.
+Quality of decals. Takes effect at once. ||| Qualité des décalques. Prend effet immédiatement.
+Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| Qualité des surfaces profondes (neige, boue, sable qui se déforme). Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the sun's screen-space shadows. Takes effect at once. ||| Qualité des ombres en espace écran du soleil. Prend effet immédiatement.
+Quality of fur. Takes effect at once. ||| Qualité de la fourrure. Prend effet immédiatement.
+Distance scale of grass detail. Takes effect at once. ||| Échelle de distance du détail de l'herbe. Prend effet immédiatement.
+Memory budget of hair on the card. Takes effect at once. ||| Budget mémoire des cheveux sur la carte. Prend effet immédiatement.
+Quality of the hair simulation. Takes effect at once. ||| Qualité de la simulation des cheveux. Prend effet immédiatement.
+Distance scale of object detail. Takes effect at once. ||| Échelle de distance du détail des objets. Prend effet immédiatement.
+Size under which small objects are not drawn. Takes effect at once. ||| Taille en dessous de laquelle les petits objets ne sont pas dessinés. Prend effet immédiatement.
+Quality of texture streaming. Takes effect at once. ||| Qualité du streaming de textures. Prend effet immédiatement.
+Quality of parallax occlusion mapping. Takes effect at once. ||| Qualité du mapping d'occlusion de parallaxe. Prend effet immédiatement.
+Ray-traced shadows of the sun. Takes effect at once. ||| Ombres du soleil en ray tracing. Prend effet immédiatement.
+Ray-traced shadows of local lights. Takes effect at once. ||| Ombres des lumières locales en ray tracing. Prend effet immédiatement.
+Ray-traced shadows of distant lights. Takes effect at once. ||| Ombres des lumières lointaines en ray tracing. Prend effet immédiatement.
+Ray-traced shadows of moving objects. Takes effect at once. ||| Ombres des objets mobiles en ray tracing. Prend effet immédiatement.
+Quality of shadows of see-through surfaces. Takes effect at once. ||| Qualité des ombres des surfaces translucides. Prend effet immédiatement.
+Tinted shadows of see-through surfaces. Takes effect at once. ||| Ombres teintées des surfaces translucides. Prend effet immédiatement.
+Quality of grass shadows. Takes effect at once. ||| Qualité des ombres de l'herbe. Prend effet immédiatement.
+Long shadows. Takes effect at once. ||| Ombres longues. Prend effet immédiatement.
+Shadows of particles. Takes effect at once. ||| Ombres des particules. Prend effet immédiatement.
+Soft shadows. Takes effect at once: the title makes its renderer's resources again. ||| Ombres douces. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Samples of the screen-space reflection and occlusion. Takes effect at once. ||| Échantillons de la réflexion et de l'occlusion en espace écran. Prend effet immédiatement.
+Quality of trees. Takes effect at once. ||| Qualité des arbres. Prend effet immédiatement.
+Tessellation of trees. Takes effect at once. ||| Tessellation des arbres. Prend effet immédiatement.
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| Qualité des imposteurs (substituts plats d'objets lointains). Prend effet immédiatement.
+Detail bias of vehicles. Takes effect at once. ||| Biais de détail des véhicules. Prend effet immédiatement.
+Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| Qualité de l'éclairage des effets volumétriques. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| Qualité de l'éclairage de l'eau. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Width of the water reflection. Takes effect at once. ||| Largeur du reflet de l'eau. Prend effet immédiatement.
+Height of the water reflection. Takes effect at once. ||| Hauteur du reflet de l'eau. Prend effet immédiatement.
+Screen-space reflections on water. Takes effect at once. ||| Reflets en espace écran sur l'eau. Prend effet immédiatement.
+Quality of the water simulation. Takes effect at once: the title makes its renderer's resources again. ||| Qualité de la simulation de l'eau. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the water surface wave simulation. Takes effect at once. ||| Qualité de la simulation des vagues à la surface de l'eau. Prend effet immédiatement.
+Tessellation of water. Takes effect at once. ||| Tessellation de l'eau. Prend effet immédiatement.
+Quality of the world height-map shadows. Takes effect at once. ||| Qualité des ombres de la carte de hauteur du monde. Prend effet immédiatement.
+Multisampling of the map. Takes effect at once. ||| Multisampling de la carte. Prend effet immédiatement.
+Variable-rate shading. Takes effect at once. ||| Ombrage à débit variable. Prend effet immédiatement.
+Quality of the time-of-day effects. Takes effect at once. ||| Qualité des effets du cycle jour/nuit. Prend effet immédiatement.
+Texture level bias added by hand (below 0 sharper, above 0 blurrier). Takes effect at once. ||| Biais de niveau de texture ajouté manuellement (en dessous de 0 plus net, au-dessus de 0 plus flou). Prend effet immédiatement.
+Screen effects ||| Effets d'écran
+Vignette ||| Vignettage
+The picture's own vignette. Off removes it. On is the game's own. Needs a restart. ||| Le vignettage propre à l'image. Désactivé le supprime. Activé correspond à celui du jeu. Redémarrage nécessaire.
+Aim and speed vignette ||| Vignettage en visée et à grande vitesse
+The darker vignette when aiming or moving fast. Off removes it; the exposure metering then stays as it is in those moments. On is the game's own. Needs a restart. ||| Le vignettage plus sombre lors de la visée ou d'un déplacement rapide. Désactivé le supprime ; la mesure d'exposition reste alors telle quelle. Activé correspond à celui du jeu. Redémarrage nécessaire.
+Dark screen edges ||| Bords d'écran sombres
+The darkening at the top, bottom and sides. Off removes it. On is the game's own. Needs a restart. ||| L'assombrissement en haut, en bas et sur les côtés. Désactivé le supprime. Activé correspond à celui du jeu. Redémarrage nécessaire.
+Screen overlay ||| Superposition d'écran
+The full-screen texture over the picture. Off removes it. On is the game's own. Needs a restart. ||| La texture plein écran par-dessus l'image. Désactivé la supprime. Activé correspond à celle du jeu. Redémarrage nécessaire.
+Lens flare ||| Reflets de lentille
+Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| Reflets de lentille. Désactivé les supprime. Modifie l'exécutable 1.0.2.1 ; une autre version n'est pas touchée. Activé correspond à celui du jeu. Redémarrage nécessaire.
+Depth of field ||| Profondeur de champ
+The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| Le flou de ce qui est plus proche ou plus loin que la mise au point. Désactivé le supprime. Activé correspond à celui du jeu. Redémarrage nécessaire.
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| Ray tracing du jeu : lumière, ombres, reflets. Désactivé : l'estimation de lumière prend le relais. Logiciel : le ray tracing propre au jeu, plus lent et plus gourmand en mémoire de carte. Matériel : ses rayons s'exécutent sur les cœurs ray tracing de la carte. Un essai.
+Hardware ||| Matériel
+Software ||| Logiciel
+Installing {0}... ||| Installation de {0}...
+{0} = {1} written to settings.ini. ||| {0} = {1} écrit dans settings.ini.
+Installed for: {0} ||| Installé pour : {0}
+Update available: {0} ||| Mise à jour disponible : {0}
+Latest version: {0} ||| Dernière version : {0}
+Up to date ({0}). ||| À jour ({0}).
+Installed: {0}. Update available: {1}. ||| Installé : {0}. Mise à jour disponible : {1}.
+Installed: {0} (up to date). ||| Installé : {0} (à jour).
+Latest release: {0}. Click Install to download it. ||| Dernière version : {0}. Cliquez sur Installer pour la télécharger.
+Input: {0} ||| Entrée : {0}
+Output: {0} ||| Sortie : {0}
+■  Stop Game ||| ■  Arrêter le jeu
+Updated ||| Mis à jour
+Updated: {0} ||| Mis à jour : {0}
+1 level down ||| 1 niveau plus bas
+2 levels down ||| 2 niveaux plus bas
+boost ||| boost
+full ||| complet
+ultra ||| ultra
+{0}  (experimental) ||| {0}  (expérimental)
+Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set. ||| Effacé. Les boutons de ce runner personnalisé sont désactivés tant qu'aucune URL GitHub n'est définie.
+Saved: {0} ||| Enregistré : {0}
+This runner has no console selection. ||| Ce runner n'a pas de sélection de console.
+the latest release has no darner.exe. ||| la dernière version ne contient pas darner.exe.
+the latest release has no {0}. ||| la dernière version ne contient pas {0}.
+the latest release has no {0}. Use the Releases page. ||| la dernière version ne contient pas {0}. Utilisez la page des versions.
+Foxhound.exe was not found in the zip. ||| Foxhound.exe introuvable dans le zip.
+Installed in {0} ||| Installé dans {0}
+The installed version is unknown. Latest release: {0}. Click Install to get it. ||| La version installée est inconnue. Dernière version : {0}. Cliquez sur Installer pour l'obtenir.
+Add variable ||| Ajouter une variable
+No GitHub URL set yet. Set it in Custom Runners above. ||| Aucune URL GitHub définie. Définissez-la dans Runners personnalisés ci-dessus.
+Exe runs ||| L'exe se lance
+First frame ||| Première image
+Main menu ||| Menu principal
+In the world ||| Dans le monde
+Playable ||| Jouable
+Complete ||| Terminé
+Groundwork ||| Travaux préparatoires
+RT on ||| RT activé
+RT off ||| RT désactivé
+{n0} testers · {n1} with evidence ||| {n0} testeurs · {n1} avec preuves
+All files ||| Tous les fichiers
+1080p class: Series S (lightest) ||| Classe 1080p : Series S (la plus légère)
+1440p: Series X (tested) ||| 1440p : Series X (testé)
+4K: Series X profile ||| 4K : profil Series X
+Fullscreen (borderless) ||| Plein écran (sans bordure)
+Borderless window ||| Fenêtre sans bordure
+Window with a title bar ||| Fenêtre avec barre de titre
+30 fps (the title's own) ||| 30 fps (celui du jeu)
+60 fps (experimental) ||| 60 fps (expérimental)
+Detail on demand ||| Détail à la demande
+All detail loaded ||| Tout le détail chargé
+Normal ||| Normal
+Above normal ||| Au-dessus de la normale
+Profile 1 ||| Profil 1
+Profile 2 ||| Profil 2
+Profile 3 ||| Profil 3
+Profile 4 ||| Profil 4
+The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead. Takes effect at once: the title makes its renderer's resources again. ||| La taille de rendu propre au jeu, comme partie de la taille de sortie ; pendant que DLSS ou FSR upscalent, c'est sa taille qui est utilisée à la place. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Quality of the shadows of local lights. Takes effect at once: the title makes its renderer's resources again. ||| Qualité des ombres des lumières locales. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Lets the title run work on its asynchronous compute queue. Takes effect at once. ||| Permet au jeu d'exécuter des tâches sur sa file de calcul asynchrone. Prend effet immédiatement.
+Resolution of decoration textures, as a power-of-two shift down. Takes effect at once: the title makes its renderer's resources again. ||| Résolution des textures de décoration, en décalage de puissance de deux vers le bas. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Texture detail distance scale, all textures. Takes effect at once. ||| Échelle de distance du détail des textures, toutes les textures. Prend effet immédiatement.
+Texture detail distance scale, high-detail materials. Takes effect at once. ||| Échelle de distance du détail des textures, matériaux haute définition. Prend effet immédiatement.
+Texture detail distance scale, medium-detail materials. Takes effect at once. ||| Échelle de distance du détail des textures, matériaux de détail moyen. Prend effet immédiatement.
+Texture detail distance scale, low-detail materials. Takes effect at once. ||| Échelle de distance du détail des textures, matériaux à faible détail. Prend effet immédiatement.
+Texture detail distance scale, buildings. Takes effect at once. ||| Échelle de distance du détail des textures, bâtiments. Prend effet immédiatement.
+Texture detail distance scale, objects. Takes effect at once. ||| Échelle de distance du détail des textures, objets. Prend effet immédiatement.
+Texture detail distance scale, high-detail models. Takes effect at once. ||| Échelle de distance du détail des textures, modèles haute définition. Prend effet immédiatement.
+Texture detail distance scale, high-detail models without a parent. Takes effect at once. ||| Échelle de distance du détail des textures, modèles haute définition sans parent. Prend effet immédiatement.
+Texture detail distance scale, distant models. Takes effect at once. ||| Échelle de distance du détail des textures, modèles lointains. Prend effet immédiatement.
+Texture detail distance scale, far models, level 1. Takes effect at once. ||| Échelle de distance du détail des textures, modèles lointains, niveau 1. Prend effet immédiatement.
+Texture detail distance scale, far models, level 2. Takes effect at once. ||| Échelle de distance du détail des textures, modèles lointains, niveau 2. Prend effet immédiatement.
+Texture detail distance scale, far models, level 3. Takes effect at once. ||| Échelle de distance du détail des textures, modèles lointains, niveau 3. Prend effet immédiatement.
+Texture detail distance scale, far models, level 4. Takes effect at once. ||| Échelle de distance du détail des textures, modèles lointains, niveau 4. Prend effet immédiatement.
+Texture detail upgrades the streamer makes a frame at most. Takes effect at once. ||| Améliorations de détail des textures que le streamer effectue au maximum par image. Prend effet immédiatement.
+Resolution of lens flares, as a power-of-two division of the screen. Takes effect at once. ||| Résolution des reflets de lentille, en division de puissance de deux de l'écran. Prend effet immédiatement.
+Highest texture quality of people. Takes effect at once. ||| Qualité de texture maximale des personnes. Prend effet immédiatement.
+Highest texture quality of people's props. Takes effect at once. ||| Qualité de texture maximale des accessoires des personnes. Prend effet immédiatement.
+Lets the title use its transfer queues. Takes effect at once. ||| Permet au jeu d'utiliser ses files de transfert. Prend effet immédiatement.
+Highest texture quality of vehicles. Takes effect at once. ||| Qualité de texture maximale des véhicules. Prend effet immédiatement.
+Vehicles in high detail at once. Takes effect at once. ||| Véhicules en haute définition à la fois. Prend effet immédiatement.
+Ray marching of volumetric effects at an unclamped resolution. Takes effect at once: the title makes its renderer's resources again. ||| Ray marching des effets volumétriques à une résolution non bornée. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+Highest texture quality of weapons. Takes effect at once. ||| Qualité de texture maximale des armes. Prend effet immédiatement.
+  by ReTerryDavis ||| par ReTerryDavis
+  by readmet3xt-lab ||| par readmet3xt-lab
+  by recklessfish ||| par recklessfish
+Top 10 of The race, from  ||| Top 10 de The race, depuis
+The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| Flou de mouvement du jeu. Prend effet immédiatement : le jeu recrée ses ressources de rendu.
+The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| Gamma de l'image, 2,4 pour la valeur par défaut du jeu de 15 (gamma x 0,0533 + 1,6). Prend effet immédiatement.
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Un taux d'images que le jeu conserve à côté du plafond ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
+A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Une seconde force de netteté, de la partie avancée ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
+Installed in {0} (release {1}) ||| Installé dans {0} (version {1})
 Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache partagé pour Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache partagé pour Larpcity

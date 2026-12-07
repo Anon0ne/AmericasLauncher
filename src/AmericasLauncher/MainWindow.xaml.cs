@@ -1824,6 +1824,12 @@ public partial class MainWindow : Window
     {
         var cacheDir = RunnerService.PipelineCacheDir;
         PipelineCachePathText.Text = cacheDir;
+        PipelineCacheLoadingText.Visibility = Visibility.Visible;
+        DarnerCacheLoadingText.Visibility = Visibility.Visible;
+        CnfOriginalCacheLoadingText.Visibility = Visibility.Visible;
+        CnfCacheLoadingText.Visibility = Visibility.Visible;
+        CnfAmdCacheLoadingText.Visibility = Visibility.Visible;
+        RunnerStorageLoadingText.Visibility = Visibility.Visible;
 
         var (cacheBytes, items) = await Task.Run(() =>
         {
@@ -1840,17 +1846,20 @@ public partial class MainWindow : Window
 
         PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
         DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
+        PipelineCacheLoadingText.Visibility = Visibility.Collapsed;
         RunnerStorageList.ItemsSource = items;
+        RunnerStorageLoadingText.Visibility = Visibility.Collapsed;
 
         var darnerCache = DarnerCacheDir;
         var darnerBytes = await Task.Run(() => RunnerService.GetDirectorySize(darnerCache));
         DarnerCachePathText.Text = darnerCache;
         DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
         DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
+        DarnerCacheLoadingText.Visibility = Visibility.Collapsed;
 
-        await RefreshCacheRowAsync(CnfOriginalFolder, CnfOriginalCachePathText, CnfOriginalCacheSizeText, DeleteCnfOriginalCacheButton);
-        await RefreshCacheRowAsync(CnfCommunityFolder, CnfCachePathText, CnfCacheSizeText, DeleteCnfCacheButton);
-        await RefreshCacheRowAsync(CnfAmdFolder, CnfAmdCachePathText, CnfAmdCacheSizeText, DeleteCnfAmdCacheButton);
+        await RefreshCacheRowAsync(CnfOriginalFolder, CnfOriginalCachePathText, CnfOriginalCacheSizeText, DeleteCnfOriginalCacheButton, CnfOriginalCacheLoadingText);
+        await RefreshCacheRowAsync(CnfCommunityFolder, CnfCachePathText, CnfCacheSizeText, DeleteCnfCacheButton, CnfCacheLoadingText);
+        await RefreshCacheRowAsync(CnfAmdFolder, CnfAmdCachePathText, CnfAmdCacheSizeText, DeleteCnfAmdCacheButton, CnfAmdCacheLoadingText);
     }
 
     private static RunnerStorageItem StorageItemFor(RunnerProfile p)
@@ -1870,13 +1879,14 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Shows one shared cache row: the cache folder inside a CNF runner's folder.</summary>
-    private static async Task RefreshCacheRowAsync(string folder, System.Windows.Controls.TextBlock pathText, System.Windows.Controls.TextBlock sizeText, System.Windows.Controls.Button deleteButton)
+    private static async Task RefreshCacheRowAsync(string folder, System.Windows.Controls.TextBlock pathText, System.Windows.Controls.TextBlock sizeText, System.Windows.Controls.Button deleteButton, System.Windows.Controls.TextBlock loadingText)
     {
         var cache = Path.Combine(folder, "cache");
         var bytes = await Task.Run(() => RunnerService.GetDirectorySize(cache));
         pathText.Text = cache;
         sizeText.Text = Directory.Exists(cache) ? RunnerService.FormatBytes(bytes) : "0 B";
         deleteButton.IsEnabled = Directory.Exists(cache);
+        loadingText.Visibility = Visibility.Collapsed;
     }
 
     private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfCommunityFolder, "Larpcity (Community)");

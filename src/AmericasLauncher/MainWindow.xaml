@@ -2921,6 +2921,7 @@
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="Pipeline / Shader Cache" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
                                             <TextBlock x:Name="PipelineCachePathText" Text="%LocalAppData%\darner\cache" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="PipelineCacheLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24"/>
                                         </StackPanel>
                                         <TextBlock x:Name="PipelineCacheSizeText"
                                                    Grid.Column="1"
@@ -2955,6 +2956,7 @@
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="Pipeline / shared cache for Darner" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
                                             <TextBlock x:Name="DarnerCachePathText" Text="%LocalAppData%\darner\cache" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="DarnerCacheLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24"/>
                                         </StackPanel>
                                         <TextBlock x:Name="DarnerCacheSizeText"
                                                    Grid.Column="1"
@@ -2989,6 +2991,7 @@
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="Pipeline / shared cache for Original CNF" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
                                             <TextBlock x:Name="CnfOriginalCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="CnfOriginalCacheLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24"/>
                                         </StackPanel>
                                         <TextBlock x:Name="CnfOriginalCacheSizeText"
                                                    Grid.Column="1"
@@ -3023,6 +3026,7 @@
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="Pipeline / shared cache for Larpcity" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
                                             <TextBlock x:Name="CnfCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="CnfCacheLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24"/>
                                         </StackPanel>
                                         <TextBlock x:Name="CnfCacheSizeText"
                                                    Grid.Column="1"
@@ -3057,6 +3061,7 @@
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="Pipeline / shared cache for Larp-AMD" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
                                             <TextBlock x:Name="CnfAmdCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="CnfAmdCacheLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24"/>
                                         </StackPanel>
                                         <TextBlock x:Name="CnfAmdCacheSizeText"
                                                    Grid.Column="1"
@@ -3080,7 +3085,8 @@
                                            FontSize="13"
                                            FontWeight="SemiBold"
                                            Foreground="#CBD5E1"
-                                           Margin="0,0,0,8"/>
+                                           Margin="0,0,0,0"/>
+                                <TextBlock x:Name="RunnerStorageLoadingText" Text="Loading..." FontSize="11" Foreground="#FBBF24" Margin="0,0,0,8"/>
                                 <ItemsControl x:Name="RunnerStorageList">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
