@@ -61,6 +61,21 @@ public partial class MainWindow
         AutoSaveReSaveButton.IsEnabled = !_autoSaveBusy && AutoSaveHasBackup();
     }
 
+    /// <summary>
+    /// Builds the raw download URL with the file name percent-encoded. GitHub's contents API leaves
+    /// sequences like "%20", "%50", "%70" and "%10" unescaped in download_url, which causes 404s for
+    /// save files whose names contain a literal '%'.
+    /// </summary>
+    internal static string BuildAutoSaveDownloadUrl(string fileName, string downloadUrl)
+    {
+        var queryIndex = downloadUrl.IndexOf('?');
+        var pathPart = queryIndex >= 0 ? downloadUrl[..queryIndex] : downloadUrl;
+        var queryPart = queryIndex >= 0 ? downloadUrl[queryIndex..] : "";
+        var slashIndex = pathPart.LastIndexOf('/');
+        if (slashIndex < 0) return downloadUrl;
+        return pathPart[..(slashIndex + 1)] + Uri.EscapeDataString(fileName) + queryPart;
+    }
+
     /// <summary>Loads the list of save zips from the GitHub saves folder.</summary>
     private async Task RefreshAutoSaveListAsync()
     {
@@ -77,7 +92,7 @@ public partial class MainWindow
                 var file = JsonText(entry, "name");
                 var url = JsonText(entry, "download_url");
                 if (JsonText(entry, "type") != "file" || url.Length == 0 || !file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) continue;
-                list.Add((Path.GetFileNameWithoutExtension(file), url));
+                list.Add((Path.GetFileNameWithoutExtension(file), BuildAutoSaveDownloadUrl(file, url)));
             }
             _autoSaveSaves = list.OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList();
             AutoSaveInfoText.Text = _autoSaveSaves.Count == 0 ? "No saves in the list yet." : "";
