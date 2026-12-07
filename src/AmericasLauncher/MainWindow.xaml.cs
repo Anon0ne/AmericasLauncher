@@ -1828,25 +1828,13 @@ public partial class MainWindow : Window
         var (cacheBytes, items) = await Task.Run(() =>
         {
             var cBytes = RunnerService.GetDirectorySize(cacheDir);
-            var list = _profiles.Select(p =>
-            {
-                var dir = RunnerService.SourceDir(p);
-                var bytes = RunnerService.GetDirectorySize(dir);
-                var exists = Directory.Exists(dir);
-                return new RunnerStorageItem(
-                    p,
-                    p.Name,
-                    exists ? RunnerService.FormatBytes(bytes) : "Not installed",
-                    exists);
-            }).ToList();
-            // CNF is not a profile: its row shows the folder and can't be deleted from here.
-            var cnfBytes = RunnerService.GetDirectorySize(CnfFolderPath);
-            list.Add(new RunnerStorageItem(
-                null,
-                "CNF",
-                Directory.Exists(CnfFolderPath) ? RunnerService.FormatBytes(cnfBytes) : "Not installed",
-                false,
-                CnfFolderPath));
+            // Built-in runners first, then the three CNF runners, then Custom Runners that have a GitHub link (last).
+            // A Custom Runner without a link is not shown here.
+            var list = _profiles.Where(p => !p.IsCustom).Select(StorageItemFor).ToList();
+            list.Add(CnfStorageItem("Original CNF", CnfOriginalFolder));
+            list.Add(CnfStorageItem("Larpcity (Community)", CnfCommunityFolder));
+            list.Add(CnfStorageItem("Larp-AMD", CnfAmdFolder));
+            list.AddRange(_profiles.Where(p => p.IsCustom && !string.IsNullOrWhiteSpace(p.GitUrl)).Select(StorageItemFor));
             return (cBytes, list);
         });
 
@@ -1860,26 +1848,51 @@ public partial class MainWindow : Window
         DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
         DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
 
-        var cnfCache = CnfCacheDir;
-        var cnfCacheBytes = await Task.Run(() => RunnerService.GetDirectorySize(cnfCache));
-        CnfCachePathText.Text = cnfCache;
-        CnfCacheSizeText.Text = Directory.Exists(cnfCache) ? RunnerService.FormatBytes(cnfCacheBytes) : "0 B";
-        DeleteCnfCacheButton.IsEnabled = Directory.Exists(cnfCache);
+        await RefreshCacheRowAsync(CnfOriginalFolder, CnfOriginalCachePathText, CnfOriginalCacheSizeText, DeleteCnfOriginalCacheButton);
+        await RefreshCacheRowAsync(CnfCommunityFolder, CnfCachePathText, CnfCacheSizeText, DeleteCnfCacheButton);
+        await RefreshCacheRowAsync(CnfAmdFolder, CnfAmdCachePathText, CnfAmdCacheSizeText, DeleteCnfAmdCacheButton);
     }
 
-    /// <summary>%LOCALAPPDATA%\CNF-Larp\cache: the shared cache folder of CNF.</summary>
-    private static string CnfCacheDir => Path.Combine(CnfFolderPath, "cache");
+    private static RunnerStorageItem StorageItemFor(RunnerProfile p)
+    {
+        var dir = RunnerService.SourceDir(p);
+        var exists = Directory.Exists(dir);
+        return new RunnerStorageItem(p, p.Name, exists ? RunnerService.FormatBytes(RunnerService.GetDirectorySize(dir)) : "Not installed", exists);
+    }
 
-    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e)
+    /// <summary>One CNF runner's row in Installed Runners: its own folder, deletable when it exists.</summary>
+    private static RunnerStorageItem CnfStorageItem(string name, string folder)
+    {
+        var exists = Directory.Exists(folder);
+        return new RunnerStorageItem(null, name,
+            exists ? RunnerService.FormatBytes(RunnerService.GetDirectorySize(folder)) : "Not installed",
+            exists, folder);
+    }
+
+    /// <summary>Shows one shared cache row: the cache folder inside a CNF runner's folder.</summary>
+    private static async Task RefreshCacheRowAsync(string folder, System.Windows.Controls.TextBlock pathText, System.Windows.Controls.TextBlock sizeText, System.Windows.Controls.Button deleteButton)
+    {
+        var cache = Path.Combine(folder, "cache");
+        var bytes = await Task.Run(() => RunnerService.GetDirectorySize(cache));
+        pathText.Text = cache;
+        sizeText.Text = Directory.Exists(cache) ? RunnerService.FormatBytes(bytes) : "0 B";
+        deleteButton.IsEnabled = Directory.Exists(cache);
+    }
+
+    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfCommunityFolder, "Larpcity (Community)");
+    private async void DeleteCnfOriginalCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfOriginalFolder, "Original CNF");
+    private async void DeleteCnfAmdCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfAmdFolder, "Larp-AMD");
+
+    private async Task DeleteCnfCacheAsync(string folder, string name)
     {
         try
         {
-            await Task.Run(() => RunnerService.DeleteDirectorySafe(CnfCacheDir));
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(Path.Combine(folder, "cache")));
             await RefreshStorageAsync();
         }
         catch (Exception ex)
         {
-            LocBox.Show("Failed to delete the CNF cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            LocBox.Show($"Failed to delete the {name} cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1915,7 +1928,13 @@ public partial class MainWindow : Window
 
     private async void DeleteRunner_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not System.Windows.Controls.Button { Tag: RunnerProfile profile }) return;
+        if (sender is not System.Windows.Controls.Button { Tag: RunnerStorageItem item }) return;
+        if (item.Profile is null)
+        {
+            await DeleteCnfFolderAsync(item);
+            return;
+        }
+        var profile = item.Profile;
         try
         {
             await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.SourceDir(profile)));
@@ -1933,6 +1952,35 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             LocBox.Show($"Failed to delete {profile.Name}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    /// <summary>Deletes a CNF runner's whole folder from Installed Runners and clears its recorded tag.</summary>
+    private async Task DeleteCnfFolderAsync(RunnerStorageItem item)
+    {
+        var folder = item.Location;
+        if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return;
+        if (_cnfBusy || _cnfRunning)
+        {
+            LocBox.Show("Wait until the CNF runner has finished, then delete it.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var answer = LocBox.Show($"Delete {item.Name}? Its whole folder is removed, including everything saved in it.\n\n{folder}",
+            "Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes) return;
+        try
+        {
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(folder));
+            if (folder == CnfCommunityFolder) _config.CnfCommunityTag = "";
+            else if (folder == CnfAmdFolder) _config.CnfAmdTag = "";
+            else _config.CnfTag = "";
+            _configService.Save(_config);
+            await RefreshStorageAsync();
+            UpdateCnfState();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show($"Failed to delete {item.Name}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 

@@ -776,6 +776,18 @@
                             </StackPanel>
                         </RadioButton>
 
+                        <!-- CNF: a sub-page of Launch, first in the list -->
+                        <RadioButton x:Name="CnfNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Margin="22,-2,0,4"
+                                     Height="38"
+                                     FontSize="13"
+                                     Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="CNF" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
                         <!-- Darner: a sub-page of Launch -->
                         <RadioButton x:Name="NvidiaNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
@@ -812,18 +824,6 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </RadioButton>
-                        <!-- CNF: a sub-page of Launch, after ReVIctory -->
-                        <RadioButton x:Name="CnfNavButton" GroupName="Nav"
-                                     Style="{StaticResource NavRadioStyle}"
-                                     Margin="22,-2,0,4"
-                                     Height="38"
-                                     FontSize="13"
-                                     Checked="Nav_Checked">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
-                                <TextBlock Text="CNF" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -1945,7 +1945,11 @@
                             </Border>
                           </Popup>
                           <StackPanel>
-                          <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                          <StackPanel Orientation="Horizontal">
+                          <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                          <TextBlock x:Name="CnfOriginalWarningText" Visibility="Collapsed" FontSize="12.5" FontWeight="Bold" Foreground="#FACC15" TextWrapping="Wrap" MaxWidth="560" Margin="14,0,0,0" VerticalAlignment="Center"
+                                     Text="Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir"/>
+                          </StackPanel>
                           <TextBlock x:Name="CnfStatusText"
  Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
                           <TextBlock x:Name="CnfManualHintText" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
@@ -2166,15 +2170,41 @@
 
                 <!-- VIEW: SAVE (Darner & Victory Based Runners in one page) -->
                 <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="0,0,0,16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="820"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
+                    <StackPanel Margin="0,0,0,16">
                         <TextBlock Text="Save" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <TextBlock Text="All Victory-based runners support this page."
                                    FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,6,0,12"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="820"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Auto Save (left) -->
+                        <Border Grid.Column="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,16,16" VerticalAlignment="Stretch">
+<DockPanel>
+                                <StackPanel DockPanel.Dock="Top">
+                                    <TextBlock Text="Auto Save" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <TextBlock Text="Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both."
+                                               FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="AutoSaveInstall_Click"/>
+                                        <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" IsEnabled="False" Click="AutoSaveReSave_Click"/>
+                                    </WrapPanel>
+                                    <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                </StackPanel>
+                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="2,3">
+                                                <TextBlock Text="{Binding Name}" Foreground="#E2E8F0" Margin="0,0,12,0"/>
+                                                <TextBlock Text="{Binding InstalledOn}" Foreground="#4ADE80" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </DockPanel>
+                        </Border>
+                        <StackPanel Grid.Column="1" MaxWidth="820" HorizontalAlignment="Left" Width="820">
                         <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
                             <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                 <Expander.Header>
@@ -2257,37 +2287,12 @@
                                                             </StackPanel>
                             </Expander>
                         </Border>
-                    </StackPanel>
-
-                        <!-- Auto Save: the saves of the GitHub saves folder -->
-                        <Border Grid.Column="1" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="16,0,0,16" VerticalAlignment="Stretch">
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Top">
-                                    <TextBlock Text="Auto Save" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                    <TextBlock Text="Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both."
-                                               FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                    <WrapPanel Margin="0,0,0,8">
-                                        <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="AutoSaveInstall_Click"/>
-                                        <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" IsEnabled="False" Click="AutoSaveReSave_Click"/>
-                                    </WrapPanel>
-                                    <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                                </StackPanel>
-                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" Margin="2,3">
-                                                <TextBlock Text="{Binding Name}" Foreground="#E2E8F0" Margin="0,0,12,0"/>
-                                                <TextBlock Text="{Binding InstalledOn}" Foreground="#4ADE80" FontWeight="SemiBold"/>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
-                            </DockPanel>
-                        </Border>
+                        </StackPanel>
                     </Grid>
+                    </StackPanel>
                 </ScrollViewer>
 
-                <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
+<!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
                 <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <Grid Margin="0,0,0,16">
                         <Grid.ColumnDefinitions>
@@ -2995,8 +3000,8 @@
                                     </Grid>
                                 </Border>
 
-                                <!-- CNF cache: %localappdata%\CNF-Larp\cache -->
-<Border Background="#182030"
+                                <!-- Original CNF cache: CNF folder\cache -->
+                                <Border Background="#182030"
                                         BorderBrush="#2B364D"
                                         BorderThickness="1"
                                         CornerRadius="8"
@@ -3009,8 +3014,42 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                            <TextBlock Text="Pipeline / shared cache for CNF" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
-                                            <TextBlock x:Name="CnfCachePathText" Text="%LocalAppData%\CNF-Larp\cache" FontSize="11" Foreground="#94A3B8"/>
+                                            <TextBlock Text="Pipeline / shared cache for Original CNF" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="CnfOriginalCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="CnfOriginalCacheSizeText"
+                                                   Grid.Column="1"
+                                                   Text="0 B"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#CBD5E1"
+                                                   VerticalAlignment="Center"
+                                                   Margin="16,0"/>
+                                        <Button x:Name="DeleteCnfOriginalCacheButton"
+                                                Grid.Column="2"
+                                                Style="{StaticResource PatriotRedButton}"
+                                                Content="Delete Cache"
+                                                Padding="12,6"
+                                                Click="DeleteCnfOriginalCache_Click"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Larpcity (Community) cache: CNF-Larp-Community\cache -->
+                                <Border Background="#182030"
+                                        BorderBrush="#2B364D"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="14,10"
+                                        Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Pipeline / shared cache for Larpcity" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="CnfCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
                                         </StackPanel>
                                         <TextBlock x:Name="CnfCacheSizeText"
                                                    Grid.Column="1"
@@ -3026,6 +3065,40 @@
                                                 Content="Delete Cache"
                                                 Padding="12,6"
                                                 Click="DeleteCnfCache_Click"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Larp-AMD cache: CNF-Larp-AMD\cache -->
+                                <Border Background="#182030"
+                                        BorderBrush="#2B364D"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="14,10"
+                                        Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Pipeline / shared cache for Larp-AMD" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="CnfAmdCachePathText" Text="" FontSize="11" Foreground="#94A3B8"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="CnfAmdCacheSizeText"
+                                                   Grid.Column="1"
+                                                   Text="0 B"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#CBD5E1"
+                                                   VerticalAlignment="Center"
+                                                   Margin="16,0"/>
+                                        <Button x:Name="DeleteCnfAmdCacheButton"
+                                                Grid.Column="2"
+                                                Style="{StaticResource PatriotRedButton}"
+                                                Content="Delete Cache"
+                                                Padding="12,6"
+                                                Click="DeleteCnfAmdCache_Click"/>
                                     </Grid>
                                 </Border>
 
@@ -3071,7 +3144,7 @@
                                                             Content="Delete"
                                                             Padding="12,6"
                                                             IsEnabled="{Binding CanDelete}"
-                                                            Tag="{Binding Profile}"
+                                                            Tag="{Binding}"
                                                             Click="DeleteRunner_Click"/>
                                                 </Grid>
                                             </Border>

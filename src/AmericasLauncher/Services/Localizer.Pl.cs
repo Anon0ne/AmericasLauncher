@@ -638,6 +638,11 @@ Download the normal runner first: 1. Get the runner. ||| Najpierw pobierz zwykł
 Not applied yet. Click Install V. ||| Jeszcze nie zastosowano. Kliknij Zainstaluj V.
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Przywraca zwykły larp.exe (larp-original.exe). Działa tylko, gdy poprawka jest zastosowana.
 Pipeline / shared cache for CNF ||| Pipeline / wspólny cache dla CNF
+Pipeline / shared cache for Original CNF ||| Pipeline / wspólny cache dla Original CNF
+Pipeline / shared cache for Larpcity ||| Pipeline / wspólny cache dla Larpcity
+Pipeline / shared cache for Larp-AMD ||| Pipeline / wspólny cache dla Larp-AMD
+Show your Americas Launcher status on Discord while the launcher is open. ||| Pokazuj status Americas Launcher w Discordzie, gdy launcher jest otwarty.
+Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir ||| Plik Original CNF jest uznawany za zawierający wirusa (fałszywy alarm). W rzeczywistości jest bezpieczny. Blokadę w Defenderze trzeba usunąć ręcznie.
 Mods for CNF may not work yet. This has not been tested. ||| Mody do CNF mogą jeszcze nie działać. Nie zostało to przetestowane.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Launcher tworzy go, jeśli go brakuje. Folderu nie można tu zmienić.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowane automatycznie: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID tytułu jest na każdym komputerze inne, więc launcher wyszukuje je za Ciebie. Folderu nie można tu zmienić.

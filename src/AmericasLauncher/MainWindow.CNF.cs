@@ -164,6 +164,7 @@ public partial class MainWindow
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfSetDefaultFolderButton != null)
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
+        if (CnfOriginalWarningText != null) CnfOriginalWarningText.Visibility = CnfActive == CnfRunner.Original ? Visibility.Visible : Visibility.Collapsed;
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;

@@ -1037,6 +1037,11 @@ Download the normal runner first: 1. Get the runner. ||| ابتدا runner مع�
 Not applied yet. Click Install V. ||| هنوز اعمال نشده. روی نصب V کلیک کنید.
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| larp.exe معمولی (larp-original.exe) را برمی‌گرداند. فقط وقتی وصله اعمال شده کار می‌کند.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
+Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
+Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity
+Pipeline / shared cache for Larp-AMD ||| Pipeline / کش مشترک Larp-AMD
+Show your Americas Launcher status on Discord while the launcher is open. ||| وقتی لانچر باز است، وضعیت Americas Launcher را در Discord نشان بده.
+Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir ||| فایل Original CNF به‌اشتباه (false positive) ویروس تشخیص داده شده است. در واقع این فایل امن است. مسدودسازی آن را از طریق Defender به‌صورت دستی برطرف کنید.
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
 %LocalAppData%\CNF-Larp\cache ||| %LocalAppData%\CNF-Larp\cache
