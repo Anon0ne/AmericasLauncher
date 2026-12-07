@@ -2152,6 +2152,7 @@ public partial class MainWindow : Window
 
     private void ShowPreLaunchTips_Changed(object sender, RoutedEventArgs e)
     {
+        if (_config is null) return;   // the XAML sets IsChecked before the config is loaded: nothing to save yet
         var enabled = ShowPreLaunchTipsToggle.IsChecked == true;
         if (_config.ShowPreLaunchTips == enabled) return;   // set at startup
         _config.ShowPreLaunchTips = enabled;
