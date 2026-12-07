@@ -2178,6 +2178,8 @@ public partial class MainWindow : Window
 
     private void DiscordRpc_Changed(object sender, RoutedEventArgs e)
     {
+        // The XAML sets the toggle's state before the config is loaded in the constructor; the constructor applies the saved value.
+        if (_config is null) return;
         var enabled = DiscordRpcToggle.IsChecked == true;
         DiscordRpcToggle.Content = enabled ? "Discord RPC: ON" : "Discord RPC: OFF";
         if (_config.DiscordRpcEnabled == enabled)
