@@ -2495,33 +2495,6 @@
                             </Grid>
                         </Border>
 
-                        <Border Background="#212838"
-                                BorderBrush="#2E3A52"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="20"
-                                Margin="0,0,0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="210"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <ToggleButton x:Name="DiscordRpcToggle"
-                                              Grid.Column="0"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Discord RPC: OFF"
-                                              IsChecked="False"
-                                              Checked="DiscordRpc_Changed"
-                                              Unchecked="DiscordRpc_Changed"/>
-                                <TextBlock Grid.Column="1"
-                                           Margin="16,0,0,0"
-                                           VerticalAlignment="Center"
-                                           FontSize="13"
-                                           Foreground="#CBD5E1"
-                                           Text="Show your Americas Launcher status on Discord while the launcher is open."
-                                           TextWrapping="Wrap"/>
-                            </Grid>
-                        </Border>
 
                         <Border x:Name="GameSetupCard" Background="#212838"
                                 BorderBrush="#2E3A52"
@@ -3214,6 +3187,35 @@
                             </Grid>
                         </Border>
 
+
+                        <!-- Discord RPC: last on the Settings page, on by default -->
+                        <Border Background="#212838"
+                                BorderBrush="#2E3A52"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="210"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="DiscordRpcToggle"
+                                              Grid.Column="0"
+                                              Style="{StaticResource SwitchToggleStyle}"
+                                              Content="Discord RPC: ON"
+                                              IsChecked="True"
+                                              Checked="DiscordRpc_Changed"
+                                              Unchecked="DiscordRpc_Changed"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="16,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="13"
+                                           Foreground="#CBD5E1"
+                                           Text="Show your Americas Launcher status on Discord while the launcher is open."
+                                           TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
 
