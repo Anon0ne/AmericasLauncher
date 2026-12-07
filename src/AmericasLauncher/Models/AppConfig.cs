@@ -40,6 +40,9 @@ public sealed class AppConfig
     public bool UseRecommended { get; set; } = true;
     public bool AutoUpdate { get; set; } = false;
 
+    /// <summary>Show "Playing Americas Launcher" as Discord Rich Presence while the launcher is running.</summary>
+    public bool DiscordRpcEnabled { get; set; } = true;
+
     /// <summary>Launcher language code, including "fa" for Persian.</summary>
     public string Language { get; set; } = "en";
 

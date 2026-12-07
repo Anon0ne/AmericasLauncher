@@ -229,6 +229,8 @@ Could not open the folder: {0} ||| بازکردن پوشه ممکن نشد: {0}
 Configure your game directory, executable path, storage, and launcher updates. ||| پوشه و مسیر فایل اجرایی بازی، فضای ذخیره‌سازی و به‌روزرسانی لانچر را تنظیم کنید.
 Auto Update: OFF ||| به‌روزرسانی خودکار: خاموش
 Auto Update: ON ||| به‌روزرسانی خودکار: روشن
+Discord RPC: OFF ||| Discord RPC: خاموش
+Discord RPC: ON ||| Discord RPC: روشن
 Current version ||| نسخهٔ فعلی
 Current version: v{0} ||| نسخهٔ فعلی: v{0}
 Update Now ||| همین حالا به‌روزرسانی کن

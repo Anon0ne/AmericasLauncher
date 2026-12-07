@@ -229,6 +229,8 @@ Configure your game directory, executable path, storage, and launcher updates. |
 Check for Updates ||| ตรวจสอบอัปเดต
 Auto Update: OFF ||| อัปเดตอัตโนมัติ: ปิด
 Auto Update: ON ||| อัปเดตอัตโนมัติ: เปิด
+Discord RPC: OFF ||| Discord RPC: ปิด
+Discord RPC: ON ||| Discord RPC: เปิด
 Current version ||| เวอร์ชันปัจจุบัน
 Current version: v{0} ||| เวอร์ชันปัจจุบัน: v{0}
 Update Now ||| อัปเดตทันที
