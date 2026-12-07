@@ -18,6 +18,9 @@ public partial class MainWindow
     private const string AutoSaveDarner = "Darner";
     private const string AutoSaveVictory = "VIctory";
     private const string AutoSaveCnf = "CNF";
+    private const string AutoSaveCommunity = "Community CNF-Larp";
+    private const string AutoSaveAmd = "Larp-AMD";
+    private static readonly string[] AutoSaveAllLabels = { AutoSaveDarner, AutoSaveVictory, AutoSaveCnf, AutoSaveCommunity, AutoSaveAmd };
     private const string AutoSaveBackupName = "saves.old";
 
     /// <summary>One row of the list: the save, and the runners it is installed in.</summary>
@@ -30,7 +33,9 @@ public partial class MainWindow
     private static string? AutoSaveSavesFolder(string label)
     {
         if (label == AutoSaveDarner) return FindSavesFolder();
-        if (label == AutoSaveCnf) return CnfSavesPath;
+        if (label == AutoSaveCnf) return FindSavesFolderIn(Path.Combine(CnfOriginalFolder, "data"));
+        if (label == AutoSaveCommunity) return FindSavesFolderIn(Path.Combine(CnfCommunityFolder, "data"));
+        if (label == AutoSaveAmd) return FindSavesFolderIn(Path.Combine(CnfAmdFolder, "data"));
         return FindSavesFolderIn(Path.Combine(VictoryBasedHome(), "data"));
     }
 
@@ -40,7 +45,7 @@ public partial class MainWindow
     /// <summary>True when a runner's saves.old backup exists, so Re-Save has something to bring back.</summary>
     private static bool AutoSaveHasBackup()
     {
-        foreach (var label in new[] { AutoSaveDarner, AutoSaveVictory, AutoSaveCnf })
+        foreach (var label in AutoSaveAllLabels)
         {
             var saves = AutoSaveSavesFolder(label);
             if (saves != null && Directory.Exists(AutoSaveBackupPath(saves))) return true;
@@ -96,6 +101,8 @@ public partial class MainWindow
             if (installed.TryGetValue(AutoSaveDarner, out var d) && d == save.Name) runners.Add(AutoSaveDarner);
             if (installed.TryGetValue(AutoSaveVictory, out var v) && v == save.Name) runners.Add(AutoSaveVictory);
             if (installed.TryGetValue(AutoSaveCnf, out var c) && c == save.Name) runners.Add(AutoSaveCnf);
+            if (installed.TryGetValue(AutoSaveCommunity, out var cc) && cc == save.Name) runners.Add(AutoSaveCommunity);
+            if (installed.TryGetValue(AutoSaveAmd, out var ca) && ca == save.Name) runners.Add(AutoSaveAmd);
             return new AutoSaveItem(save.Name, save.Url, runners.Count == 0 ? "" : "   Installed: " + string.Join(", ", runners));
         }).ToList();
     }
@@ -113,7 +120,7 @@ public partial class MainWindow
         var made = new List<string>();
         try
         {
-            foreach (var label in new[] { AutoSaveDarner, AutoSaveVictory, AutoSaveCnf })
+            foreach (var label in AutoSaveAllLabels)
             {
                 var saves = AutoSaveSavesFolder(label);
                 if (saves == null) continue;
@@ -143,11 +150,14 @@ public partial class MainWindow
         var ok = new Button { Content = "Install", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         var cnfBox = new CheckBox { Content = "CNF", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
-        var win = NewDialog("Install save", 460, 300);
+        var communityBox = new CheckBox { Content = "Community CNF-Larp", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
+        var amdBox = new CheckBox { Content = "Larp-AMD", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = System.Windows.Media.Brushes.White };
+        var win = NewDialog("Install save", 460, 380);
         var picked = false;
         ok.Click += (_, _) =>
         {
-            if (darnerBox.IsChecked != true && victoryBox.IsChecked != true && cnfBox.IsChecked != true)
+            if (darnerBox.IsChecked != true && victoryBox.IsChecked != true && cnfBox.IsChecked != true
+                && communityBox.IsChecked != true && amdBox.IsChecked != true)
             {
                 LocBox.Show(win, "Choose at least one runner.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -160,7 +170,9 @@ public partial class MainWindow
             Txt("Install \"" + save.Name + "\" into:", 14, "#F8FAFC"),
             darnerBox,
             victoryBox,
-            cnfBox
+            cnfBox,
+            communityBox,
+            amdBox
         }, ok, cancel);
         win.ShowDialog();
         if (!picked) return;
@@ -169,6 +181,8 @@ public partial class MainWindow
         if (darnerBox.IsChecked == true) targets.Add(AutoSaveDarner);
         if (victoryBox.IsChecked == true) targets.Add(AutoSaveVictory);
         if (cnfBox.IsChecked == true) targets.Add(AutoSaveCnf);
+        if (communityBox.IsChecked == true) targets.Add(AutoSaveCommunity);
+        if (amdBox.IsChecked == true) targets.Add(AutoSaveAmd);
         var missing = targets.Where(t => AutoSaveSavesFolder(t) == null).ToList();
         if (missing.Count > 0)
         {
@@ -247,7 +261,7 @@ public partial class MainWindow
         if (_autoSaveBusy) return;
         if (!AutoSaveHasBackup()) { UpdateAutoSaveButtons(); return; }
         var backups = new List<(string Label, string Saves, string Backup)>();
-        foreach (var label in new[] { AutoSaveDarner, AutoSaveVictory, AutoSaveCnf })
+        foreach (var label in AutoSaveAllLabels)
         {
             var saves = AutoSaveSavesFolder(label);
             if (saves == null) continue;
