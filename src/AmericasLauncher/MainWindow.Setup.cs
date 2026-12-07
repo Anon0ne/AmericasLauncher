@@ -212,7 +212,7 @@ public partial class MainWindow
     private void OneClickDelete_Click(object sender, RoutedEventArgs e)
     {
         OneClickMenu.IsOpen = false;
-        if (OneClickProfile == null) return;
+        if (OneClickProfile == null && OneClickCnf == null) return;
         if (LocBox.Show("Delete the Quick Play setup? Installed runners and their settings are kept.", "Delete Setup",
                 MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         _config.OneClickRunnerId = "";

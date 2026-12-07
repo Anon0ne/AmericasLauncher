@@ -119,11 +119,12 @@ public partial class MainWindow
     /// <summary>CNF files are present. The launcher's own Install also records a tag in the
     /// config, but a manual zip extract (see the manual-install hint) may not have one.</summary>
     private bool CnfFilesPresent => Directory.Exists(CnfFolderPath)
-        && File.Exists(Path.Combine(CnfFolderPath, "series-s.cmd"))
-        && File.Exists(Path.Combine(CnfFolderPath, "bin", "larp.exe"));
+        && File.Exists(Path.Combine(CnfFolderPath, "bin", "larp.exe"))
+        && (File.Exists(Path.Combine(CnfFolderPath, "series-s.cmd")) || File.Exists(Path.Combine(CnfFolderPath, "series-x.cmd")));
 
-    private bool CnfInstalled => CnfFilesPresent
-        || (!string.IsNullOrEmpty(CnfActiveTag) && Directory.Exists(CnfFolderPath));
+    // Installed means the game files are there. A saved tag or an existing (mods) folder alone does not count: both stay
+    // behind after the files are deleted.
+    private bool CnfInstalled => CnfFilesPresent;
 
     private void CnfLog(string msg) => _cnfLogQueue.Enqueue(msg);
 
