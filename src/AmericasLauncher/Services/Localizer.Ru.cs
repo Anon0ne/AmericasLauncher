@@ -959,7 +959,7 @@ Pipeline / shared cache for Original CNF ||| Pipeline / общий кэш для
 Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / общий кэш для Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Показывать статус Americas Launcher в Discord, пока лаунчер открыт.
-Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir ||| Файл Original CNF, по-видимому, содержит вирус из-за ложного срабатывания. На самом деле он безопасен. Снимите блокировку в Защитнике Windows (Defender) вручную.
+The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Файл Original CNF, по-видимому, содержит вирус из-за ложного срабатывания. На самом деле он безопасен. Снимите блокировку в Защитнике Windows (Defender) вручную.
 Mods for CNF may not work yet. This has not been tested. ||| Моды для CNF могут пока не работать. Это не проверено.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Лаунчер создаст папку, если её нет. Папку здесь изменить нельзя.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID игры у каждого компьютера свой, поэтому лаунчер находит папку сам. Папку здесь изменить нельзя.

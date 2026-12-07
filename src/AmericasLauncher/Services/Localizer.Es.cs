@@ -959,7 +959,7 @@ Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Ori
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / caché compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Muestra el estado de Americas Launcher en Discord mientras el lanzador está abierto.
-Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir ||| Se cree que el archivo de Original CNF contiene un virus por un falso positivo. En realidad es seguro. Debe quitar el bloqueo de Defender manualmente.
+The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Se cree que el archivo de Original CNF contiene un virus por un falso positivo. En realidad es seguro. Debe quitar el bloqueo de Defender manualmente.
 Mods for CNF may not work yet. This has not been tested. ||| Los mods de CNF puede que aún no funcionen. No se ha probado.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. El launcher la crea si falta. La carpeta no se puede cambiar aquí.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Se encuentra automáticamente: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. El ID del título es distinto en cada ordenador, así que el launcher lo busca por ti. La carpeta no se puede cambiar aquí.

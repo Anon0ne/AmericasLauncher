@@ -1222,8 +1222,8 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
                                     <!-- Game picture (xbs_logo_480.png from the Game Folder): a fixed slot above Quick Play -->
-                                    <Border x:Name="QuickPlayImageCard" HorizontalAlignment="Stretch" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="6" Margin="0,0,0,0">
-                                        <Grid Height="320">
+                                    <Border x:Name="QuickPlayImageCard" HorizontalAlignment="Center" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="6" Margin="0,0,0,0">
+                                        <Grid Width="320" Height="320">
                                             <Image x:Name="QuickPlayImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
                                             <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
                                                        VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
@@ -1948,7 +1948,7 @@
                           <StackPanel Orientation="Horizontal">
                           <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
                           <TextBlock x:Name="CnfOriginalWarningText" Visibility="Collapsed" FontSize="12.5" FontWeight="Bold" Foreground="#FACC15" TextWrapping="Wrap" MaxWidth="560" Margin="14,0,0,0" VerticalAlignment="Center"
-                                     Text="Original CNF dosyası False positive olarak virus içerdiği sanılıyor. Aslında güvenlidir. Defender üzerinden engellemeyi manuel olarak kaldırmanız gerekmektedir"/>
+                                     Text="The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually"/>
                           </StackPanel>
                           <TextBlock x:Name="CnfStatusText"
  Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
