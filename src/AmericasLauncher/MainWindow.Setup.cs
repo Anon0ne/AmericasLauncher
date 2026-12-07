@@ -143,9 +143,9 @@ public partial class MainWindow
         string? file = null;
         string hint;
         if (!GameSetupDone)
-            hint = "Choose the Game Folder and the Game Executable in Settings. The game picture (xbs_logo_480.png) will show here once Quick Play is set up.";
+            hint = "Choose the Game Folder and the Game Executable in Settings. The game picture will show here once Quick Play is set up.";
         else if (!setupDone)
-            hint = "The game picture (xbs_logo_480.png) will show here after the Quick Play setup.";
+            hint = "The game picture will show here after the Quick Play setup.";
         else
         {
             file = Path.Combine(_config.GameFolder, "xbs_logo_480.png");

@@ -1222,9 +1222,9 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
                                     <!-- Game picture (xbs_logo_480.png from the Game Folder): a fixed slot above Quick Play -->
-                                    <Border x:Name="QuickPlayImageCard" Width="320" Height="320" HorizontalAlignment="Left" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,0,16">
+                                    <Border x:Name="QuickPlayImageCard" Height="360" HorizontalAlignment="Stretch" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,0,0">
                                         <Grid>
-                                            <Image x:Name="QuickPlayImage" Stretch="Uniform" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <Image x:Name="QuickPlayImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
                                             <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
                                                        VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
                                         </Grid>
