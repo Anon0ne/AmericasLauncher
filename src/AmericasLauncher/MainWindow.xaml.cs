@@ -55,6 +55,8 @@ public partial class MainWindow : Window
 
         _config = _configService.Load();
         CnfFolderOverride = _config.CnfFolder;
+        CnfCommunityFolderOverride = _config.CnfCommunityFolder;
+        CnfAmdFolderOverride = _config.CnfAmdFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -411,10 +413,12 @@ public partial class MainWindow : Window
                 Path.Combine(localAppData, "xcl"),
                 Path.Combine(localAppData, "revictory"),
                 CnfDefaultFolder,      // CNF (original), incl. the folder after a move
-                CnfCommunityFolder,    // Community CNF-Larp
-                CnfAmdFolder           // Larp-AMD
+                CnfCommunityDefaultFolder, // Community CNF-Larp (Larpcity)
+                CnfAmdDefaultFolder        // Larp-AMD
             ];
             if (!string.IsNullOrWhiteSpace(CnfFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfFolderOverride).ToArray();
+            if (!string.IsNullOrWhiteSpace(CnfCommunityFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfCommunityFolderOverride).ToArray();
+            if (!string.IsNullOrWhiteSpace(CnfAmdFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfAmdFolderOverride).ToArray();
 
             foreach (var dir in dirsToDelete.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -428,6 +432,10 @@ public partial class MainWindow : Window
             _config.CnfCommunityTag = "";
             _config.CnfAmdTag = "";
             CnfFolderOverride = "";
+            _config.CnfCommunityFolder = "";
+            _config.CnfAmdFolder = "";
+            CnfCommunityFolderOverride = "";
+            CnfAmdFolderOverride = "";
             _cnfExpanded = false;
             CnfDetailPanel.Visibility = Visibility.Collapsed;
             UpdateCnfCards();
