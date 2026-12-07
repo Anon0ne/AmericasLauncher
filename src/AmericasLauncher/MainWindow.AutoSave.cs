@@ -79,8 +79,9 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            _autoSaveSaves = new();
-            AutoSaveInfoText.Text = "Could not load the saves list: " + ex.Message;
+            // Keep the saves that were already loaded: a failed request must not look like "no saves".
+            AutoSaveInfoText.Text = "Could not load the saves list: " + ex.Message
+                + (_autoSaveSaves.Count > 0 ? " The last loaded list is still shown." : "");
         }
         RebuildAutoSaveList();
     }
@@ -324,6 +325,7 @@ public partial class MainWindow
         try
         {
             var root = Path.GetFullPath(staging) + Path.DirectorySeparatorChar;
+            var files = 0;
             using var zip = ZipFile.OpenRead(zipPath);
             foreach (var entry in zip.Entries)
             {
@@ -342,7 +344,10 @@ public partial class MainWindow
                 }
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 entry.ExtractToFile(target, overwrite: true);
+                files++;
             }
+            // Never delete the current saves for an empty or wrongly packed zip.
+            if (files == 0) throw new InvalidDataException("The save zip has no saves folder.");
         }
         catch
         {
