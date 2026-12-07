@@ -108,7 +108,7 @@ public partial class MainWindow : Window
         Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
-        Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
+        Loaded += async (_, _) => { await CheckAllRunnersHealthAsync(); _ = CheckCnfUpdatesAsync(); };
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
@@ -2505,6 +2505,7 @@ public partial class MainWindow : Window
             });
         });
         await Task.WhenAll(tasks);
+        RefreshUpdateDots();
     }
 
     private void UpdateRunnerLegendAndButtons(RunnerProfile? profile)
