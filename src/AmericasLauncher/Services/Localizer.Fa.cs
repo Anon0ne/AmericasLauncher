@@ -330,6 +330,10 @@ Failed to delete {0}: {1} ||| حذف {0} ناموفق بود: {1}
 No GitHub URL is set for this runner yet. ||| هنوز نشانی GitHub برای این اجراکننده تعیین نشده است.
 Could not open browser: {0} ||| بازکردن مرورگر ممکن نشد: {0}
 Before you launch ||| پیش از اجرا
+Show Pre-launch Tips: ON ||| نمایش نکات پیش از اجرا: روشن
+Show Pre-launch Tips: OFF ||| نمایش نکات پیش از اجرا: خاموش
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| نکات را پیش از شروع بازی نشان می‌دهد. برای رد کردن آن پنجره این را خاموش کنید؛ هر زمان بخواهید می‌توانید از همین‌جا دوباره روشنش کنید.
+Don't show this again ||| دیگر نشان نده
 Before the game starts: ||| پیش از شروع بازی:
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • گزینهٔ Pipeline دیگر وجود ندارد. بازی هنگام بازی‌کردن کش خود را جمع‌آوری می‌کند و تا بار دوم یا سوم پایپ‌لاین‌ها ساخته می‌شوند.
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • گزینهٔ Xbox Series S / X با بعضی اجراکننده‌ها کار نمی‌کند. اگر صفحه سیاه شد یا بازی بسته شد، نسخهٔ دیگر Xbox Series را امتحان کنید.

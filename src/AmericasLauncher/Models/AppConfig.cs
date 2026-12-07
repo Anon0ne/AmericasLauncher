@@ -16,6 +16,10 @@ public sealed class AppConfig
     public string CnfFixTag { get; set; } = "";
     /// <summary>The CNF-Larp folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp.</summary>
     public string CnfFolder { get; set; } = "";
+    /// <summary>The Larpcity (Community CNF-Larp) folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp-Community.</summary>
+    public string CnfCommunityFolder { get; set; } = "";
+    /// <summary>The Larp-AMD folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp-AMD.</summary>
+    public string CnfAmdFolder { get; set; } = "";
     public string ReVIctoryFolder { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>
@@ -42,6 +46,8 @@ public sealed class AppConfig
 
     /// <summary>Show "Playing Americas Launcher" as Discord Rich Presence while the launcher is running.</summary>
     public bool DiscordRpcEnabled { get; set; } = true;
+    /// <summary>Shows the "Before you launch" tips before the game starts. Turned off from the dialog or in Settings.</summary>
+    public bool ShowPreLaunchTips { get; set; } = true;
 
     /// <summary>Launcher language code, including "fa" for Persian.</summary>
     public string Language { get; set; } = "en";

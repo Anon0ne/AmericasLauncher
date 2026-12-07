@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Navigation;
 using System.Windows.Threading;
@@ -54,6 +55,8 @@ public partial class MainWindow : Window
 
         _config = _configService.Load();
         CnfFolderOverride = _config.CnfFolder;
+        CnfCommunityFolderOverride = _config.CnfCommunityFolder;
+        CnfAmdFolderOverride = _config.CnfAmdFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -93,6 +96,8 @@ public partial class MainWindow : Window
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ApplyReviewBeforeBuild();
+        ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
+        ApplyShowPreLaunchTips();
         UpdateMissingPathsBanner();
         UpdateConsoleState();
         UpdateGpuState();
@@ -411,10 +416,12 @@ public partial class MainWindow : Window
                 Path.Combine(localAppData, "xcl"),
                 Path.Combine(localAppData, "revictory"),
                 CnfDefaultFolder,      // CNF (original), incl. the folder after a move
-                CnfCommunityFolder,    // Community CNF-Larp
-                CnfAmdFolder           // Larp-AMD
+                CnfCommunityDefaultFolder, // Community CNF-Larp (Larpcity)
+                CnfAmdDefaultFolder        // Larp-AMD
             ];
             if (!string.IsNullOrWhiteSpace(CnfFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfFolderOverride).ToArray();
+            if (!string.IsNullOrWhiteSpace(CnfCommunityFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfCommunityFolderOverride).ToArray();
+            if (!string.IsNullOrWhiteSpace(CnfAmdFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfAmdFolderOverride).ToArray();
 
             foreach (var dir in dirsToDelete.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -428,6 +435,10 @@ public partial class MainWindow : Window
             _config.CnfCommunityTag = "";
             _config.CnfAmdTag = "";
             CnfFolderOverride = "";
+            _config.CnfCommunityFolder = "";
+            _config.CnfAmdFolder = "";
+            CnfCommunityFolderOverride = "";
+            CnfAmdFolderOverride = "";
             _cnfExpanded = false;
             CnfDetailPanel.Visibility = Visibility.Collapsed;
             UpdateCnfCards();
@@ -2139,6 +2150,20 @@ public partial class MainWindow : Window
         _ = RefreshVersionAsync();
     }
 
+    private void ShowPreLaunchTips_Changed(object sender, RoutedEventArgs e)
+    {
+        var enabled = ShowPreLaunchTipsToggle.IsChecked == true;
+        if (_config.ShowPreLaunchTips == enabled) return;   // set at startup
+        _config.ShowPreLaunchTips = enabled;
+        _configService.Save(_config);
+        ApplyShowPreLaunchTips();
+    }
+
+    private void ApplyShowPreLaunchTips()
+    {
+        ShowPreLaunchTipsToggle.Content = _config.ShowPreLaunchTips ? "Show Pre-launch Tips: ON" : "Show Pre-launch Tips: OFF";
+    }
+
     /// <summary>
     /// Off: one "Install / Update" button (download and build). On: "Update Source" (download only)
     /// and "Build" (build the downloaded source only), so new runner code can be checked in between.
@@ -2542,6 +2567,57 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    /// The "Before you launch" tips. Returns true to start the game. "Don't show this again" turns the
+    /// tips off for later launches; the switch in Settings turns them back on.
+    /// </summary>
+    private bool ConfirmBeforeLaunch()
+    {
+        if (!_config.ShowPreLaunchTips) return true;
+
+        var tips =
+            "Before the game starts:\n\n" +
+            "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
+            "By the second or third time you play, the pipelines are built.\n\n" +
+            "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
+            "try the other Xbox Series version.\n\n" +
+            "• Using each runner's recommended settings is advised. You can see the recommended settings and what " +
+            "they do in Settings.";
+
+        var dontShowAgain = new CheckBox
+        {
+            Content = Localizer.T("Don't show this again"),
+            Foreground = Hex("#CBD5E1"),
+            Margin = new Thickness(0, 6, 0, 0)
+        };
+        var launch = new Button
+        {
+            Content = Localizer.T("Launch"), Style = (Style)FindResource("PatriotBlueButton"),
+            Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0)
+        };
+        var cancel = new Button
+        {
+            Content = Localizer.T("Cancel"), Style = (Style)FindResource("SecondaryButton"),
+            Padding = new Thickness(18, 8, 18, 8), IsCancel = true
+        };
+
+        var win = NewDialog(Localizer.T("Before you launch"), 560, 420);
+        var start = false;
+        launch.Click += (_, _) => { start = true; win.Close(); };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[] { Txt(Localizer.T(tips)), dontShowAgain }, launch, cancel);
+        win.ShowDialog();
+
+        if (start && dontShowAgain.IsChecked == true)
+        {
+            _config.ShowPreLaunchTips = false;
+            _configService.Save(_config);
+            ShowPreLaunchTipsToggle.IsChecked = false;   // its handler saves the same value again
+            ApplyShowPreLaunchTips();
+        }
+        return start;
+    }
+
     private async void Launch_Click(object sender, RoutedEventArgs e)
     {
         // The button is "Stop Game" from the first moment of the launch.
@@ -2582,16 +2658,7 @@ public partial class MainWindow : Window
         }
 
         // Tell the player what changed before the game starts; Cancel keeps the game from starting.
-        var notice = LocBox.Show(
-            "Before the game starts:\n\n" +
-            "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
-            "By the second or third time you play, the pipelines are built.\n\n" +
-            "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
-            "try the other Xbox Series version.\n\n" +
-            "• Using each runner's recommended settings is advised. You can see the recommended settings and what " +
-            "they do in Settings.",
-            "Before you launch", MessageBoxButton.OKCancel, MessageBoxImage.Information);
-        if (notice != MessageBoxResult.OK) return;
+        if (!ConfirmBeforeLaunch()) return;
 
         var cts = new CancellationTokenSource();
         _launchCts = cts;

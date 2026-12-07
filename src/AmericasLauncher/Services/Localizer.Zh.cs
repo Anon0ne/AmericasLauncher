@@ -329,6 +329,10 @@ Failed to delete {0}: {1} ||| 删除 {0} 失败：{1}
 No GitHub URL is set for this runner yet. ||| 此运行器尚未设置 GitHub 网址。
 Could not open browser: {0} ||| 无法打开浏览器：{0}
 Before you launch ||| 启动之前
+Show Pre-launch Tips: ON ||| 显示启动前提示：开启
+Show Pre-launch Tips: OFF ||| 显示启动前提示：关闭
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| 在游戏启动前显示提示。关闭后可跳过该对话框，随时可在此重新开启。
+Don't show this again ||| 不再显示
 Before the game starts: ||| 游戏开始前：
 • The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • 管线选项已不存在。游戏会在游玩时自行收集缓存。到第二次或第三次游玩时，管线就已构建完成。
 • The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Xbox Series S / X 选项在某些运行器上无效。如果出现黑屏或崩溃，请尝试另一个 Xbox Series 版本。
