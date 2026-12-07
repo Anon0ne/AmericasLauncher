@@ -228,6 +228,8 @@ Could not open the folder: {0} ||| 无法打开文件夹：{0}
 Configure your game directory, executable path, storage, and launcher updates. ||| 配置游戏目录、可执行文件路径、存储和启动器更新。
 Auto Update: OFF ||| 自动更新：关闭
 Auto Update: ON ||| 自动更新：开启
+Discord RPC: OFF ||| Discord RPC：关闭
+Discord RPC: ON ||| Discord RPC：开启
 Current version ||| 当前版本
 Current version: v{0} ||| 当前版本：v{0}
 Update Now ||| 立即更新

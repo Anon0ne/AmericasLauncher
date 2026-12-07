@@ -44,6 +44,8 @@ public sealed class AppConfig
     public bool UseRecommended { get; set; } = true;
     public bool AutoUpdate { get; set; } = false;
 
+    /// <summary>Show "Playing Americas Launcher" as Discord Rich Presence while the launcher is running.</summary>
+    public bool DiscordRpcEnabled { get; set; } = true;
     /// <summary>Shows the "Before you launch" tips before the game starts. Turned off from the dialog or in Settings.</summary>
     public bool ShowPreLaunchTips { get; set; } = true;
 

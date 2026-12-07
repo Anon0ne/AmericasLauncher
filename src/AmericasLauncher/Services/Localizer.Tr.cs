@@ -230,6 +230,8 @@ Configure your game directory, executable path, storage, and launcher updates. |
 Check for Updates ||| Güncellemeleri kontrol et
 Auto Update: OFF ||| Otomatik güncelleme: KAPALI
 Auto Update: ON ||| Otomatik güncelleme: AÇIK
+Discord RPC: OFF ||| Discord RPC: KAPALI
+Discord RPC: ON ||| Discord RPC: AÇIK
 Current version ||| Geçerli sürüm
 Current version: v{0} ||| Geçerli sürüm: v{0}
 Update Now ||| Şimdi güncelle

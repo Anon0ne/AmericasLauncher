@@ -238,6 +238,8 @@ Configure your game directory, executable path, storage, and launcher updates. |
 Check for Updates ||| Vérifier les mises à jour
 Auto Update: OFF ||| Mise à jour automatique : NON
 Auto Update: ON ||| Mise à jour automatique : OUI
+Discord RPC: OFF ||| Discord RPC: NON
+Discord RPC: ON ||| Discord RPC: OUI
 Current version ||| Version actuelle
 Current version: v{0} ||| Version actuelle : v{0}
 Update Now ||| Mettre à jour maintenant

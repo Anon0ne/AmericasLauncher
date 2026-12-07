@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         GameFolderBox.Text = _config.GameFolder;
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
+        DiscordRpcToggle.IsChecked = _config.DiscordRpcEnabled;
 
         // Restore the saved launcher language.
         _languageInit = true;
@@ -91,6 +92,8 @@ public partial class MainWindow : Window
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
         UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
+        DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
+        DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ApplyReviewBeforeBuild();
         ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
@@ -160,7 +163,7 @@ public partial class MainWindow : Window
             FlushLog(_cnfLogQueue, CnfLogBox);
         };
         _logTimer.Start();
-        Closed += (_, _) => _logTimer!.Stop();
+        Closed += (_, _) => { _logTimer!.Stop(); DiscordRpcService.Shutdown(); };
     }
 
     private static void FlushLog(ConcurrentQueue<string> queue, AnsiLogBox log)
@@ -950,6 +953,7 @@ public partial class MainWindow : Window
         _nvidiaCts = cts;
         _nvidiaRunning = true;
         UpdateNvidiaState();
+        DiscordRpcService.SetBuild("Darner");
         NvidiaLog($"> {exe}");
         // "Preload shaders" is for this start only.
         var preload = _preloadOnce;
@@ -982,6 +986,7 @@ public partial class MainWindow : Window
             cts.Dispose();
             _nvidiaRunning = false;
             UpdateNvidiaState();
+            DiscordRpcService.ClearBuild();
             LoadNvidiaSettings();   // the first run creates the settings file
         }
     }
@@ -2121,6 +2126,20 @@ public partial class MainWindow : Window
         _configService.Save(_config);
     }
 
+    private void DiscordRpc_Changed(object sender, RoutedEventArgs e)
+    {
+        var enabled = DiscordRpcToggle.IsChecked == true;
+        DiscordRpcToggle.Content = enabled ? "Discord RPC: ON" : "Discord RPC: OFF";
+        if (_config.DiscordRpcEnabled == enabled)
+        {
+            DiscordRpcService.SetEnabled(enabled);
+            return;
+        }
+        _config.DiscordRpcEnabled = enabled;
+        _configService.Save(_config);
+        DiscordRpcService.SetEnabled(enabled);
+    }
+
     private void ReviewBeforeBuild_Changed(object sender, RoutedEventArgs e)
     {
         var enabled = ReviewBeforeBuildToggle.IsChecked == true;
@@ -2364,7 +2383,14 @@ public partial class MainWindow : Window
         SetLogInputSender(null);
         cts.Dispose();
         SetLaunchUi(false);
+        DiscordRpcService.ClearBuild();
     }
+
+    private static string DiscordBuildName(RunnerProfile profile) => profile.Id switch
+    {
+        "nvidia" => "Darner",
+        _ => string.IsNullOrWhiteSpace(profile.Name) ? profile.Id : profile.Name
+    };
 
     /// <summary>
     /// Works at any time after Launch was clicked: while the game runs.
@@ -2637,6 +2663,7 @@ public partial class MainWindow : Window
         var cts = new CancellationTokenSource();
         _launchCts = cts;
         _launchProfile = profile;
+        DiscordRpcService.SetBuild(DiscordBuildName(profile));
         SetLaunchUi(true);
 
         try
