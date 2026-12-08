@@ -3,10 +3,10 @@ using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Controls;
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -24,6 +24,8 @@ public partial class MainWindow
             "Changes the NVIDIA driver profile for larp.exe. Windows asks for administrator access when you apply a change.");
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
         status.SetResourceReference(TextBlock.ForegroundProperty, "Text.Secondary");
+        var scope = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+        scope.SetResourceReference(TextBlock.ForegroundProperty, "Text.Primary");
         var picker = new ComboBox { MinWidth = 110 };
         if (TryFindResource("ModernComboBox") is Style style) picker.Style = style;
         foreach (var mb in new[] { 1024, 2048 })
@@ -34,15 +36,18 @@ public partial class MainWindow
         line.Children.Add(apply);
         line.Children.Add(picker);
         row.Children.Add(status);
+        row.Children.Add(scope);
         row.Children.Add(line);
 
-        int? current = null;
+        LarpCityShaderHeap? current = null;
         bool reading = false;
         async Task ReadAsync()
         {
             if (reading) return;
             reading = true;
             line.IsEnabled = false;
+            current = null;
+            scope.Text = "";
             status.Text = "Reading NVIDIA driver profile...";
             try
             {
@@ -50,18 +55,17 @@ public partial class MainWindow
                 var lines = new ConcurrentQueue<string>();
                 var code = await ProcessRunner.RunAsync(exe, "nv-profile", bin, lines.Enqueue, timeout.Token);
                 var report = lines.FirstOrDefault(s => s.StartsWith("larp.exe:", StringComparison.OrdinalIgnoreCase));
-                var match = Regex.Match(report ?? "", @"shader heap (\d+) MiB \(0x[0-9a-fA-F]+\)$");
-                current = match.Success && int.TryParse(match.Groups[1].Value, out var mb) ? mb : null;
-                var driverDefault = report?.Contains("shader heap not set (the driver's 512 MiB)", StringComparison.Ordinal) == true;
-                if (code != 0 || (current == null && !driverDefault))
+                current = code == 0 && report != null ? LarpCityShaderHeap.Parse(report) : null;
+                if (current == null)
                 {
                     status.Text = "NVIDIA shader heap unavailable.";
                     status.ToolTip = string.Join(Environment.NewLine, lines);
                     return;
                 }
+                scope.Text = current.ApplyScope;
                 status.ToolTip = report;
-                status.Text = driverDefault ? "Current: driver default (512 MiB)" : $"Current: {current} MiB";
-                picker.SelectedItem = picker.Items.Cast<ComboBoxItem>().FirstOrDefault(item => Equals(item.Tag, current));
+                status.Text = current.SizeMiB is int mb ? $"Current: {mb} MiB" : "Current: driver default (512 MiB)";
+                picker.SelectedItem = picker.Items.Cast<ComboBoxItem>().FirstOrDefault(item => Equals(item.Tag, current.SizeMiB));
                 apply.IsEnabled = false;
                 line.IsEnabled = true;
             }
@@ -71,15 +75,23 @@ public partial class MainWindow
             finally { reading = false; }
         }
 
-        picker.SelectionChanged += (_, _) => apply.IsEnabled = picker.SelectedItem is ComboBoxItem { Tag: int mb } && mb != current;
+        picker.SelectionChanged += (_, _) => apply.IsEnabled = current != null && picker.SelectedItem is ComboBoxItem { Tag: int mb } && mb != current.SizeMiB;
         row.Loaded += async (_, _) => await ReadAsync();
         apply.Click += async (_, _) =>
         {
-            if (_applyingShaderHeap || picker.SelectedItem is not ComboBoxItem { Tag: int size } || size == current) return;
+            if (_applyingShaderHeap || current == null || picker.SelectedItem is not ComboBoxItem { Tag: int size } || size == current.SizeMiB) return;
+            var displayed = current;
             _applyingShaderHeap = true;
-            line.IsEnabled = false;
             try
             {
+                await ReadAsync();
+                if (current == null) return;
+                if (current != displayed)
+                {
+                    status.Text += " The driver settings changed. Review the profile and select a size again.";
+                    return;
+                }
+                line.IsEnabled = false;
                 var start = new ProcessStartInfo(exe) { WorkingDirectory = bin, UseShellExecute = true, Verb = "runas" };
                 start.ArgumentList.Add("nv-profile");
                 start.ArgumentList.Add("--mb");
@@ -88,10 +100,10 @@ public partial class MainWindow
                 await process.WaitForExitAsync();
                 await ReadAsync();
                 if (process.ExitCode != 0) status.Text += $" (command failed, exit {process.ExitCode})";
-                else if (current == size) status.Text += " — applies on next game start.";
+                else if (current?.SizeMiB == size) status.Text += " — applies on next game start.";
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { await ReadAsync(); }
-            catch (Exception ex) { status.Text = ex.Message; line.IsEnabled = true; }
+            catch (Exception ex) { status.Text = ex.Message; line.IsEnabled = current != null; }
             finally { _applyingShaderHeap = false; }
         };
     }

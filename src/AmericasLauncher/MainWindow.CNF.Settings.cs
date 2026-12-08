@@ -110,9 +110,9 @@ public partial class MainWindow
         catch (FileNotFoundException) { return []; }
     }
 
-    private Action<string> CnfWriter(string file, string section, string key, string? expected) => value =>
+    private Action<string> CnfWriter(string file, string section, string key, string? expected, StringComparison keyComparison = StringComparison.Ordinal) => value =>
     {
-        CnfIni.Save(file, section, key, value, expected);
+        CnfIni.Save(file, section, key, value, expected, keyComparison);
         expected = value;
     };
 
@@ -241,23 +241,25 @@ public partial class MainWindow
     private bool AddLarpCityPackageSettings(LarpCitySettingsTabs tabs)
     {
         var file = Path.Combine(CnfFolderPath, "options.ini");
-        if (!File.Exists(file)) return false;
-        var rows = ReadCnfRows(file);
-        var rate = rows.LastOrDefault(r => r.Key == "frame_rate" && r.Section == "");
-        var budget = rows.LastOrDefault(r => r.Key == "stream_budget" && r.Section == "");
-        if (rate != null)
-            AddChoice(tabs.For(rate.Key), LarpCitySettings.Choice(rate.Key, "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
-                rate.Value, CnfWriter(file, "", rate.Key, rate.Value));
-        if (budget != null)
+        if (!File.Exists(file))
         {
-            var save = CnfWriter(file, "", budget.Key, budget.Value);
-            AddField(tabs.For(budget.Key), "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget.Value, v =>
-            {
-                if (v.Length == 0 || v == "default") save("default");
-                else save(OptionalNumber(v, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture));
-            }, ["default", "2000", "3000", "4000", "5000", "6000"]);
+            // Older Community packages may launch without the options.ini mechanism.
+            var script = Path.Combine(CnfFolderPath, "bin", "launch.ps1");
+            if (!File.Exists(script) || !File.ReadLines(script).Any(line => line.Contains("options.ini", StringComparison.OrdinalIgnoreCase)))
+                return false;
         }
-        return rate != null;
+        var rows = ReadCnfRows(file);
+        var rate = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("frame_rate", StringComparison.OrdinalIgnoreCase));
+        var budget = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("stream_budget", StringComparison.OrdinalIgnoreCase));
+        AddChoice(tabs.For("frame_rate"), LarpCitySettings.Choice("frame_rate", "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
+            rate?.Value ?? "60", CnfWriter(file, "", "frame_rate", rate?.Value, StringComparison.OrdinalIgnoreCase));
+        var save = CnfWriter(file, "", "stream_budget", budget?.Value, StringComparison.OrdinalIgnoreCase);
+        AddField(tabs.For("stream_budget"), "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget?.Value.ToLowerInvariant() ?? "default", v =>
+        {
+            if (v.Length == 0 || v.Equals("default", StringComparison.OrdinalIgnoreCase)) save("default");
+            else save(OptionalNumber(v, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture));
+        }, ["default", "2000", "3000", "4000", "5000", "6000"]);
+        return true;
     }
 
     private void AddLarpCityInputAndMenu(string title, LarpCitySettingsTabs tabs)

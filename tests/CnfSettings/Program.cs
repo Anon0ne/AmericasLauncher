@@ -46,6 +46,12 @@ try
     CnfIni.Save(path, "", "style", "new", null);
     Check(File.ReadAllText(path) == "style = new\n", "Menu preferences use a headerless INI");
     try { CnfIni.Save(path, "", "style", "new\nx=y", "new"); throw new Exception("Accepted a multiline value"); } catch (ArgumentException) { }
+    File.Delete(path);
+    CnfIni.Save(path, "", "frame_rate", "40", null, StringComparison.OrdinalIgnoreCase);
+    File.AppendAllText(path, "STREAM_BUDGET = 3000 ; manual override\n");
+    try { CnfIni.Save(path, "", "stream_budget", "4000", null, StringComparison.OrdinalIgnoreCase); throw new Exception("Overwrote a newly added package option"); } catch (IOException) { }
+    CnfIni.Save(path, "", "stream_budget", "4000", "3000", StringComparison.OrdinalIgnoreCase);
+    Check(File.ReadAllText(path) == "frame_rate = 40\nSTREAM_BUDGET = 4000 ; manual override\n", "Create a missing package INI and preserve existing key spelling and comments");
 }
 finally { File.Delete(path); }
 
@@ -65,4 +71,12 @@ Check(LarpCitySettings.ControlSwitchValue("invert_y", "true") == "1", "Read lega
 Check(LarpCitySettings.ControlSwitchValue("vehicle_auto_center", "delay") == "auto", "Keep the third camera mode");
 Check(LarpCitySettings.IsControlSwitch("wheel_invert") && !LarpCitySettings.IsControlSwitch("sensitivity"), "Distinguish switches from numbers");
 Check(!LarpCitySettings.HasBindingExample("1") && LarpCitySettings.HasBindingExample("Q, MOUSE3"), "Identify binding suggestions without guessing numeric settings");
+var shared = LarpCityShaderHeap.Parse("larp.exe: profile \"My games\", shader heap 1536 MiB (0x60000000)");
+Check(shared is { Profile: "My games", SizeMiB: 1536 } && shared.ApplyScope.Contains("My games") && shared.ApplyScope.Contains("Larp (shader heap)"),
+    "Disclose both affected profiles and preserve a custom size");
+var unassigned = LarpCityShaderHeap.Parse("larp.exe: in no profile, shader heap not set (the driver's 512 MiB)");
+Check(unassigned is { Profile: null, SizeMiB: null } && unassigned.ApplyScope.Contains("assigns larp.exe"), "Show the target profile before the first assignment");
+var dedicated = LarpCityShaderHeap.Parse("larp.exe: profile \"Larp (shader heap)\", shader heap not set (the driver's 512 MiB)");
+Check(dedicated is { Profile: "Larp (shader heap)", SizeMiB: null } && dedicated.ApplyScope.Contains("every application"), "Existing profile can inherit the driver default");
+Check(LarpCityShaderHeap.Parse("larp.exe: unknown target, shader heap 1024 MiB (0x40000000)") == null, "Require a recognized profile target before enabling Apply");
 Console.WriteLine("CNF settings checks passed.");

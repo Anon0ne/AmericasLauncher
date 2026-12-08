@@ -69,7 +69,7 @@ internal static class CnfIni
     }
 
     // Re-read before editing. Keep comments, other sections, BOM, newlines, and the runner's last-key-wins rule.
-    public static void Save(string file, string section, string key, string value, string? expected)
+    public static void Save(string file, string section, string key, string value, string? expected, StringComparison keyComparison = StringComparison.Ordinal)
     {
         if (value.IndexOfAny(['\r', '\n', ';', '#']) >= 0) throw new ArgumentException("The value contains an INI delimiter.");
         // Serialize edits from launcher windows. The runner itself writes by rename.
@@ -87,7 +87,7 @@ internal static class CnfIni
                 encoding = reader.CurrentEncoding;
             }
             catch (FileNotFoundException) { }
-            var stored = Rows(text).LastOrDefault(r => r.Section == section && r.Key == key)?.Value;
+            var stored = Rows(text).LastOrDefault(r => r.Section == section && r.Key.Equals(key, keyComparison))?.Value;
             if (stored != expected) throw new IOException("The setting changed on disk. Reopen the settings and try again.");
             var newline = text.Contains("\r\n") ? "\r\n" : "\n";
             var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
@@ -99,7 +99,7 @@ internal static class CnfIni
                 if (t.StartsWith('[') && t.EndsWith(']')) current = t[1..^1].Trim();
                 if (current != section || t.Length == 0) continue;
                 insert = i + 1;
-                if (Entry(t, out var k, out _) && k == key) match = i;
+                if (Entry(t, out var k, out _) && k.Equals(key, keyComparison)) match = i;
             }
             if (match >= 0)
             {
