@@ -186,6 +186,18 @@ public partial class MainWindow : Window
         MissingPathsBanner.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    /// <summary>
+    /// A runner install needs the game folder and exe. Without them nothing is installed:
+    /// the status line and the red banner ask for them in Settings.
+    /// </summary>
+    private bool RequireGamePaths()
+    {
+        if (GameSetupDone) return true;
+        UpdateMissingPathsBanner();
+        SetStatus("Select Game Folder and Game Exe in Settings before installing a runner.", Hex("#F87171"));
+        return false;
+    }
+
     private string SelectedGpu => "off";
 
     private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
@@ -492,7 +504,11 @@ public partial class MainWindow : Window
         return (list, warning);
     }
 
-    private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
+    private void NvidiaInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        NvidiaInstallMenu.IsOpen = true;
+    }
 
     private void NvidiaGear_Click(object sender, RoutedEventArgs e) => NvidiaGearMenu.IsOpen = true;
 
@@ -2483,6 +2499,7 @@ public partial class MainWindow : Window
     private async void Install_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } profile) return;
+        if (!RequireGamePaths()) return;
         if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
         SetBusy(true);
         try

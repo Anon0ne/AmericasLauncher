@@ -79,7 +79,11 @@ public partial class MainWindow
     }
 
     /// <summary>Install / Install ▾: the menu with Install last and Install old.</summary>
-    private void FoxHoundInstall_Click(object sender, RoutedEventArgs e) => FoxHoundInstallMenu.IsOpen = true;
+    private void FoxHoundInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        FoxHoundInstallMenu.IsOpen = true;
+    }
 
     /// <summary>Install last: the newest stable release only (GitHub's "latest" never returns a prerelease).</summary>
     private async void FoxHoundInstallLast_Click(object sender, RoutedEventArgs e)

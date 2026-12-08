@@ -615,7 +615,11 @@ public partial class MainWindow
     private void CnfGitHub_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage) { UseShellExecute = true });
 
-    private void CnfInstall_Click(object sender, RoutedEventArgs e) => CnfInstallMenu.IsOpen = true;
+    private void CnfInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        CnfInstallMenu.IsOpen = true;
+    }
 
     private async void CnfInstallLast_Click(object sender, RoutedEventArgs e)
     {
