@@ -107,7 +107,7 @@ internal sealed class LarpCityBindings
     public string Value(LarpCityBinding action) => Profile == "classic" ? action.Classic : Stored(action) ?? action.Modern;
 
     // Compare the binding map on disk before replacing a preset. Rebuild only its keys, preserving unrelated options and comments.
-    public void Save(string file, string profile, LarpCityBinding? edit = null, string? value = null)
+    public void Save(string file, string profile, LarpCityBinding? edit = null, string? value = null, Action? beforeReplace = null)
     {
         if (profile is not ("modern" or "classic" or "custom")) throw new ArgumentException("Unknown controls profile.");
         if (edit != null)
@@ -140,7 +140,7 @@ internal sealed class LarpCityBindings
                 };
             }
             return CnfIni.ReplaceFlatValues(text, changes);
-        });
+        }, beforeReplace);
     }
 
     // First name is the canonical controls.ini spelling for a captured Windows virtual key.

@@ -20,17 +20,19 @@ public partial class MainWindow
         var bin = Path.Combine(CnfFolderPath, "bin");
         var exe = Path.Combine(bin, "larp.exe");
         if (!File.Exists(exe)) return;
-        var row = CnfLabel(tabs.For("shader_heap"), "NVIDIA shader heap",
+        var (row, caption) = CnfLabel(tabs.For("shader_heap"), "NVIDIA shader heap",
             "Changes the NVIDIA driver profile for larp.exe. Windows asks for administrator access when you apply a change.");
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
         status.SetResourceReference(TextBlock.ForegroundProperty, "Text.Secondary");
         var scope = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
         scope.SetResourceReference(TextBlock.ForegroundProperty, "Text.Primary");
         var picker = new ComboBox { MinWidth = 110 };
+        LabelCnfInput(picker, caption);
         if (TryFindResource("ModernComboBox") is Style style) picker.Style = style;
         foreach (var mb in new[] { 1024, 2048 })
             picker.Items.Add(new ComboBoxItem { Tag = mb, Content = $"{mb} MiB" });
         var apply = new Button { Content = "Apply", Margin = new Thickness(6, 0, 0, 0) };
+        NameCnfButton(apply, caption);
         var line = new DockPanel { IsEnabled = false };
         DockPanel.SetDock(apply, Dock.Right);
         line.Children.Add(apply);

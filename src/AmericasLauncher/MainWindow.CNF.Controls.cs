@@ -14,10 +14,17 @@ public partial class MainWindow
 {
     private void AddLarpCityControls(string title, LarpCitySettingsTabs tabs)
     {
-        var root = Path.Combine(CnfFolderPath, "controls.ini");
-        var file = new[] { root, Path.Combine(CnfFolderPath, "data", "7952987A", "controls.ini"),
-            Path.Combine(CnfFolderPath, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists) ?? root;
-        var example = Path.Combine(CnfFolderPath, "controls.example.ini");
+        var folder = CnfFolderPath;
+        var root = Path.Combine(folder, "controls.ini");
+        var file = new[] { root, Path.Combine(folder, "data", "7952987A", "controls.ini"),
+            Path.Combine(folder, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists) ?? root;
+        var example = Path.Combine(folder, "controls.example.ini");
+        // F10 writes the runner's in-memory copy of the entire file.
+        void RequireGameClosed()
+        {
+            if (CnfGameRunning(folder))
+                throw new IOException("Close LarpCity to save controls here, or change them in the game's F10 menu.");
+        }
         var active = ReadCnfRows(file);
         var samples = ReadCnfRows(example);
         var bindings = new LarpCityBindings(active);
@@ -27,7 +34,7 @@ public partial class MainWindow
         Action<string?>? refreshKeyboardDriving = null;
         AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
         {
-            bindings.Save(file, choice);
+            bindings.Save(file, choice, beforeReplace: RequireGameClosed);
             LoadCnfSettings();
         }, out var showProfile);
 
@@ -38,7 +45,7 @@ public partial class MainWindow
             seen.UnionWith(action.Aliases);
             AddBinding(tabs.For(action.Key, "bindings"), action.Label, action.Key, bindings.Value(action), value =>
             {
-                bindings.Save(file, "custom", action, value);
+                bindings.Save(file, "custom", action, value, RequireGameClosed);
                 bindings = new LarpCityBindings(ReadCnfRows(file));
                 showProfile(bindings.Profile);
                 refreshKeyboardDriving?.Invoke(bindings.KeyboardDriving);
@@ -71,7 +78,7 @@ public partial class MainWindow
                     var stored = CnfIni.Rows(text).LastOrDefault(r => r.Key.Equals(iniKey, StringComparison.OrdinalIgnoreCase) && r.Value.Length > 0)?.Value;
                     if (stored != expected) throw new IOException("The control changed on disk. Reopen settings.");
                     return CnfIni.ReplaceFlatValues(text, new(StringComparer.OrdinalIgnoreCase) { [iniKey] = value.Length > 0 ? value : null });
-                });
+                }, RequireGameClosed);
                 expected = value.Length > 0 ? value : null;
             }
             var hint = key == "enabled" ? "Used when Input mode is Auto." : $"controls.ini ({key})";
@@ -107,7 +114,7 @@ public partial class MainWindow
             var key = group.Key;
             var saved = active.LastOrDefault(r => r.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
             var sample = samples.LastOrDefault(r => r.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
-            var save = CnfWriter(file, saved?.Section ?? "", saved?.Key ?? key, saved?.Value, StringComparison.OrdinalIgnoreCase);
+            var save = CnfWriter(file, saved?.Section ?? "", saved?.Key ?? key, saved?.Value, StringComparison.OrdinalIgnoreCase, RequireGameClosed);
             var value = saved?.Value ?? sample?.Value ?? "";
             var label = key.Replace('_', ' ');
             if (LarpCitySettings.HasBindingExample(sample?.Value ?? ""))
@@ -124,8 +131,9 @@ public partial class MainWindow
     {
         var multiple = LarpCityBindings.SupportsAlternatives(key);
         var hint = multiple ? "Each listed key or mouse button triggers this action. Separate alternatives with commas." : "This action accepts one key or mouse button.";
-        var row = CnfLabel(parent, label, $"controls.ini ({key}). {hint} Enter none to clear.");
+        var (row, caption) = CnfLabel(parent, label, $"controls.ini ({key}). {hint} Enter none to clear.");
         var box = new TextBox { Text = savedValue, VerticalContentAlignment = VerticalAlignment.Center };
+        LabelCnfInput(box, caption);
         row.Children.Add(box);
         var buttons = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
         row.Children.Add(buttons);
@@ -146,6 +154,7 @@ public partial class MainWindow
         };
         var apply = new Button { Content = "Save", Padding = new Thickness(6, 2, 6, 2) };
         buttons.Children.Add(apply);
+        foreach (Button button in buttons.Children) NameCnfButton(button, caption);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
             var input = box.Text.Trim();

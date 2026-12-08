@@ -102,6 +102,13 @@ try
     }
     File.WriteAllText(controls, "; keep comments\r\nprofile = old-name\r\nsensitivity = 1.75\r\n");
     var initial = ReadBindings();
+    var original = File.ReadAllBytes(controls);
+    static void GameRunning() => throw new IOException("Runner is active");
+    try { initial.Save(controls, "custom", jump, "Mouse5", GameRunning); throw new Exception("Saved a binding while blocked"); }
+    catch (IOException ex) when (ex.Message == "Runner is active") { }
+    try { CnfIni.Save(controls, "", "sensitivity", "2", "1.75", beforeReplace: GameRunning); throw new Exception("Saved a control while blocked"); }
+    catch (IOException ex) when (ex.Message == "Runner is active") { }
+    Check(File.ReadAllBytes(controls).SequenceEqual(original), "A blocked edit preserves the complete controls file");
     initial.Save(controls, "custom", dpadUp, "ARROW_UP, T");
     Check(ReadBindings().Profile == "classic", "An unchanged binding preserves the preset");
     Check(initial.Profile == "classic" && initial.Value(throttle) == "NUMADD", "Fill inherited Classic aircraft bindings");

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using AmericasLauncher.Controls;
 using AmericasLauncher.Models;
@@ -112,9 +115,10 @@ public partial class MainWindow
         catch (FileNotFoundException) { return []; }
     }
 
-    private Action<string> CnfWriter(string file, string section, string key, string? expected, StringComparison keyComparison = StringComparison.Ordinal) => value =>
+    private Action<string> CnfWriter(string file, string section, string key, string? expected, StringComparison keyComparison = StringComparison.Ordinal,
+        Action? beforeReplace = null) => value =>
     {
-        CnfIni.Save(file, section, key, value, expected, keyComparison);
+        CnfIni.Save(file, section, key, value, expected, keyComparison, beforeReplace);
         expected = value;
     };
 
@@ -137,8 +141,9 @@ public partial class MainWindow
         }
         AddChoice(panel, LarpCitySettings.Choice("hdr", "HDR10 output", "Turn on Windows HDR first. Applies at the next launch.", "Runner default", "Enable HDR10"),
             hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
-        var pickerRow = CnfLabel(tabs.For("monitor"), "Game monitor", "Move the game window to this display after launch and use its HDR brightness values.");
+        var (pickerRow, monitorLabel) = CnfLabel(tabs.For("monitor"), "Game monitor", "Move the game window to this display after launch and use its HDR brightness values.");
         var picker = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, SelectedValuePath = "Tag" };
+        LabelCnfInput(picker, monitorLabel);
         if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
         pickerRow.Children.Add(picker);
         var updating = false;
@@ -147,13 +152,15 @@ public partial class MainWindow
 
         Action<int?, bool> NitsField(string label, int min, int max, Func<int?> manual, Action<int?> store)
         {
-            var row = CnfLabel(panel, label, $"Windows fills this value automatically. Save a value from {min} to {max} to override it.");
+            var (row, caption) = CnfLabel(panel, label, $"Windows fills this value automatically. Save a value from {min} to {max} to override it.");
             var line = new DockPanel();
             var box = new TextBox { Padding = new Thickness(8, 4, 8, 4), VerticalContentAlignment = VerticalAlignment.Center };
+            LabelCnfInput(box, caption);
             var save = new Button { Content = "Save" };
             var auto = new Button { Content = "Auto", ToolTip = "Use the current display value" };
             foreach (var button in new[] { auto, save })
             {
+                NameCnfButton(button, caption);
                 button.Margin = new Thickness(4, 0, 0, 0);
                 button.Padding = new Thickness(7, 2, 7, 2);
                 DockPanel.SetDock(button, Dock.Right);
@@ -329,13 +336,29 @@ public partial class MainWindow
         AddLarpCityControls(title, tabs);
     }
 
-    private static StackPanel CnfLabel(Panel parent, string label, string hint)
+    private static (StackPanel Row, TextBlock Caption) CnfLabel(Panel parent, string label, string hint)
     {
         var row = new StackPanel { Width = 270, Margin = new Thickness(0, 0, 24, 12), ToolTip = hint };
-        row.Children.Add(new TextBlock { Text = label.ToUpperInvariant(), FontSize = 11.5, FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) });
+        var caption = new TextBlock { Text = label.ToUpperInvariant(), FontSize = 11.5, FontWeight = FontWeights.SemiBold,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+        row.Children.Add(caption);
         parent.Children.Add(row);
-        return row;
+        return (row, caption);
+    }
+
+    private static void LabelCnfInput(Control input, TextBlock caption)
+    {
+        AutomationProperties.SetLabeledBy(input, caption);
+        input.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(TextBlock.Text)) { Source = caption });
+    }
+
+    private static void NameCnfButton(Button button, TextBlock caption)
+    {
+        // Follow both visible strings when the language or recording state changes.
+        var name = new MultiBinding { StringFormat = "{0} {1}" };
+        name.Bindings.Add(new Binding(nameof(Button.Content)) { Source = button });
+        name.Bindings.Add(new Binding(nameof(TextBlock.Text)) { Source = caption });
+        button.SetBinding(AutomationProperties.NameProperty, name);
     }
 
     private ComboBox AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save)
@@ -343,8 +366,9 @@ public partial class MainWindow
 
     private ComboBox AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save, out Action<string> showValue)
     {
-        var row = CnfLabel(parent, setting.Label, setting.Hint);
+        var (row, caption) = CnfLabel(parent, setting.Label, setting.Hint);
         var combo = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = setting.Hint };
+        LabelCnfInput(combo, caption);
         if (TryFindResource("ModernComboBox") is Style style) combo.Style = style;
         var selected = stored ?? setting.Default;
         foreach (var (value, text) in setting.Values)
@@ -376,20 +400,23 @@ public partial class MainWindow
 
     private void AddField(Panel parent, string label, string hint, string value, Action<string> save, string[]? presets = null)
     {
-        var row = CnfLabel(parent, label, hint);
+        var (row, caption) = CnfLabel(parent, label, hint);
         var line = new DockPanel();
         var button = new Button { Content = "Save", Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(7, 2, 7, 2) };
+        NameCnfButton(button, caption);
         DockPanel.SetDock(button, Dock.Right);
         line.Children.Add(button);
         if (presets == null)
         {
             var box = new TextBox { Text = value };
+            LabelCnfInput(box, caption);
             line.Children.Add(box);
             button.Click += (_, _) => TryCnfSave(() => save(box.Text.Trim()));
         }
         else
         {
             var picker = new ComboBox { IsEditable = true, IsTextSearchEnabled = false, ItemsSource = presets, Text = value };
+            LabelCnfInput(picker, caption);
             line.Children.Add(picker);
             button.Click += (_, _) => TryCnfSave(() => save(picker.Text.Trim()));
         }
@@ -412,17 +439,16 @@ public partial class MainWindow
     }
 
     /// <summary>True while a larp.exe from the runner's bin folder is running. Unreadable processes count as running.</summary>
-    private static bool CnfGameRunning(string folder, DateTime launched, ref LarpCityDisplay? destination)
+    private static bool CnfGameRunning(string folder, Action<Process>? onMatch = null)
     {
-        var bin = Path.Combine(folder, "bin") + Path.DirectorySeparatorChar;
-        foreach (var process in System.Diagnostics.Process.GetProcessesByName("larp"))
+        var exe = Path.GetFullPath(Path.Combine(folder, "bin", "larp.exe"));
+        foreach (var process in Process.GetProcessesByName("larp"))
         {
             try
             {
-                if (process.MainModule?.FileName is not string file || !file.Equals(Path.Combine(bin, "larp.exe"), StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(process.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase))
                     continue;
-                if (destination != null && process.StartTime.ToUniversalTime() >= launched && process.MainWindowHandle != IntPtr.Zero
-                    && destination.PlaceWindow(process.MainWindowHandle)) destination = null;
+                onMatch?.Invoke(process);
                 return true;
             }
             catch (Exception)
@@ -444,6 +470,11 @@ public partial class MainWindow
     private void WatchCnfGameExit(string folder, CancellationToken token, LarpCityDisplay? destination)
     {
         var launched = DateTime.UtcNow;
+        void PlaceWindow(Process process)
+        {
+            if (destination != null && process.StartTime.ToUniversalTime() >= launched && process.MainWindowHandle != IntPtr.Zero
+                && destination.PlaceWindow(process.MainWindowHandle)) destination = null;
+        }
         _ = Task.Run(async () =>
         {
             var seen = false;
@@ -452,7 +483,7 @@ public partial class MainWindow
                 while (!token.IsCancellationRequested)
                 {
                     await Task.Delay(destination == null ? 2000 : 500, token);
-                    if (CnfGameRunning(folder, launched, ref destination)) seen = true;
+                    if (CnfGameRunning(folder, PlaceWindow)) seen = true;
                     else if (seen)
                     {
                         await Dispatcher.InvokeAsync(LoadCnfSettings);

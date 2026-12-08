@@ -306,6 +306,8 @@
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"/>
                         <TextBox x:Name="PART_EditableTextBox"
+                                 AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                                 AutomationProperties.LabeledBy="{TemplateBinding AutomationProperties.LabeledBy}"
                                  Style="{x:Null}"
                                  Template="{StaticResource ComboBox.EditableTextBox}"
                                  Background="Transparent"

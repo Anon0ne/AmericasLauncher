@@ -69,10 +69,10 @@ internal static class CnfIni
     }
 
     // Re-read before editing. Keep comments, other sections, BOM, newlines, and the runner's last-key-wins rule.
-    public static void Save(string file, string section, string key, string value, string? expected, StringComparison keyComparison = StringComparison.Ordinal)
-        => Update(file, text => SetValue(text, section, key, value, expected, keyComparison));
+    public static void Save(string file, string section, string key, string value, string? expected, StringComparison keyComparison = StringComparison.Ordinal,
+        Action? beforeReplace = null) => Update(file, text => SetValue(text, section, key, value, expected, keyComparison), beforeReplace);
 
-    public static void Update(string file, Func<string, string> transform)
+    public static void Update(string file, Func<string, string> transform, Action? beforeReplace = null)
     {
         // Serialize edits from launcher windows. The runner itself writes by rename.
         using var mutex = new Mutex(false, @"Local\AmericasLauncher.CnfSettings");
@@ -95,6 +95,7 @@ internal static class CnfIni
             try
             {
                 File.WriteAllText(temp, updated, encoding);
+                beforeReplace?.Invoke();
                 File.Move(temp, file, overwrite: true);
             }
             finally { File.Delete(temp); }
