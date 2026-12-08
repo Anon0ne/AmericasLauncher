@@ -94,8 +94,13 @@ for (int vk = 1; vk <= 255; vk++) LarpCityBindings.Validate(LarpCityBindings.Tok
 var controls = Path.GetTempFileName();
 try
 {
-    File.WriteAllText(controls, "; keep comments\r\nsensitivity = 1.75\r\n");
     LarpCityBindings ReadBindings() => new(CnfIni.Rows(File.ReadAllText(controls)));
+    foreach (var (layout, expected) in new[] { ("", "classic"), ("sprint = SHIFT", "modern"), ("sprint = F9", "custom") })
+    {
+        File.WriteAllText(controls, $"profile = old-name\n{layout}\n");
+        Check(ReadBindings().Profile == expected, $"Infer {expected} for an unrecognized profile name");
+    }
+    File.WriteAllText(controls, "; keep comments\r\nprofile = old-name\r\nsensitivity = 1.75\r\n");
     var initial = ReadBindings();
     initial.Save(controls, "custom", dpadUp, "ARROW_UP, T");
     Check(ReadBindings().Profile == "classic", "An unchanged binding preserves the preset");
@@ -103,7 +108,7 @@ try
     initial.Save(controls, "custom", jump, "Mouse5");
     var custom = ReadBindings();
     Check(custom.Profile == "custom" && custom.Value(jump) == "Mouse5" && custom.Value(throttle) == "NUMADD", "A rebind keeps the rest of the Classic layout");
-    Check(File.ReadAllText(controls).Contains("keyboard_driving = 1"), "Keep the inherited driving preference on the first rebind");
+    Check(initial.KeyboardDriving == null && custom.KeyboardDriving == "1", "Keep the inherited driving preference on the first rebind");
     try { initial.Save(controls, "modern"); throw new Exception("Overwrote concurrent edits"); } catch (IOException) { }
     File.AppendAllText(controls, "A = F2 ; an alias\r\n");
     Check(ReadBindings().Value(jump) == "F2", "Pad aliases take precedence like the runner");
@@ -118,6 +123,17 @@ try
     Check(ReadBindings().Profile == "classic" && ReadBindings().Value(jump) == "SPACE", "Classic restores the mapped keys");
     var preserved = File.ReadAllText(controls);
     Check(preserved.Contains("sensitivity = 1.75") && preserved.Contains("; keep comments") && preserved.Contains("; an alias"), "Profiles preserve unrelated options and comments");
+    var menu = LarpCityBindings.Actions.Single(a => a.Key == "menu");
+    var view = LarpCityBindings.Actions.Single(a => a.Key == "view");
+    File.WriteAllText(controls, "profile = custom\nmenu = ESC\nstart = F1\nview = V\nback = F2\nselect = F3\n");
+    var conflicts = ReadBindings();
+    Check(conflicts.Value(menu) == "ESC" && conflicts.Value(view) == "V", "Menu and View prefer canonical keys");
+    conflicts.Save(controls, "custom", menu, "F1");
+    ReadBindings().Save(controls, "custom", view, "F2");
+    Check(ReadBindings().Value(menu) == "F1" && ReadBindings().Value(view) == "F2"
+        && CnfIni.Rows(File.ReadAllText(controls)).All(r => r.Key is not ("start" or "back" or "select")), "Rebind to a shadowed alias and remove competing aliases");
+    File.WriteAllText(controls, "profile = custom\nstart = F1\nselect = F3\nback = F2\n");
+    Check(ReadBindings().Value(menu) == "F1" && ReadBindings().Value(view) == "F2", "Read alias-only bindings in runner order");
     File.WriteAllText(controls, "console = series-s\nstream_budget = 2000\nstream_budget = 3000\n");
     LarpCitySettings.SelectLaunchConsole(controls, false);
     Check(File.ReadAllText(controls).StartsWith("console = series-x"), "Series X overrides a saved Series S preference");

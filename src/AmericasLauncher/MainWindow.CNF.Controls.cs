@@ -24,13 +24,12 @@ public partial class MainWindow
         var profile = LarpCitySettings.Choice("profile", "Controls profile",
             "Classic PC and Modern PC apply presets. Saving a changed binding switches to Custom and keeps the other bindings.",
             "classic", "modern", "custom");
-        bool syncingProfile = false;
-        var profilePicker = AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
+        Action<string?>? refreshKeyboardDriving = null;
+        AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
         {
-            if (syncingProfile) return;
             bindings.Save(file, choice);
             LoadCnfSettings();
-        });
+        }, out var showProfile);
 
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "profile" };
         foreach (var action in LarpCityBindings.Actions)
@@ -41,9 +40,8 @@ public partial class MainWindow
             {
                 bindings.Save(file, "custom", action, value);
                 bindings = new LarpCityBindings(ReadCnfRows(file));
-                syncingProfile = true;
-                try { profilePicker.SelectedItem = profilePicker.Items.Cast<ComboBoxItem>().Single(i => Equals(i.Tag, bindings.Profile)); }
-                finally { syncingProfile = false; }
+                showProfile(bindings.Profile);
+                refreshKeyboardDriving?.Invoke(bindings.KeyboardDriving);
                 return bindings.Value(action);
             });
         }
@@ -83,7 +81,13 @@ public partial class MainWindow
                 (string, string)[] states = key == "vehicle_auto_center"
                     ? [("", "Runner default"), ("1", "On"), ("auto", "Auto"), ("0", "Off")]
                     : [("", "Runner default"), ("0", "Off"), ("1", "On")];
-                AddChoice(target, new(key, label, hint, states), LarpCitySettings.ControlSwitchValue(key, row?.Value), Save);
+                AddChoice(target, new(key, label, hint, states), LarpCitySettings.ControlSwitchValue(key, expected), Save, out var showValue);
+                if (key == "keyboard_driving")
+                    refreshKeyboardDriving = stored =>
+                    {
+                        expected = stored;
+                        showValue(LarpCitySettings.ControlSwitchValue(key, stored));
+                    };
             }
             else if (LarpCitySettings.ControlNumbers(key) is { } range)
             {

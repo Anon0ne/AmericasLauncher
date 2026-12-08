@@ -339,6 +339,9 @@ public partial class MainWindow
     }
 
     private ComboBox AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save)
+        => AddChoice(parent, setting, stored, save, out _);
+
+    private ComboBox AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save, out Action<string> showValue)
     {
         var row = CnfLabel(parent, setting.Label, setting.Hint);
         var combo = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = setting.Hint };
@@ -346,15 +349,25 @@ public partial class MainWindow
         var selected = stored ?? setting.Default;
         foreach (var (value, text) in setting.Values)
             combo.Items.Add(new ComboBoxItem { Tag = value, Content = text });
-        if (!setting.Values.Any(v => v.Value == selected))
-            combo.Items.Add(new ComboBoxItem { Tag = selected, Content = selected });
-        combo.SelectedItem = combo.Items.Cast<ComboBoxItem>().First(i => Equals(i.Tag, selected));
+        void SelectStored(string value)
+        {
+            var item = combo.Items.Cast<ComboBoxItem>().FirstOrDefault(i => Equals(i.Tag, value));
+            if (item == null)
+            {
+                item = new ComboBoxItem { Tag = value, Content = value };
+                combo.Items.Add(item);
+            }
+            selected = value;
+            combo.SelectedItem = item;
+        }
+        showValue = SelectStored;
+        SelectStored(selected);
         combo.SelectionChanged += (_, _) =>
         {
             if (combo.SelectedItem is ComboBoxItem { Tag: string value } && value != selected)
             {
                 if (TryCnfSave(() => save(value))) selected = value;
-                else combo.SelectedItem = combo.Items.Cast<ComboBoxItem>().First(i => Equals(i.Tag, selected));
+                else SelectStored(selected);
             }
         };
         row.Children.Add(combo);

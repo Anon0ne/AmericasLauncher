@@ -61,12 +61,18 @@ internal sealed class LarpCityBindings
 
     private readonly Dictionary<string, string> entries = new(StringComparer.OrdinalIgnoreCase);
     public string Profile { get; }
+    public string? KeyboardDriving => entries.GetValueOrDefault("keyboard_driving");
 
     public LarpCityBindings(IEnumerable<CnfIni.Row> rows)
     {
         foreach (var row in rows.Where(r => r.Value.Length > 0)) entries[row.Key] = row.Value;
-        var declared = entries.GetValueOrDefault("profile")?.ToLowerInvariant();
-        if (declared == "default") declared = "modern";
+        var declared = entries.GetValueOrDefault("profile")?.ToLowerInvariant() switch
+        {
+            "classic" => "classic",
+            "modern" or "default" => "modern",
+            "custom" => "custom",
+            _ => null
+        };
         var hasBindings = Actions.Any(action => Stored(action) != null);
         Profile = declared switch
         {
@@ -78,8 +84,9 @@ internal sealed class LarpCityBindings
 
     private string? Stored(LarpCityBinding action)
     {
-        // Flight keys prefer their underscored spelling. The pad and movement bindings prefer legacy aliases.
-        if (action.Key.StartsWith("flight_", StringComparison.Ordinal) && entries.TryGetValue(action.Key, out var flight)) return flight;
+        // Menu, View and flight bindings take precedence over their legacy aliases in the runner.
+        if ((action.Key is "menu" or "view" || action.Key.StartsWith("flight_", StringComparison.Ordinal))
+            && entries.TryGetValue(action.Key, out var canonical)) return canonical;
         foreach (var alias in action.Aliases)
             if (entries.TryGetValue(alias, out var value)) return value;
         return entries.GetValueOrDefault(action.Key);
