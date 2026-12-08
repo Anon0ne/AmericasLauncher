@@ -79,4 +79,40 @@ Check(unassigned is { Profile: null, SizeMiB: null } && unassigned.ApplyScope.Co
 var dedicated = LarpCityShaderHeap.Parse("larp.exe: profile \"Larp (shader heap)\", shader heap not set (the driver's 512 MiB)");
 Check(dedicated is { Profile: "Larp (shader heap)", SizeMiB: null } && dedicated.ApplyScope.Contains("every application"), "Existing profile can inherit the driver default");
 Check(LarpCityShaderHeap.Parse("larp.exe: unknown target, shader heap 1024 MiB (0x40000000)") == null, "Require a recognized profile target before enabling Apply");
+Check(LarpCityBindings.Actions.Length == 45, "Include 40 F10 actions and five additional INI bindings");
+var throttle = LarpCityBindings.Actions.Single(a => a.Key == "flight_throttle_up");
+var jump = LarpCityBindings.Actions.Single(a => a.Key == "sprint");
+Check(jump.Label == "Jump / Confirm (A)", "Display the action for the Xbox button");
+foreach (var keys in new[] { "0", "F12, RCTRL", "NUM+, Mouse4", "0xE2", "LBRACKET", "none" }) LarpCityBindings.Validate(keys);
+try { LarpCityBindings.Validate("W, NOTAKEY"); throw new Exception("Accepted an unknown key"); } catch (ArgumentException) { }
+for (int vk = 1; vk <= 255; vk++) LarpCityBindings.Validate(LarpCityBindings.Token(vk));
+var controls = Path.GetTempFileName();
+try
+{
+    File.WriteAllText(controls, "; keep comments\r\nsensitivity = 1.75\r\n");
+    LarpCityBindings ReadBindings() => new(CnfIni.Rows(File.ReadAllText(controls)));
+    var initial = ReadBindings();
+    Check(initial.Profile == "classic" && initial.Value(throttle) == "NUMADD", "Fill inherited Classic aircraft bindings");
+    initial.Save(controls, "custom", jump, "Mouse5");
+    var custom = ReadBindings();
+    Check(custom.Profile == "custom" && custom.Value(jump) == "Mouse5" && custom.Value(throttle) == "NUMADD", "A rebind keeps the rest of the Classic layout");
+    Check(File.ReadAllText(controls).Contains("keyboard_driving = 1"), "Keep the inherited driving preference on the first rebind");
+    try { initial.Save(controls, "modern"); throw new Exception("Overwrote concurrent edits"); } catch (IOException) { }
+    File.AppendAllText(controls, "A = F2 ; an alias\r\n");
+    Check(ReadBindings().Value(jump) == "F2", "Pad aliases take precedence like the runner");
+    ReadBindings().Save(controls, "modern");
+    var modern = ReadBindings();
+    Check(modern.Profile == "modern" && modern.Value(jump) == "Shift" && modern.Value(throttle) == "none", "Modern resets overrides and aliases");
+    modern.Save(controls, "classic");
+    Check(ReadBindings().Profile == "classic" && ReadBindings().Value(jump) == "SPACE", "Classic restores the mapped keys");
+    var preserved = File.ReadAllText(controls);
+    Check(preserved.Contains("sensitivity = 1.75") && preserved.Contains("; keep comments") && preserved.Contains("; an alias"), "Profiles preserve unrelated options and comments");
+    File.WriteAllText(controls, "console = series-s\nstream_budget = 2000\nstream_budget = 3000\n");
+    LarpCitySettings.SelectLaunchConsole(controls, false);
+    Check(File.ReadAllText(controls).StartsWith("console = series-x"), "Series X overrides a saved Series S preference");
+    LarpCitySettings.SelectLaunchConsole(controls, true);
+    CnfIni.Update(controls, text => CnfIni.ReplaceFlatValues(text, new(StringComparer.Ordinal) { ["stream_budget"] = null }));
+    Check(File.ReadAllText(controls) == "console = series-s\n", "Clear all F10 budget entries without touching the saved console");
+}
+finally { File.Delete(controls); }
 Console.WriteLine("CNF settings checks passed.");

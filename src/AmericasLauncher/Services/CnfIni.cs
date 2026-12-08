@@ -70,8 +70,10 @@ internal static class CnfIni
 
     // Re-read before editing. Keep comments, other sections, BOM, newlines, and the runner's last-key-wins rule.
     public static void Save(string file, string section, string key, string value, string? expected, StringComparison keyComparison = StringComparison.Ordinal)
+        => Update(file, text => SetValue(text, section, key, value, expected, keyComparison));
+
+    public static void Update(string file, Func<string, string> transform)
     {
-        if (value.IndexOfAny(['\r', '\n', ';', '#']) >= 0) throw new ArgumentException("The value contains an INI delimiter.");
         // Serialize edits from launcher windows. The runner itself writes by rename.
         using var mutex = new Mutex(false, @"Local\AmericasLauncher.CnfSettings");
         try { if (!mutex.WaitOne(TimeSpan.FromSeconds(1))) throw new IOException("Settings are being saved by another window."); }
@@ -87,48 +89,77 @@ internal static class CnfIni
                 encoding = reader.CurrentEncoding;
             }
             catch (FileNotFoundException) { }
-            var stored = Rows(text).LastOrDefault(r => r.Section == section && r.Key.Equals(key, keyComparison))?.Value;
-            if (stored != expected) throw new IOException("The setting changed on disk. Reopen the settings and try again.");
-            var newline = text.Contains("\r\n") ? "\r\n" : "\n";
-            var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
-            string current = "";
-            int match = -1, insert = section.Length == 0 ? 0 : -1;
-            for (var i = 0; i < lines.Count; i++)
-            {
-                var t = lines[i].Trim();
-                if (t.StartsWith('[') && t.EndsWith(']')) current = t[1..^1].Trim();
-                if (current != section || t.Length == 0) continue;
-                insert = i + 1;
-                if (Entry(t, out var k, out _) && k.Equals(key, keyComparison)) match = i;
-            }
-            if (match >= 0)
-            {
-                var line = lines[match];
-                var start = line.IndexOf('=') + 1;
-                var end = line.IndexOfAny([';', '#'], start);
-                if (end < 0) end = line.Length;
-                while (start < end && char.IsWhiteSpace(line[start])) start++;
-                while (end > start && char.IsWhiteSpace(line[end - 1])) end--;
-                lines[match] = line[..start] + value + line[end..];
-            }
-            else
-            {
-                if (insert < 0)
-                {
-                    insert = lines.Count;
-                    lines.Insert(insert++, "[" + section + "]");
-                }
-                lines.Insert(insert, key + " = " + value);
-            }
-
+            var updated = transform(text);
+            if (updated == text) return;
             var temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
-                File.WriteAllText(temp, string.Join(newline, lines), encoding);
+                File.WriteAllText(temp, updated, encoding);
                 File.Move(temp, file, overwrite: true);
             }
             finally { File.Delete(temp); }
         }
         finally { mutex.ReleaseMutex(); }
+    }
+
+    internal static string ReplaceFlatValues(string text, Dictionary<string, string?> changes)
+    {
+        var newline = text.Contains("\r\n") ? "\r\n" : "\n";
+        var lines = new List<string>();
+        var written = new HashSet<string>(changes.Comparer);
+        foreach (var line in text.Replace("\r\n", "\n").Split('\n'))
+        {
+            var comment = line.IndexOfAny([';', '#']);
+            var code = comment < 0 ? line : line[..comment];
+            var eq = code.IndexOf('=');
+            var key = eq < 0 ? "" : code[..eq].Trim();
+            if (!changes.TryGetValue(key, out var replacement)) { lines.Add(line); continue; }
+            if (replacement != null && written.Add(key))
+                lines.Add(code[..(eq + 1)] + " " + replacement + (comment < 0 ? "" : " " + line[comment..]));
+            else if (comment >= 0) lines.Add(line[comment..]);
+        }
+        var insert = lines.Count;
+        while (insert > 0 && string.IsNullOrWhiteSpace(lines[insert - 1])) insert--;
+        lines.InsertRange(insert, changes.Where(p => p.Value != null && !written.Contains(p.Key)).Select(p => p.Key + " = " + p.Value));
+        return string.Join(newline, lines);
+    }
+
+    private static string SetValue(string text, string section, string key, string value, string? expected, StringComparison keyComparison)
+    {
+        if (value.IndexOfAny(['\r', '\n', ';', '#']) >= 0) throw new ArgumentException("The value contains an INI delimiter.");
+        var stored = Rows(text).LastOrDefault(r => r.Section == section && r.Key.Equals(key, keyComparison))?.Value;
+        if (stored != expected) throw new IOException("The setting changed on disk. Reopen the settings and try again.");
+        var newline = text.Contains("\r\n") ? "\r\n" : "\n";
+        var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
+        string current = "";
+        int match = -1, insert = section.Length == 0 ? 0 : -1;
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var t = lines[i].Trim();
+            if (t.StartsWith('[') && t.EndsWith(']')) current = t[1..^1].Trim();
+            if (current != section || t.Length == 0) continue;
+            insert = i + 1;
+            if (Entry(t, out var k, out _) && k.Equals(key, keyComparison)) match = i;
+        }
+        if (match >= 0)
+        {
+            var line = lines[match];
+            var start = line.IndexOf('=') + 1;
+            var end = line.IndexOfAny([';', '#'], start);
+            if (end < 0) end = line.Length;
+            while (start < end && char.IsWhiteSpace(line[start])) start++;
+            while (end > start && char.IsWhiteSpace(line[end - 1])) end--;
+            lines[match] = line[..start] + value + line[end..];
+        }
+        else
+        {
+            if (insert < 0)
+            {
+                insert = lines.Count;
+                lines.Insert(insert++, "[" + section + "]");
+            }
+            lines.Insert(insert, key + " = " + value);
+        }
+        return string.Join(newline, lines);
     }
 }

@@ -10,6 +10,7 @@
     <Compile Include="../../src/AmericasLauncher/Models/CnfSettings.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/LarpCityHdr.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/LarpCitySettings.cs" />
+    <Compile Include="../../src/AmericasLauncher/Models/LarpCityBindings.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/LarpCityShaderHeap.cs" />
   </ItemGroup>
 </Project>

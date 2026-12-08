@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -899,6 +900,8 @@ public partial class MainWindow
         CnfLog($"> {script}");
         try
         {
+            if (CnfActive == CnfRunner.Community && CnfTitleFolder() is { } title)
+                LarpCitySettings.SelectLaunchConsole(Path.Combine(title, "menu_style.ini"), script == "series-s.cmd");
             // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line
             // break, so ProcessRunner does not emit it as a line: the "exit N" line is what stops the cmd window.
             void Line(string line)

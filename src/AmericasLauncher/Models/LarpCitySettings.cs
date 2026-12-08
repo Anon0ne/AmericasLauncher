@@ -1,22 +1,44 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using AmericasLauncher.Services;
+
 namespace AmericasLauncher.Models;
 
 // F10 stores these in menu_style.ini. Unlike the title's settings.ini, that file has no choice annotations.
 internal static class LarpCitySettings
 {
+    // series-s.cmd passes an explicit console. series-x.cmd delegates to the saved F10 console.
+    internal static void SelectLaunchConsole(string menuFile, bool seriesS)
+    {
+        var wanted = seriesS ? "series-s" : "series-x";
+        CnfIni.Update(menuFile, text =>
+        {
+            var saved = CnfIni.Rows(text).LastOrDefault(r => r.Key == "console" && r.Value.Length > 0)?.Value;
+            if ((saved ?? "series-x") == wanted) return text;
+            return CnfIni.ReplaceFlatValues(text, new(StringComparer.Ordinal) { ["console"] = wanted });
+        });
+    }
+
     internal static CnfSetting Choice(string key, string label, string hint, params string[] values) =>
         new(key, label, hint, values.Select(v => (v, DisplayValue(key, v))).ToArray());
 
     private static string DisplayValue(string key, string value) => (key, value) switch
     {
         ("perf_overlay", "mini") => "Small",
-        ("perf_overlay", "1") => "Full",
+        ("perf_overlay", "1") => "Medium",
+        ("console", "series-x") => "Xbox Series X",
+        ("console", "series-s") => "Xbox Series S",
+        ("profile", "classic") => "Classic PC (default)",
+        ("profile", "modern") => "Modern PC",
+        ("profile", "custom") => "Custom",
         ("controls", "mnk") => "Mouse and keyboard",
         ("controls", "pad") => "Controller",
+        ("prompts", "xbox") => "Xbox",
+        ("prompts", "playstation") => "PlayStation",
+        ("prompts", "keys") => "Keyboard",
         ("fg_backend", "ngx") => "LarpCity (NGX)",
         ("fg_backend", "streamline") => "NVIDIA Streamline",
-        ("stretch" or "ds_haptics" or "mfg_unlocker" or "advisor" or "panel_small_detail" or "perf_overlay", "0") => "Off",
-        ("stretch" or "ds_haptics" or "mfg_unlocker" or "advisor" or "panel_small_detail", "1") => "On",
+        ("stretch" or "ds_triggers" or "ds_haptics" or "mfg_unlocker" or "advisor" or "panel_small_detail" or "perf_overlay", "0") => "Off",
+        ("stretch" or "ds_triggers" or "ds_haptics" or "mfg_unlocker" or "advisor" or "panel_small_detail", "1") => "On",
         (_, "auto") => "Auto",
         _ => value
     };
@@ -55,21 +77,24 @@ internal static class LarpCitySettings
         Choice("style", "Menu style", "Appearance of the F10 menu.", "classic", "new"),
         Choice("see", "Menu background transparency (%)", "Amount of the game visible behind the new menu.", "20", "0", "10", "30", "40", "50", "60", "70", "80"),
         Choice("text", "Menu text size", "Text and button size in the new menu.", "small", "medium", "large", "xlarge"),
-        Choice("display_mode", "Display mode", "Window mode at startup.", "windowed", "borderless"),
-        Choice("stretch", "Stretch to fill", "Stretch the picture to fill the window.", "0", "1"),
+        Choice("console", "Console", "Default console for the runner. The launcher?s Play Series S and Play Series X buttons select the corresponding console.", "series-x", "series-s"),
+        Choice("display_mode", "Window mode", "Window mode at startup.", "windowed", "borderless"),
+        Choice("stretch", "Stretch to the window", "Stretch the picture to fill the window.", "0", "1"),
         Choice("controls", "Input mode", "Automatic, mouse and keyboard, or gamepad.", "auto", "mnk", "pad"),
-        Choice("ds_trigger_strength", "Adaptive trigger strength", "Force applied by DualSense adaptive triggers.", "strong", "medium", "weak", "off"),
-        Choice("ds_lightbar", "Controller lightbar", "Follow the game or use a fixed lightbar color.", "dynamic", "off", "blue", "red", "amber", "magenta", "white"),
+        Choice("prompts", "Button icons", "Choose which button icons the game displays.", "auto", "xbox", "playstation", "keys"),
+        Choice("ds_triggers", "DualSense adaptive triggers", "Enable adaptive trigger effects on DualSense controllers.", "auto", "1", "0"),
+        Choice("ds_trigger_strength", "DualSense trigger intensity", "Force applied by DualSense adaptive triggers.", "strong", "medium", "weak", "off"),
+        Choice("ds_lightbar", "DualSense light bar", "Follow the game or use a fixed lightbar color.", "dynamic", "off", "blue", "red", "amber", "magenta", "white"),
         Choice("ds_haptics", "DualSense USB haptics", "Send haptic audio to the USB controller.", "auto", "1", "0"),
-        Choice("haptics_gain", "Haptics gain (dB)", "Gain applied to the controller haptics.", "8", "0", "4", "6", "10", "12", "14"),
-        Choice("fg_backend", "Frame generation backend", "Backend for NVIDIA frame generation.", "ngx", "streamline"),
+        Choice("haptics_gain", "DualSense haptics gain", "Gain applied to the controller haptics.", "8", "0", "4", "6", "10", "12", "14"),
+        Choice("fg_backend", "Frame generation pacing", "Choose LarpCity or Streamline pacing for NVIDIA frame generation.", "ngx", "streamline"),
         Choice("mfg_unlocker", "MFG Unlocker", "Enable the installed multi-frame generation unlocker.", "0", "1"),
-        Choice("advisor", "Startup advisor", "Check memory speed and shader heap at startup.", "1", "0"),
-        Choice("perf_overlay", "Performance overlay at startup", "Start with no panel, a small panel, or the full panel.", "0", "mini", "1"),
-        Choice("panel_scale", "Panel scale (%)", "Size of the performance panel.", "100", "50", "60", "70", "80", "90", "110", "120", "130", "140", "150"),
+        Choice("advisor", "Start-up advice", "Check memory speed and shader heap at startup.", "1", "0"),
+        Choice("perf_overlay", "Performance panel at start (F9)", "Start with no panel, a small panel, or the medium panel.", "0", "mini", "1"),
+        Choice("panel_scale", "Panels size", "Size of the performance panel.", "100", "50", "60", "70", "80", "90", "110", "120", "130", "140", "150"),
         Choice("panel_corner", "Panel corner", "Position of the performance panel.", "top-left", "top-right", "bottom-left", "bottom-right"),
-        Choice("panel_opacity", "Panel opacity (%)", "Opacity of the panel background.", "50", "0", "25", "75", "100"),
-        Choice("panel_color", "Panel color", "Color of the panel background.", "black", "plum", "graphite", "navy", "petrol", "forest", "wine", "violet", "brown", "midnight"),
-        Choice("panel_small_detail", "Small panel details", "Show the detail line in the small panel.", "1", "0")
+        Choice("panel_opacity", "Panel background", "Opacity of the panel background.", "50", "0", "25", "75", "100"),
+        Choice("panel_color", "Panel colour", "Color of the panel background.", "black", "plum", "graphite", "navy", "petrol", "forest", "wine", "violet", "brown", "midnight"),
+        Choice("panel_small_detail", "Frame time and 1% low", "Show frame time and 1% low in the small performance panel.", "1", "0")
     ];
 }

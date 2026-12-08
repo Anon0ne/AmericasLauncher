@@ -20,6 +20,8 @@ public partial class MainWindow
     private string? CnfTitleFolder()
     {
         var data = Path.Combine(CnfFolderPath, "data");
+        var communityTitle = Path.Combine(data, "7952987A");
+        if (CnfActive == CnfRunner.Community && Directory.Exists(communityTitle)) return communityTitle;
         var saves = FindSavesFolderIn(data);
         if (saves != null) return Path.GetDirectoryName(saves);
         if (!Directory.Exists(data)) return null;
@@ -52,7 +54,7 @@ public partial class MainWindow
             {
                 AddHdrSettings(tabs);
                 AddShaderHeap(tabs);
-                packageSetsRate = AddLarpCityPackageSettings(tabs);
+                packageSetsRate = AddLarpCityPackageSettings(tabs, title);
                 if (canEdit) AddLarpCityInputAndMenu(title!, tabs);
             }
             if (canEdit) AddTitleSettings(file!, tabs, packageSetsRate);
@@ -238,38 +240,85 @@ public partial class MainWindow
         throw new ArgumentException($"Enter a whole number from {min} to {max}.");
     }
 
-    private bool AddLarpCityPackageSettings(LarpCitySettingsTabs tabs)
+    private bool AddLarpCityPackageSettings(LarpCitySettingsTabs tabs, string? title)
     {
         var file = Path.Combine(CnfFolderPath, "options.ini");
-        if (!File.Exists(file))
+        var script = Path.Combine(CnfFolderPath, "bin", "launch.ps1");
+        var package = File.Exists(file) || (File.Exists(script) && File.ReadLines(script).Any(line => line.Contains("options.ini", StringComparison.OrdinalIgnoreCase)));
+        var menu = title == null ? null : Path.Combine(title, "menu_style.ini");
+        if (!package && menu == null) return false;
+
+        var panel = tabs.For("stream_budget");
+        var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Width = 260, VerticalAlignment = VerticalAlignment.Center };
+        status.SetResourceReference(TextBlock.ForegroundProperty, "Text.Secondary");
+        string? packageBudget = null, menuBudget = null;
+        void ShowBudget()
         {
-            // Older Community packages may launch without the options.ini mechanism.
-            var script = Path.Combine(CnfFolderPath, "bin", "launch.ps1");
-            if (!File.Exists(script) || !File.ReadLines(script).Any(line => line.Contains("options.ini", StringComparison.OrdinalIgnoreCase)))
-                return false;
+            status.Text = packageBudget is not (null or "" or "default") ? $"Active streaming budget: {packageBudget} MB (package)"
+                : int.TryParse(menuBudget, out var mb) && mb is > 0 and <= 1048576 ? $"Active streaming budget: {mb} MB (F10)"
+                : "Active streaming budget: console default";
         }
-        var rows = ReadCnfRows(file);
-        var rate = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("frame_rate", StringComparison.OrdinalIgnoreCase));
-        var budget = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("stream_budget", StringComparison.OrdinalIgnoreCase));
-        AddChoice(tabs.For("frame_rate"), LarpCitySettings.Choice("frame_rate", "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
-            rate?.Value ?? "60", CnfWriter(file, "", "frame_rate", rate?.Value, StringComparison.OrdinalIgnoreCase));
-        var save = CnfWriter(file, "", "stream_budget", budget?.Value, StringComparison.OrdinalIgnoreCase);
-        AddField(tabs.For("stream_budget"), "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget?.Value.ToLowerInvariant() ?? "default", v =>
+        string BudgetValue(string input) => input.Length == 0 || input.Equals("default", StringComparison.OrdinalIgnoreCase)
+            ? "default" : OptionalNumber(input, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture);
+        string[] presets = ["default", "2000", "3000", "4000", "5000", "6000"];
+        if (package)
         {
-            if (v.Length == 0 || v.Equals("default", StringComparison.OrdinalIgnoreCase)) save("default");
-            else save(OptionalNumber(v, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture));
-        }, ["default", "2000", "3000", "4000", "5000", "6000"]);
-        return true;
+            var rows = ReadCnfRows(file);
+            var rate = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("frame_rate", StringComparison.OrdinalIgnoreCase));
+            var budget = rows.LastOrDefault(r => r.Section == "" && r.Key.Equals("stream_budget", StringComparison.OrdinalIgnoreCase));
+            AddChoice(tabs.For("frame_rate"), LarpCitySettings.Choice("frame_rate", "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
+                rate?.Value ?? "60", CnfWriter(file, "", "frame_rate", rate?.Value, StringComparison.OrdinalIgnoreCase));
+            packageBudget = budget?.Value.ToLowerInvariant();
+            var save = CnfWriter(file, "", "stream_budget", budget?.Value, StringComparison.OrdinalIgnoreCase);
+            AddField(panel, "Package streaming budget (MB)", "Default uses the F10 streaming budget.", packageBudget ?? "default", input =>
+            {
+                var value = BudgetValue(input);
+                save(value);
+                packageBudget = value;
+                ShowBudget();
+            }, presets);
+        }
+        if (menu != null)
+        {
+            menuBudget = ReadCnfRows(menu).LastOrDefault(r => r.Key == "stream_budget" && r.Value.Length > 0)?.Value;
+            AddField(panel, "F10 streaming budget (MB)", "Used when the package budget is default. Choose default to clear the F10 override.", menuBudget ?? "default", input =>
+            {
+                var value = BudgetValue(input);
+                CnfIni.Update(menu, text =>
+                {
+                    var stored = CnfIni.Rows(text).LastOrDefault(r => r.Key == "stream_budget" && r.Value.Length > 0)?.Value;
+                    if (stored != menuBudget) throw new IOException("The F10 streaming budget changed. Reopen settings.");
+                    return CnfIni.ReplaceFlatValues(text, new(StringComparer.Ordinal) { ["stream_budget"] = value == "default" ? null : value });
+                });
+                menuBudget = value == "default" ? null : value;
+                ShowBudget();
+            }, presets);
+        }
+        ShowBudget();
+        panel.Children.Add(status);
+        return package;
     }
 
     private void AddLarpCityInputAndMenu(string title, LarpCitySettingsTabs tabs)
     {
         var file = Path.Combine(title, "menu_style.ini");
         var rows = ReadCnfRows(file);
+        var script = Path.Combine(CnfFolderPath, "bin", "launch.ps1");
+        var packageSettings = File.Exists(script) ? File.ReadAllText(script) : "";
         foreach (var setting in LarpCitySettings.Menu)
         {
             var stored = rows.LastOrDefault(r => r.Key == setting.Key)?.Value;
-            AddChoice(tabs.For(setting.Key), setting, stored, CnfWriter(file, "", setting.Key, stored));
+            var packageVariable = setting.Key switch { "prompts" => "PROMPTS", "ds_triggers" => "DS_TRIGGERS", _ => null };
+            var assigned = packageVariable == null ? null : System.Text.RegularExpressions.Regex.Match(packageSettings,
+                $"""(?im)^[ \t]*\$env:LARP_{packageVariable}\s*=\s*['"](?<value>[^'"\r\n]+)['"][ \t]*(?:\#.*)?\r?$""");
+            var forced = assigned is { Success: true } ? assigned.Groups["value"].Value : null;
+            var picker = AddChoice(tabs.For(setting.Key), setting, forced ?? stored, CnfWriter(file, "", setting.Key, stored));
+            if (forced != null)
+            {
+                picker.IsEnabled = false;
+                picker.ToolTip = $"The installed launch.ps1 sets LARP_{packageVariable} to {forced}.";
+                ToolTipService.SetShowOnDisabled(picker, true);
+            }
         }
         var card = rows.LastOrDefault(r => r.Key == "card_budget")?.Value;
         var saveBudget = CnfWriter(file, "", "card_budget", card);
@@ -277,59 +326,7 @@ public partial class MainWindow
             v => saveBudget(v == "default" ? "" : OptionalNumber(v, 1, 1048576)?.ToString(CultureInfo.InvariantCulture) ?? ""),
             ["default", "4096", "6144", "8192", "10240", "12288"]);
 
-        // Use the package's active controls file and its example. New bindings in a later package appear automatically.
-        var rootControls = Path.Combine(CnfFolderPath, "controls.ini");
-        var controls = new[] { rootControls, Path.Combine(CnfFolderPath, "data", "7952987A", "controls.ini"),
-            Path.Combine(CnfFolderPath, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists);
-        var example = Path.Combine(CnfFolderPath, "controls.example.ini");
-        if (controls == null && !File.Exists(example)) return;
-        if (controls == null)
-        {
-            var create = new Button { Content = "Customize controls", ToolTip = "Copy the installed controls.example.ini to controls.ini." };
-            create.Click += (_, _) =>
-            {
-                if (TryCnfSave(() => File.Copy(example, rootControls, overwrite: false))) LoadCnfSettings();
-            };
-            tabs.For("customize", "bindings").Children.Add(create);
-            return;
-        }
-        var active = ReadCnfRows(controls);
-        var samples = ReadCnfRows(example);
-        var bindingKeys = samples.Where(r => !LarpCitySettings.IsControlSwitch(r.Key) && r.Key != "profile" &&
-            LarpCitySettings.ControlNumbers(r.Key) == null && LarpCitySettings.HasBindingExample(r.Value))
-            .Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var keyChoices = samples.Concat(active).Where(r => bindingKeys.Contains(r.Key))
-            .SelectMany(r => r.Value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-            .Append("none").Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
-        foreach (var group in active.Concat(samples).GroupBy(r => r.Key, StringComparer.OrdinalIgnoreCase))
-        {
-            // F10 switches profiles by rewriting the whole binding map. Changing only its name is ineffective.
-            if (group.Key.Equals("profile", StringComparison.OrdinalIgnoreCase)) continue;
-            var saved = active.LastOrDefault(r => r.Key.Equals(group.Key, StringComparison.OrdinalIgnoreCase));
-            var sample = samples.LastOrDefault(r => r.Key.Equals(group.Key, StringComparison.OrdinalIgnoreCase));
-            var save = CnfWriter(controls, saved?.Section ?? "", saved?.Key ?? group.Key, saved?.Value);
-            var label = group.Key.Replace('_', ' ');
-            var hint = $"controls.ini ({group.Key}). Example: {sample?.Value ?? saved?.Value}";
-            var key = group.Key.ToLowerInvariant();
-            var target = tabs.For(key, "bindings");
-            if (LarpCitySettings.IsControlSwitch(key))
-            {
-                (string, string)[] states = key == "vehicle_auto_center"
-                    ? [("", "Runner default"), ("1", "On"), ("auto", "Auto"), ("0", "Off")]
-                    : [("", "Runner default"), ("0", "Off"), ("1", "On")];
-                AddChoice(target, new(key, label, hint, states), LarpCitySettings.ControlSwitchValue(key, saved?.Value), save);
-                continue;
-            }
-            var numbers = LarpCitySettings.ControlNumbers(key);
-            AddField(target, label, hint, saved?.Value ?? "", v =>
-            {
-                if (numbers is { } range && (!float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var n)
-                    || !float.IsFinite(n) || n < range.Min || n > range.Max))
-                    throw new ArgumentException($"Enter a valid {label} value (for example {range.Presets[0]}).");
-                if (v.Length == 0) throw new ArgumentException("Enter a binding or value. Use none to clear a binding.");
-                save(v);
-            }, numbers?.Presets ?? (bindingKeys.Contains(key) ? keyChoices : null));
-        }
+        AddLarpCityControls(title, tabs);
     }
 
     private static StackPanel CnfLabel(Panel parent, string label, string hint)
@@ -341,7 +338,7 @@ public partial class MainWindow
         return row;
     }
 
-    private void AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save)
+    private ComboBox AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save)
     {
         var row = CnfLabel(parent, setting.Label, setting.Hint);
         var combo = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = setting.Hint };
@@ -361,6 +358,7 @@ public partial class MainWindow
             }
         };
         row.Children.Add(combo);
+        return combo;
     }
 
     private void AddField(Panel parent, string label, string hint, string value, Action<string> save, string[]? presets = null)
