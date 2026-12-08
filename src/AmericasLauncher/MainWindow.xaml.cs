@@ -185,6 +185,50 @@ public partial class MainWindow : Window
 
     private string SelectedGpu => "off";
 
+    private void SetCustomUrl(string id, string url)
+    {
+        switch (id.ToLowerInvariant())
+        {
+            case "custom2": _config.CustomRunner2GitUrl = url; break;
+            case "custom3": _config.CustomRunner3GitUrl = url; break;
+            default: _config.CustomRunnerGitUrl = url; break;
+        }
+    }
+
+    private (System.Windows.Controls.TextBox? Box, System.Windows.Controls.TextBlock? Status) CustomUi(string id) => id.ToLowerInvariant() switch
+    {
+        "custom2" => (CustomRunner2UrlBox, CustomRunner2UrlStatusText),
+        "custom3" => (CustomRunner3UrlBox, CustomRunner3UrlStatusText),
+        _ => (CustomRunnerUrlBox, CustomRunnerUrlStatusText)
+    };
+
+    private void CustomRunnerUrlSave_Click(object sender, RoutedEventArgs e) =>
+        SaveCustomUrl((sender as FrameworkElement)?.Tag as string ?? "custom");
+
+    private void SaveCustomUrl(string id)
+    {
+        var (box, status) = CustomUi(id);
+        var url = (box?.Text ?? "").Trim().TrimEnd('/');
+        if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
+            url = url[..^4];
+
+        SetCustomUrl(id, url);
+        _configService.Save(_config);
+
+        var custom = _profiles.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase));
+        if (custom != null) custom.GitUrl = url;
+
+        if (status != null)
+        {
+            status.Text = string.IsNullOrWhiteSpace(url)
+                ? "Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set."
+                : $"Saved: {url}";
+            status.Foreground = string.IsNullOrWhiteSpace(url) ? Brushes.Orange : Brushes.LimeGreen;
+        }
+
+        UpdateRunnerLegendAndButtons(Selected);
+    }
+
     private void UpdateCustomDirBoxes()
     {
         if (CustomRunnersDirBox != null)
