@@ -165,6 +165,9 @@ public partial class MainWindow
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
+        // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.
+        CnfInstallOldButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Select Build(All)" : "Install old");
+        CnfInstallLastButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Stable Last" : "Install last");
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfSetDefaultFolderButton != null)
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;

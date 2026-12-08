@@ -982,6 +982,8 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| Excluir winmm.dll de
 Could not install MFG Unlocker: {0} ||| Não foi possível instalar o MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| O zip não tem MFGUnlocker.dll.
 (newest) ||| (mais recente)
+Select Build(All) ||| Escolher build (todos)
+Stable Last ||| Última estável
 Pipeline / shared cache for CNF ||| Pipeline / cache compartilhado do CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache compartilhado do Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache compartilhado do Larpcity

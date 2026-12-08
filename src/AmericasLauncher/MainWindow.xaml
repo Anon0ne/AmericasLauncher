@@ -1934,8 +1934,8 @@
                             <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding ElementName=CnfInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
                               <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
                                 <StackPanel MinWidth="170">
-                                  <Button Style="{StaticResource SecondaryButton}" Content="Install old" Margin="0,0,0,6" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
-                                  <Button Style="{StaticResource SecondaryButton}" Content="Install last" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                  <Button x:Name="CnfInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                  <Button x:Name="CnfInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
                                 </StackPanel>
                               </Border>
                             </Popup>

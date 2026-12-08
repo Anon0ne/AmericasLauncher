@@ -657,6 +657,8 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| ลบ winmm.dll จ
 Could not install MFG Unlocker: {0} ||| ติดตั้ง MFG Unlocker ไม่ได้: {0}
 The zip has no MFGUnlocker.dll. ||| ไฟล์ zip ไม่มี MFGUnlocker.dll
 (newest) ||| (ล่าสุด)
+Select Build(All) ||| เลือกบิลด์ (ทั้งหมด)
+Stable Last ||| เวอร์ชันเสถียรล่าสุด
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

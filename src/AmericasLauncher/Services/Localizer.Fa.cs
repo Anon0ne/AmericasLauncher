@@ -1066,6 +1066,8 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} �
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)
+Select Build(All) ||| انتخاب نسخه (همه)
+Stable Last ||| آخرین نسخهٔ پایدار
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

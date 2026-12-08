@@ -974,6 +974,8 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll şuradan s
 Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
 The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)
+Select Build(All) ||| Derleme seç (tümü)
+Stable Last ||| Son kararlı
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek
