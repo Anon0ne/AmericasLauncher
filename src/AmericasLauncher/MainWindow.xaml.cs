@@ -185,6 +185,18 @@ public partial class MainWindow : Window
 
     private string SelectedGpu => "off";
 
+    private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
+
+    private static bool IsCustomId(string? id) =>
+        CustomIds.Any(c => string.Equals(c, id, StringComparison.OrdinalIgnoreCase));
+
+    private string CustomUrl(string id) => id.ToLowerInvariant() switch
+    {
+        "custom2" => _config.CustomRunner2GitUrl,
+        "custom3" => _config.CustomRunner3GitUrl,
+        _ => _config.CustomRunnerGitUrl
+    };
+
     private void SetCustomUrl(string id, string url)
     {
         switch (id.ToLowerInvariant())
