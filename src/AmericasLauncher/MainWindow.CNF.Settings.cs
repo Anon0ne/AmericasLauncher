@@ -123,22 +123,91 @@ public partial class MainWindow
         group.Children.Add(status);
         group.Children.Add(panel);
         tabs.For("hdr").Children.Add(group);
-        void Refresh()
+        var hdr = _config.CommunityHdr ?? new LarpCityHdr();
+        void Save(LarpCityHdr next)
         {
-            var display = LarpCityDisplay.Read();
-            panel.IsEnabled = display?.Active != false;
+            var previous = _config.CommunityHdr;
+            _config.CommunityHdr = next;
+            try { _configService.Save(_config); }
+            catch { _config.CommunityHdr = previous; throw; }
+            hdr = next;
+        }
+        AddChoice(panel, LarpCitySettings.Choice("hdr", "HDR10 output", "Turn on Windows HDR first. Applies at the next launch.", "Runner default", "Enable HDR10"),
+            hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
+        var pickerRow = CnfLabel(tabs.For("monitor"), "Game monitor", "Move the game window to this display after launch and use its HDR brightness values.");
+        var picker = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, DisplayMemberPath = "Content", SelectedValuePath = "Tag" };
+        if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
+        pickerRow.Children.Add(picker);
+        var updating = false;
+        var peakField = NitsField("Peak luminance (nits)", 200, 10000, () => hdr.PeakNits, n => Save(hdr with { PeakNits = n }));
+        var whiteField = NitsField("HUD paper white (nits)", 80, 500, () => hdr.PaperWhite, n => Save(hdr with { PaperWhite = n }));
+
+        Action<int?, bool> NitsField(string label, int min, int max, Func<int?> manual, Action<int?> store)
+        {
+            var row = CnfLabel(panel, label, $"Windows fills this value automatically. Save a value from {min} to {max} to override it.");
+            var line = new DockPanel();
+            var box = new TextBox();
+            var save = new Button { Content = "Save" };
+            var auto = new Button { Content = "Auto", ToolTip = "Use the current display value" };
+            foreach (var button in new[] { auto, save })
+            {
+                button.Margin = new Thickness(4, 0, 0, 0);
+                button.Padding = new Thickness(7, 2, 7, 2);
+                DockPanel.SetDock(button, Dock.Right);
+                line.Children.Add(button);
+            }
+            line.Children.Add(box);
+            row.Children.Add(line);
+            string lastShown = "";
+            int? detected = null;
+            void Show(int? value, bool force)
+            {
+                detected = value.HasValue ? Math.Clamp(value.Value, min, max) : null;
+                if (force || box.Text == lastShown)
+                    box.Text = lastShown = (manual() ?? detected)?.ToString(CultureInfo.InvariantCulture) ?? "";
+            }
+            save.Click += (_, _) => { if (TryCnfSave(() => store(OptionalNumber(box.Text.Trim(), min, max)))) Show(detected, true); };
+            auto.Click += (_, _) => { if (TryCnfSave(() => store(null))) Show(detected, true); };
+            return Show;
+        }
+
+        void Refresh(bool changedMonitor = false)
+        {
+            var displays = LarpCityDisplay.Connected();
+            var display = LarpCityDisplay.Select(displays, hdr.MonitorId);
+            var runner = displays.Find(d => d.DefaultOutput);
+            var choices = displays.Select(d => new { Tag = d.Id, Content = $"{d.Name} ({d.Device})" }).ToList();
+            choices.Insert(0, new { Tag = "", Content = "Runner default" });
+            var missing = hdr.MonitorId != null && displays.All(d => !string.Equals(d.Id, hdr.MonitorId, StringComparison.OrdinalIgnoreCase));
+            if (missing) choices.Add(new { Tag = hdr.MonitorId!, Content = "Disconnected monitor (using runner default)" });
+            updating = true;
+            try
+            {
+                picker.ItemsSource = choices;
+                picker.SelectedValue = hdr.MonitorId ?? "";
+            }
+            finally { updating = false; }
+            panel.IsEnabled = display?.Active != false && runner?.Active != false;
             panel.Opacity = panel.IsEnabled ? 1 : 0.55;
+            peakField(display?.PeakNits, changedMonitor);
+            whiteField(display?.WhiteNits ?? (display?.Active == true ? 150 : null), changedMonitor);
             status.Text = display switch
             {
                 null => "Windows display information is unavailable. Manual HDR settings are available.",
                 { Active: false, Supported: false } => $"{display.Name} does not support HDR in its current configuration.",
-                { Active: false, Supported: true } => $"Turn on HDR in Windows Settings for {display.Name} to use HDR10.",
                 { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
-                _ => $"{display.Name} · Windows HDR on" +
-                    (display.PeakNits is int peak ? $" · Peak {peak} nits" : " · Peak brightness unavailable") +
-                    (display.WhiteNits is int white ? $" · SDR white {white} nits" : "")
+                _ when runner?.Active == false => $"LarpCity also requires Windows HDR on its first output ({runner.Name}).",
+                _ => $"{display.Name} ? Windows HDR on" +
+                    (display.PeakNits is int peak ? $" ? Peak {peak} nits" : " ? Peak brightness unavailable") +
+                    (display.WhiteNits is int white ? $" ? SDR white {white} nits" : "")
             };
         }
+        picker.SelectionChanged += (_, _) =>
+        {
+            if (updating || picker.SelectedValue is not string id || id == (hdr.MonitorId ?? "")) return;
+            var saved = TryCnfSave(() => Save(hdr with { MonitorId = id.Length == 0 ? null : id }));
+            Refresh(saved);
+        };
         void DisplayChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(() => { if (group.IsLoaded) Refresh(); });
         group.Loaded += (_, _) =>
         {
@@ -151,21 +220,7 @@ public partial class MainWindow
             Activated -= DisplayChanged;
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= DisplayChanged;
         };
-        var hdr = _config.CommunityHdr ?? new LarpCityHdr();
-        void Save(LarpCityHdr next)
-        {
-            var previous = _config.CommunityHdr;
-            _config.CommunityHdr = next;
-            try { _configService.Save(_config); }
-            catch { _config.CommunityHdr = previous; throw; }
-            hdr = next;
-        }
-        AddChoice(panel, LarpCitySettings.Choice("hdr", "HDR10 output", "Turn on Windows HDR first. Applies at the next launch.", "Runner default", "Enable HDR10"),
-            hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
-        AddField(panel, "Peak luminance (nits)", "200 to 10000. Leave blank to use the display's peak brightness.",
-            hdr.PeakNits?.ToString() ?? "", v => Save(hdr with { PeakNits = OptionalNumber(v, 200, 10000) }));
-        AddField(panel, "HUD paper white (nits)", "80 to 500. Leave blank to follow Windows SDR white. LarpCity defaults to 150 nits if unavailable.",
-            hdr.PaperWhite?.ToString() ?? "", v => Save(hdr with { PaperWhite = OptionalNumber(v, 80, 500) }));
+
     }
 
     private static int? OptionalNumber(string value, int min, int max)
@@ -230,6 +285,12 @@ public partial class MainWindow
         }
         var active = ReadCnfRows(controls);
         var samples = ReadCnfRows(example);
+        var bindingKeys = samples.Where(r => !LarpCitySettings.IsControlSwitch(r.Key) && r.Key != "profile" &&
+            LarpCitySettings.ControlNumbers(r.Key) == null && LarpCitySettings.HasBindingExample(r.Value))
+            .Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var keyChoices = samples.Concat(active).Where(r => bindingKeys.Contains(r.Key))
+            .SelectMany(r => r.Value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+            .Append("none").Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
         foreach (var group in active.Concat(samples).GroupBy(r => r.Key, StringComparer.OrdinalIgnoreCase))
         {
             // F10 switches profiles by rewriting the whole binding map. Changing only its name is ineffective.
@@ -239,11 +300,25 @@ public partial class MainWindow
             var save = CnfWriter(controls, saved?.Section ?? "", saved?.Key ?? group.Key, saved?.Value);
             var label = group.Key.Replace('_', ' ');
             var hint = $"controls.ini ({group.Key}). Example: {sample?.Value ?? saved?.Value}";
-            AddField(tabs.For(group.Key, "bindings"), label, hint, saved?.Value ?? "", v =>
+            var key = group.Key.ToLowerInvariant();
+            var target = tabs.For(key, "bindings");
+            if (LarpCitySettings.IsControlSwitch(key))
             {
+                (string, string)[] states = key == "vehicle_auto_center"
+                    ? [("", "Runner default"), ("1", "On"), ("auto", "Auto"), ("0", "Off")]
+                    : [("", "Runner default"), ("0", "Off"), ("1", "On")];
+                AddChoice(target, new(key, label, hint, states), LarpCitySettings.ControlSwitchValue(key, saved?.Value), save);
+                continue;
+            }
+            var numbers = LarpCitySettings.ControlNumbers(key);
+            AddField(target, label, hint, saved?.Value ?? "", v =>
+            {
+                if (numbers is { } range && (!float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var n)
+                    || !float.IsFinite(n) || n < range.Min || n > range.Max))
+                    throw new ArgumentException($"Enter a valid {label} value (for example {range.Presets[0]}).");
                 if (v.Length == 0) throw new ArgumentException("Enter a binding or value. Use none to clear a binding.");
                 save(v);
-            });
+            }, numbers?.Presets ?? (bindingKeys.Contains(key) ? keyChoices : null));
         }
     }
 
@@ -316,15 +391,18 @@ public partial class MainWindow
     }
 
     /// <summary>True while a larp.exe from the runner's bin folder is running. Unreadable processes count as running.</summary>
-    private static bool CnfGameRunning(string folder)
+    private static bool CnfGameRunning(string folder, DateTime launched, ref LarpCityDisplay? destination)
     {
         var bin = Path.Combine(folder, "bin") + Path.DirectorySeparatorChar;
         foreach (var process in System.Diagnostics.Process.GetProcessesByName("larp"))
         {
             try
             {
-                if (process.MainModule?.FileName is string file && file.StartsWith(bin, StringComparison.OrdinalIgnoreCase))
-                    return true;
+                if (process.MainModule?.FileName is not string file || !file.Equals(Path.Combine(bin, "larp.exe"), StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (destination != null && process.StartTime.ToUniversalTime() >= launched && process.MainWindowHandle != IntPtr.Zero
+                    && destination.PlaceWindow(process.MainWindowHandle)) destination = null;
+                return true;
             }
             catch (Exception)
             {
@@ -342,8 +420,9 @@ public partial class MainWindow
     /// Community CNF-Larp and Larp-AMD: watches the game process after Play. When the game that was seen running has closed,
     /// settings.ini is read again and the page shows what it holds. Stops when the token is cancelled.
     /// </summary>
-    private void WatchCnfGameExit(string folder, CancellationToken token)
+    private void WatchCnfGameExit(string folder, CancellationToken token, LarpCityDisplay? destination)
     {
+        var launched = DateTime.UtcNow;
         _ = Task.Run(async () =>
         {
             var seen = false;
@@ -351,8 +430,8 @@ public partial class MainWindow
             {
                 while (!token.IsCancellationRequested)
                 {
-                    await Task.Delay(2000, token);
-                    if (CnfGameRunning(folder)) seen = true;
+                    await Task.Delay(destination == null ? 2000 : 500, token);
+                    if (CnfGameRunning(folder, launched, ref destination)) seen = true;
                     else if (seen)
                     {
                         await Dispatcher.InvokeAsync(LoadCnfSettings);

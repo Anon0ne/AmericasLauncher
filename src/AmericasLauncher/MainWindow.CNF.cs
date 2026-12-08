@@ -897,7 +897,6 @@ public partial class MainWindow
         UpdateCnfState();
         DiscordRpcService.SetBuild("CNF");
         CnfLog($"> {script}");
-        if (CnfIsCommunity) WatchCnfGameExit(CnfFolderPath, watch.Token);
         try
         {
             // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line
@@ -915,10 +914,14 @@ public partial class MainWindow
                 }
             }
             var hdr = CnfActive == CnfRunner.Community ? _config.CommunityHdr : null;
-            var display = hdr == null ? null : LarpCityDisplay.Read();
+            var displays = hdr == null ? [] : LarpCityDisplay.Connected();
+            var display = LarpCityDisplay.Select(displays, hdr?.MonitorId);
+            if (CnfIsCommunity)
+                WatchCnfGameExit(CnfFolderPath, watch.Token, hdr?.MonitorId == display?.Id ? display : null);
+            var hdrActive = displays.Exists(d => d.DefaultOutput && !d.Active) ? false : display?.Active;
             var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $@"/d /c .\{script}", CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token,
-                environment: hdr?.Environment(display?.Active, display?.WhiteNits));
+                environment: hdr?.Environment(hdrActive, display?.WhiteNits, display?.PeakNits));
             CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)

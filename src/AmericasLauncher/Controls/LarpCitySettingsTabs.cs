@@ -10,15 +10,15 @@ internal sealed class LarpCitySettingsTabs
 {
     private static readonly (string Tab, string Section, string Keys)[] Layout =
     [
-        ("Display", "Output", "display_mode resolution frame_rate sync_interval stretch"),
+        ("Display", "Output", "monitor display_mode resolution frame_rate sync_interval stretch"),
         ("Display", "Picture", "gamma exposure"),
         ("Display", "HDR10", "hdr"),
         ("Display", "Language", "language"),
         ("Display", "Menu", "style see text"),
         ("Display", "Other", ""),
-        ("Controls", "Mouse", "sensitivity invert_y wheel_invert"),
+        ("Controls", "Mouse", "sensitivity mouse_sensitivity ads_sensitivity invert_y wheel_invert lmb_melee stick_drag_range"),
         ("Controls", "Camera", "first_person vehicle_auto_center"),
-        ("Controls", "Vehicle", "keyboard_driving"),
+        ("Controls", "Vehicle", "keyboard_driving flight_mouse"),
         ("Controls", "Controller", "controls prompts ds_triggers ds_trigger_strength ds_lightbar ds_haptics haptics_gain"),
         ("Controls", "Bindings", ""),
         ("HUD and stats", "On-screen indicators", "advisor"),
