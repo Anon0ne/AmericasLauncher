@@ -914,9 +914,11 @@ public partial class MainWindow
                     cts.Cancel();
                 }
             }
+            var hdr = CnfActive == CnfRunner.Community ? _config.CommunityHdr : null;
+            var display = hdr == null ? null : LarpCityDisplay.Read();
             var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $@"/d /c .\{script}", CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token,
-                environment: CnfActive == CnfRunner.Community ? _config.CommunityHdr?.Environment() : null);
+                environment: hdr?.Environment(display?.Active, display?.WhiteNits));
             CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)

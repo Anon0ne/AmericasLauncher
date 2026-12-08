@@ -54,4 +54,10 @@ var env = new LarpCityHdr(true, 1000, 180).Environment();
 Check(env.Count == 3 && env["DARNER_HDR"] == "1" && env["DARNER_HDR_MAX_NITS"] == "1000" && env["DARNER_HDR_PAPER_WHITE"] == "180",
     "Pass all three HDR settings through the package's LARP_* cleanup");
 Check(new LarpCityHdr(false, -1, 501).Environment().Count == 0, "Ignore invalid stored luminance values");
+var autoHdr = new LarpCityHdr(Enable: true);
+Check(autoHdr.Environment(false, 200).Count == 0, "SDR suppresses saved HDR overrides");
+Check(autoHdr.Environment(true, 203)["DARNER_HDR_PAPER_WHITE"] == "203", "Follow Windows paper white");
+Check(autoHdr.Environment(true, 550)["DARNER_HDR_PAPER_WHITE"] == "500", "Respect the runner's paper-white limit");
+Check(autoHdr.Environment(true, null).Count == 1, "Missing luminance leaves the runner default");
+Check(new LarpCityHdr(true, null, 180).Environment(true, 203)["DARNER_HDR_PAPER_WHITE"] == "180", "Explicit white overrides Windows");
 Console.WriteLine("CNF settings checks passed.");

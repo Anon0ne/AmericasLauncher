@@ -117,7 +117,40 @@ public partial class MainWindow
 
     private void AddHdrSettings(LarpCitySettingsTabs tabs)
     {
-        var panel = tabs.For("hdr");
+        var status = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
+        var panel = new WrapPanel();
+        var group = new StackPanel();
+        group.Children.Add(status);
+        group.Children.Add(panel);
+        tabs.For("hdr").Children.Add(group);
+        void Refresh()
+        {
+            var display = LarpCityDisplay.Read();
+            panel.IsEnabled = display?.Active != false;
+            panel.Opacity = panel.IsEnabled ? 1 : 0.55;
+            status.Text = display switch
+            {
+                null => "Windows display information is unavailable. Manual HDR settings are available.",
+                { Active: false, Supported: false } => $"{display.Name} does not support HDR in its current configuration.",
+                { Active: false, Supported: true } => $"Turn on HDR in Windows Settings for {display.Name} to use HDR10.",
+                { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
+                _ => $"{display.Name} · Windows HDR on" +
+                    (display.PeakNits is int peak ? $" · Peak {peak} nits" : " · Peak brightness unavailable") +
+                    (display.WhiteNits is int white ? $" · SDR white {white} nits" : "")
+            };
+        }
+        void DisplayChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(() => { if (group.IsLoaded) Refresh(); });
+        group.Loaded += (_, _) =>
+        {
+            Refresh();
+            Activated += DisplayChanged;
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += DisplayChanged;
+        };
+        group.Unloaded += (_, _) =>
+        {
+            Activated -= DisplayChanged;
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= DisplayChanged;
+        };
         var hdr = _config.CommunityHdr ?? new LarpCityHdr();
         void Save(LarpCityHdr next)
         {
@@ -131,7 +164,7 @@ public partial class MainWindow
             hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
         AddField(panel, "Peak luminance (nits)", "200 to 10000. Leave blank to use the display's peak brightness.",
             hdr.PeakNits?.ToString() ?? "", v => Save(hdr with { PeakNits = OptionalNumber(v, 200, 10000) }));
-        AddField(panel, "HUD paper white (nits)", "80 to 500. Leave blank for the runner default (150 nits).",
+        AddField(panel, "HUD paper white (nits)", "80 to 500. Leave blank to follow Windows SDR white. LarpCity defaults to 150 nits if unavailable.",
             hdr.PaperWhite?.ToString() ?? "", v => Save(hdr with { PaperWhite = OptionalNumber(v, 80, 500) }));
     }
 
