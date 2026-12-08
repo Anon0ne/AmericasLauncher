@@ -986,6 +986,9 @@ The zip has no MFGUnlocker.dll. ||| Le zip ne contient pas MFGUnlocker.dll.
 (newest) ||| (la plus récente)
 Select Build(All) ||| Choisir un build (tous)
 Stable Last ||| Dernière stable
+Controller Navigation: ON ||| Navigation manette : ON
+Controller Navigation: OFF ||| Navigation manette : OFF
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Naviguez dans le launcher avec une manette Xbox (XInput) : croix directionnelle ou stick gauche pour vous déplacer, A pour valider, B pour revenir, LB/RB pour changer de page. Mis en pause pendant un jeu. Les manettes PlayStation fonctionnent via Steam Input ou DS4Windows.
 Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache partagé pour Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache partagé pour Larpcity

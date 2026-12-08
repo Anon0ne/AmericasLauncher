@@ -976,6 +976,9 @@ The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)
 Select Build(All) ||| Derleme seç (tümü)
 Stable Last ||| Son kararlı
+Controller Navigation: ON ||| Kumanda ile gezinme: AÇIK
+Controller Navigation: OFF ||| Kumanda ile gezinme: KAPALI
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Launcher'da Xbox (XInput) kumandasıyla gezin: yön tuşları veya sol analog ile hareket, A ile seç, B ile geri dön, LB/RB ile sayfa değiştir. Bir oyun çalışırken duraklatılır. PlayStation kumandaları Steam Input veya DS4Windows ile çalışır.
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

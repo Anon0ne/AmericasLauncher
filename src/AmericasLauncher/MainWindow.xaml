@@ -3194,6 +3194,35 @@
                         </Border>
 
 
+                        <!-- Controller navigation: Xbox (XInput) pad moves focus and clicks -->
+                        <Border Background="#212838"
+                                BorderBrush="#2E3A52"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="ControllerNavToggle"
+                                              Grid.Column="0"
+                                              Style="{StaticResource SwitchToggleStyle}"
+                                              Content="Controller Navigation: ON"
+                                              IsChecked="True"
+                                              Checked="ControllerNav_Changed"
+                                              Unchecked="ControllerNav_Changed"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="16,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="#94A3B8"
+                                           TextWrapping="Wrap"
+                                           Text="Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows."/>
+                            </Grid>
+                        </Border>
+
                         <!-- Discord RPC: last on the Settings page, on by default -->
                         <Border Background="#212838"
                                 BorderBrush="#2E3A52"

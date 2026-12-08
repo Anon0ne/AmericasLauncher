@@ -1068,6 +1068,9 @@ The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیس
 (newest) ||| (جدیدترین)
 Select Build(All) ||| انتخاب نسخه (همه)
 Stable Last ||| آخرین نسخهٔ پایدار
+Controller Navigation: ON ||| ناوبری با کنترلر: روشن
+Controller Navigation: OFF ||| ناوبری با کنترلر: خاموش
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| با کنترلر Xbox (XInput) در لانچر حرکت کنید: دکمه‌های جهت‌نما یا آنالوگ چپ برای حرکت، A برای انتخاب، B برای بازگشت، LB/RB برای تغییر صفحه. هنگام اجرای بازی متوقف می‌شود. کنترلرهای PlayStation از طریق Steam Input یا DS4Windows کار می‌کنند.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

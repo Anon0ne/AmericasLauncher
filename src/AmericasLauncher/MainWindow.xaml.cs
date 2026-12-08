@@ -95,6 +95,9 @@ public partial class MainWindow : Window
         ApplyReviewBeforeBuild();
         ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
         ApplyShowPreLaunchTips();
+        ControllerNavToggle.IsChecked = _config.EnableControllerNavigation;
+        ApplyControllerNav();
+        InitControllerNavigation();
         UpdateMissingPathsBanner();
         UpdateCustomDirBoxes();
         EnsureLogTimer();
