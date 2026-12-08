@@ -38,13 +38,12 @@ public partial class MainWindow
 
     private static string LocalSavePath(string url) => new Uri(url).LocalPath;
 
-    private void AutoSaveExportImport_Click(object sender, RoutedEventArgs e) =>
-        AutoSaveExportImportPanel.Visibility = AutoSaveExportImportPanel.Visibility == Visibility.Visible
-            ? Visibility.Collapsed : Visibility.Visible;
+    private void AutoSaveExportImport_Click(object sender, RoutedEventArgs e) => AutoSaveExportImportMenu.IsOpen = true;
 
     /// <summary>Export: pick a runner that is installed and has a saves folder, then zip that folder into the local saves.</summary>
     private async void AutoSaveExport_Click(object sender, RoutedEventArgs e)
     {
+        AutoSaveExportImportMenu.IsOpen = false;
         if (_autoSaveBusy) return;
         var labels = AutoSaveAllLabels.Where(l => AutoSaveSavesFolder(l) is { } s && Directory.Exists(s)).ToList();
         if (labels.Count == 0)
@@ -111,6 +110,7 @@ public partial class MainWindow
     /// <summary>Import: warns, asks for the saves folder itself, asks for a name, then stores it as a local save.</summary>
     private async void AutoSaveImport_Click(object sender, RoutedEventArgs e)
     {
+        AutoSaveExportImportMenu.IsOpen = false;
         if (_autoSaveBusy) return;
 
         var proceed = false;
