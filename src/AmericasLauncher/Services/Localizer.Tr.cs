@@ -961,6 +961,19 @@ Import failed: {0} ||| İçe aktarma başarısız: {0}
 The folder must be named "saves". Choose the saves folder itself. ||| Klasörün adı "saves" olmalı. Kayıt klasörünün kendisini seçin.
 The name contains characters that are not allowed in a file name. ||| Ad, dosya adında kullanılamayan karakterler içeriyor.
 Choose folder ||| Klasör seç
+MFG Unlocker for Nvidia ||| Nvidia için MFG Unlocker
+Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards! ||| Nvidia kartlar için Multi Frame Generation kilidini açar. AMD kartlarda ÇALIŞMAZ!
+Install MFG Unlocker into: ||| MFG Unlocker şuraya kurulsun:
+Could not read the MFG Unlocker release page: {0} ||| MFG Unlocker sürüm sayfası okunamadı: {0}
+The newest release has no MFGUnlocker zip. ||| En yeni sürümde MFGUnlocker zip dosyası yok.
+Could not read the MFG Unlocker releases: {0} ||| MFG Unlocker sürümleri okunamadı: {0}
+No MFG Unlocker release with a zip was found. ||| Zip dosyası olan bir MFG Unlocker sürümü bulunamadı.
+Choose an MFG Unlocker version to download: ||| İndirmek için bir MFG Unlocker sürümü seçin:
+Install an older MFG Unlocker ||| Eski bir MFG Unlocker sürümü kur
+Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
+The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
+(newest) ||| (en yeni)
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

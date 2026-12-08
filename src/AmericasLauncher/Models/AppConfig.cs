@@ -82,4 +82,5 @@ public sealed class AppConfig
 
     /// <summary>World Smith Trainer VI: runner key ("Darner" or "VIctory") -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
+    public Dictionary<string, string> MfgUnlockerInstalled { get; set; } = new();
 }

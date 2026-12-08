@@ -115,6 +115,7 @@ public partial class MainWindow
     {
         if (ModsPathBox == null) return;
         RefreshWorldSmithPanel();
+        RefreshMfgPanel();
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         try { Directory.CreateDirectory(_modsFolder); }
         catch (Exception)
@@ -172,7 +173,7 @@ public partial class MainWindow
     private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
 
     private void ModsCommunityClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity));
+        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyCommunity); });
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -183,15 +184,15 @@ public partial class MainWindow
     private void ModsAmdRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
 
     private void ModsAmdClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd));
+        ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyAmd); });
 
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_modsFolder, "Darner", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner));
+        ClearModsFolder(_modsFolder, "Darner", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyDarner); });
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory));
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyVictory); });
 
     /// <summary>Deletes everything inside one runner's mods folder (the folder itself stays).</summary>
     private void ClearModsFolder(string? folder, string runner, Action? alsoForget)

@@ -971,6 +971,19 @@ Import failed: {0} ||| Importazione non riuscita: {0}
 The folder must be named "saves". Choose the saves folder itself. ||| La cartella deve chiamarsi "saves". Scegli la cartella dei salvataggi stessa.
 The name contains characters that are not allowed in a file name. ||| Il nome contiene caratteri non consentiti in un nome di file.
 Choose folder ||| Scegli cartella
+MFG Unlocker for Nvidia ||| MFG Unlocker per Nvidia
+Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards! ||| Sblocca il Multi Frame Generation per le schede Nvidia. NON funziona sulle schede AMD!
+Install MFG Unlocker into: ||| Installa MFG Unlocker in:
+Could not read the MFG Unlocker release page: {0} ||| Impossibile leggere la pagina delle release di MFG Unlocker: {0}
+The newest release has no MFGUnlocker zip. ||| L'ultima release non ha lo zip MFGUnlocker.
+Could not read the MFG Unlocker releases: {0} ||| Impossibile leggere le release di MFG Unlocker: {0}
+No MFG Unlocker release with a zip was found. ||| Nessuna release di MFG Unlocker con zip trovata.
+Choose an MFG Unlocker version to download: ||| Scegli una versione di MFG Unlocker da scaricare:
+Install an older MFG Unlocker ||| Installa una versione precedente di MFG Unlocker
+Delete winmm.dll from: {0}? Other mods are not touched. ||| Eliminare winmm.dll da: {0}? Gli altri mod non vengono toccati.
+Could not install MFG Unlocker: {0} ||| Impossibile installare MFG Unlocker: {0}
+The zip has no MFGUnlocker.dll. ||| Lo zip non contiene MFGUnlocker.dll.
+(newest) ||| (più recente)
 Pipeline / shared cache for CNF ||| Pipeline / cache condivisa per CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache condivisa per Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache condivisa per Larpcity

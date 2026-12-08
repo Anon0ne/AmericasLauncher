@@ -963,6 +963,19 @@ Import failed: {0} ||| 导入失败：{0}
 The folder must be named "saves". Choose the saves folder itself. ||| 文件夹必须名为 "saves"。请选择存档文件夹本身。
 The name contains characters that are not allowed in a file name. ||| 名称包含文件名中不允许的字符。
 Choose folder ||| 选择文件夹
+MFG Unlocker for Nvidia ||| 适用于 Nvidia 的 MFG Unlocker
+Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards! ||| 为 Nvidia 显卡解锁多帧生成。AMD 显卡无法使用！
+Install MFG Unlocker into: ||| 将 MFG Unlocker 安装到：
+Could not read the MFG Unlocker release page: {0} ||| 无法读取 MFG Unlocker 发布页面：{0}
+The newest release has no MFGUnlocker zip. ||| 最新版本没有 MFGUnlocker 压缩包。
+Could not read the MFG Unlocker releases: {0} ||| 无法读取 MFG Unlocker 的发布版本：{0}
+No MFG Unlocker release with a zip was found. ||| 未找到带压缩包的 MFG Unlocker 版本。
+Choose an MFG Unlocker version to download: ||| 选择要下载的 MFG Unlocker 版本：
+Install an older MFG Unlocker ||| 安装较早的 MFG Unlocker 版本
+Delete winmm.dll from: {0}? Other mods are not touched. ||| 从 {0} 删除 winmm.dll？其他模组不会受影响。
+Could not install MFG Unlocker: {0} ||| 无法安装 MFG Unlocker：{0}
+The zip has no MFGUnlocker.dll. ||| 压缩包中没有 MFGUnlocker.dll。
+(newest) ||| （最新）
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

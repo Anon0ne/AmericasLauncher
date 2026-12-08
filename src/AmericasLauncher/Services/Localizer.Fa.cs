@@ -1053,6 +1053,19 @@ Import failed: {0} ||| ورود ناموفق بود: {0}
 The folder must be named "saves". Choose the saves folder itself. ||| پوشه باید «saves» نام داشته باشد. خود پوشهٔ ذخیره را انتخاب کنید.
 The name contains characters that are not allowed in a file name. ||| نام شامل نویسه‌هایی است که در نام فایل مجاز نیستند.
 Choose folder ||| انتخاب پوشه
+MFG Unlocker for Nvidia ||| MFG Unlocker برای Nvidia
+Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards! ||| قفل Multi Frame Generation را برای کارت‌های Nvidia باز می‌کند. روی کارت‌های AMD کار نمی‌کند!
+Install MFG Unlocker into: ||| نصب MFG Unlocker در:
+Could not read the MFG Unlocker release page: {0} ||| خواندن صفحهٔ انتشار MFG Unlocker ممکن نشد: {0}
+The newest release has no MFGUnlocker zip. ||| جدیدترین انتشار فایل zip MFGUnlocker ندارد.
+Could not read the MFG Unlocker releases: {0} ||| خواندن انتشارهای MFG Unlocker ممکن نشد: {0}
+No MFG Unlocker release with a zip was found. ||| هیچ انتشار MFG Unlocker با فایل zip پیدا نشد.
+Choose an MFG Unlocker version to download: ||| یک نسخهٔ MFG Unlocker برای دانلود انتخاب کنید:
+Install an older MFG Unlocker ||| نصب نسخهٔ قدیمی‌تر MFG Unlocker
+Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
+Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
+The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
+(newest) ||| (جدیدترین)
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity
