@@ -58,6 +58,15 @@ public partial class MainWindow
     /// <summary>Which runner the CNF page shows: the original CNF, the Community CNF-Larp or the Larp-AMD.</summary>
     internal enum CnfRunner { Original, Community, Amd }
 
+    /// <summary>Canonical display name for a CNF runner (used by Discord RPC, Quick Play and storage views).</summary>
+    internal static string CnfDisplayName(CnfRunner runner) => runner switch
+    {
+        CnfRunner.Original => "Original CNF",
+        CnfRunner.Community => "Larpcity (Community)",
+        CnfRunner.Amd => "Larp-AMD",
+        _ => runner.ToString()
+    };
+
     /// <summary>True for the community runners (their own folder, releases and settings path).</summary>
     private static bool CnfIsCommunity => CnfActive != CnfRunner.Original;
 
@@ -928,7 +937,7 @@ public partial class MainWindow
         var autoStopped = false;
         _cnfNote = null;
         UpdateCnfState();
-        DiscordRpcService.SetBuild("CNF");
+        DiscordRpcService.SetBuild(DiscordBuildName(CnfActive));
         CnfLog($"> {script}");
         try
         {
