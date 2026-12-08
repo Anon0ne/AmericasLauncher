@@ -84,9 +84,9 @@ public partial class MainWindow : Window
 
         // Restore the saved launcher language.
         _languageInit = true;
-        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : _config.Language == Localizer.Persian ? 9 : _config.Language == Localizer.Thai ? 10 : 0;
-        _languageInit = false;
         Localizer.SetLanguage(_config.Language);
+        LanguageBox.SelectedValue = Localizer.Language;
+        _languageInit = false;
         Localizer.Apply(this);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
         UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
