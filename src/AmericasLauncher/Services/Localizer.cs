@@ -218,6 +218,11 @@ public static partial class Localizer
             _timer.Tick -= OnTick;
             _timer.Tick += OnTick;
             _timer.Start();
+            if (!_activationHooked)
+            {
+                Application.Current.Activated += OnActivated;
+                _activationHooked = true;
+            }
         }
         else
         {
@@ -225,7 +230,45 @@ public static partial class Localizer
         }
     }
 
-    private static void OnTick(object? sender, EventArgs e) => ApplyAll();
+    /// <summary>One pass in this many while no launcher window is in front (about 2 s at 300 ms).</summary>
+    private const int IdleEvery = 7;
+    private static int _idleTicks;
+    private static bool _activationHooked;
+
+    // A pass walks the logical and visual trees of every open window. One every 300 ms cost 10-14 % of a CPU core
+    // with the launcher idle and Spanish on (measured on v2.5.1 and v2.5.2), also while a game runs in front of it.
+    // With no launcher window in front, one pass in IdleEvery is enough. A minimized or hidden launcher shows no
+    // text, so it is skipped. Activating a window translates it at once (OnActivated).
+    private static void OnTick(object? sender, EventArgs e)
+    {
+        if (!AnyWindowShown(out var active)) return;
+        if (!active && ++_idleTicks % IdleEvery != 0) return;
+        ApplyAll();
+    }
+
+    private static void OnActivated(object? sender, EventArgs e)
+    {
+        if (Translating) ApplyAll();
+    }
+
+    /// <summary>Whether any launcher window is on screen (visible, not minimized); <paramref name="active"/> if one is in front.</summary>
+    private static bool AnyWindowShown(out bool active)
+    {
+        active = false;
+        if (Application.Current == null) return false;
+        var shown = false;
+        foreach (Window window in Application.Current.Windows)
+        {
+            if (!window.IsVisible || window.WindowState == WindowState.Minimized) continue;
+            shown = true;
+            if (window.IsActive)
+            {
+                active = true;
+                break;
+            }
+        }
+        return shown;
+    }
 
     public static void ApplyAll()
     {
