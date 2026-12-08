@@ -243,7 +243,35 @@ public partial class MainWindow
 
     private void CnfCardOriginal_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Original);
 
-    private void CnfCardCommunity_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Community);
+    private void CnfCardCommunity_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        CnfSelectRunner(CnfRunner.Community);
+        SyncCnfPlatformBox();
+    }
+
+    private void SyncCnfPlatformBox()
+    {
+        if (CnfPlatformBox == null) return;
+        CnfPlatformBox.Visibility = CnfActive == CnfRunner.Community ? Visibility.Visible : Visibility.Collapsed;
+        var target = SelectedCommunityPlatform;
+        foreach (System.Windows.Controls.ComboBoxItem item in CnfPlatformBox.Items)
+        {
+            if (string.Equals(item.Content?.ToString(), target, StringComparison.OrdinalIgnoreCase))
+            {
+                CnfPlatformBox.SelectedItem = item;
+                break;
+            }
+        }
+    }
+
+    private void CnfPlatform_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (CnfPlatformBox?.SelectedItem is not System.Windows.Controls.ComboBoxItem item) return;
+        var val = item.Content?.ToString() ?? "Windows-Nvidia";
+        if (string.Equals(_config.CnfCommunityPlatform, val, StringComparison.OrdinalIgnoreCase)) return;
+        _config.CnfCommunityPlatform = val;
+        _configService.Save(_config);
+    }
 
     private void CnfCardAmd_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Amd);
 
@@ -623,11 +651,11 @@ public partial class MainWindow
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == System.Text.Json.JsonValueKind.True;
                     if (CnfActive == CnfRunner.Community)
                     {
-                        foreach (var (build, buildUrl) in CommunityBuilds(release))
+                        foreach (var (build, buildUrl) in CommunityBuilds(release, SelectedCommunityPlatform))
                             list.Add((tag, buildUrl, pre, tag + " " + build));
                         continue;
                     }
-                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
+                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release, SelectedCommunityPlatform) : CnfAssetUrl(release);
                     if (url.Length == 0) continue;
                     list.Add((tag, url, pre, tag));
                 }

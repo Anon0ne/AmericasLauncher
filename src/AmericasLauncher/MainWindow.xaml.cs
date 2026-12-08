@@ -88,8 +88,6 @@ public partial class MainWindow : Window
         LanguageBox.SelectedValue = Localizer.Language;
         _languageInit = false;
         Localizer.Apply(this);
-        UseRecommendedToggle.IsChecked = _config.UseRecommended;
-        UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
@@ -98,8 +96,6 @@ public partial class MainWindow : Window
         ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
         ApplyShowPreLaunchTips();
         UpdateMissingPathsBanner();
-        UpdateConsoleState();
-        UpdateGpuState();
         UpdateCustomDirBoxes();
         EnsureLogTimer();
 
@@ -118,9 +114,7 @@ public partial class MainWindow : Window
                 _config.SelectedRunnerId = profile.Id;
                 _configService.Save(_config);
             }
-            UpdateConsoleState();
-            UpdateGpuState();
-            UpdateRunnerLegendAndButtons(Selected);
+                    UpdateRunnerLegendAndButtons(Selected);
             UpdateLeilaButtons();
             await RefreshVersionAsync();
         };
@@ -189,153 +183,7 @@ public partial class MainWindow : Window
         MissingPathsBanner.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    /// <summary>"amd", "nvidia", or "off": the graphics card whose recommended settings are used for the selected runner.</summary>
-    private static bool IsXcl(RunnerProfile p) => string.Equals(p.Id, "xcl", StringComparison.OrdinalIgnoreCase);
-
-    private string SelectedGpu => Selected == null ? "amd" :
-        _config.RunnerGpu.TryGetValue(Selected.Id, out var g) && (g == "amd" || g == "nvidia" || g == "off") ? g
-        : "off"; // every runner starts with the GPU setting off; the user picks AMD or Nvidia
-
-    private void UpdateGpuState()
-    {
-        if (GpuButton == null) return;
-        // XCL and Leila have no AMD / Nvidia setting of their own: the button shows N/A and cannot be clicked.
-        var noGpu = Selected != null && (IsLeila(Selected) || IsXcl(Selected));
-        GpuButton.IsEnabled = Selected != null && !noGpu;
-        GpuButton.Content = noGpu ? "GPU: N/A" : SelectedGpu switch
-        {
-            "nvidia" => "GPU: Nvidia",
-            "off" => "GPU: Off",
-            _ => "GPU: AMD"
-        };
-        GpuButton.ToolTip = "Choose your graphics card (AMD, Nvidia, or Off). When Off, recommended settings are disabled.";
-        UpdateRecommendedText();
-    }
-
-    private void Gpu_Click(object sender, RoutedEventArgs e)
-    {
-        if (Selected == null) return;
-        _config.RunnerGpu[Selected.Id] = SelectedGpu switch
-        {
-            "amd" => "nvidia",
-            "nvidia" => "off",
-            _ => "amd"
-        };
-        _configService.Save(_config);
-        UpdateGpuState();
-    }
-
-    private void UseRecommended_Changed(object sender, RoutedEventArgs e)
-    {
-        if (UseRecommendedToggle == null) return;
-        _config.UseRecommended = UseRecommendedToggle.IsChecked == true;
-        UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
-        _configService.Save(_config);
-    }
-
-    /// <summary>Settings > Recommended Settings: what the selected runner's project recommends, and what each setting does.</summary>
-    private void UpdateRecommendedText()
-    {
-        if (RecommendedTitleText == null || RecommendedBodyText == null) return;
-        if (Selected is not { } profile)
-        {
-            RecommendedTitleText.Text = "";
-            RecommendedBodyText.Text = "";
-            return;
-        }
-
-        var gpu = SelectedGpu;
-        var gpuLabel = gpu switch { "nvidia" => "Nvidia", "off" => "Off", _ => "AMD" };
-        RecommendedTitleText.Text = $"{profile.Name} — {gpuLabel}";
-        if (string.Equals(profile.Id, "nvidia", StringComparison.OrdinalIgnoreCase))
-        {
-            RecommendedBodyText.Text = Localizer.T("Recommended settings are disabled for Darner (the runner manages its own settings).");
-            return;
-        }
-        if (gpu == "off")
-        {
-            RecommendedBodyText.Text = Localizer.T("GPU is set to Off — recommended settings are disabled.");
-            return;
-        }
-        var preset = profile.PresetFor(gpu);
-        if (preset == null)
-        {
-            RecommendedBodyText.Text = Localizer.T("This runner has no recommended settings.");
-            return;
-        }
-
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine(Localizer.T(preset.Summary));
-        if (!string.IsNullOrWhiteSpace(preset.Args)) sb.AppendLine().AppendLine(Localizer.T($"Arguments: {preset.Args}"));
-        if (preset.Env.Count == 0)
-        {
-            sb.AppendLine().Append(Localizer.T("Environment variables: none."));
-        }
-        else
-        {
-            sb.AppendLine().AppendLine(Localizer.T("Environment variables:"));
-            foreach (var e in preset.Env)
-                sb.AppendLine($"  {e.Name} = {e.Value}").AppendLine($"      {Localizer.T(e.Description)}");
-        }
-        RecommendedBodyText.Text = sb.ToString().TrimEnd();
-    }
-
-    /// <summary>The three Custom Runners (Settings has one section for each).</summary>
-    private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
-
-    private static bool IsCustomId(string? id) =>
-        CustomIds.Any(c => string.Equals(c, id, StringComparison.OrdinalIgnoreCase));
-
-    private string CustomUrl(string id) => id.ToLowerInvariant() switch
-    {
-        "custom2" => _config.CustomRunner2GitUrl,
-        "custom3" => _config.CustomRunner3GitUrl,
-        _ => _config.CustomRunnerGitUrl
-    };
-
-    private void SetCustomUrl(string id, string url)
-    {
-        switch (id.ToLowerInvariant())
-        {
-            case "custom2": _config.CustomRunner2GitUrl = url; break;
-            case "custom3": _config.CustomRunner3GitUrl = url; break;
-            default: _config.CustomRunnerGitUrl = url; break;
-        }
-    }
-
-    private (System.Windows.Controls.TextBox? Box, System.Windows.Controls.TextBlock? Status) CustomUi(string id) => id.ToLowerInvariant() switch
-    {
-        "custom2" => (CustomRunner2UrlBox, CustomRunner2UrlStatusText),
-        "custom3" => (CustomRunner3UrlBox, CustomRunner3UrlStatusText),
-        _ => (CustomRunnerUrlBox, CustomRunnerUrlStatusText)
-    };
-
-    private void CustomRunnerUrlSave_Click(object sender, RoutedEventArgs e) =>
-        SaveCustomUrl((sender as FrameworkElement)?.Tag as string ?? "custom");
-
-    private void SaveCustomUrl(string id)
-    {
-        var (box, status) = CustomUi(id);
-        var url = (box?.Text ?? "").Trim().TrimEnd('/');
-        if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
-            url = url[..^4];
-
-        SetCustomUrl(id, url);
-        _configService.Save(_config);
-
-        var custom = _profiles.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase));
-        if (custom != null) custom.GitUrl = url;
-
-        if (status != null)
-        {
-            status.Text = string.IsNullOrWhiteSpace(url)
-                ? "Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set."
-                : $"Saved: {url}";
-            status.Foreground = string.IsNullOrWhiteSpace(url) ? Brushes.Orange : Brushes.LimeGreen;
-        }
-
-        UpdateRunnerLegendAndButtons(Selected);
-    }
+    private string SelectedGpu => "off";
 
     private void UpdateCustomDirBoxes()
     {
@@ -460,48 +308,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private string SelectedConsoleMode
-    {
-        get
-        {
-            if (Selected == null) return "x";
-            if (_config.ConsoleMode.TryGetValue(Selected.Id, out var m) && (m == "x" || m == "s" || m == "off"))
-                return m;
-            // Every runner starts with the console setting off; a choice the user made (or an old Series S choice) is kept.
-            if (_config.SeriesS.TryGetValue(Selected.Id, out var s) && s)
-                return "s";
-            return "off";
-        }
-    }
-
-    private void UpdateConsoleState()
-    {
-        if (ConsoleButton == null) return;
-        var supported = Selected is { SupportsConsole: true };
-        ConsoleButton.IsEnabled = supported && !IsLeila(Selected!);
-        ConsoleButton.Content = !supported ? "Console: N/A" : SelectedConsoleMode switch
-        {
-            "s" => "Xbox Series S",
-            "off" => "Console: OFF",
-            _ => "Xbox Series X"
-        };
-        ConsoleButton.ToolTip = supported
-            ? "Click to cycle between Xbox Series X, Xbox Series S, and OFF for this runner."
-            : "This runner has no console selection.";
-    }
-
-    private void Console_Click(object sender, RoutedEventArgs e)
-    {
-        if (Selected is not { SupportsConsole: true } profile) return;
-        _config.ConsoleMode[profile.Id] = SelectedConsoleMode switch
-        {
-            "x" => "s",
-            "s" => "off",
-            _ => "x"
-        };
-        _configService.Save(_config);
-        UpdateConsoleState();
-    }
+    private string SelectedConsoleMode => "off";
 
     private void SetUpdateIndicator(bool available)
     {
@@ -2169,7 +1976,6 @@ public partial class MainWindow : Window
         _config.Language = language;
         _configService.Save(_config);
         Localizer.SetLanguage(language);
-        UpdateRecommendedText();
         if (!CnfSaveOpenButton.IsEnabled)
         {
             CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
@@ -2733,6 +2539,21 @@ public partial class MainWindow : Window
 
         try
         {
+            if (string.Equals(profile.Id, "victory-bogdy", StringComparison.OrdinalIgnoreCase))
+            {
+                var sourceDir = RunnerService.SourceDir(profile);
+                var playScript = Path.Combine(sourceDir, "scripts", "PLAY_AMD.ps1");
+                if (File.Exists(playScript))
+                {
+                    Log("=== Running scripts\\PLAY_AMD.ps1 ===");
+                    var code = await ProcessRunner.RunAsync(
+                        "pwsh", $"-NoProfile -File \"{playScript}\"", sourceDir, Log, cts.Token);
+                    Log($"PLAY_AMD.ps1 exited with code {code}.");
+                    EndLaunch(cts);
+                    return;
+                }
+            }
+
             var options = _launchStore.Get(profile.Id);
             var process = await _launcher.Launch(
                 profile, _config.GameFolder, _config.GameExe, Log,
@@ -2813,6 +2634,27 @@ public partial class MainWindow : Window
         Log($"> {text}");
         if (_sendLogInput != null) _sendLogInput(text);
         else Log("(Nothing is running that can receive this.)");
+    }
+
+    private void RunnerGithub_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile) return;
+        var url = (profile.GitUrl ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            LocBox.Show("No GitHub URL is set for this runner yet.", "GitHub", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
+            url = url[..^4];
+        try
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
 }

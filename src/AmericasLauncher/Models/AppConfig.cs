@@ -63,6 +63,8 @@ public sealed class AppConfig
     public string CustomRunnersDir { get; set; } = "";
     public string CustomCacheDir { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
+    public string OneClickCnfConsole { get; set; } = "";
+    public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";
     public string CustomRunner2GitUrl { get; set; } = "";
     public string CustomRunner3GitUrl { get; set; } = "";
 

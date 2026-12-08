@@ -1006,8 +1006,8 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Runner Status (top half) -->
-                            <Border Grid.Row="0"
+                            <!-- Runner Status (full height) -->
+                            <Border Grid.Row="0" Grid.RowSpan="3"
                                     Background="#131823"
                                     BorderBrush="#2E3A52"
                                     BorderThickness="1"
@@ -1025,45 +1025,6 @@
                                                FontSize="11.5"
                                                Foreground="#94A3B8"
                                                TextWrapping="Wrap"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- Runner Settings (bottom half) -->
-                            <Border Grid.Row="2"
-                                    Background="#131823"
-                                    BorderBrush="#2E3A52"
-                                    BorderThickness="1"
-                                    CornerRadius="10"
-                                    Padding="12,10">
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="Runner Settings"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Foreground="#F8FAFC"
-                                               Margin="0,0,0,8"/>
-                                    <Grid Margin="0,0,0,6">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="6"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Button x:Name="GpuButton"
-                                                Grid.Column="0"
-                                                Style="{StaticResource PatriotBlueButton}"
-                                                Content="GPU: AMD"
-                                                Height="30"
-                                                FontSize="11"
-                                                Padding="6,0"
-                                                Click="Gpu_Click"/>
-                                        <Button x:Name="ConsoleButton"
-                                                Grid.Column="2"
-                                                Style="{StaticResource PatriotBlueButton}"
-                                                Content="Xbox Series X"
-                                                Height="30"
-                                                FontSize="11"
-                                                Padding="6,0"
-                                                Click="Console_Click"/>
-                                    </Grid>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -1101,6 +1062,12 @@
                                     Content="▶  Launch Game"
                                     Margin="10,0,0,0"
                                     Click="Launch_Click"/>
+                            <Button x:Name="RunnerGithubButton"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Content="GitHub"
+                                    Margin="10,0,0,0"
+                                    ToolTip="Open this runner's GitHub page in your browser."
+                                    Click="RunnerGithub_Click"/>
                         </StackPanel>
 
                         <TextBlock x:Name="VersionText"
@@ -1258,10 +1225,12 @@
                                             </Button>
                                             <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
                                                    StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
-                                                    <StackPanel MinWidth="170">
-                                                        <Button x:Name="OneClickPlaySButton" Style="{StaticResource PatriotBlueButton}" Content="Play Series S" Margin="0,0,0,6" Click="OneClickPlayS_Click"/>
-                                                        <Button x:Name="OneClickPlayXButton" Style="{StaticResource PatriotBlueButton}" Content="Play Series X" Click="OneClickPlayX_Click"/>
+                                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="12">
+                                                    <StackPanel MaxWidth="280">
+                                                        <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play."
+                                                                   FontSize="11.5" Foreground="#FACC15" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                                        <Button x:Name="OneClickPlaySButton" Style="{StaticResource PatriotBlueButton}" Content="Series S" Margin="0,0,0,6" Click="OneClickPlayS_Click"/>
+                                                        <Button x:Name="OneClickPlayXButton" Style="{StaticResource PatriotBlueButton}" Content="Series X" Click="OneClickPlayX_Click"/>
                                                     </StackPanel>
                                                 </Border>
                                             </Popup>
@@ -1269,6 +1238,7 @@
                                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                                     <StackPanel MinWidth="180">
+                                                        <Button x:Name="OneClickChangeConsoleButton" Style="{StaticResource SecondaryButton}" Content="Change Console" Margin="0,0,0,6" Click="OneClickChangeConsole_Click"/>
                                                         <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
                                                         <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
                                                         <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
@@ -1910,22 +1880,22 @@
                           <ColumnDefinition Width="*"/>
                           <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="CnfCardOriginal" Grid.Column="0" Margin="0,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardOriginal_Click">
-                          <StackPanel>
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Original CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardOriginalDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
-                            <TextBlock Text="original CNF build" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                          </StackPanel>
-                        </Border>
-                        <Border x:Name="CnfCardCommunity" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardCommunity_Click">
+                        <Border x:Name="CnfCardCommunity" Grid.Column="0" Margin="0,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardCommunity_Click">
                           <StackPanel>
                             <StackPanel Orientation="Horizontal"><TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardCommunityDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
-                        <Border x:Name="CnfCardAmd" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardAmd_Click">
+                        <Border x:Name="CnfCardAmd" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardAmd_Click">
                           <StackPanel>
                             <StackPanel Orientation="Horizontal"><TextBlock Text="Larp-AMD" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardAmdDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
                             <TextBlock Text="Community Larp for AMD Gpu" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                          </StackPanel>
+                        </Border>
+                        <Border x:Name="CnfCardOriginal" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardOriginal_Click">
+                          <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="Original CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardOriginalDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
+                            <TextBlock Text="original CNF build" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
                       </Grid>
@@ -1971,6 +1941,12 @@
                             </Popup>
                             <Button x:Name="CnfCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="CnfCheck_Click"/>
                             <Button Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" ToolTip="https://git.gtahub.st/recklessfish/CNF-Larp/" Click="CnfGitHub_Click"/>
+                            <ComboBox x:Name="CnfPlatformBox" Style="{StaticResource ModernComboBox}" Width="155" Visibility="Collapsed"
+                                      SelectionChanged="CnfPlatform_SelectionChanged">
+                                <ComboBoxItem Content="Windows-Nvidia"/>
+                                <ComboBoxItem Content="Windows-AMD"/>
+                                <ComboBoxItem Content="Linux"/>
+                            </ComboBox>
                           </WrapPanel>
                           </StackPanel>
                         </Grid>
@@ -2728,7 +2704,7 @@
                             </Expander>
                         </Border>
 
-<!-- Recommended settings + Launch options in one collapsible card -->
+<!-- Launch options in one collapsible card -->
                         <Border x:Name="LaunchOptionsCard"
                                 Background="#212838"
                                 BorderBrush="#2E3A52"
@@ -2739,28 +2715,12 @@
                             <Expander x:Name="RunnerSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                 <Expander.Header>
                                     <StackPanel>
-                                        <TextBlock Text="Recommended Settings &amp; Launch Options" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                        <TextBlock Text="What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones."
+                                        <TextBlock Text="Launch Options" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="Your own extra arguments and environment variables for each runner."
                                                    FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Expander.Header>
                                 <StackPanel>
-                                    <TextBlock Text="Recommended settings" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,8"/>
-                                    <ToggleButton x:Name="UseRecommendedToggle"
-                                                  Style="{StaticResource SwitchToggleStyle}"
-                                                  Content="Recommended settings: ON"
-                                                  HorizontalAlignment="Left"
-                                                  Height="34" Padding="14,0"
-                                                  Checked="UseRecommended_Changed"
-                                                  Unchecked="UseRecommended_Changed"/>
-                                    <TextBlock x:Name="RecommendedTitleText" FontSize="13" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,14,0,6"/>
-                                    <TextBox x:Name="RecommendedBodyText"
-                                             IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11.5"
-                                             Foreground="#CBD5E1" Background="#131823" BorderBrush="#2E3A52"
-                                             Padding="10,8" MaxHeight="260" VerticalScrollBarVisibility="Auto"/>
-
-                                    <Border Height="1" Background="#2E3A52" Margin="0,18,0,16"/>
-
                                     <TextBlock Text="Launch options" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
                                     <TextBlock Text="RUNNER" Style="{StaticResource FieldLabel}"/>
                                     <ComboBox x:Name="LaunchOptionsRunnerBox"

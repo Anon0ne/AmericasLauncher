@@ -276,7 +276,8 @@ public sealed class RunnerService
             log(reviewStep ? "=== Downloading source (nothing is built) ===" : "=== Downloading source ===");
             if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);   // leftover from a failed clone
             Directory.CreateDirectory(Path.GetDirectoryName(dir)!);
-            if (await ProcessRunner.RunAsync("git", $"clone --depth 1 \"{p.GitUrl}\" \"{dir}\"", null, log, ct) != 0)
+            var branchArg = string.IsNullOrWhiteSpace(p.Branch) ? "" : $"--branch \"{p.Branch}\" ";
+            if (await ProcessRunner.RunAsync("git", $"clone --depth 1 {branchArg}\"{p.GitUrl}\" \"{dir}\"", null, log, ct) != 0)
             {
                 log("[!!] git clone failed.");
                 log("If it says the repository was not found, the runner may have been deleted or the URL is wrong " +

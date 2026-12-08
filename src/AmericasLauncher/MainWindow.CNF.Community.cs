@@ -33,8 +33,14 @@ public partial class MainWindow
     }
 
     /// <summary>Prefer the explicit Windows NVIDIA name. Only a manual AMD selection may use a Radeon build.</summary>
-    private static string CommunityFullUrl(JsonElement release, bool amd = false)
+    private string SelectedCommunityPlatform => string.IsNullOrWhiteSpace(_config.CnfCommunityPlatform) ? "Windows-Nvidia" : _config.CnfCommunityPlatform;
+
+    private static string CommunityFullUrl(JsonElement release, string platform = "Windows-Nvidia")
     {
+        if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
+            return CommunityLinuxUrl(release);
+
+        bool amd = string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase);
         if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return "";
         string? windowsFull = null;
         foreach (var asset in assets.EnumerateArray())
@@ -100,8 +106,26 @@ public partial class MainWindow
     /// Install old can put an AMD or Linux build in this folder, also under a tag without a suffix (v1.2.1 has all
     /// three), so the build is read from BUILD.txt, which every zip replaces, and not from the tag.
     /// </summary>
-    private static bool CommunityCanUpdate(string folder)
+    private static bool CommunityCanUpdate(string folder, string platform = "Windows-Nvidia")
     {
+        if (string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
+                return first.Contains("AMD", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(folder, "bin", "larp.exe"));
+            }
+            catch { return false; }
+        }
+        if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
+                return first.Contains("Linux", StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
         if (!CommunityIsNvidiaBuild(folder)) return false;
         var bin = Path.Combine(folder, "bin");
         if (!File.Exists(Path.Combine(bin, "larp.exe"))) return false;
@@ -133,8 +157,8 @@ public partial class MainWindow
     }
 
     /// <summary>The download that Install uses for a release of the given community runner.</summary>
-    private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release) =>
-        runner == CnfRunner.Amd ? AmdZipUrl(release) : CommunityFullUrl(release);
+    private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release, string platform = "Windows-Nvidia") =>
+        runner == CnfRunner.Amd ? AmdZipUrl(release) : CommunityFullUrl(release, platform);
 
     /// <summary>The Linux FULL zip of a Community CNF-Larp release, "" when there is none.</summary>
     private static string CommunityLinuxUrl(JsonElement release)
@@ -157,7 +181,7 @@ public partial class MainWindow
     /// "Windows FULL", "Windows UPDATE", "Linux FULL", "Linux UPDATE", "Windows AMD FULL" and "Windows AMD UPDATE".
     /// An UPDATE entry is only listed when the release has that zip. Builds the release does not have are left out.
     /// </summary>
-    private static List<(string Label, string Url)> CommunityBuilds(JsonElement release)
+    private static List<(string Label, string Url)> CommunityBuilds(JsonElement release, string platform = "Windows-Nvidia")
     {
         var builds = new List<(string Label, string Url)>();
         void Add(string label, string fullUrl)
@@ -167,9 +191,12 @@ public partial class MainWindow
             var update = CommunityUpdateUrl(release, fullUrl);
             if (!string.IsNullOrEmpty(update)) builds.Add((label + " UPDATE", update));
         }
-        Add("Windows", CommunityFullUrl(release));
-        Add("Linux", CommunityLinuxUrl(release));
-        Add("Windows AMD", CommunityFullUrl(release, amd: true));
+        if (string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase))
+            Add("Windows AMD", CommunityFullUrl(release, "Windows-AMD"));
+        else if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
+            Add("Linux", CommunityFullUrl(release, "Linux"));
+        else
+            Add("Windows", CommunityFullUrl(release, "Windows-Nvidia"));
         return builds;
     }
 
@@ -189,7 +216,7 @@ public partial class MainWindow
                 var chosenUrl = "";
                 foreach (var release in releases.EnumerateArray())
                 {
-                    var url = CommunityDownloadUrl(CnfActive, release);
+                    var url = CommunityDownloadUrl(CnfActive, release, SelectedCommunityPlatform);
                     if (url.Length == 0) continue;
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == JsonValueKind.True;
                     if (!pre)

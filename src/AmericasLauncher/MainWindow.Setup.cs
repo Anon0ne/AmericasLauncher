@@ -521,7 +521,9 @@ public partial class MainWindow
     {
         if (OneClickCnf != null)
         {
-            OneClickPlayMenu.IsOpen = !OneClickPlayMenu.IsOpen;   // Play Series S / Play Series X
+            if (_config.OneClickCnfConsole == "s") { PlayOneClickCnf(true); return; }
+            if (_config.OneClickCnfConsole == "x") { PlayOneClickCnf(false); return; }
+            OneClickPlayMenu.IsOpen = !OneClickPlayMenu.IsOpen;   // First time: ask Series S / Series X
             return;
         }
         if (OneClickProfile is not { } p) return;
@@ -536,9 +538,25 @@ public partial class MainWindow
         Launch_Click(this, new RoutedEventArgs());
     }
 
-    private void OneClickPlayS_Click(object sender, RoutedEventArgs e) => PlayOneClickCnf(true);
+    private void OneClickChangeConsole_Click(object sender, RoutedEventArgs e)
+    {
+        OneClickMenu.IsOpen = false;
+        OneClickPlayMenu.IsOpen = true;
+    }
 
-    private void OneClickPlayX_Click(object sender, RoutedEventArgs e) => PlayOneClickCnf(false);
+    private void OneClickPlayS_Click(object sender, RoutedEventArgs e)
+    {
+        _config.OneClickCnfConsole = "s";
+        _configService.Save(_config);
+        PlayOneClickCnf(true);
+    }
+
+    private void OneClickPlayX_Click(object sender, RoutedEventArgs e)
+    {
+        _config.OneClickCnfConsole = "x";
+        _configService.Save(_config);
+        PlayOneClickCnf(false);
+    }
 
     /// <summary>Starts Series S or Series X of the Quick Play CNF version, on the CNF page so its log is visible.</summary>
     private void PlayOneClickCnf(bool seriesS)
