@@ -135,7 +135,7 @@ public partial class MainWindow
         AddChoice(panel, LarpCitySettings.Choice("hdr", "HDR10 output", "Turn on Windows HDR first. Applies at the next launch.", "Runner default", "Enable HDR10"),
             hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
         var pickerRow = CnfLabel(tabs.For("monitor"), "Game monitor", "Move the game window to this display after launch and use its HDR brightness values.");
-        var picker = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, DisplayMemberPath = "Content", SelectedValuePath = "Tag" };
+        var picker = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, SelectedValuePath = "Tag" };
         if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
         pickerRow.Children.Add(picker);
         var updating = false;
@@ -146,7 +146,7 @@ public partial class MainWindow
         {
             var row = CnfLabel(panel, label, $"Windows fills this value automatically. Save a value from {min} to {max} to override it.");
             var line = new DockPanel();
-            var box = new TextBox();
+            var box = new TextBox { Padding = new Thickness(8, 4, 8, 4), VerticalContentAlignment = VerticalAlignment.Center };
             var save = new Button { Content = "Save" };
             var auto = new Button { Content = "Auto", ToolTip = "Use the current display value" };
             foreach (var button in new[] { auto, save })
@@ -176,14 +176,21 @@ public partial class MainWindow
             var displays = LarpCityDisplay.Connected();
             var display = LarpCityDisplay.Select(displays, hdr.MonitorId);
             var runner = displays.Find(d => d.DefaultOutput);
-            var choices = displays.Select(d => new { Tag = d.Id, Content = $"{d.Name} ({d.Device})" }).ToList();
-            choices.Insert(0, new { Tag = "", Content = "Runner default" });
+            var choices = displays.Select(d => new ComboBoxItem
+            {
+                Tag = d.Id,
+                Content = displays.Count(other => other.Name == d.Name) > 1 ? $"{d.Name} ({d.Device})" : d.Name
+            }).ToList();
+            choices.Insert(0, new ComboBoxItem { Tag = "", Content = "Runner default" });
             var missing = hdr.MonitorId != null && displays.All(d => !string.Equals(d.Id, hdr.MonitorId, StringComparison.OrdinalIgnoreCase));
-            if (missing) choices.Add(new { Tag = hdr.MonitorId!, Content = "Disconnected monitor (using runner default)" });
+            if (missing) choices.Add(new ComboBoxItem { Tag = hdr.MonitorId, Content = "Disconnected monitor (using runner default)" });
             updating = true;
             try
             {
-                picker.ItemsSource = choices;
+                // Replacing the selected item during SelectionChanged can clear the closed picker's label.
+                if (!picker.Items.Cast<ComboBoxItem>().Select(i => (i.Tag, i.Content))
+                    .SequenceEqual(choices.Select(i => (i.Tag, i.Content))))
+                    picker.ItemsSource = choices;
                 picker.SelectedValue = hdr.MonitorId ?? "";
             }
             finally { updating = false; }
@@ -197,9 +204,9 @@ public partial class MainWindow
                 { Active: false, Supported: false } => $"{display.Name} does not support HDR in its current configuration.",
                 { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
                 _ when runner?.Active == false => $"LarpCity also requires Windows HDR on its first output ({runner.Name}).",
-                _ => $"{display.Name} ? Windows HDR on" +
-                    (display.PeakNits is int peak ? $" ? Peak {peak} nits" : " ? Peak brightness unavailable") +
-                    (display.WhiteNits is int white ? $" ? SDR white {white} nits" : "")
+                _ => $"{display.Name} \u00b7 Windows HDR on" +
+                    (display.PeakNits is int peak ? $" \u00b7 Peak {peak} nits" : " \u00b7 Peak brightness unavailable") +
+                    (display.WhiteNits is int white ? $" \u00b7 SDR white {white} nits" : "")
             };
         }
         picker.SelectionChanged += (_, _) =>
