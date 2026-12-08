@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Services;
 using Microsoft.Win32;
+using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
