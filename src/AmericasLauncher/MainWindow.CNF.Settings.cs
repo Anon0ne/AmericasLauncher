@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using AmericasLauncher.Controls;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
@@ -33,7 +34,9 @@ public partial class MainWindow
         if (CnfSettingsStatusText == null) return;
         CnfPicturePanel.Children.Clear();
         CnfOtherPanel.Children.Clear();
-        CnfRunnerSettings.Children.Clear();
+        var selectedTab = (CnfRunnerSettings.SelectedItem as TabItem)?.Tag as string;
+        CnfRunnerSettings.Items.Clear();
+        CnfRunnerSettings.Visibility = Visibility.Collapsed;
         CnfOtherExpander.Visibility = Visibility.Collapsed;
         try
         {
@@ -43,14 +46,20 @@ public partial class MainWindow
             var canEdit = file != null && (!community || File.Exists(file));
             CnfSettingsStatusText.Text = canEdit ? "The game reads these changes at its next start. Title settings: " + file
                 : "Start the game once to generate its title settings.";
+            var tabs = community ? new LarpCitySettingsTabs() : null;
             var packageSetsRate = false;
-            if (community)
+            if (tabs != null)
             {
-                AddHdrSettings();
-                packageSetsRate = AddLarpCityPackageSettings();
-                if (canEdit) AddLarpCityInputAndMenu(title!);
+                AddHdrSettings(tabs);
+                packageSetsRate = AddLarpCityPackageSettings(tabs);
+                if (canEdit) AddLarpCityInputAndMenu(title!, tabs);
             }
-            if (canEdit) AddTitleSettings(file!, community, packageSetsRate);
+            if (canEdit) AddTitleSettings(file!, tabs, packageSetsRate);
+            if (tabs != null)
+            {
+                tabs.Render(CnfRunnerSettings, selectedTab);
+                CnfRunnerSettings.Visibility = Visibility.Visible;
+            }
             CnfOtherExpander.Visibility = CnfOtherPanel.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -62,12 +71,12 @@ public partial class MainWindow
         Localizer.Apply(CnfOtherPanel);
     }
 
-    private void AddTitleSettings(string file, bool community, bool packageSetsRate)
+    private void AddTitleSettings(string file, LarpCitySettingsTabs? tabs, bool packageSetsRate)
     {
         var rows = ReadCnfRows(file);
         var legacy = CnfSettings.Picture.Select(s => ("picture", s)).Concat(CnfSettings.Untested.Select(s => ("untested", s)));
         var definitions = legacy.ToDictionary(pair => (pair.Item1, pair.s.Key), pair => pair.s);
-        if (community && rows.Any(r => r.Setting != null))
+        if (tabs != null && rows.Any(r => r.Setting != null))
         {
             // The installed title's annotated entries supply both the vocabulary and the choices.
             // A known entry whose comments were removed can still use its legacy definition.
@@ -84,7 +93,7 @@ public partial class MainWindow
         foreach (var ((section, key), setting) in definitions)
         {
             if (packageSetsRate && key == "frame_rate") continue;
-            var panel = section == "picture" ? CnfPicturePanel : CnfOtherPanel;
+            var panel = tabs?.For(key, section) ?? (section == "picture" ? CnfPicturePanel : CnfOtherPanel);
             var stored = rows.LastOrDefault(r => r.Section == section && r.Key == key)?.Value;
             var save = CnfWriter(file, section, key, stored);
             if (section == "layer" && key == "pipeline_cache_dir")
@@ -106,19 +115,9 @@ public partial class MainWindow
         expected = value;
     };
 
-    private WrapPanel CnfGroup(string label)
+    private void AddHdrSettings(LarpCitySettingsTabs tabs)
     {
-        var panel = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
-        CnfRunnerSettings.Children.Add(new Expander
-        {
-            Header = label, Content = panel, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 6)
-        });
-        return panel;
-    }
-
-    private void AddHdrSettings()
-    {
-        var panel = CnfGroup("HDR10");
+        var panel = tabs.For("hdr");
         var hdr = _config.CommunityHdr ?? new LarpCityHdr();
         void Save(LarpCityHdr next)
         {
@@ -143,7 +142,7 @@ public partial class MainWindow
         throw new ArgumentException($"Enter a whole number from {min} to {max}.");
     }
 
-    private bool AddLarpCityPackageSettings()
+    private bool AddLarpCityPackageSettings(LarpCitySettingsTabs tabs)
     {
         var file = Path.Combine(CnfFolderPath, "options.ini");
         if (!File.Exists(file)) return false;
@@ -151,34 +150,34 @@ public partial class MainWindow
         var rate = rows.LastOrDefault(r => r.Key == "frame_rate" && r.Section == "");
         var budget = rows.LastOrDefault(r => r.Key == "stream_budget" && r.Section == "");
         if (rate != null)
-            AddChoice(CnfPicturePanel, LarpCitySettings.Choice(rate.Key, "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
+            AddChoice(tabs.For(rate.Key), LarpCitySettings.Choice(rate.Key, "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
                 rate.Value, CnfWriter(file, "", rate.Key, rate.Value));
         if (budget != null)
         {
             var save = CnfWriter(file, "", budget.Key, budget.Value);
-            AddField(CnfPicturePanel, "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget.Value, v =>
+            AddField(tabs.For(budget.Key), "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget.Value, v =>
             {
                 if (v.Length == 0 || v == "default") save("default");
                 else save(OptionalNumber(v, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture));
-            });
+            }, ["default", "2000", "3000", "4000", "5000", "6000"]);
         }
         return rate != null;
     }
 
-    private void AddLarpCityInputAndMenu(string title)
+    private void AddLarpCityInputAndMenu(string title, LarpCitySettingsTabs tabs)
     {
         var file = Path.Combine(title, "menu_style.ini");
         var rows = ReadCnfRows(file);
-        var panel = CnfGroup("Display, controller and performance");
         foreach (var setting in LarpCitySettings.Menu)
         {
             var stored = rows.LastOrDefault(r => r.Key == setting.Key)?.Value;
-            AddChoice(panel, setting, stored, CnfWriter(file, "", setting.Key, stored));
+            AddChoice(tabs.For(setting.Key), setting, stored, CnfWriter(file, "", setting.Key, stored));
         }
         var card = rows.LastOrDefault(r => r.Key == "card_budget")?.Value;
         var saveBudget = CnfWriter(file, "", "card_budget", card);
-        AddField(panel, "GPU memory budget (MiB)", "1 to 1048576. Leave blank for the system budget.", card ?? "",
-            v => saveBudget(OptionalNumber(v, 1, 1048576)?.ToString(CultureInfo.InvariantCulture) ?? ""));
+        AddField(tabs.For("card_budget"), "GPU memory budget (MiB)", "1 to 1048576. Leave blank for the system budget.", string.IsNullOrEmpty(card) ? "default" : card,
+            v => saveBudget(v == "default" ? "" : OptionalNumber(v, 1, 1048576)?.ToString(CultureInfo.InvariantCulture) ?? ""),
+            ["default", "4096", "6144", "8192", "10240", "12288"]);
 
         // Use the package's active controls file and its example. New bindings in a later package appear automatically.
         var rootControls = Path.Combine(CnfFolderPath, "controls.ini");
@@ -186,7 +185,6 @@ public partial class MainWindow
             Path.Combine(CnfFolderPath, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists);
         var example = Path.Combine(CnfFolderPath, "controls.example.ini");
         if (controls == null && !File.Exists(example)) return;
-        var input = CnfGroup("Mouse, keyboard and bindings");
         if (controls == null)
         {
             var create = new Button { Content = "Customize controls", ToolTip = "Copy the installed controls.example.ini to controls.ini." };
@@ -194,7 +192,7 @@ public partial class MainWindow
             {
                 if (TryCnfSave(() => File.Copy(example, rootControls, overwrite: false))) LoadCnfSettings();
             };
-            input.Children.Add(create);
+            tabs.For("customize", "bindings").Children.Add(create);
             return;
         }
         var active = ReadCnfRows(controls);
@@ -208,7 +206,7 @@ public partial class MainWindow
             var save = CnfWriter(controls, saved?.Section ?? "", saved?.Key ?? group.Key, saved?.Value);
             var label = group.Key.Replace('_', ' ');
             var hint = $"controls.ini ({group.Key}). Example: {sample?.Value ?? saved?.Value}";
-            AddField(input, label, hint, saved?.Value ?? "", v =>
+            AddField(tabs.For(group.Key, "bindings"), label, hint, saved?.Value ?? "", v =>
             {
                 if (v.Length == 0) throw new ArgumentException("Enter a binding or value. Use none to clear a binding.");
                 save(v);
@@ -247,17 +245,26 @@ public partial class MainWindow
         row.Children.Add(combo);
     }
 
-    private void AddField(Panel parent, string label, string hint, string value, Action<string> save)
+    private void AddField(Panel parent, string label, string hint, string value, Action<string> save, string[]? presets = null)
     {
         var row = CnfLabel(parent, label, hint);
         var line = new DockPanel();
         var button = new Button { Content = "Save", Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(7, 2, 7, 2) };
-        var box = new TextBox { Text = value };
         DockPanel.SetDock(button, Dock.Right);
         line.Children.Add(button);
-        line.Children.Add(box);
+        if (presets == null)
+        {
+            var box = new TextBox { Text = value };
+            line.Children.Add(box);
+            button.Click += (_, _) => TryCnfSave(() => save(box.Text.Trim()));
+        }
+        else
+        {
+            var picker = new ComboBox { IsEditable = true, IsTextSearchEnabled = false, ItemsSource = presets, Text = value };
+            line.Children.Add(picker);
+            button.Click += (_, _) => TryCnfSave(() => save(picker.Text.Trim()));
+        }
         row.Children.Add(line);
-        button.Click += (_, _) => TryCnfSave(() => save(box.Text.Trim()));
     }
 
     private bool TryCnfSave(Action save)
