@@ -651,9 +651,9 @@ public partial class MainWindow
         var stack = new StackPanel();
         foreach (var (tag, url, pre, baseLabel) in list)
         {
-            // The installed mark goes on the Windows build of the installed tag only.
+            // The installed mark goes on the Windows FULL build of the installed tag only.
             var isInstalled = string.Equals(tag, CnfActiveTag, StringComparison.OrdinalIgnoreCase)
-                              && (baseLabel == tag || baseLabel.EndsWith(" Windows", StringComparison.Ordinal));
+                              && (baseLabel == tag || baseLabel == tag + " Windows FULL");
             var label = baseLabel + (pre ? "  (experimental)" : "") + (isInstalled ? "  (installed)" : "");
             var button = new Button
             {

@@ -153,18 +153,23 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// Install old for Community CNF-Larp: one entry per build of a release, as on its release page:
-    /// "Windows" (NVIDIA or Windows FULL), "Linux" and "Windows AMD". Builds the release does not have are left out.
+    /// Install old for Community CNF-Larp: one entry per build and zip kind of a release, as on its release page:
+    /// "Windows FULL", "Windows UPDATE", "Linux FULL", "Linux UPDATE", "Windows AMD FULL" and "Windows AMD UPDATE".
+    /// An UPDATE entry is only listed when the release has that zip. Builds the release does not have are left out.
     /// </summary>
     private static List<(string Label, string Url)> CommunityBuilds(JsonElement release)
     {
         var builds = new List<(string Label, string Url)>();
-        var windows = CommunityFullUrl(release);
-        var linux = CommunityLinuxUrl(release);
-        var amd = CommunityFullUrl(release, amd: true);
-        if (windows.Length > 0) builds.Add(("Windows", windows));
-        if (linux.Length > 0) builds.Add(("Linux", linux));
-        if (amd.Length > 0) builds.Add(("Windows AMD", amd));
+        void Add(string label, string fullUrl)
+        {
+            if (fullUrl.Length == 0) return;
+            builds.Add((label + " FULL", fullUrl));
+            var update = CommunityUpdateUrl(release, fullUrl);
+            if (!string.IsNullOrEmpty(update)) builds.Add((label + " UPDATE", update));
+        }
+        Add("Windows", CommunityFullUrl(release));
+        Add("Linux", CommunityLinuxUrl(release));
+        Add("Windows AMD", CommunityFullUrl(release, amd: true));
         return builds;
     }
 
