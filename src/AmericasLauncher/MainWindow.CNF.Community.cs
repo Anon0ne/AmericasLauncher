@@ -173,22 +173,45 @@ public partial class MainWindow
         return builds;
     }
 
-    /// <summary>Finds the newest release that has a downloadable zip and keeps its tag and download.</summary>
+    /// <summary>
+    /// Finds the newest stable release that has a downloadable zip and keeps its tag and download.
+    /// Prereleases (release candidates, test builds) are skipped, so Install last and the update dot never offer one;
+    /// Install old still lists them. Only when no stable release has a zip is the newest prerelease used.
+    /// </summary>
     private async Task<bool> CommunityFetchLatestAsync()
     {
         try
         {
             var releases = await GetCommunityApiAsync(CnfActive, "releases?per_page=30");
             if (releases.ValueKind == JsonValueKind.Array)
+            {
+                JsonElement? chosen = null;
+                var chosenUrl = "";
                 foreach (var release in releases.EnumerateArray())
                 {
                     var url = CommunityDownloadUrl(CnfActive, release);
                     if (url.Length == 0) continue;
-                    _cnfLatestTag = JsonText(release, "tag_name");
-                    _cnfLatestUrl = url;
-                    _cnfLatestUpdateUrl = CnfActive == CnfRunner.Community ? CommunityUpdateUrl(release, url) : null;
+                    var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == JsonValueKind.True;
+                    if (!pre)
+                    {
+                        chosen = release;
+                        chosenUrl = url;
+                        break;
+                    }
+                    if (chosen == null)
+                    {
+                        chosen = release;
+                        chosenUrl = url;
+                    }
+                }
+                if (chosen is { } found)
+                {
+                    _cnfLatestTag = JsonText(found, "tag_name");
+                    _cnfLatestUrl = chosenUrl;
+                    _cnfLatestUpdateUrl = CnfActive == CnfRunner.Community ? CommunityUpdateUrl(found, chosenUrl) : null;
                     return true;
                 }
+            }
             throw new InvalidOperationException("no release has a downloadable zip.");
         }
         catch (Exception ex)
