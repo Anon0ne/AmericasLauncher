@@ -106,7 +106,7 @@ internal sealed class LarpCityBindings
         if (edit != null)
         {
             Validate(value ?? "");
-            if ((edit.Key is "shoot_key" or "aim_key" or "handbrake" or "right_stick_mouse") && value!.Contains(','))
+            if (!SupportsAlternatives(edit.Key) && value!.Contains(','))
                 throw new ArgumentException("This action accepts one key or mouse button.");
         }
         CnfIni.Update(file, text =>
@@ -114,6 +114,7 @@ internal sealed class LarpCityBindings
             var actual = new LarpCityBindings(CnfIni.Rows(text));
             if (actual.Profile != Profile || Actions.Any(a => !Equivalent(actual.Value(a), Value(a))))
                 throw new IOException("Bindings changed on disk. Reopen the settings and try again.");
+            if (edit != null && Equivalent(actual.Value(edit), value!)) return text;
 
             var changes = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase) { ["profile"] = profile };
             // On first load the runner resolves this missing option against the original profile.
@@ -222,6 +223,18 @@ internal sealed class LarpCityBindings
         if (token.Length == 1 && char.IsAsciiLetterOrDigit(token[0])) return char.ToUpperInvariant(token[0]);
         if (token.StartsWith("0x", StringComparison.OrdinalIgnoreCase) && byte.TryParse(token.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var hex)) return hex;
         return Codes.GetValueOrDefault(token, -1);
+    }
+
+    public static bool SupportsAlternatives(string key) => key is not ("shoot_key" or "aim_key" or "handbrake" or "right_stick_mouse");
+
+    public static string AddAlternative(string draft, string token)
+    {
+        var current = draft.Trim();
+        if (current.Length == 0 || current.Equals("none", StringComparison.OrdinalIgnoreCase) || current.Equals("unbound", StringComparison.OrdinalIgnoreCase))
+            return token;
+        var keys = current.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var code = Code(token);
+        return keys.Any(k => Code(k) == code) ? draft : string.Join(", ", keys.Append(token));
     }
 
     public static void Validate(string value)

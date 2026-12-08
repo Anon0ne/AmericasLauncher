@@ -22,7 +22,7 @@ public partial class MainWindow
         var samples = ReadCnfRows(example);
         var bindings = new LarpCityBindings(active);
         var profile = LarpCitySettings.Choice("profile", "Controls profile",
-            "Classic PC and Modern PC replace the bindings. Custom keeps the current bindings. Sensitivity and other options are preserved.",
+            "Classic PC and Modern PC apply presets. Saving a changed binding switches to Custom and keeps the other bindings.",
             "classic", "modern", "custom");
         bool syncingProfile = false;
         var profilePicker = AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
@@ -42,7 +42,7 @@ public partial class MainWindow
                 bindings.Save(file, "custom", action, value);
                 bindings = new LarpCityBindings(ReadCnfRows(file));
                 syncingProfile = true;
-                try { profilePicker.SelectedItem = profilePicker.Items.Cast<ComboBoxItem>().Single(i => Equals(i.Tag, "custom")); }
+                try { profilePicker.SelectedItem = profilePicker.Items.Cast<ComboBoxItem>().Single(i => Equals(i.Tag, bindings.Profile)); }
                 finally { syncingProfile = false; }
             });
         }
@@ -113,28 +113,40 @@ public partial class MainWindow
 
     private void AddBinding(Panel parent, string label, string key, string value, Action<string> save)
     {
-        var row = CnfLabel(parent, label, $"controls.ini ({key}). Record one key or mouse button, type comma-separated alternatives, or enter none to clear.");
-        var line = new DockPanel();
+        var multiple = LarpCityBindings.SupportsAlternatives(key);
+        var hint = multiple ? "Each listed key or mouse button triggers this action. Separate alternatives with commas." : "This action accepts one key or mouse button.";
+        var row = CnfLabel(parent, label, $"controls.ini ({key}). {hint} Enter none to clear.");
         var box = new TextBox { Text = value, VerticalContentAlignment = VerticalAlignment.Center };
-        var record = new Button { Content = "Record", ToolTip = "Press a key or mouse button. Esc cancels." };
-        var apply = new Button { Content = "Save" };
-        foreach (var button in new[] { apply, record })
+        row.Children.Add(box);
+        var buttons = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+        row.Children.Add(buttons);
+        buttons.Children.Add(BindingRecorder(multiple ? "Replace" : "Record", "Record a new binding.", token => box.Text = token));
+        if (multiple)
+            buttons.Children.Add(BindingRecorder("Add key", "Keep the current bindings and record another.", token => box.Text = LarpCityBindings.AddAlternative(box.Text, token)));
+        var apply = new Button { Content = "Save", Padding = new Thickness(6, 2, 6, 2) };
+        buttons.Children.Add(apply);
+        apply.Click += (_, _) => TryCnfSave(() =>
         {
-            button.Margin = new Thickness(4, 0, 0, 0);
-            button.Padding = new Thickness(6, 2, 6, 2);
-            DockPanel.SetDock(button, Dock.Right);
-            line.Children.Add(button);
-        }
-        line.Children.Add(box);
-        row.Children.Add(line);
+            var input = box.Text.Trim();
+            LarpCityBindings.Validate(input);
+            save(input);
+        });
+    }
 
+    private static Button BindingRecorder(string caption, string hint, Action<string> captured)
+    {
+        var record = new Button
+        {
+            Content = caption, ToolTip = hint + " Press a key or mouse button. Esc cancels.",
+            Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(6, 2, 6, 2)
+        };
         bool listening = false;
         void Finish(string? token = null)
         {
             listening = false;
-            record.Content = "Record";
+            record.Content = caption;
             if (record.IsMouseCaptured) record.ReleaseMouseCapture();
-            if (token != null) box.Text = token;
+            if (token != null) captured(token);
         }
         record.Click += (_, _) =>
         {
@@ -166,11 +178,6 @@ public partial class MainWindow
                 MouseButton.XButton1 => "MOUSE4", MouseButton.XButton2 => "MOUSE5", _ => null
             });
         };
-        apply.Click += (_, _) => TryCnfSave(() =>
-        {
-            var input = box.Text.Trim();
-            LarpCityBindings.Validate(input);
-            save(input);
-        });
+        return record;
     }
 }

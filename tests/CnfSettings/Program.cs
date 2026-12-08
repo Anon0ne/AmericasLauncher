@@ -82,6 +82,11 @@ Check(LarpCityShaderHeap.Parse("larp.exe: unknown target, shader heap 1024 MiB (
 Check(LarpCityBindings.Actions.Length == 45, "Include 40 F10 actions and five additional INI bindings");
 var throttle = LarpCityBindings.Actions.Single(a => a.Key == "flight_throttle_up");
 var jump = LarpCityBindings.Actions.Single(a => a.Key == "sprint");
+var dpadUp = LarpCityBindings.Actions.Single(a => a.Key == "dpad_up");
+Check(LarpCityBindings.SupportsAlternatives(dpadUp.Key) && !LarpCityBindings.SupportsAlternatives("handbrake"), "Offer alternatives for actions that read a list");
+Check(LarpCityBindings.AddAlternative("UP", "T") == "UP, T" && LarpCityBindings.AddAlternative("UP, T", "MOUSE5") == "UP, T, MOUSE5", "Append independent keyboard and mouse bindings");
+Check(LarpCityBindings.AddAlternative("ARROW_UP, T", "UP") == "ARROW_UP, T" && LarpCityBindings.AddAlternative("0x54", "T") == "0x54", "Recognize aliases for an already-bound key");
+Check(LarpCityBindings.AddAlternative("unbound", "UP") == "UP" && LarpCityBindings.AddAlternative("", "T") == "T", "Add the first key to an unbound action");
 Check(jump.Label == "Jump / Confirm (A)", "Display the action for the Xbox button");
 foreach (var keys in new[] { "0", "F12, RCTRL", "NUM+, Mouse4", "0xE2", "LBRACKET", "none" }) LarpCityBindings.Validate(keys);
 try { LarpCityBindings.Validate("W, NOTAKEY"); throw new Exception("Accepted an unknown key"); } catch (ArgumentException) { }
@@ -92,6 +97,8 @@ try
     File.WriteAllText(controls, "; keep comments\r\nsensitivity = 1.75\r\n");
     LarpCityBindings ReadBindings() => new(CnfIni.Rows(File.ReadAllText(controls)));
     var initial = ReadBindings();
+    initial.Save(controls, "custom", dpadUp, "ARROW_UP, T");
+    Check(ReadBindings().Profile == "classic", "An unchanged binding preserves the preset");
     Check(initial.Profile == "classic" && initial.Value(throttle) == "NUMADD", "Fill inherited Classic aircraft bindings");
     initial.Save(controls, "custom", jump, "Mouse5");
     var custom = ReadBindings();
@@ -103,7 +110,11 @@ try
     ReadBindings().Save(controls, "modern");
     var modern = ReadBindings();
     Check(modern.Profile == "modern" && modern.Value(jump) == "Shift" && modern.Value(throttle) == "none", "Modern resets overrides and aliases");
-    modern.Save(controls, "classic");
+    var alternative = LarpCityBindings.AddAlternative(modern.Value(dpadUp).ToUpperInvariant(), "T");
+    modern.Save(controls, "custom", dpadUp, alternative);
+    var multi = ReadBindings();
+    Check(multi.Profile == "custom" && multi.Value(dpadUp) == "UP, T" && multi.Value(jump) == modern.Value(jump), "Saving alternatives switches profile and keeps the other bindings");
+    multi.Save(controls, "classic");
     Check(ReadBindings().Profile == "classic" && ReadBindings().Value(jump) == "SPACE", "Classic restores the mapped keys");
     var preserved = File.ReadAllText(controls);
     Check(preserved.Contains("sensitivity = 1.75") && preserved.Contains("; keep comments") && preserved.Contains("; an alias"), "Profiles preserve unrelated options and comments");
