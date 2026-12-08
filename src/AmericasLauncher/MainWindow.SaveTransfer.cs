@@ -54,7 +54,9 @@ public partial class MainWindow
         }
 
         string? chosen = null;
-        var win = NewDialog("Export Save", 380, 120 + 46 * labels.Count);
+        // Height follows the number of runners: every button is listed, nothing is cut off.
+        var win = NewDialog("Export Save", 420, double.NaN);
+        win.SizeToContent = SizeToContent.Height;
         var stack = new StackPanel();
         stack.Children.Add(Txt("Choose the runner whose save you want to export."));
         foreach (var label in labels)
