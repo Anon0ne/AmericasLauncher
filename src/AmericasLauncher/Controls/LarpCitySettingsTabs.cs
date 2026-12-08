@@ -24,7 +24,7 @@ internal sealed class LarpCitySettingsTabs
         ("HUD and stats", "On-screen indicators", "advisor"),
         ("HUD and stats", "Performance panels", "perf_overlay panel_corner panel_scale panel_opacity panel_color"),
         ("HUD and stats", "Small panel", "panel_small_detail"),
-        ("Memory", "Memory budgets", "stream_budget card_budget nvapi_cvv"),
+        ("Memory", "Memory budgets", "stream_budget card_budget shader_heap nvapi_cvv"),
         ("Memory", "Pipeline cache", ""),
         ("Upscaling", "Upscaler", "upscaler scaling_mode upscaler_mode upscaler_sharpening"),
         ("Upscaling", "Detail", "taa texture_detail"),

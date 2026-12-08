@@ -51,6 +51,7 @@ public partial class MainWindow
             if (tabs != null)
             {
                 AddHdrSettings(tabs);
+                AddShaderHeap(tabs);
                 packageSetsRate = AddLarpCityPackageSettings(tabs);
                 if (canEdit) AddLarpCityInputAndMenu(title!, tabs);
             }
@@ -205,7 +206,7 @@ public partial class MainWindow
                 { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
                 _ when runner?.Active == false => $"LarpCity also requires Windows HDR on its first output ({runner.Name}).",
                 _ => $"{display.Name} \u00b7 Windows HDR on" +
-                    (display.PeakNits is int peak ? $" \u00b7 Peak {peak} nits" : " \u00b7 Peak brightness unavailable") +
+                    (display.PeakNits is int peak ? $" \u00b7 Windows peak {peak} nits" : " \u00b7 Windows peak unavailable") +
                     (display.WhiteNits is int white ? $" \u00b7 SDR white {white} nits" : "")
             };
         }
