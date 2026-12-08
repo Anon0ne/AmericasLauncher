@@ -84,6 +84,13 @@ internal sealed class LarpCitySettingsTabs
                     foreach (var child in children) rows.Children.Add(child);
                 }
                 if (rows.Children.Count == 0) continue;
+                if (section == "Bindings")
+                {
+                    // Long list of keys: a collapsed expander, closed on first open.
+                    content.Children.Add(new Expander { Header = section, IsExpanded = false, Margin = new Thickness(0, 10, 0, 6),
+                        Foreground = Brushes.White, Content = rows });
+                    continue;
+                }
                 content.Children.Add(new TextBlock { Text = section, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White,
                     TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6) });
                 content.Children.Add(rows);
