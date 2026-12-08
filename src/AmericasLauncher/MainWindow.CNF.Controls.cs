@@ -44,6 +44,7 @@ public partial class MainWindow
                 syncingProfile = true;
                 try { profilePicker.SelectedItem = profilePicker.Items.Cast<ComboBoxItem>().Single(i => Equals(i.Tag, bindings.Profile)); }
                 finally { syncingProfile = false; }
+                return bindings.Value(action);
             });
         }
 
@@ -106,30 +107,48 @@ public partial class MainWindow
             var value = saved?.Value ?? sample?.Value ?? "";
             var label = key.Replace('_', ' ');
             if (LarpCitySettings.HasBindingExample(sample?.Value ?? ""))
-                AddBinding(tabs.For(key, "bindings"), label, key, value, save);
+                AddBinding(tabs.For(key, "bindings"), label, key, value, input =>
+                {
+                    save(input);
+                    return input;
+                });
             else AddField(tabs.For(key, "bindings"), label, $"controls.ini ({key})", value, save);
         }
     }
 
-    private void AddBinding(Panel parent, string label, string key, string value, Action<string> save)
+    private void AddBinding(Panel parent, string label, string key, string savedValue, Func<string, string> save)
     {
         var multiple = LarpCityBindings.SupportsAlternatives(key);
         var hint = multiple ? "Each listed key or mouse button triggers this action. Separate alternatives with commas." : "This action accepts one key or mouse button.";
         var row = CnfLabel(parent, label, $"controls.ini ({key}). {hint} Enter none to clear.");
-        var box = new TextBox { Text = value, VerticalContentAlignment = VerticalAlignment.Center };
+        var box = new TextBox { Text = savedValue, VerticalContentAlignment = VerticalAlignment.Center };
         row.Children.Add(box);
         var buttons = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
         row.Children.Add(buttons);
         buttons.Children.Add(BindingRecorder(multiple ? "Replace" : "Record", "Record a new binding.", token => box.Text = token));
         if (multiple)
             buttons.Children.Add(BindingRecorder("Add key", "Keep the current bindings and record another.", token => box.Text = LarpCityBindings.AddAlternative(box.Text, token)));
+        var reset = new Button
+        {
+            Content = "Reset", ToolTip = "Discard edits and restore this binding’s last saved keys.", IsEnabled = false,
+            Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(6, 2, 6, 2)
+        };
+        buttons.Children.Add(reset);
+        box.TextChanged += (_, _) => reset.IsEnabled = box.Text != savedValue;
+        reset.Click += (_, _) =>
+        {
+            box.Text = savedValue;
+            CnfSettingsStatusText.Text = "Unsaved binding discarded.";
+        };
         var apply = new Button { Content = "Save", Padding = new Thickness(6, 2, 6, 2) };
         buttons.Children.Add(apply);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
             var input = box.Text.Trim();
             LarpCityBindings.Validate(input);
-            save(input);
+            savedValue = save(input);
+            box.Text = savedValue;
+            reset.IsEnabled = false;
         });
     }
 
