@@ -2180,10 +2180,14 @@
                                                 </StackPanel>
                                             </Border>
                                         </Popup>
+                                        <Button x:Name="AutoSaveDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete"
+                                                IsEnabled="False" Margin="10,0,0,0"
+                                                ToolTip="Delete the selected local save. GitHub saves cannot be deleted." Click="AutoSaveDelete_Click"/>
                                     </WrapPanel>
                                     <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
                                 </StackPanel>
-                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">
+                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5"
+                                         SelectionChanged="AutoSaveListBox_SelectionChanged">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" Margin="2,3">

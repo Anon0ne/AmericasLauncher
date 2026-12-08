@@ -989,6 +989,11 @@ Stable Last ||| Ultima stabile
 Controller Navigation: ON ||| Navigazione controller: ON
 Controller Navigation: OFF ||| Navigazione controller: OFF
 Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Naviga nel launcher con un controller Xbox (XInput): croce direzionale o stick sinistro per muoverti, A per selezionare, B per tornare indietro, LB/RB per cambiare pagina. In pausa mentre un gioco è in esecuzione. I controller PlayStation funzionano tramite Steam Input o DS4Windows.
+Delete the selected local save. GitHub saves cannot be deleted. ||| Elimina il salvataggio locale selezionato. I salvataggi di GitHub non possono essere eliminati.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Si possono eliminare solo i salvataggi locali. I salvataggi di GitHub non vengono modificati.
+Delete this local save? This cannot be undone. ||| Eliminare questo salvataggio locale? Non si può annullare.
+Could not delete the save: {0} ||| Impossibile eliminare il salvataggio: {0}
+Deleted {0}. ||| {0} eliminato.
 Pipeline / shared cache for CNF ||| Pipeline / cache condivisa per CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache condivisa per Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache condivisa per Larpcity
