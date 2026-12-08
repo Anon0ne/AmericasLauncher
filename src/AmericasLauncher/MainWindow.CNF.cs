@@ -143,7 +143,6 @@ public partial class MainWindow
     private void UpdateCnfState()
     {
         if (CnfStatusText == null) return;
-        RefreshUpdateDots();
         if (CnfConfigureHintText != null)
         {
             CnfConfigureHintText.Visibility = _cnfConfiguring ? Visibility.Visible : Visibility.Collapsed;
