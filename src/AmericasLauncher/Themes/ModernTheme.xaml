@@ -306,6 +306,8 @@
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"/>
                         <TextBox x:Name="PART_EditableTextBox"
+                                 AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                                 AutomationProperties.LabeledBy="{TemplateBinding AutomationProperties.LabeledBy}"
                                  Style="{x:Null}"
                                  Template="{StaticResource ComboBox.EditableTextBox}"
                                  Background="Transparent"
@@ -436,6 +438,55 @@
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SettingsSegmentedPicker" TargetType="TabControl">
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="TabItem">
+                    <Setter Property="Foreground" Value="{StaticResource Text.Secondary}"/>
+                    <Setter Property="Padding" Value="12,6"/>
+                    <Setter Property="Margin" Value="2"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="Segment" Background="Transparent" CornerRadius="6"
+                                        BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Segment" Property="Background" Value="{StaticResource Surface.Hover}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Segment" Property="Background" Value="{StaticResource Accent.BlueSoft}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Accent.Light}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Trigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter TargetName="Segment" Property="BorderBrush" Value="{StaticResource Focus.Brush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <StackPanel>
+                        <Border Background="{StaticResource Surface.Inset}" BorderBrush="{StaticResource Border.Subtle}"
+                                BorderThickness="1" CornerRadius="8" Padding="2" HorizontalAlignment="Left">
+                            <WrapPanel IsItemsHost="True" KeyboardNavigation.TabNavigation="Once"
+                                       KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0,6,0,0"/>
+                    </StackPanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
