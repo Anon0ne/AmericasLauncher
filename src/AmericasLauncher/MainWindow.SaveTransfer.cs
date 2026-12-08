@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-2.0-only
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using Microsoft.Win32;
+
+namespace AmericasLauncher;
+
+// Export and Import of saves on this PC. A local save is a zip in %LOCALAPPDATA%\AmericasLauncher\saves named
+// saves.<name>.zip. It shows in the Auto Save list next to the GitHub saves, and Install takes it from there.
+public partial class MainWindow
+{
+    private const string LocalSavePrefix = "saves.";
+    private const string LocalSaveUrlPrefix = "file:";
+
+    private static string LocalSavesRoot => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher", "saves");
+
+    /// <summary>The local saves as Auto Save list items. The name is the zip name without "saves." and ".zip".</summary>
+    private static List<(string Name, string Url)> LocalSaveItems()
+    {
+        var list = new List<(string Name, string Url)>();
+        if (!Directory.Exists(LocalSavesRoot)) return list;
+        foreach (var file in Directory.EnumerateFiles(LocalSavesRoot, LocalSavePrefix + "*.zip"))
+        {
+            var stem = Path.GetFileNameWithoutExtension(file);
+            if (stem.Length <= LocalSavePrefix.Length) continue;
+            list.Add((stem[LocalSavePrefix.Length..], new Uri(file).AbsoluteUri));
+        }
+        return list;
+    }
+
+    private static string LocalSavePath(string url) => new Uri(url).LocalPath;
+
+    private void AutoSaveExportImport_Click(object sender, RoutedEventArgs e) =>
+        AutoSaveExportImportPanel.Visibility = AutoSaveExportImportPanel.Visibility == Visibility.Visible
+            ? Visibility.Collapsed : Visibility.Visible;
+
+    /// <summary>Export: pick a runner that is installed and has a saves folder, then zip that folder into the local saves.</summary>
+    private async void AutoSaveExport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_autoSaveBusy) return;
+        var labels = AutoSaveAllLabels.Where(l => AutoSaveSavesFolder(l) is { } s && Directory.Exists(s)).ToList();
+        if (labels.Count == 0)
+        {
+            LocBox.Show("No installed runner has a saves folder yet.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        string? chosen = null;
+        var win = NewDialog("Export Save", 380, 120 + 46 * labels.Count);
+        var stack = new StackPanel();
+        stack.Children.Add(Txt("Choose the runner whose save you want to export."));
+        foreach (var label in labels)
+        {
+            var name = label;
+            var button = new Button
+            {
+                Content = name,
+                Style = (Style)FindResource("SecondaryButton"),
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Padding = new Thickness(14, 8, 14, 8),
+                Margin = new Thickness(0, 0, 0, 6)
+            };
+            button.Click += (_, _) => { chosen = name; win.Close(); };
+            stack.Children.Add(button);
+        }
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[] { stack }, cancel);
+        win.ShowDialog();
+        if (chosen == null) return;
+
+        var saves = AutoSaveSavesFolder(chosen)!;
+        var stem = chosen + "." + DateTime.Now.ToString("dd.MM.yyyy-HH.mm");
+        var zipPath = Path.Combine(LocalSavesRoot, LocalSavePrefix + stem + ".zip");
+        for (var n = 2; File.Exists(zipPath); n++)
+            zipPath = Path.Combine(LocalSavesRoot, LocalSavePrefix + stem + "-" + n + ".zip");
+
+        _autoSaveBusy = true;
+        UpdateAutoSaveButtons();
+        try
+        {
+            await Task.Run(() =>
+            {
+                Directory.CreateDirectory(LocalSavesRoot);
+                WriteSaveZip(saves, zipPath);
+            });
+            AutoSaveInfoText.Text = string.Format(Localizer.T("Exported {0}."), Path.GetFileNameWithoutExtension(zipPath)[LocalSavePrefix.Length..]);
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show(string.Format(Localizer.T("Export failed: {0}"), ex.Message), "Auto Save", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            _autoSaveBusy = false;
+            UpdateAutoSaveButtons();
+            RebuildAutoSaveList();
+        }
+    }
+
+    /// <summary>Import: warns, asks for the saves folder itself, asks for a name, then stores it as a local save.</summary>
+    private async void AutoSaveImport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_autoSaveBusy) return;
+
+        var proceed = false;
+        var choose = new Button { Content = "Choose folder", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        var win = NewDialog("Import Save", 460, 190);
+        choose.Click += (_, _) => { proceed = true; win.Close(); };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[]
+        {
+            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "#FACC15")
+        }, choose, cancel);
+        win.ShowDialog();
+        if (!proceed) return;
+
+        var dlg = new OpenFolderDialog { Title = "Choose the saves folder" };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+        var folder = dlg.FolderName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        if (!string.Equals(Path.GetFileName(folder), "saves", StringComparison.OrdinalIgnoreCase))
+        {
+            LocBox.Show("The folder must be named \"saves\". Choose the saves folder itself.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        var name = AskText("Name this save", "Give the save a name:", "")?.Trim();
+        if (string.IsNullOrEmpty(name)) return;
+        if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            LocBox.Show("The name contains characters that are not allowed in a file name.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var zipPath = Path.Combine(LocalSavesRoot, LocalSavePrefix + name + ".zip");
+        if (File.Exists(zipPath))
+        {
+            LocBox.Show("A save with this name already exists.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        _autoSaveBusy = true;
+        UpdateAutoSaveButtons();
+        try
+        {
+            await Task.Run(() =>
+            {
+                Directory.CreateDirectory(LocalSavesRoot);
+                WriteSaveZip(folder, zipPath);
+            });
+            AutoSaveInfoText.Text = string.Format(Localizer.T("Imported {0}."), name);
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show(string.Format(Localizer.T("Import failed: {0}"), ex.Message), "Auto Save", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            _autoSaveBusy = false;
+            UpdateAutoSaveButtons();
+            RebuildAutoSaveList();
+        }
+    }
+
+    /// <summary>Writes the files of a saves folder into a zip with a "saves/" top folder, the layout the GitHub saves use.</summary>
+    private static void WriteSaveZip(string saves, string zipPath)
+    {
+        var files = Directory.EnumerateFiles(saves, "*", SearchOption.AllDirectories).ToList();
+        if (files.Count == 0) throw new InvalidDataException("The saves folder is empty.");
+        var temp = zipPath + ".tmp";
+        if (File.Exists(temp)) File.Delete(temp);
+        using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
+        {
+            foreach (var file in files)
+            {
+                var relative = Path.GetRelativePath(saves, file).Replace(Path.DirectorySeparatorChar, '/');
+                zip.CreateEntryFromFile(file, "saves/" + relative, CompressionLevel.Optimal);
+            }
+        }
+        File.Move(temp, zipPath, true);
+    }
+}

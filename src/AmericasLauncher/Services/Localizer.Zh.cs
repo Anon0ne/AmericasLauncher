@@ -946,6 +946,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| 游戏在上限旁保持的帧率；未找到读取它的程序。立即生效。
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| 高级部分的第二个锐化强度；未找到读取它的程序。立即生效。
 Installed in {0} (release {1}) ||| 已安装于 {0}（版本 {1}）
+Only Install "Update" if you have a full build! ||| 只有在已安装完整版时才安装 "Update"！
+Export/Import Save ||| 导出/导入存档
+Export Save ||| 导出存档
+Import Save ||| 导入存档
+Choose the runner whose save you want to export. ||| 请选择要导出存档的运行器。
+No installed runner has a saves folder yet. ||| 已安装的运行器中尚无存档文件夹。
+Exported {0}. ||| 已导出 {0}。
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| 请勿选择存档文件夹的子文件夹或父文件夹，必须直接选择存档文件夹本身。
+Name this save ||| 为此存档命名
+Give the save a name: ||| 请为存档命名：
+A save with this name already exists. ||| 已存在同名存档。
+Imported {0}. ||| 已导入 {0}。
+Export failed: {0} ||| 导出失败：{0}
+Import failed: {0} ||| 导入失败：{0}
+The folder must be named "saves". Choose the saves folder itself. ||| 文件夹必须名为 "saves"。请选择存档文件夹本身。
+The name contains characters that are not allowed in a file name. ||| 名称包含文件名中不允许的字符。
+Choose folder ||| 选择文件夹
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

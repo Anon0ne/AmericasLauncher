@@ -627,6 +627,23 @@ Puts back the normal larp.exe (larp-original.exe). Works only while the fix is a
   by recklessfish ||| โดย recklessfish
   by TrustNo1-Coder ||| โดย TrustNo1-Coder
 First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| เฉพาะการเปิดครั้งแรก: CNF คอมไพล์เชเดอร์ อาจใช้เวลาหลายสิบนาที (รายงานราว 30–40 นาทีบนการ์ด 16 GB) การโหลดจะช้า อย่าปิดโปรแกรม หากหน้าจอค้างเป็นสีเทาหรือไม่ขยับหลังคอมไพล์ ให้กด Enter ในหน้าต่างเกมหนึ่งครั้ง
+Only Install "Update" if you have a full build! ||| ติดตั้ง "Update" เฉพาะเมื่อคุณมีบิลด์เต็มเท่านั้น!
+Export/Import Save ||| ส่งออก/นำเข้าเซฟ
+Export Save ||| ส่งออกเซฟ
+Import Save ||| นำเข้าเซฟ
+Choose the runner whose save you want to export. ||| เลือกรันเนอร์ที่ต้องการส่งออกเซฟ
+No installed runner has a saves folder yet. ||| ยังไม่มีรันเนอร์ที่ติดตั้งแล้วซึ่งมีโฟลเดอร์เซฟ
+Exported {0}. ||| ส่งออก {0} แล้ว
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| อย่าเลือกโฟลเดอร์ย่อยหรือโฟลเดอร์แม่ของโฟลเดอร์เซฟ คุณต้องเลือกโฟลเดอร์เซฟโดยตรง
+Name this save ||| ตั้งชื่อเซฟนี้
+Give the save a name: ||| ตั้งชื่อให้เซฟ:
+A save with this name already exists. ||| มีเซฟชื่อนี้อยู่แล้ว
+Imported {0}. ||| นำเข้า {0} แล้ว
+Export failed: {0} ||| ส่งออกไม่สำเร็จ: {0}
+Import failed: {0} ||| นำเข้าไม่สำเร็จ: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| โฟลเดอร์ต้องชื่อ "saves" เลือกโฟลเดอร์เซฟเอง
+The name contains characters that are not allowed in a file name. ||| ชื่อมีอักขระที่ใช้ในชื่อไฟล์ไม่ได้
+Choose folder ||| เลือกโฟลเดอร์
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

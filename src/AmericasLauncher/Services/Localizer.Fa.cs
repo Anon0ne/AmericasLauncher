@@ -1036,6 +1036,23 @@ Choose a fix release (newest first): ||| یک نسخهٔ وصله انتخاب �
 Download the normal runner first: 1. Get the runner. ||| ابتدا runner معمولی را دانلود کنید: ۱. دریافت runner
 Not applied yet. Click Install V. ||| هنوز اعمال نشده. روی نصب V کلیک کنید.
 Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| larp.exe معمولی (larp-original.exe) را برمی‌گرداند. فقط وقتی وصله اعمال شده کار می‌کند.
+Only Install "Update" if you have a full build! ||| فقط در صورت داشتن نسخهٔ کامل، «Update» را نصب کنید!
+Export/Import Save ||| خروجی/ورودی ذخیره
+Export Save ||| خروجی ذخیره
+Import Save ||| ورود ذخیره
+Choose the runner whose save you want to export. ||| رانری را انتخاب کنید که می‌خواهید ذخیره‌اش را خروجی بگیرید.
+No installed runner has a saves folder yet. ||| هیچ رانر نصب‌شده‌ای هنوز پوشهٔ ذخیره ندارد.
+Exported {0}. ||| {0} خروجی گرفته شد.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| زیرپوشه یا پوشهٔ والد پوشهٔ ذخیره را انتخاب نکنید. باید خود پوشهٔ ذخیره را انتخاب کنید.
+Name this save ||| این ذخیره را نام‌گذاری کنید
+Give the save a name: ||| یک نام برای ذخیره وارد کنید:
+A save with this name already exists. ||| ذخیره‌ای با این نام از قبل وجود دارد.
+Imported {0}. ||| {0} وارد شد.
+Export failed: {0} ||| خروجی ناموفق بود: {0}
+Import failed: {0} ||| ورود ناموفق بود: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| پوشه باید «saves» نام داشته باشد. خود پوشهٔ ذخیره را انتخاب کنید.
+The name contains characters that are not allowed in a file name. ||| نام شامل نویسه‌هایی است که در نام فایل مجاز نیستند.
+Choose folder ||| انتخاب پوشه
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

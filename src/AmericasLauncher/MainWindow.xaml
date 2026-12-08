@@ -2191,7 +2191,12 @@
                                     <WrapPanel Margin="0,0,0,8">
                                         <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="AutoSaveInstall_Click"/>
                                         <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" IsEnabled="False" Click="AutoSaveReSave_Click"/>
+                                        <Button x:Name="AutoSaveExportImportButton" Style="{StaticResource SecondaryButton}" Content="Export/Import Save" Margin="10,0,0,0" Click="AutoSaveExportImport_Click"/>
                                     </WrapPanel>
+                                    <StackPanel x:Name="AutoSaveExportImportPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,8">
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Export Save" Margin="0,0,10,0" Click="AutoSaveExport_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Import Save" Click="AutoSaveImport_Click"/>
+                                    </StackPanel>
                                     <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
                                 </StackPanel>
                                 <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">

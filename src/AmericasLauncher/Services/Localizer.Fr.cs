@@ -954,6 +954,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Un taux d'images que le jeu conserve à côté du plafond ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Une seconde force de netteté, de la partie avancée ; aucun lecteur n'a été trouvé. Prend effet immédiatement.
 Installed in {0} (release {1}) ||| Installé dans {0} (version {1})
+Only Install "Update" if you have a full build! ||| N'installez « Update » que si vous avez une version complète !
+Export/Import Save ||| Exporter/Importer une sauvegarde
+Export Save ||| Exporter la sauvegarde
+Import Save ||| Importer une sauvegarde
+Choose the runner whose save you want to export. ||| Choisissez le runner dont vous voulez exporter la sauvegarde.
+No installed runner has a saves folder yet. ||| Aucun runner installé n'a encore de dossier de sauvegardes.
+Exported {0}. ||| {0} exporté.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Ne sélectionnez ni un sous-dossier ni un dossier parent du dossier de sauvegardes. Vous devez sélectionner le dossier de sauvegardes lui-même.
+Name this save ||| Nommer cette sauvegarde
+Give the save a name: ||| Donnez un nom à la sauvegarde :
+A save with this name already exists. ||| Une sauvegarde portant ce nom existe déjà.
+Imported {0}. ||| {0} importé.
+Export failed: {0} ||| Échec de l'exportation : {0}
+Import failed: {0} ||| Échec de l'importation : {0}
+The folder must be named "saves". Choose the saves folder itself. ||| Le dossier doit s'appeler « saves ». Choisissez le dossier de sauvegardes lui-même.
+The name contains characters that are not allowed in a file name. ||| Le nom contient des caractères interdits dans un nom de fichier.
+Choose folder ||| Choisir le dossier
 Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache partagé pour Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache partagé pour Larpcity

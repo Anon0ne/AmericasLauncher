@@ -111,7 +111,7 @@ public partial class MainWindow
         if (AutoSaveListBox == null) return;
         UpdateAutoSaveButtons();
         var installed = _config.AutoSaveInstalled;
-        AutoSaveListBox.ItemsSource = _autoSaveSaves.Select(save =>
+        AutoSaveListBox.ItemsSource = _autoSaveSaves.Concat(LocalSaveItems()).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).Select(save =>
         {
             var runners = new List<string>();
             if (installed.TryGetValue(AutoSaveDarner, out var d) && d == save.Name) runners.Add(AutoSaveDarner);
@@ -216,8 +216,13 @@ public partial class MainWindow
         try
         {
             AutoSaveInfoText.Text = "Installing " + save.Name + "...";
-            using (var resp = await NvidiaHttp.GetAsync(save.Url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
+            if (save.Url.StartsWith(LocalSaveUrlPrefix, StringComparison.OrdinalIgnoreCase))
             {
+                File.Copy(LocalSavePath(save.Url), zipPath, true);
+            }
+            else
+            {
+                using var resp = await NvidiaHttp.GetAsync(save.Url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead);
                 resp.EnsureSuccessStatusCode();
                 await using var file = File.Create(zipPath);
                 await resp.Content.CopyToAsync(file);

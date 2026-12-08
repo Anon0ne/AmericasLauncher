@@ -954,6 +954,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Una frequenza di fotogrammi che il gioco mantiene accanto al limite; non è stato trovato alcun lettore. Ha effetto subito.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Una seconda intensità di nitidezza, della parte avanzata; non è stato trovato alcun lettore. Ha effetto subito.
 Installed in {0} (release {1}) ||| Installato in {0} (versione {1})
+Only Install "Update" if you have a full build! ||| Installa "Update" solo se hai una build completa!
+Export/Import Save ||| Esporta/Importa salvataggio
+Export Save ||| Esporta salvataggio
+Import Save ||| Importa salvataggio
+Choose the runner whose save you want to export. ||| Scegli il runner di cui vuoi esportare il salvataggio.
+No installed runner has a saves folder yet. ||| Nessun runner installato ha ancora una cartella di salvataggi.
+Exported {0}. ||| Esportato {0}.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Non selezionare una sottocartella né una cartella superiore della cartella dei salvataggi. Devi selezionare la cartella dei salvataggi stessa.
+Name this save ||| Dai un nome a questo salvataggio
+Give the save a name: ||| Dai un nome al salvataggio:
+A save with this name already exists. ||| Esiste già un salvataggio con questo nome.
+Imported {0}. ||| Importato {0}.
+Export failed: {0} ||| Esportazione non riuscita: {0}
+Import failed: {0} ||| Importazione non riuscita: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| La cartella deve chiamarsi "saves". Scegli la cartella dei salvataggi stessa.
+The name contains characters that are not allowed in a file name. ||| Il nome contiene caratteri non consentiti in un nome di file.
+Choose folder ||| Scegli cartella
 Pipeline / shared cache for CNF ||| Pipeline / cache condivisa per CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache condivisa per Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache condivisa per Larpcity

@@ -954,6 +954,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Una tasa de fotogramas que el juego mantiene junto al límite; no se encontró ningún lector. Se aplica de inmediato.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Una segunda intensidad de nitidez, de la parte avanzada; no se encontró ningún lector. Se aplica de inmediato.
 Installed in {0} (release {1}) ||| Instalado en {0} (versión {1})
+Only Install "Update" if you have a full build! ||| Solo instala "Update" si tienes una versión completa.
+Export/Import Save ||| Exportar/Importar guardado
+Export Save ||| Exportar guardado
+Import Save ||| Importar guardado
+Choose the runner whose save you want to export. ||| Elige el runner cuyo guardado quieres exportar.
+No installed runner has a saves folder yet. ||| Ningún runner instalado tiene todavía una carpeta de guardados.
+Exported {0}. ||| Exportado {0}.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| No selecciones una subcarpeta ni una carpeta superior de la carpeta de guardados. Debes seleccionar la carpeta de guardados en sí.
+Name this save ||| Nombra este guardado
+Give the save a name: ||| Dale un nombre al guardado:
+A save with this name already exists. ||| Ya existe un guardado con este nombre.
+Imported {0}. ||| Importado {0}.
+Export failed: {0} ||| Error al exportar: {0}
+Import failed: {0} ||| Error al importar: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| La carpeta debe llamarse "saves". Elige la carpeta de guardados en sí.
+The name contains characters that are not allowed in a file name. ||| El nombre contiene caracteres no permitidos en un nombre de archivo.
+Choose folder ||| Elegir carpeta
 Pipeline / shared cache for CNF ||| Pipeline / caché compartida de CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity

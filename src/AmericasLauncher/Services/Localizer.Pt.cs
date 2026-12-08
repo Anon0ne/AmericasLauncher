@@ -952,6 +952,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Taxa de quadros que o jogo mantém junto ao limite; nenhum leitor foi encontrado. Tem efeito imediato.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Uma segunda força de nitidez, da parte avançada; nenhum leitor foi encontrado. Tem efeito imediato.
 Installed in {0} (release {1}) ||| Instalado em {0} (versão {1})
+Only Install "Update" if you have a full build! ||| Instale "Update" somente se você tiver uma versão completa!
+Export/Import Save ||| Exportar/Importar save
+Export Save ||| Exportar save
+Import Save ||| Importar save
+Choose the runner whose save you want to export. ||| Escolha o runner cujo save você quer exportar.
+No installed runner has a saves folder yet. ||| Nenhum runner instalado tem uma pasta de saves ainda.
+Exported {0}. ||| {0} exportado.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Não selecione uma subpasta nem uma pasta superior da pasta de saves. Você deve selecionar a própria pasta de saves.
+Name this save ||| Nomear este save
+Give the save a name: ||| Dê um nome ao save:
+A save with this name already exists. ||| Já existe um save com este nome.
+Imported {0}. ||| {0} importado.
+Export failed: {0} ||| Falha na exportação: {0}
+Import failed: {0} ||| Falha na importação: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| A pasta deve se chamar "saves". Escolha a própria pasta de saves.
+The name contains characters that are not allowed in a file name. ||| O nome contém caracteres não permitidos em nomes de arquivo.
+Choose folder ||| Escolher pasta
 Pipeline / shared cache for CNF ||| Pipeline / cache compartilhado do CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache compartilhado do Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache compartilhado do Larpcity

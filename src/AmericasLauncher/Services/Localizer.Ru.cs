@@ -954,6 +954,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Частота кадров, которую игра держит рядом с ограничением; читатель не найден. Действует сразу.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Вторая сила резкости из расширенной части; читатель не найден. Действует сразу.
 Installed in {0} (release {1}) ||| Установлено в {0} (версия {1})
+Only Install "Update" if you have a full build! ||| Устанавливайте "Update" только если у вас полная сборка!
+Export/Import Save ||| Экспорт/импорт сохранения
+Export Save ||| Экспорт сохранения
+Import Save ||| Импорт сохранения
+Choose the runner whose save you want to export. ||| Выберите runner, сохранение которого хотите экспортировать.
+No installed runner has a saves folder yet. ||| Ни у одного установленного runner пока нет папки сохранений.
+Exported {0}. ||| Экспортировано: {0}.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Не выбирайте вложенную или родительскую папку папки сохранений. Выберите саму папку сохранений.
+Name this save ||| Назовите сохранение
+Give the save a name: ||| Введите имя сохранения:
+A save with this name already exists. ||| Сохранение с таким именем уже есть.
+Imported {0}. ||| Импортировано: {0}.
+Export failed: {0} ||| Ошибка экспорта: {0}
+Import failed: {0} ||| Ошибка импорта: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| Папка должна называться "saves". Выберите саму папку сохранений.
+The name contains characters that are not allowed in a file name. ||| Имя содержит символы, которые нельзя использовать в имени файла.
+Choose folder ||| Выбрать папку
 Pipeline / shared cache for CNF ||| Pipeline / общий кэш для CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / общий кэш для Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Larpcity

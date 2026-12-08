@@ -943,6 +943,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Liczba klatek, którą gra utrzymuje obok limitu; nie znaleziono jej odbiorcy. Działa od razu.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Druga siła wyostrzania z części zaawansowanej; nie znaleziono jej odbiorcy. Działa od razu.
 Installed in {0} (release {1}) ||| Zainstalowano w {0} (wersja {1})
+Only Install "Update" if you have a full build! ||| Instaluj "Update" tylko wtedy, gdy masz pełną wersję!
+Export/Import Save ||| Eksportuj/Importuj zapis
+Export Save ||| Eksportuj zapis
+Import Save ||| Importuj zapis
+Choose the runner whose save you want to export. ||| Wybierz runnera, którego zapis chcesz wyeksportować.
+No installed runner has a saves folder yet. ||| Żaden zainstalowany runner nie ma jeszcze folderu zapisów.
+Exported {0}. ||| Wyeksportowano {0}.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Nie wybieraj podfolderu ani folderu nadrzędnego folderu zapisów. Musisz wybrać sam folder zapisów.
+Name this save ||| Nazwij ten zapis
+Give the save a name: ||| Podaj nazwę zapisu:
+A save with this name already exists. ||| Zapis o tej nazwie już istnieje.
+Imported {0}. ||| Zaimportowano {0}.
+Export failed: {0} ||| Eksport nie powiódł się: {0}
+Import failed: {0} ||| Import nie powiódł się: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| Folder musi nazywać się „saves”. Wybierz sam folder zapisów.
+The name contains characters that are not allowed in a file name. ||| Nazwa zawiera znaki niedozwolone w nazwie pliku.
+Choose folder ||| Wybierz folder
 Pipeline / shared cache for CNF ||| Pipeline / wspólny cache dla CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / wspólny cache dla Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / wspólny cache dla Larpcity

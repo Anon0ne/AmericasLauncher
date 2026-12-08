@@ -649,6 +649,7 @@ public partial class MainWindow
 
         var win = NewDialog("Install an older version", 520, 560);
         var stack = new StackPanel();
+        stack.Children.Add(Txt("Only Install \"Update\" if you have a full build!", 13, "#FACC15"));
         foreach (var (tag, url, pre, baseLabel) in list)
         {
             // The installed mark goes on the Windows FULL build of the installed tag only.

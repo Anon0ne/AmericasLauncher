@@ -944,6 +944,23 @@ The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Ta
 A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Oyunun sınırın yanında tuttuğu bir kare hızı; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Gelişmiş bölümdeki ikinci keskinleştirme gücü; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
 Installed in {0} (release {1}) ||| {0} konumuna kuruldu (sürüm {1})
+Only Install "Update" if you have a full build! ||| "Update" paketini yalnızca tam bir sürümünüz varsa kurun!
+Export/Import Save ||| Kaydı dışa/içe aktar
+Export Save ||| Kaydı dışa aktar
+Import Save ||| Kaydı içe aktar
+Choose the runner whose save you want to export. ||| Dışa aktarmak istediğiniz runner'ı seçin.
+No installed runner has a saves folder yet. ||| Henüz kayıt klasörü olan kurulu bir runner yok.
+Exported {0}. ||| {0} dışa aktarıldı.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Kayıt klasörünün alt klasörünü ya da üst klasörünü seçmeyin. Doğrudan kayıt klasörünü seçmelisiniz.
+Name this save ||| Bu kaydı adlandır
+Give the save a name: ||| Kayda bir ad verin:
+A save with this name already exists. ||| Bu adla bir kayıt zaten var.
+Imported {0}. ||| {0} içe aktarıldı.
+Export failed: {0} ||| Dışa aktarma başarısız: {0}
+Import failed: {0} ||| İçe aktarma başarısız: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| Klasörün adı "saves" olmalı. Kayıt klasörünün kendisini seçin.
+The name contains characters that are not allowed in a file name. ||| Ad, dosya adında kullanılamayan karakterler içeriyor.
+Choose folder ||| Klasör seç
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek
