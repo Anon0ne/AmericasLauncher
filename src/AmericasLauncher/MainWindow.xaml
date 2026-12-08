@@ -1990,16 +1990,16 @@
                       </Border>
                       <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12"
                               Padding="20,16,20,18" Margin="0,0,0,10">
-                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                        <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Expanded="CnfSettings_Expanded">
                           <Expander.Header>
                             <StackPanel>
                               <TextBlock Text="3. Game settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                              <TextBlock Text="The options of the game's F10 menu. Each change is written to settings.ini." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                           </Expander.Header>
                           <StackPanel Margin="0,12,0,0">
                               <TextBlock x:Name="CnfSettingsStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
                             <WrapPanel x:Name="CnfPicturePanel"/>
+                            <StackPanel x:Name="CnfRunnerSettings"/>
                             <Expander x:Name="CnfOtherExpander" Header="Other settings" Foreground="#F8FAFC" FontWeight="SemiBold" Margin="0,4,0,0">
                               <WrapPanel x:Name="CnfOtherPanel" Margin="0,10,0,0"/>
                             </Expander>

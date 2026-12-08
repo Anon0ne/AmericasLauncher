@@ -44,7 +44,6 @@ public partial class MainWindow : Window
         Width = Math.Min(1600, SystemParameters.WorkArea.Width);
         Height = Math.Min(900, SystemParameters.WorkArea.Height);
         BuildNvOtherSettings();
-        BuildCnfSettings();
 
         // The version always comes from the assembly (csproj / release tag), never from hard-coded text.
         var version = LauncherUpdateService.CurrentVersionString;

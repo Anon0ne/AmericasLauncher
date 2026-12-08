@@ -914,8 +914,9 @@ public partial class MainWindow
                     cts.Cancel();
                 }
             }
-            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $"/c {script}", CnfFolderPath, Line,
-                send => { _cnfSend = send; }, cts.Token);
+            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $@"/d /c .\{script}", CnfFolderPath, Line,
+                send => { _cnfSend = send; }, cts.Token,
+                environment: CnfActive == CnfRunner.Community ? _config.CommunityHdr?.Environment() : null);
             CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)

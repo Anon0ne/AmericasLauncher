@@ -1,112 +1,277 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using AmericasLauncher.Models;
+using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-/// <summary>
-/// CNF's "3. Game settings": the options of the game's F10 menu. Picture is shown directly, Untested under Other settings.
-/// Each change is written into the game's settings.ini (data\TITLE_ID\settings.ini) at once, like the game's own menu does.
-/// </summary>
 public partial class MainWindow
 {
-    private const string CnfPictureSection = "picture";
-    private const string CnfUntestedSection = "untested";
+    private void CnfSettings_Expanded(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, e.OriginalSource)) LoadCnfSettings();
+    }
 
-    private readonly Dictionary<string, (ComboBox Box, string Section)> _cnfCombos = new();
-    private bool _cnfLoading;
-
-    /// <summary>The title's data folder (data\TITLE_ID), where settings.ini and saves are. Null until the game has made it.</summary>
     private string? CnfTitleFolder()
     {
-        var saves = FindSavesFolderIn(Path.Combine(CnfFolderPath, "data"));
-        return saves == null ? null : Path.GetDirectoryName(saves);
+        var data = Path.Combine(CnfFolderPath, "data");
+        var saves = FindSavesFolderIn(data);
+        if (saves != null) return Path.GetDirectoryName(saves);
+        if (!Directory.Exists(data)) return null;
+        // A first run can write settings.ini before a save exists. Avoid guessing between titles.
+        var candidates = Directory.EnumerateDirectories(data)
+            .Where(dir => File.Exists(Path.Combine(dir, "settings.ini"))).Take(2).ToList();
+        return candidates.Count == 1 ? candidates[0] : null;
     }
 
-    private void BuildCnfSettings()
-    {
-        foreach (var s in CnfSettings.Picture) CnfPicturePanel.Children.Add(BuildCnfRow(s, CnfPictureSection));
-        foreach (var s in CnfSettings.Untested) CnfOtherPanel.Children.Add(BuildCnfRow(s, CnfUntestedSection));
-    }
-
-    private FrameworkElement BuildCnfRow(CnfSetting s, string section)
-    {
-        var panel = new StackPanel { Margin = new Thickness(0, 0, 24, 12), Width = 270 };
-        panel.Children.Add(new TextBlock
-        {
-            Text = s.Label.ToUpperInvariant(),
-            FontSize = 11.5,
-            FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)),
-            TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness(0, 0, 0, 4),
-            ToolTip = s.Hint
-        });
-        var combo = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = s.Hint };
-        if (TryFindResource("ModernComboBox") is Style style) combo.Style = style;
-        foreach (var (value, text) in s.Values)
-            combo.Items.Add(new ComboBoxItem { Tag = value, Content = text });
-        combo.SelectedIndex = 0;
-        combo.SelectionChanged += (_, _) =>
-        {
-            if (!_cnfLoading && IsLoaded && combo.SelectedItem is ComboBoxItem { Tag: string value })
-                CnfWriteSetting(s.Key, section, value);
-        };
-        _cnfCombos[s.Key] = (combo, section);
-        panel.Children.Add(combo);
-        return panel;
-    }
-
-    /// <summary>Shows what settings.ini holds (the game's default for what it does not hold). Disabled until the title's folder exists.</summary>
     private void LoadCnfSettings()
     {
         if (CnfSettingsStatusText == null) return;
-        var title = CnfTitleFolder();
-        CnfPicturePanel.IsEnabled = title != null;
-        CnfOtherExpander.IsEnabled = title != null;
-        if (title == null)
-        {
-            CnfSettingsStatusText.Text = "Not found yet. Start CNF once, so its data\\TITLE_ID folder is made, then open this page again.";
-            return;
-        }
-
-        var file = Path.Combine(title, "settings.ini");
-        var values = ParseIniValues(File.Exists(file) ? File.ReadAllText(file) : "");
-        _cnfLoading = true;
+        CnfPicturePanel.Children.Clear();
+        CnfOtherPanel.Children.Clear();
+        CnfRunnerSettings.Children.Clear();
+        CnfOtherExpander.Visibility = Visibility.Collapsed;
         try
         {
-            foreach (var s in CnfSettings.Picture.Concat(CnfSettings.Untested))
+            var title = CnfTitleFolder();
+            var file = title == null ? null : Path.Combine(title, "settings.ini");
+            var community = CnfActive == CnfRunner.Community;
+            var canEdit = file != null && (!community || File.Exists(file));
+            CnfSettingsStatusText.Text = canEdit ? "The game reads these changes at its next start. Title settings: " + file
+                : "Start the game once to generate its title settings.";
+            var packageSetsRate = false;
+            if (community)
             {
-                if (!_cnfCombos.TryGetValue(s.Key, out var entry)) continue;
-                var value = values.TryGetValue(s.Key, out var v) ? v : s.Default;
-                var index = entry.Box.Items.Cast<ComboBoxItem>().ToList().FindIndex(i => (string?)i.Tag == value);
-                entry.Box.SelectedIndex = index < 0 ? 0 : index;
+                AddHdrSettings();
+                packageSetsRate = AddLarpCityPackageSettings();
+                if (canEdit) AddLarpCityInputAndMenu(title!);
             }
+            if (canEdit) AddTitleSettings(file!, community, packageSetsRate);
+            CnfOtherExpander.Visibility = CnfOtherPanel.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
-        finally { _cnfLoading = false; }
-        CnfSettingsStatusText.Text = "Changes are written to " + file + " at once. Some take effect at the next start.";
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            CnfSettingsStatusText.Text = "Could not read settings: " + ex.Message;
+        }
+        Localizer.Apply(CnfPicturePanel);
+        Localizer.Apply(CnfRunnerSettings);
+        Localizer.Apply(CnfOtherPanel);
     }
 
-    private void CnfWriteSetting(string key, string section, string value)
+    private void AddTitleSettings(string file, bool community, bool packageSetsRate)
     {
-        var title = CnfTitleFolder();
-        if (title == null) return;
-        var file = Path.Combine(title, "settings.ini");
+        var rows = ReadCnfRows(file);
+        var legacy = CnfSettings.Picture.Select(s => ("picture", s)).Concat(CnfSettings.Untested.Select(s => ("untested", s)));
+        var definitions = legacy.ToDictionary(pair => (pair.Item1, pair.s.Key), pair => pair.s);
+        if (community && rows.Any(r => r.Setting != null))
+        {
+            // The installed title's annotated entries supply both the vocabulary and the choices.
+            // A known entry whose comments were removed can still use its legacy definition.
+            definitions.Clear();
+            var fallback = legacy.ToDictionary(pair => (pair.Item1, pair.s.Key), pair => pair.s);
+            foreach (var row in rows)
+            {
+                var id = (row.Section, row.Key);
+                var definition = row.Setting ?? definitions.GetValueOrDefault(id) ?? fallback.GetValueOrDefault(id);
+                if (definition != null) definitions[id] = definition;
+            }
+        }
+
+        foreach (var ((section, key), setting) in definitions)
+        {
+            if (packageSetsRate && key == "frame_rate") continue;
+            var panel = section == "picture" ? CnfPicturePanel : CnfOtherPanel;
+            var stored = rows.LastOrDefault(r => r.Section == section && r.Key == key)?.Value;
+            var save = CnfWriter(file, section, key, stored);
+            if (section == "layer" && key == "pipeline_cache_dir")
+                AddField(panel, setting.Label, setting.Hint, stored ?? "default", v => save(v.Length == 0 ? "default" : v));
+            else
+                AddChoice(panel, setting, stored, save);
+        }
+    }
+
+    private static List<CnfIni.Row> ReadCnfRows(string file)
+    {
+        try { return CnfIni.Rows(File.ReadAllText(file)).ToList(); }
+        catch (FileNotFoundException) { return []; }
+    }
+
+    private Action<string> CnfWriter(string file, string section, string key, string? expected) => value =>
+    {
+        CnfIni.Save(file, section, key, value, expected);
+        expected = value;
+    };
+
+    private WrapPanel CnfGroup(string label)
+    {
+        var panel = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
+        CnfRunnerSettings.Children.Add(new Expander
+        {
+            Header = label, Content = panel, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 6)
+        });
+        return panel;
+    }
+
+    private void AddHdrSettings()
+    {
+        var panel = CnfGroup("HDR10");
+        var hdr = _config.CommunityHdr ?? new LarpCityHdr();
+        void Save(LarpCityHdr next)
+        {
+            var previous = _config.CommunityHdr;
+            _config.CommunityHdr = next;
+            try { _configService.Save(_config); }
+            catch { _config.CommunityHdr = previous; throw; }
+            hdr = next;
+        }
+        AddChoice(panel, LarpCitySettings.Choice("hdr", "HDR10 output", "Turn on Windows HDR first. Applies at the next launch.", "Runner default", "Enable HDR10"),
+            hdr.Enable ? "Enable HDR10" : "Runner default", v => Save(hdr with { Enable = v == "Enable HDR10" }));
+        AddField(panel, "Peak luminance (nits)", "200 to 10000. Leave blank to use the display's peak brightness.",
+            hdr.PeakNits?.ToString() ?? "", v => Save(hdr with { PeakNits = OptionalNumber(v, 200, 10000) }));
+        AddField(panel, "HUD paper white (nits)", "80 to 500. Leave blank for the runner default (150 nits).",
+            hdr.PaperWhite?.ToString() ?? "", v => Save(hdr with { PaperWhite = OptionalNumber(v, 80, 500) }));
+    }
+
+    private static int? OptionalNumber(string value, int min, int max)
+    {
+        if (value == "") return null;
+        if (int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var n) && n >= min && n <= max) return n;
+        throw new ArgumentException($"Enter a whole number from {min} to {max}.");
+    }
+
+    private bool AddLarpCityPackageSettings()
+    {
+        var file = Path.Combine(CnfFolderPath, "options.ini");
+        if (!File.Exists(file)) return false;
+        var rows = ReadCnfRows(file);
+        var rate = rows.LastOrDefault(r => r.Key == "frame_rate" && r.Section == "");
+        var budget = rows.LastOrDefault(r => r.Key == "stream_budget" && r.Section == "");
+        if (rate != null)
+            AddChoice(CnfPicturePanel, LarpCitySettings.Choice(rate.Key, "Frame-rate cap", "The Series S and X scripts take their frame-rate cap from options.ini.", "30", "40", "60"),
+                rate.Value, CnfWriter(file, "", rate.Key, rate.Value));
+        if (budget != null)
+        {
+            var save = CnfWriter(file, "", budget.Key, budget.Value);
+            AddField(CnfPicturePanel, "Streaming budget (MB)", "Use default or set a budget for textures and geometry.", budget.Value, v =>
+            {
+                if (v.Length == 0 || v == "default") save("default");
+                else save(OptionalNumber(v, 1, 1048576)!.Value.ToString(CultureInfo.InvariantCulture));
+            });
+        }
+        return rate != null;
+    }
+
+    private void AddLarpCityInputAndMenu(string title)
+    {
+        var file = Path.Combine(title, "menu_style.ini");
+        var rows = ReadCnfRows(file);
+        var panel = CnfGroup("Display, controller and performance");
+        foreach (var setting in LarpCitySettings.Menu)
+        {
+            var stored = rows.LastOrDefault(r => r.Key == setting.Key)?.Value;
+            AddChoice(panel, setting, stored, CnfWriter(file, "", setting.Key, stored));
+        }
+        var card = rows.LastOrDefault(r => r.Key == "card_budget")?.Value;
+        var saveBudget = CnfWriter(file, "", "card_budget", card);
+        AddField(panel, "GPU memory budget (MiB)", "1 to 1048576. Leave blank for the system budget.", card ?? "",
+            v => saveBudget(OptionalNumber(v, 1, 1048576)?.ToString(CultureInfo.InvariantCulture) ?? ""));
+
+        // Use the package's active controls file and its example. New bindings in a later package appear automatically.
+        var rootControls = Path.Combine(CnfFolderPath, "controls.ini");
+        var controls = new[] { rootControls, Path.Combine(CnfFolderPath, "data", "7952987A", "controls.ini"),
+            Path.Combine(CnfFolderPath, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists);
+        var example = Path.Combine(CnfFolderPath, "controls.example.ini");
+        if (controls == null && !File.Exists(example)) return;
+        var input = CnfGroup("Mouse, keyboard and bindings");
+        if (controls == null)
+        {
+            var create = new Button { Content = "Customize controls", ToolTip = "Copy the installed controls.example.ini to controls.ini." };
+            create.Click += (_, _) =>
+            {
+                if (TryCnfSave(() => File.Copy(example, rootControls, overwrite: false))) LoadCnfSettings();
+            };
+            input.Children.Add(create);
+            return;
+        }
+        var active = ReadCnfRows(controls);
+        var samples = ReadCnfRows(example);
+        foreach (var group in active.Concat(samples).GroupBy(r => r.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            // F10 switches profiles by rewriting the whole binding map. Changing only its name is ineffective.
+            if (group.Key.Equals("profile", StringComparison.OrdinalIgnoreCase)) continue;
+            var saved = active.LastOrDefault(r => r.Key.Equals(group.Key, StringComparison.OrdinalIgnoreCase));
+            var sample = samples.LastOrDefault(r => r.Key.Equals(group.Key, StringComparison.OrdinalIgnoreCase));
+            var save = CnfWriter(controls, saved?.Section ?? "", saved?.Key ?? group.Key, saved?.Value);
+            var label = group.Key.Replace('_', ' ');
+            var hint = $"controls.ini ({group.Key}). Example: {sample?.Value ?? saved?.Value}";
+            AddField(input, label, hint, saved?.Value ?? "", v =>
+            {
+                if (v.Length == 0) throw new ArgumentException("Enter a binding or value. Use none to clear a binding.");
+                save(v);
+            });
+        }
+    }
+
+    private static StackPanel CnfLabel(Panel parent, string label, string hint)
+    {
+        var row = new StackPanel { Width = 270, Margin = new Thickness(0, 0, 24, 12), ToolTip = hint };
+        row.Children.Add(new TextBlock { Text = label.ToUpperInvariant(), FontSize = 11.5, FontWeight = FontWeights.SemiBold,
+            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) });
+        parent.Children.Add(row);
+        return row;
+    }
+
+    private void AddChoice(Panel parent, CnfSetting setting, string? stored, Action<string> save)
+    {
+        var row = CnfLabel(parent, setting.Label, setting.Hint);
+        var combo = new ComboBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left, ToolTip = setting.Hint };
+        if (TryFindResource("ModernComboBox") is Style style) combo.Style = style;
+        var selected = stored ?? setting.Default;
+        foreach (var (value, text) in setting.Values)
+            combo.Items.Add(new ComboBoxItem { Tag = value, Content = text });
+        if (!setting.Values.Any(v => v.Value == selected))
+            combo.Items.Add(new ComboBoxItem { Tag = selected, Content = selected });
+        combo.SelectedItem = combo.Items.Cast<ComboBoxItem>().First(i => Equals(i.Tag, selected));
+        combo.SelectionChanged += (_, _) =>
+        {
+            if (combo.SelectedItem is ComboBoxItem { Tag: string value } && value != selected)
+            {
+                if (TryCnfSave(() => save(value))) selected = value;
+                else combo.SelectedItem = combo.Items.Cast<ComboBoxItem>().First(i => Equals(i.Tag, selected));
+            }
+        };
+        row.Children.Add(combo);
+    }
+
+    private void AddField(Panel parent, string label, string hint, string value, Action<string> save)
+    {
+        var row = CnfLabel(parent, label, hint);
+        var line = new DockPanel();
+        var button = new Button { Content = "Save", Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(7, 2, 7, 2) };
+        var box = new TextBox { Text = value };
+        DockPanel.SetDock(button, Dock.Right);
+        line.Children.Add(button);
+        line.Children.Add(box);
+        row.Children.Add(line);
+        button.Click += (_, _) => TryCnfSave(() => save(box.Text.Trim()));
+    }
+
+    private bool TryCnfSave(Action save)
+    {
         try
         {
-            var text = CnfSetIniValue(File.Exists(file) ? File.ReadAllText(file) : "", section, key, value);
-            var temp = file + ".new";
-            File.WriteAllText(temp, text);
-            File.Move(temp, file, overwrite: true);
-            CnfSettingsStatusText.Text = $"{key} = {value} written to settings.ini.";
+            save();
+            CnfSettingsStatusText.Text = "Saved.";
+            return true;
         }
         catch (Exception ex)
         {
-            CnfSettingsStatusText.Text = "Not written: " + ex.Message;
+            CnfSettingsStatusText.Text = ex.Message;
+            return false;
         }
     }
 
@@ -159,58 +324,4 @@ public partial class MainWindow
         });
     }
 
-    /// <summary>Key / value pairs of an ini text (comments after ; or # are dropped).</summary>
-    private static Dictionary<string, string> ParseIniValues(string text)
-    {
-        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var raw in text.Split('\n'))
-        {
-            var t = raw.Trim();
-            if (t.Length == 0 || t[0] is ';' or '#' or '[') continue;
-            var eq = t.IndexOf('=');
-            if (eq <= 0) continue;
-            var value = t[(eq + 1)..].Split(';', '#')[0].Trim();
-            values[t[..eq].Trim()] = value;
-        }
-        return values;
-    }
-
-    /// <summary>
-    /// The text with key = value in place of the key's line, else added at the end of its section (the section is added at
-    /// the end of the file when missing). Every other line, and every comment, stays as it is.
-    /// </summary>
-    private static string CnfSetIniValue(string text, string section, string key, string value)
-    {
-        var lines = text.Replace("\r\n", "\n").Split('\n').ToList();
-        var line = key + " = " + value;
-        for (var i = 0; i < lines.Count; i++)
-        {
-            var t = lines[i].Trim();
-            if (t.Length == 0 || t[0] is ';' or '#' or '[') continue;
-            var eq = t.IndexOf('=');
-            if (eq > 0 && t[..eq].Trim() == key)
-            {
-                lines[i] = line;
-                return string.Join("\n", lines);
-            }
-        }
-
-        var header = "[" + section + "]";
-        var h = lines.FindIndex(l => l.Trim() == header);
-        if (h < 0)
-        {
-            if (lines.Count > 0 && lines[^1].Length > 0) lines.Add("");
-            lines.Add(header);
-            lines.Add(line);
-        }
-        else
-        {
-            var next = h + 1;
-            while (next < lines.Count && !lines[next].Trim().StartsWith('[')) next++;
-            var at = next;
-            while (at > h + 1 && lines[at - 1].Trim().Length == 0) at--;
-            lines.Insert(at, line);
-        }
-        return string.Join("\n", lines);
-    }
 }
