@@ -17,20 +17,12 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ReportCrash(e.ExceptionObject as Exception);
     }
 
-    protected override void OnStartup(StartupEventArgs e)
-    {
-        // Started by the self-updater: wait for the old version to exit, then delete the files it left behind.
-        Services.LauncherUpdateService.FinishUpdate(e.Args);
-        base.OnStartup(e);
-    }
-
     private static void ReportCrash(Exception? ex)
     {
         var text = ex?.ToString() ?? "Unknown error";
         try
         {
-            var dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
+            var dir = Services.Paths.Root;
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "crash.log"), DateTime.Now + Environment.NewLine + text);
         }

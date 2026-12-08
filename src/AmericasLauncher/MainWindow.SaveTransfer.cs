@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 namespace AmericasLauncher;
 
-// Export and Import of saves on this PC. A local save is a zip in %LOCALAPPDATA%\AmericasLauncher\saves named
+// Export and Import of saves on this PC. A local save is a zip in the launcher's saves folder named
 // saves.<name>.zip. It shows in the Auto Save list next to the GitHub saves, and Install takes it from there.
 public partial class MainWindow
 {
@@ -20,7 +20,7 @@ public partial class MainWindow
     private const string LocalSaveUrlPrefix = "file:";
 
     private static string LocalSavesRoot => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher", "saves");
+        Paths.Root, "saves");
 
     /// <summary>The local saves as Auto Save list items. The name is the zip name without "saves." and ".zip".</summary>
     private static List<(string Name, string Url)> LocalSaveItems()

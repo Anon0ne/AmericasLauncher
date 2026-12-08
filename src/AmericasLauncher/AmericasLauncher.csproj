@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>AmericasLauncher</AssemblyName>
+    <AssemblyName>AmericasLauncher.LocalBuilds</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
     <Version>2.5.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

@@ -777,7 +777,16 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <!-- CNF: a sub-page of Launch, first in the list -->
+                        <RadioButton x:Name="LocalBuildsNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}" Margin="22,-2,0,4"
+                                     Height="38" FontSize="13" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="Local Builds" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- CNF: a sub-page of Launch -->
                         <RadioButton x:Name="CnfNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Margin="22,-2,0,4"
@@ -1864,6 +1873,39 @@
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
+
+                <Grid x:Name="LocalBuildsView" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="Local Builds" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                        <TextBlock x:Name="LocalBuildsFolder" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource Text.Tertiary}"/>
+                    </StackPanel>
+                    <ListBox x:Name="LocalBuildsList" Grid.Row="1" Padding="4"
+                             Background="#0F131C" BorderBrush="#273145" Foreground="{DynamicResource Text.Primary}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="LocalBuildsList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="6,4">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding FileName}" FontSize="12" Foreground="{DynamicResource Text.Tertiary}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                        <WrapPanel>
+                            <Button x:Name="LocalBuildLaunchButton" Content="Launch" Click="LocalBuildLaunch_Click"
+                                    Style="{StaticResource PatriotRedButton}" Margin="0,0,10,0" IsEnabled="False"/>
+                            <Button Content="Refresh" Click="LocalBuildsRefresh_Click" Style="{StaticResource SecondaryButton}"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="LocalBuildsStatus" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Text.Secondary}"/>
+                    </StackPanel>
+                </Grid>
 
                 <!-- VIEW: CNF (a sub-page of Launch: Get the runner, Play, and a log at the bottom) -->
                 <Grid x:Name="CnfView" Visibility="Collapsed">

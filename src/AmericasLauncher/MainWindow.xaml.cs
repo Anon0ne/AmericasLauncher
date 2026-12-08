@@ -47,10 +47,12 @@ public partial class MainWindow : Window
 
         // The version always comes from the assembly (csproj / release tag), never from hard-coded text.
         var version = LauncherUpdateService.CurrentVersionString;
-        Title = "Americas Launcher";
+        Title = "Americas Launcher · Local Builds";
         TitleBarText.Text = Title;
         SidebarVersionText.Text = $"v{version}";
-        LauncherUpdateStatusText.Text = $"Current version: v{version}";
+        LauncherUpdateStatusText.Text = $"Local Builds fork · v{version}";
+        CheckLauncherUpdateButton.IsEnabled = false;
+        AutoUpdateToggle.IsEnabled = false;
 
         _config = _configService.Load();
         CnfFolderOverride = _config.CnfFolder;
@@ -79,7 +81,7 @@ public partial class MainWindow : Window
         RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(p => p.Id == _config.SelectedRunnerId) ?? _launchProfiles.FirstOrDefault();
         GameFolderBox.Text = _config.GameFolder;
         GameExeBox.Text = _config.GameExe;
-        AutoUpdateToggle.IsChecked = _config.AutoUpdate;
+        AutoUpdateToggle.IsChecked = false;
         DiscordRpcToggle.IsChecked = _config.DiscordRpcEnabled;
 
         // Restore the saved launcher language.
@@ -88,7 +90,7 @@ public partial class MainWindow : Window
         LanguageBox.SelectedValue = Localizer.Language;
         _languageInit = false;
         Localizer.Apply(this);
-        AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
+        AutoUpdateToggle.Content = "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
@@ -100,8 +102,7 @@ public partial class MainWindow : Window
         EnsureLogTimer();
 
 
-        Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
-        Loaded += async (_, _) => await AutoCheckUpdateAsync();
+        Loaded += (_, _) => { LocalBuildsNavButton.IsChecked = true; LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };
 
         Loaded += async (_, _) => { await CheckAllRunnersHealthAsync(); _ = CheckCnfUpdatesAsync(); };
         UpdateRunnerLegendAndButtons(Selected);
@@ -1339,7 +1340,7 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || LocalBuildsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) UpdateOneClickState();
@@ -1351,6 +1352,8 @@ public partial class MainWindow : Window
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }
         if (SaveNavButton.IsChecked == true || ModsNavButton.IsChecked == true) RefreshCnfPaths();
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        LocalBuildsView.Visibility = LocalBuildsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (LocalBuildsNavButton.IsChecked == true) RefreshLocalBuilds();
         NvidiaView.Visibility = NvidiaNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
         FoxHoundView.Visibility = FoxHoundNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

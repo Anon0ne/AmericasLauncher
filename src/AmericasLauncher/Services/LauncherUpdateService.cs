@@ -68,8 +68,7 @@ public sealed class LauncherUpdateService
         return client;
     }
 
-    private static string DataDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
+    private static string DataDir => Paths.Root;
 
     /// <summary>The *.update-old files the last update left behind, deleted on the next start.</summary>
     private static string CleanupListPath => Path.Combine(DataDir, "update-cleanup.txt");
@@ -89,18 +88,9 @@ public sealed class LauncherUpdateService
     }
 
     /// <summary>
-    /// False when running from the source tree (dotnet run / bin\Debug): installing there would overwrite the build
-    /// output, so the update opens the release page instead.
+    /// The Local Builds fork is updated from its own source.
     /// </summary>
-    public static bool CanSelfUpdate
-    {
-        get
-        {
-            for (var dir = new DirectoryInfo(InstallDir); dir != null; dir = dir.Parent)
-                if (File.Exists(Path.Combine(dir.FullName, "AmericasLauncher.csproj"))) return false;
-            return true;
-        }
-    }
+    public static bool CanSelfUpdate => false;
 
     public async Task<LauncherUpdateResult> CheckForUpdateAsync(CancellationToken ct = default)
     {

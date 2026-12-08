@@ -8,7 +8,7 @@ namespace AmericasLauncher.Services;
 public static class Paths
 {
     public static readonly string Root = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher-LocalBuilds");
 
     public static string ConfigFile => Path.Combine(Root, "config.json");
 }

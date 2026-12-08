@@ -149,4 +149,32 @@ try
     Check(File.ReadAllText(controls) == "console = series-s\n", "Clear all F10 budget entries without touching the saved console");
 }
 finally { File.Delete(controls); }
-Console.WriteLine("CNF settings checks passed.");
+var launcherDir = Directory.CreateTempSubdirectory("americas-local-builds-");
+var launcherFixtures = new Dictionary<string, string>
+{
+    ["series-s.cmd"] = "@echo off",
+    ["series-s-v1.2.6-rc.2.cmd"] = "@echo off",
+    ["series-s-guards-owner-sampling.cmd"] = "WindowsBuiltInRole]::Administrator",
+    ["series-x-a-new-test.CMD"] = "@echo off",
+    ["series-something.cmd"] = "@echo off",
+    ["series-x-helper.ps1"] = "exit",
+    ["configure.cmd"] = "@echo off",
+};
+try
+{
+    foreach (var entry in launcherFixtures)
+        File.WriteAllText(Path.Combine(launcherDir.FullName, entry.Key), entry.Value);
+    var builds = LocalBuildCatalog.Discover(launcherDir.FullName);
+    Check(builds.Count == 4 && builds[0].FileName == "series-s-v1.2.6-rc.2.cmd", "Stock rc.2 is the default above the base and test builds");
+    Check(builds.Single(build => build.RequiresAdministrator).FileName == "series-s-guards-owner-sampling.cmd",
+        "Treat only the wrapper with an administrator guard as elevated");
+    Check(builds.Any(build => build.FileName == "series-x-a-new-test.CMD"), "Discover future tests without changes to the catalog");
+    Check(LocalBuildCatalog.Discover(Path.Combine(launcherDir.FullName, "missing")).Count == 0, "Missing install folders yield an empty list");
+}
+finally
+{
+    foreach (var fileName in launcherFixtures.Keys)
+        File.Delete(Path.Combine(launcherDir.FullName, fileName));
+    launcherDir.Delete();
+}
+Console.WriteLine("CNF settings and local build checks passed.");
