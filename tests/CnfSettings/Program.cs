@@ -67,6 +67,11 @@ Check(autoHdr.Environment(true, 550)["DARNER_HDR_PAPER_WHITE"] == "500", "Respec
 Check(autoHdr.Environment(true, null).Count == 1, "Missing luminance leaves the runner default");
 Check(new LarpCityHdr(true, null, 180).Environment(true, 203)["DARNER_HDR_PAPER_WHITE"] == "180", "Explicit white overrides Windows");
 Check(autoHdr.Environment(true, 240, 600)["DARNER_HDR_MAX_NITS"] == "600", "Pass the selected monitor peak to the runner");
+var legacyMonitor = System.Text.Json.JsonSerializer.Deserialize<LarpCityHdr>("""{"Enable":true,"MonitorId":"display-2"}""")!;
+Check(legacyMonitor is { Enable: true, MonitorId: "display-2", MonitorName: null }, "Read a saved monitor from older launcher configs");
+var namedMonitor = legacyMonitor with { MonitorName = "Dell" };
+Check(System.Text.Json.JsonSerializer.Deserialize<LarpCityHdr>(System.Text.Json.JsonSerializer.Serialize(namedMonitor)) == namedMonitor,
+    "Preserve the saved display name for a disconnected monitor");
 Check(LarpCitySettings.ControlSwitchValue("invert_y", "true") == "1", "Read legacy switch aliases");
 Check(LarpCitySettings.ControlSwitchValue("vehicle_auto_center", "delay") == "auto", "Keep the third camera mode");
 Check(LarpCitySettings.IsControlSwitch("wheel_invert") && !LarpCitySettings.IsControlSwitch("sensitivity"), "Distinguish switches from numbers");
@@ -87,14 +92,36 @@ Check(LarpCityBindings.SupportsAlternatives(dpadUp.Key) && !LarpCityBindings.Sup
 Check(LarpCityBindings.AddAlternative("UP", "T") == "UP, T" && LarpCityBindings.AddAlternative("UP, T", "MOUSE5") == "UP, T, MOUSE5", "Append independent keyboard and mouse bindings");
 Check(LarpCityBindings.AddAlternative("ARROW_UP, T", "UP") == "ARROW_UP, T" && LarpCityBindings.AddAlternative("0x54", "T") == "0x54", "Recognize aliases for an already-bound key");
 Check(LarpCityBindings.AddAlternative("unbound", "UP") == "UP" && LarpCityBindings.AddAlternative("", "T") == "T", "Add the first key to an unbound action");
+Check(LarpCityBindings.Equivalent(" arrow_up, 0x54 ", "UP, T") && !LarpCityBindings.Equivalent("UP, F2", "UP, T"),
+    "Enable binding saves for changed keys and ignore equivalent spellings");
 Check(jump.Label == "Jump / Confirm (A)", "Display the action for the Xbox button");
 foreach (var keys in new[] { "0", "F12, RCTRL", "NUM+, Mouse4", "0xE2", "LBRACKET", "none" }) LarpCityBindings.Validate(keys);
 try { LarpCityBindings.Validate("W, NOTAKEY"); throw new Exception("Accepted an unknown key"); } catch (ArgumentException) { }
 for (int vk = 1; vk <= 255; vk++) LarpCityBindings.Validate(LarpCityBindings.Token(vk));
+var runner = Directory.CreateTempSubdirectory();
+try
+{
+    var manifest = Path.Combine(runner.FullName, "BUILD.txt");
+    Check(!LarpCityBindings.HasUpdatedFlightBindings(runner.FullName), "A missing build header keeps legacy flight controls");
+    foreach (var (header, updatedFlight) in new[] {
+        ("LARP v1.2.3 (FULL - Windows NVIDIA (main))", false),
+        ("LarpCity v1.2.6-rc.2 - Windows NVIDIA (UPDATE)", false),
+        ("LarpCity v1.3.0-rc.1 - Windows NVIDIA (FULL)", true),
+        ("LarpCity v1.3.0-amd - Windows AMD (UPDATE)", true),
+        ("LarpCity v1.3.0-linux - Linux/Proton (FULL)", true),
+        ("LarpCity v1.10.0 - Windows NVIDIA (FULL)", true),
+        ("unversioned build\nLarpCity v1.3.0 - Windows NVIDIA", false) })
+    {
+        File.WriteAllText(manifest, header + "\nPrevious release: v9.0.0");
+        Check(LarpCityBindings.HasUpdatedFlightBindings(runner.FullName) == updatedFlight, $"Read flight preset version from {header}");
+    }
+}
+finally { runner.Delete(recursive: true); }
+
 var controls = Path.GetTempFileName();
 try
 {
-    LarpCityBindings ReadBindings() => new(CnfIni.Rows(File.ReadAllText(controls)));
+    LarpCityBindings ReadBindings(bool updatedFlight = false) => new(CnfIni.Rows(File.ReadAllText(controls)), updatedFlight);
     foreach (var (layout, expected) in new[] { ("", "classic"), ("sprint = SHIFT", "modern"), ("sprint = F9", "custom") })
     {
         File.WriteAllText(controls, $"profile = old-name\n{layout}\n");
@@ -141,6 +168,24 @@ try
         && CnfIni.Rows(File.ReadAllText(controls)).All(r => r.Key is not ("start" or "back" or "select")), "Rebind to a shadowed alias and remove competing aliases");
     File.WriteAllText(controls, "profile = custom\nstart = F1\nselect = F3\nback = F2\n");
     Check(ReadBindings().Value(menu) == "F1" && ReadBindings().Value(view) == "F2", "Read alias-only bindings in runner order");
+
+    File.WriteAllText(controls, "profile = classic\n");
+    ReadBindings().Save(controls, "classic");
+    var legacyPreset = File.ReadAllText(controls);
+    var upgraded = ReadBindings(true);
+    Check(upgraded.Profile == "classic" && upgraded.Value(throttle) == "W, NUMADD", "1.3 recognizes and upgrades a complete older Classic preset");
+    upgraded.Save(controls, "custom", dpadUp, "F2");
+    var rebound = ReadBindings(true);
+    var expectedFlight = new[] { "W, NUMADD", "S, NUMSUBTRACT", "A, NUM7", "D, NUM9", "NUM8, I", "NUM5, K", "NUM4, J", "NUM6, L", "SPACE, NUM0", "G" };
+    var flight = LarpCityBindings.Actions.Where(a => a.Key.StartsWith("flight_")).ToArray();
+    Check(rebound.Profile == "custom" && flight.Select(rebound.Value).SequenceEqual(expectedFlight), "Rebinding the D-pad preserves all 1.3 Classic flight keys");
+    rebound.Save(controls, "classic");
+    Check(ReadBindings(true).Profile == "classic" && ReadBindings().Profile == "custom", "Only the 1.3 runner recognizes the new stock layout");
+    File.WriteAllText(controls, legacyPreset.Replace("flight_throttle_up = NUMADD", "flightthrottleup = F7"));
+    var edited = ReadBindings(true);
+    Check(edited.Profile == "custom" && edited.Value(throttle) == "F7", "An edited flight alias survives the runner upgrade");
+    File.WriteAllText(controls, legacyPreset.Replace("profile = classic", "profile = custom"));
+    Check(ReadBindings(true).Profile == "custom" && ReadBindings(true).Value(throttle) == "NUMADD", "An explicitly custom legacy layout keeps its flight keys");
     File.WriteAllText(controls, "console = series-s\nstream_budget = 2000\nstream_budget = 3000\n");
     LarpCitySettings.SelectLaunchConsole(controls, false);
     Check(File.ReadAllText(controls).StartsWith("console = series-x"), "Series X overrides a saved Series S preference");

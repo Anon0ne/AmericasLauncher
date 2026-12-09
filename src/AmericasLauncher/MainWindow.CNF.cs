@@ -963,13 +963,15 @@ public partial class MainWindow
             }
             var hdr = CnfActive == CnfRunner.Community ? _config.CommunityHdr : null;
             var displays = hdr == null ? [] : LarpCityDisplay.Connected();
-            var display = LarpCityDisplay.Select(displays, hdr?.MonitorId);
+            var selection = LarpCityDisplay.Select(displays, hdr);
+            var display = selection.Effective;
+            if (selection.FallbackNotice is { } fallback) CnfLog(fallback);
+            if (hdr?.Enable == true && selection.HdrNotice is { } notice) CnfLog(notice);
             if (CnfIsCommunity)
-                WatchCnfGameExit(CnfFolderPath, watch.Token, hdr?.MonitorId == display?.Id ? display : null);
-            var hdrActive = displays.Exists(d => d.DefaultOutput && !d.Active) ? false : display?.Active;
+                WatchCnfGameExit(CnfFolderPath, watch.Token, selection.Target);
             var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $@"/d /c .\{script}", CnfFolderPath, Line,
                 send => { _cnfSend = send; }, cts.Token,
-                environment: hdr?.Environment(hdrActive, display?.WhiteNits, display?.PeakNits));
+                environment: hdr?.Environment(display?.Active, display?.WhiteNits, display?.PeakNits));
             CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)
