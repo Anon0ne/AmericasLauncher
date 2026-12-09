@@ -670,6 +670,9 @@ Delete this local save? This cannot be undone. ||| ลบเซฟในเค�
 Could not delete the save: {0} ||| ลบเซฟไม่สำเร็จ: {0}
 Deleted {0}. ||| ลบ {0} แล้ว
 Quit ||| ออก
+Folders ||| โฟลเดอร์
+soon ||| เร็วๆ นี้
+Update Available ||| มีการอัปเดตใหม่
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

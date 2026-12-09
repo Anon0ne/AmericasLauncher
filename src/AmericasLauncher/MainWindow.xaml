@@ -644,10 +644,12 @@
         <Border Grid.Row="0" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1">
             <Grid>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="240"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                <!-- Title centered over the sidebar column, then the current page in grey -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Image Source="/assets/logo.png" FlowDirection="LeftToRight" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
                     <TextBlock x:Name="TitleBarText"
                                Text="Americas Launcher"
@@ -655,16 +657,23 @@
                                FontWeight="SemiBold"
                                Foreground="#E2E8F0"
                                VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TitleSectionText"
+                               Text=""
+                               FontSize="12.5"
+                               Foreground="#94A3B8"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <!-- Update notice: left-most in the rest of the title bar, yellow -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="12,0,0,0">
                     <TextBlock x:Name="TitleUpdateText"
-                               Text="- New Update available"
+                               Text="Update Available"
                                Visibility="Collapsed"
-                               Margin="8,0,0,0"
                                FontSize="12.5"
                                FontWeight="SemiBold"
                                Foreground="#EAB308"
                                VerticalAlignment="Center"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
                     <Button Style="{StaticResource CaptionButtonStyle}" Click="Minimize_Click" ToolTip="Minimize">
                         <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                               StrokeThickness="1.3"
@@ -772,7 +781,7 @@
                                 <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <Border Height="1" Background="#252E42" Margin="6,6"/>
+                        <Border Height="1" Background="#3B4659" Margin="6,6"/>
                         <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
@@ -825,7 +834,7 @@
                                 <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <Border Height="1" Background="#252E42" Margin="6,6"/>
+                        <Border Height="1" Background="#3B4659" Margin="6,6"/>
                         <RadioButton x:Name="SaveNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
@@ -840,6 +849,15 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🧩" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mods" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="FoldersNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📁" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Folders" VerticalAlignment="Center"/>
+                                <TextBlock Text="soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="Normal" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -872,7 +890,7 @@
                                 </Setter>
                             </Style>
                         </StackPanel.Resources>
-                        <Border Height="1" Background="#252E42" Margin="6,6"/>
+                        <Border Height="1" Background="#3B4659" Margin="6,6"/>
                         <RadioButton x:Name="PortStatusNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">

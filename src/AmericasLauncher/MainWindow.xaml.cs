@@ -110,6 +110,7 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
+        Loaded += (_, _) => UpdateTitleSection(HomeNavButton);
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
@@ -383,6 +384,14 @@ public partial class MainWindow : Window
     }
 
     private string SelectedConsoleMode => "off";
+
+    /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
+    private void UpdateTitleSection(RadioButton? nav)
+    {
+        if (nav == null || TitleSectionText == null) return;
+        var label = (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault()?.Text;
+        TitleSectionText.Text = string.IsNullOrWhiteSpace(label) ? "" : " - " + label;
+    }
 
     private void SetUpdateIndicator(bool available)
     {
@@ -1361,6 +1370,7 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
+        UpdateTitleSection(sender as RadioButton);
         if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

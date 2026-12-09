@@ -989,6 +989,9 @@ Delete this local save? This cannot be undone. ||| 删除此本地存档？此�
 Could not delete the save: {0} ||| 无法删除存档：{0}
 Deleted {0}. ||| 已删除 {0}。
 Quit ||| 退出
+Folders ||| 文件夹
+soon ||| 即将推出
+Update Available ||| 有可用更新
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

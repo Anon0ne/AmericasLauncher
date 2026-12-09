@@ -997,6 +997,9 @@ Delete this local save? This cannot be undone. ||| Eliminare questo salvataggio 
 Could not delete the save: {0} ||| Impossibile eliminare il salvataggio: {0}
 Deleted {0}. ||| {0} eliminato.
 Quit ||| Esci
+Folders ||| Cartelle
+soon ||| presto
+Update Available ||| Aggiornamento disponibile
 Pipeline / shared cache for CNF ||| Pipeline / cache condivisa per CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache condivisa per Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache condivisa per Larpcity
