@@ -1283,7 +1283,7 @@
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in CNF"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original in CNF"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF in CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
                                             <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD in CNF"/>
@@ -1897,7 +1897,7 @@
                         </Border>
                         <Border x:Name="CnfCardOriginal" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardOriginal_Click">
                           <StackPanel>
-                            <TextBlock Text="Original in CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Original CNF in CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="original CNF build" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>

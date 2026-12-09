@@ -23,7 +23,7 @@ public partial class MainWindow
 
         var cnfRunners = new[]
         {
-            (CnfRunner.Original, "Original in CNF"),
+            (CnfRunner.Original, "Original CNF in CNF"),
             (CnfRunner.Community, "Larpcity in CNF"),
             (CnfRunner.Amd, "Larp-AMD in CNF"),
         };
