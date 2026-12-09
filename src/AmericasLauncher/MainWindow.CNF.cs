@@ -138,6 +138,32 @@ public partial class MainWindow
     // behind after the files are deleted.
     private bool CnfInstalled => CnfFilesPresent;
 
+    /// <summary>
+    /// True when the release tag <paramref name="candidate"/> is newer than <paramref name="current"/>.
+    /// A stable tag beats a prerelease with the same numbers (v1.2.4 is newer than v1.2.4-rc.1).
+    /// </summary>
+    private static bool CnfIsNewerTag(string candidate, string current)
+    {
+        static (int[] Parts, bool Pre)? Parse(string tag)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(tag, @"^[vV]?(\d+(?:\.\d+)*)(.*)$");
+            if (!m.Success) return null;
+            var parts = m.Groups[1].Value.Split('.').Select(x => int.TryParse(x, out var n) ? n : 0).ToArray();
+            return (parts, m.Groups[2].Value.Length > 0);
+        }
+        var a = Parse(candidate);
+        var b = Parse(current);
+        if (a is null || b is null) return !string.Equals(candidate, current, StringComparison.OrdinalIgnoreCase);
+        var len = Math.Max(a.Value.Parts.Length, b.Value.Parts.Length);
+        for (var i = 0; i < len; i++)
+        {
+            var x = i < a.Value.Parts.Length ? a.Value.Parts[i] : 0;
+            var y = i < b.Value.Parts.Length ? b.Value.Parts[i] : 0;
+            if (x != y) return x > y;
+        }
+        return !a.Value.Pre && b.Value.Pre;
+    }
+
     private void CnfLog(string msg) => _cnfLogQueue.Enqueue(msg);
 
     private void UpdateCnfState()
@@ -163,7 +189,7 @@ public partial class MainWindow
             }
         }
         var installed = CnfInstalled;
-        var hasUpdate = _cnfLatestTag != null && installed && !string.IsNullOrEmpty(CnfActiveTag) && !string.Equals(CnfActiveTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
+        var hasUpdate = _cnfLatestTag != null && installed && !string.IsNullOrEmpty(CnfActiveTag) && CnfIsNewerTag(_cnfLatestTag, CnfActiveTag);
 
         if (_cnfNote != null) CnfStatusText.Text = _cnfNote;
         else if (_cnfBusy) CnfStatusText.Text = "Working...";
@@ -175,8 +201,8 @@ public partial class MainWindow
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.
-        CnfInstallOldButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Select Build(All)" : "Install old");
-        CnfInstallLastButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Stable Last" : "Install last");
+        CnfInstallOldButton.Content = Localizer.T("Select Build(All)");
+        CnfInstallLastButton.Content = Localizer.T("Stable Last");
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfSetDefaultFolderButton != null)
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
@@ -242,6 +268,7 @@ public partial class MainWindow
             if (await (CnfIsCommunity ? CommunityFetchLatestAsync() : CnfFetchLatestAsync()))
                 _cnfNote = string.IsNullOrEmpty(CnfActiveTag) ? $"Latest release: {_cnfLatestTag}. Click Install to download it."
                     : string.Equals(_cnfLatestTag, CnfActiveTag, StringComparison.OrdinalIgnoreCase) ? $"Up to date ({_cnfLatestTag})."
+                    : !CnfIsNewerTag(_cnfLatestTag!, CnfActiveTag) ? $"Up to date. Installed {CnfActiveTag} is newer than the stable release {_cnfLatestTag}."
                     : $"A new release is available ({CnfActiveTag} -> {_cnfLatestTag}). Click Install to update.";
         }
         finally
