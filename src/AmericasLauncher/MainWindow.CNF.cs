@@ -430,11 +430,37 @@ public partial class MainWindow
         // A folder added by hand counts as a first install: Play needs a tag, and configure.cmd runs in the log.
         if (string.IsNullOrEmpty(CnfActiveTag))
         {
-            CnfActiveTag = "manual";
+            // Larpcity folders have a BUILD.txt whose first line names the version, e.g. "LarpCity v1.2.4 - Windows NVIDIA (UPDATE)".
+            // That release counts as the installed build, so it shows as installed in Select Build(All).
+            var buildTag = CnfActive == CnfRunner.Community ? await CnfCommunityTagFromBuildFileAsync(folder) : "";
+            CnfActiveTag = buildTag.Length > 0 ? buildTag : "manual";
             _configService.Save(_config);
             UpdateCnfState();
         }
         await CnfConfigureAsync();
+    }
+
+    /// <summary>Release tag matching the version on the first line of a folder's BUILD.txt, or "" when there is none.</summary>
+    private static async Task<string> CnfCommunityTagFromBuildFileAsync(string folder)
+    {
+        string first;
+        try { first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? ""; }
+        catch { return ""; }
+        var m = System.Text.RegularExpressions.Regex.Match(first, @"v?\d+(?:\.\d+)+");
+        if (!m.Success) return "";
+        var version = m.Value.TrimStart('v', 'V');
+        try
+        {
+            var releases = await GetCommunityApiAsync(CnfRunner.Community, "releases?per_page=30");
+            if (releases.ValueKind == JsonValueKind.Array)
+                foreach (var release in releases.EnumerateArray())
+                {
+                    var tag = JsonText(release, "tag_name");
+                    if (string.Equals(tag.TrimStart('v', 'V'), version, StringComparison.OrdinalIgnoreCase)) return tag;
+                }
+        }
+        catch { }
+        return m.Value;
     }
 
     private async void CnfMoveFolder_Click(object sender, RoutedEventArgs e)
