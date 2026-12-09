@@ -27,14 +27,21 @@ public partial class MainWindow
         }
         var active = ReadCnfRows(file);
         var samples = ReadCnfRows(example);
-        var bindings = new LarpCityBindings(active);
+        var updatedFlight = LarpCityBindings.HasUpdatedFlightBindings(folder);
+        void CheckBindingSave()
+        {
+            RequireGameClosed();
+            if (LarpCityBindings.HasUpdatedFlightBindings(folder) != updatedFlight)
+                throw new IOException("The installed LarpCity version changed. Reopen settings before saving bindings.");
+        }
+        var bindings = new LarpCityBindings(active, updatedFlight);
         var profile = LarpCitySettings.Choice("profile", "Controls profile",
             "Classic PC and Modern PC apply presets. Saving a changed binding switches to Custom and keeps the other bindings.",
             "classic", "modern", "custom");
         Action<string?>? refreshKeyboardDriving = null;
         AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
         {
-            bindings.Save(file, choice, beforeReplace: RequireGameClosed);
+            bindings.Save(file, choice, beforeReplace: CheckBindingSave);
             LoadCnfSettings();
         }, out var showProfile);
 
@@ -45,8 +52,8 @@ public partial class MainWindow
             seen.UnionWith(action.Aliases);
             AddBinding(tabs.For(action.Key, "bindings"), action.Label, action.Key, bindings.Value(action), value =>
             {
-                bindings.Save(file, "custom", action, value, RequireGameClosed);
-                bindings = new LarpCityBindings(ReadCnfRows(file));
+                bindings.Save(file, "custom", action, value, CheckBindingSave);
+                bindings = new LarpCityBindings(ReadCnfRows(file), updatedFlight);
                 showProfile(bindings.Profile);
                 refreshKeyboardDriving?.Invoke(bindings.KeyboardDriving);
                 return bindings.Value(action);
