@@ -193,13 +193,25 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// A runner install needs the game folder and exe. Without them nothing is installed:
-    /// the status line and the red banner ask for them in Settings.
+    /// a styled dialog names what is missing and offers Settings (the status line
+    /// and the red banner say it too, but those are easy to miss from another page).
     /// </summary>
     private bool RequireGamePaths()
     {
         if (GameSetupDone) return true;
         UpdateMissingPathsBanner();
-        SetStatus("Select Game Folder and Game Exe in Settings before installing a runner.", Hex("#F87171"));
+        var missing = new List<string>();
+        if (string.IsNullOrWhiteSpace(_config.GameFolder)) missing.Add("Game Folder");
+        if (string.IsNullOrWhiteSpace(_config.GameExe)) missing.Add("Game Executable");
+        var msg = $"Select {string.Join(" and ", missing)} in Settings before installing a runner.";
+        SetStatus(msg, Hex("#F87171"));
+        var win = NewDialog("Settings", 500, 210);
+        var open = new Button { Content = "Open Settings", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        open.Click += (_, _) => { win.Close(); SettingsNavButton.IsChecked = true; };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[] { Txt(msg, 14, "#F8FAFC") }, open, cancel);
+        win.ShowDialog();
         return false;
     }
 
