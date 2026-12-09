@@ -22,6 +22,92 @@ public partial class MainWindow
     private static string LocalSavesRoot => Path.Combine(
         Paths.Root, "saves");
 
+    private async void BackUpSavedGames_Click(object sender, RoutedEventArgs e)
+    {
+        if (_autoSaveBusy)
+            return;
+        if (SaveBackupGameIsRunning())
+        {
+            AutoSaveInfoText.Text = "Close the running game before backing up its saves.";
+            return;
+        }
+
+        var dialog = new SaveFileDialog
+        {
+            Title = "Back up saved games",
+            Filter = "ZIP archives (*.zip)|*.zip",
+            FileName = $"Americas-saved-games-{DateTime.Now:yyyyMMdd-HHmmss}.zip",
+        };
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        _autoSaveBusy = true;
+        UpdateAutoSaveButtons();
+        AutoSaveInfoText.Text = "Backing up saved games…";
+        try
+        {
+            int count = await Task.Run(() =>
+            {
+                if (SaveBackupGameIsRunning())
+                    throw new IOException("Close the running game before backing up its saves.");
+                return SaveGameBackup.Create(SaveBackupRoots(), dialog.FileName);
+            });
+            AutoSaveInfoText.Text = $"Backed up {count} save and storage files to {dialog.FileName}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            AutoSaveInfoText.Text = $"Backup failed. {ex.Message}";
+        }
+        finally
+        {
+            _autoSaveBusy = false;
+            UpdateAutoSaveButtons();
+        }
+    }
+
+    private static Dictionary<string, string> SaveBackupRoots()
+    {
+        var directory = Environment.GetEnvironmentVariable("VICTORY_DATA_DIR");
+        var roots = new Dictionary<string, string>
+        {
+            ["Darner"] = string.IsNullOrWhiteSpace(directory) ? Path.Combine(VictoryHome(), "data") : directory,
+            ["Victory"] = Path.Combine(VictoryBasedHome(), "data"),
+            ["CNF"] = Path.Combine(CnfOriginalFolder, "data"),
+            ["LarpCity"] = Path.Combine(CnfCommunityFolder, "data"),
+            ["Larp-AMD"] = Path.Combine(CnfAmdFolder, "data"),
+        };
+        foreach (var parent in new[] { "versions", "pr-builds" })
+        {
+            var buildRoot = Path.Combine(CnfOriginalFolder, parent);
+            if (!Directory.Exists(buildRoot))
+                continue;
+            foreach (var build in Directory.EnumerateDirectories(buildRoot))
+            {
+                if (LarpPullRequestBuilder.IsRuntime(build))
+                    roots[$"{parent}/{Path.GetFileName(build)}"] = Path.Combine(build, "data");
+            }
+        }
+        return roots;
+    }
+
+    private static bool SaveBackupGameIsRunning()
+    {
+        var processes = System.Diagnostics.Process.GetProcesses();
+        try
+        {
+            return processes.Any(process =>
+                process.ProcessName.Equals("larp", StringComparison.OrdinalIgnoreCase) ||
+                process.ProcessName.StartsWith("larp-", StringComparison.OrdinalIgnoreCase) ||
+                new[] { "darner", "victory", "revictory", "leila", "foxhound" }
+                    .Contains(process.ProcessName, StringComparer.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            foreach (var process in processes)
+                process.Dispose();
+        }
+    }
+
     /// <summary>The local saves as Auto Save list items. The name is the zip name without "saves." and ".zip".</summary>
     private static List<(string Name, string Url)> LocalSaveItems()
     {

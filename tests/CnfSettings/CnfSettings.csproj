@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Include="../../src/AmericasLauncher/Services/CnfIni.cs" />
     <Compile Include="../../src/AmericasLauncher/Services/LocalBuildCatalog.cs" />
+    <Compile Include="../../src/AmericasLauncher/Services/SaveGameBackup.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/CnfSettings.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/LarpCityHdr.cs" />
     <Compile Include="../../src/AmericasLauncher/Models/LarpCitySettings.cs" />

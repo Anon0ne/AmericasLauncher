@@ -2220,6 +2220,8 @@
                                                FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
                                     <WrapPanel Margin="0,0,0,8">
                                         <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="AutoSaveInstall_Click"/>
+                                        <Button x:Name="BackUpSavedGamesButton" Style="{StaticResource SecondaryButton}" Content="Back Up Saved Games"
+                                                Margin="0,0,10,0" Click="BackUpSavedGames_Click"/>
                                         <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" IsEnabled="False" Click="AutoSaveReSave_Click"/>
                                         <Button x:Name="AutoSaveExportImportButton" Style="{StaticResource SecondaryButton}" Content="Export/Import ▾"
                                                 Margin="10,0,0,0" ToolTip="Export a save from this PC into a local zip, or import one back." Click="AutoSaveExportImport_Click"/>

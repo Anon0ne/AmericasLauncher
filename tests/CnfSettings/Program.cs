@@ -181,4 +181,42 @@ finally
         File.Delete(Path.Combine(launcherDir.FullName, fileName));
     launcherDir.Delete();
 }
-Console.WriteLine("CNF settings and local build checks passed.");
+var saveFixture = Directory.CreateTempSubdirectory("americas-save-backup-");
+try
+{
+    var source = Path.Combine(saveFixture.FullName, "runner", "data");
+    var save = Path.Combine(source, "title", "saves", "slot");
+    var storage = Path.Combine(source, "title", "storage");
+    Directory.CreateDirectory(save);
+    Directory.CreateDirectory(storage);
+    File.WriteAllText(Path.Combine(save, "save.dat"), "save");
+    File.WriteAllText(Path.Combine(storage, "progress.dat"), "progress");
+    var roots = new Dictionary<string, string> { ["LarpCity"] = source };
+    var output = Path.Combine(saveFixture.FullName, "backup.zip");
+    Check(SaveGameBackup.Create(roots, output) == 2, "Back up save slots and companion storage");
+    using (var archive = System.IO.Compression.ZipFile.OpenRead(output))
+    {
+        var entry = archive.GetEntry("LarpCity/title/saves/slot/save.dat");
+        Check(entry != null && archive.GetEntry("LarpCity/title/storage/progress.dat") != null, "Preserve ports, titles and subdirectories");
+        using var reader = new StreamReader(entry!.Open());
+        Check(reader.ReadToEnd() == "save", "Preserve save contents");
+    }
+    try
+    {
+        SaveGameBackup.Create(roots, Path.Combine(save, "unsafe.zip"));
+        throw new Exception("Backup accepted its own source as a destination");
+    }
+    catch (IOException) { }
+    try
+    {
+        SaveGameBackup.Create(new Dictionary<string, string>(), Path.Combine(saveFixture.FullName, "empty.zip"));
+        throw new Exception("An empty backup should not succeed");
+    }
+    catch (InvalidDataException) { }
+    Check(Directory.GetFiles(saveFixture.FullName).SequenceEqual(new[] { output }), "Only publish complete backup ZIPs");
+}
+finally
+{
+    saveFixture.Delete(recursive: true);
+}
+Console.WriteLine("CNF settings, local build and saved-game backup checks passed.");

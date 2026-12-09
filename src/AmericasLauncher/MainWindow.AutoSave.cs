@@ -58,6 +58,7 @@ public partial class MainWindow
     {
         if (AutoSaveInstallButton == null) return;
         AutoSaveInstallButton.IsEnabled = !_autoSaveBusy;
+        if (BackUpSavedGamesButton != null) BackUpSavedGamesButton.IsEnabled = !_autoSaveBusy;
         AutoSaveReSaveButton.IsEnabled = !_autoSaveBusy && AutoSaveHasBackup();
         AutoSaveDeleteButton.IsEnabled = !_autoSaveBusy
             && AutoSaveListBox.SelectedItem is AutoSaveItem selected && IsLocalSave(selected);
