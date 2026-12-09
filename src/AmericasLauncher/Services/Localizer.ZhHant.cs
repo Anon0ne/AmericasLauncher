@@ -1106,7 +1106,7 @@ original CNF build ||| 原版 CNF 建置
 Community CNF-Larp ||| 社群 CNF-Larp
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| 適用於 AMD 顯示卡的社群 Larp
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安裝會從 github.com/gamingwithhomie/larp 下載 nvidia-FULL 或 amd-FULL 版本，然後在下方記錄中執行 configure.cmd。Play 執行 series-s.cmd 或 series-x.cmd。
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安裝會從 github.com/larpcity/larp 下載 nvidia-FULL 或 amd-FULL 版本，然後在下方記錄中執行 configure.cmd。Play 執行 series-s.cmd 或 series-x.cmd。
 Broken for now. It will be fixed later. ||| 目前已損壞，之後會修復。
 Please continue from the log below. ||| 請繼續檢視下方記錄。
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install 會下載 larp.zip 並解壓，然後在下方記錄中執行 configure.cmd。Play 會執行 series-s.cmd 或 series-x.cmd。
