@@ -23,9 +23,9 @@ public partial class MainWindow
 
         var cnfRunners = new[]
         {
-            (CnfRunner.Original, "Original CNF in CNF"),
-            (CnfRunner.Community, "Larpcity in CNF"),
-            (CnfRunner.Amd, "Larp-AMD in CNF"),
+            (CnfRunner.Original, "Original CNF"),
+            (CnfRunner.Community, "Larpcity (Community)"),
+            (CnfRunner.Amd, "Larp-AMD"),
         };
         foreach (var (runner, title) in cnfRunners)
         {
