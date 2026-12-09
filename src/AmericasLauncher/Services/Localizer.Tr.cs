@@ -986,6 +986,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| Yalnız
 Delete this local save? This cannot be undone. ||| Bu yerel kayıt silinsin mi? Bu işlem geri alınamaz.
 Could not delete the save: {0} ||| Kayıt silinemedi: {0}
 Deleted {0}. ||| {0} silindi.
+Quit ||| Çıkış
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

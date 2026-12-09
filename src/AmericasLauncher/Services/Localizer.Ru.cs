@@ -996,6 +996,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| Уда�
 Delete this local save? This cannot be undone. ||| Удалить это локальное сохранение? Отменить нельзя.
 Could not delete the save: {0} ||| Не удалось удалить сохранение: {0}
 Deleted {0}. ||| Удалено: {0}.
+Quit ||| Выход
 Pipeline / shared cache for CNF ||| Pipeline / общий кэш для CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / общий кэш для Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Larpcity

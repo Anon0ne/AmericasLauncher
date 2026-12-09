@@ -988,6 +988,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| 只能�
 Delete this local save? This cannot be undone. ||| 删除此本地存档？此操作无法撤销。
 Could not delete the save: {0} ||| 无法删除存档：{0}
 Deleted {0}. ||| 已删除 {0}。
+Quit ||| 退出
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

@@ -2040,6 +2040,8 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Quit_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo("https://buymeacoffee.com/americaslauncher") { UseShellExecute = true }); }

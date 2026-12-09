@@ -82,8 +82,9 @@
             <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
             <Setter Property="Template">
@@ -91,14 +92,14 @@
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="Root"
                                 Background="Transparent"
-                                CornerRadius="10"
+                                CornerRadius="8"
                                 BorderThickness="1"
                                 BorderBrush="Transparent"
-                                Padding="14,0">
+                                Padding="6,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="4"/>
-                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="8"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border x:Name="Indicator"
@@ -715,7 +716,7 @@
                     Background="{DynamicResource Surface.Sidebar}"
                     BorderBrush="{DynamicResource Border.Subtle}"
                     BorderThickness="0,0,1,0"
-                    Padding="18,20">
+                    Padding="10,16">
                 <!-- Scrollable sidebar: at the minimum window height (or at high display scaling) the fixed
                      sections are taller than the sidebar, which squeezed the * row to nothing and clipped
                      Port Status / Settings out of view (#241). The MinHeight below keeps the pinned-to-bottom
@@ -754,127 +755,157 @@
 
                     <Border Grid.Row="1" Height="1" Background="#252E42" VerticalAlignment="Center"/>
 
-                    <!-- Navigation Items -->
+                    <!-- Menu: groups are separated by lines. The bottom group is pinned to the bottom. -->
                     <StackPanel Grid.Row="2">
-                        <!-- Home -->
-                        <RadioButton x:Name="HomeNavButton" GroupName="Nav"
+                        <RadioButton x:Name="HomeNavButton" GroupName="Nav" IsChecked="True"
                                      Style="{StaticResource NavRadioStyle}"
-                                     IsChecked="True"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🏠" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🏠" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Home" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
+                        <RadioButton x:Name="ReleaseNotesNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📝" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <Border Height="1" Background="#252E42" Margin="6,6"/>
                         <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🚀" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🚀" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Launch" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
-                        <!-- CNF: a sub-page of Launch, first in the list -->
                         <RadioButton x:Name="CnfNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Margin="22,-2,0,4"
-                                     Height="38"
+                                     Margin="8,0,0,0"
+                                     Height="30"
                                      FontSize="13"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="└──" Margin="0,0,6,0" VerticalAlignment="Center" FontFamily="Consolas" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="CNF" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <!-- Darner: a sub-page of Launch -->
                         <RadioButton x:Name="NvidiaNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Margin="22,-2,0,4"
-                                     Height="38"
+                                     Margin="8,0,0,0"
+                                     Height="30"
                                      FontSize="13"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="└──" Margin="0,0,6,0" VerticalAlignment="Center" FontFamily="Consolas" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="Darner" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
-                        <!-- FoxHound: a sub-page of Launch (standalone program) -->
                         <RadioButton x:Name="FoxHoundNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Margin="22,-2,0,4"
-                                     Height="38"
+                                     Margin="8,0,0,0"
+                                     Height="30"
                                      FontSize="13"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="└──" Margin="0,0,6,0" VerticalAlignment="Center" FontFamily="Consolas" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="FoxHound" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
-                        <!-- ReVIctory: a sub-page of Launch (third, after FoxHound) -->
                         <RadioButton x:Name="ReVIctoryNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Margin="22,-2,0,4"
-                                     Height="38"
+                                     Margin="8,0,0,0"
+                                     Height="30"
                                      FontSize="13"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
+                                <TextBlock Text="└──" Margin="0,0,6,0" VerticalAlignment="Center" FontFamily="Consolas" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
-                        <!-- Save and Mods -->
-                        <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
+                        <Border Height="1" Background="#252E42" Margin="6,6"/>
+                        <RadioButton x:Name="SaveNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="💾" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="💾" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Save" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <RadioButton x:Name="ModsNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
+                        <RadioButton x:Name="ModsNavButton" GroupName="Nav"
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🧩" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🧩" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mods" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
 
-                    <!-- Port Status, Runners and Settings: at the bottom, just above the links (Settings lowest) -->
                     <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Margin="0,0,0,10">
-                        <!-- Release Notes -->
-                        <RadioButton x:Name="ReleaseNotesNavButton" GroupName="Nav"
-                                     Style="{StaticResource NavRadioStyle}"
-                                     Checked="Nav_Checked">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📝" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </RadioButton>
-
-                        <!-- Port Status -->
+                        <StackPanel.Resources>
+                            <Style x:Key="SidebarActionStyle" TargetType="Button">
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Height" Value="34"/>
+                                <Setter Property="Margin" Value="0,1"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Root" Background="Transparent" CornerRadius="8" Padding="6,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Hover}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Border Height="1" Background="#252E42" Margin="6,6"/>
                         <RadioButton x:Name="PortStatusNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📡" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="📡" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Port Status" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-
+                        <Button x:Name="CoffeeButton" Style="{StaticResource SidebarActionStyle}" Click="Coffee_Click"
+                                ToolTip="https://buymeacoffee.com/americaslauncher">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="☕" Margin="0,0,8,0" VerticalAlignment="Center" FontFamily="Segoe UI Emoji" Foreground="#FBBF24"/>
+                                <TextBlock Text="Buy me a coffee" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                         <RadioButton x:Name="SettingsNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⚙" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="⚙" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="SettingsNavLabel" Text="Settings" VerticalAlignment="Center"/>
                                 <Ellipse x:Name="SettingsUpdateDot" Width="9" Height="9" Fill="#EAB308"
                                          Margin="8,1,0,0" VerticalAlignment="Center" Visibility="Collapsed"
                                          ToolTip="A new launcher update is available"/>
                             </StackPanel>
                         </RadioButton>
+                        <Button x:Name="QuitButton" Style="{StaticResource SidebarActionStyle}" Click="Quit_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🚪" Margin="0,0,8,0" VerticalAlignment="Center" FontFamily="Segoe UI Emoji"/>
+                                <TextBlock Text="Quit" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
                     <!-- Simple Launcher Version & Discussions Link -->
@@ -1276,25 +1307,6 @@
                                 </StackPanel>
                             </Grid>
                     </StackPanel>
-                        <!-- Buy me a coffee: top right of Home, opens the link from the README -->
-                        <Button x:Name="CoffeeButton" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,4,0" Cursor="Hand"
-                                ToolTip="https://buymeacoffee.com/americaslauncher" Click="Coffee_Click" Panel.ZIndex="5">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Bd" Background="Transparent" CornerRadius="10" Padding="12,6">
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <TextBlock Text="☕" FontFamily="Segoe UI Emoji" FontSize="30" HorizontalAlignment="Center" Foreground="#FBBF24"/>
-                                            <TextBlock Text="Buy me a coffee" FontSize="12.5" FontWeight="Bold" Foreground="#FBBF24" Margin="0,2,0,0"/>
-                                        </StackPanel>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Bd" Property="Background" Value="#33FBBF24"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
                     </Grid>
                 </ScrollViewer>
 

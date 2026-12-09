@@ -26,11 +26,11 @@ public partial class MainWindow
         Closed += (_, _) => _gamepad?.Dispose();
     }
 
+    // In visual order, top to bottom.
     private IEnumerable<RadioButton> NavButtons() => new[]
     {
-        HomeNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
-        ReVIctoryNavButton, SaveNavButton, ModsNavButton, ReleaseNotesNavButton,
-        PortStatusNavButton, SettingsNavButton,
+        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
+        ReVIctoryNavButton, SaveNavButton, ModsNavButton, PortStatusNavButton, SettingsNavButton,
     };
 
     private void MoveControllerFocus(GamepadService.Nav nav)

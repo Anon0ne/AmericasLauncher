@@ -1078,6 +1078,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| فقط 
 Delete this local save? This cannot be undone. ||| این ذخیره محلی حذف شود؟ این کار قابل بازگشت نیست.
 Could not delete the save: {0} ||| حذف ذخیره انجام نشد: {0}
 Deleted {0}. ||| {0} حذف شد.
+Quit ||| خروج
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

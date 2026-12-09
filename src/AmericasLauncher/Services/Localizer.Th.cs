@@ -669,6 +669,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| ลบ�
 Delete this local save? This cannot be undone. ||| ลบเซฟในเครื่องนี้ใช่ไหม? ไม่สามารถย้อนกลับได้
 Could not delete the save: {0} ||| ลบเซฟไม่สำเร็จ: {0}
 Deleted {0}. ||| ลบ {0} แล้ว
+Quit ||| ออก
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

@@ -994,6 +994,7 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| Só é 
 Delete this local save? This cannot be undone. ||| Excluir este save local? Não é possível desfazer.
 Could not delete the save: {0} ||| Não foi possível excluir o save: {0}
 Deleted {0}. ||| {0} excluído.
+Quit ||| Sair
 Pipeline / shared cache for CNF ||| Pipeline / cache compartilhado do CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache compartilhado do Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache compartilhado do Larpcity
