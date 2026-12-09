@@ -46,7 +46,33 @@ jobs:
           -o publish
 
       - name: Zip output
-        run: Compress-Archive -Path publish\* -DestinationPath AmericasLauncher-${{ github.ref_name }}-win-x64.zip
+        run: |
+          Copy-Item LICENSE publish
+          Compress-Archive -Path publish\* -DestinationPath AmericasLauncher-${{ github.ref_name }}-win-x64.zip
+
+      - name: Build the per-user Windows installer
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          $compilerSetup = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
+          $compilerDir = Join-Path $env:RUNNER_TEMP 'inno-6.7.4'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe' -OutFile $compilerSetup
+          if ((Get-FileHash $compilerSetup).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') {
+            throw 'Inno Setup download checksum mismatch.'
+          }
+          $setup = Start-Process $compilerSetup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER','/NOICONS',('/DIR="{0}"' -f $compilerDir)) -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Inno Setup exited with code $($setup.ExitCode)." }
+          & (Join-Path $compilerDir 'ISCC.exe') "/DBuildVersion=$env:RELEASE_VERSION" "/DPublishDir=$PWD\publish" "/DOutputDir=$PWD" installer/LocalBuilds.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Write asset checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem -File 'AmericasLauncher-*win-x64.*' |
+            Where-Object Extension -in '.zip','.exe' |
+            ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLowerInvariant())  $($_.Name)" } |
+            Set-Content -Encoding ascii SHA256SUMS.txt
 
       # These notes are also what the launcher shows in its "Updated to ..." popup.
       - name: Prepare release notes
@@ -64,6 +90,10 @@ jobs:
         with:
           name: Americas Launcher ${{ github.ref_name }}
           body_path: notes.md
-          files: AmericasLauncher-${{ github.ref_name }}-win-x64.zip
+          files: |
+            AmericasLauncher-${{ github.ref_name }}-win-x64.zip
+            AmericasLauncher-LocalBuilds-${{ github.ref_name }}-Setup-win-x64.exe
+            SHA256SUMS.txt
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
