@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Services;
+using Microsoft.Win32;
 
 namespace AmericasLauncher;
 
@@ -33,6 +34,60 @@ public partial class MainWindow
     }
 
     private void LocalBuildsRefresh_Click(object sender, RoutedEventArgs e) => RefreshLocalBuilds();
+
+    private async void LocalBuildPr_Click(object sender, RoutedEventArgs e)
+    {
+        if (!int.TryParse(LocalBuildPrNumber.Text.Trim(), out int number) || number <= 0)
+        {
+            LocalBuildPrStatus.Text = "Enter a positive PR number from larpcity/larp.";
+            LocalBuildPrNumber.Focus();
+            return;
+        }
+
+        var versions = Path.Combine(CnfOriginalFolder, "versions");
+        var picker = new OpenFolderDialog
+        {
+            Title = "Select a configured Windows LARP release for runtime files",
+            InitialDirectory = Directory.Exists(versions) ? versions : CnfOriginalFolder,
+        };
+        if (picker.ShowDialog(this) != true)
+            return;
+        string runtime = picker.FolderName;
+        if (!LarpPullRequestBuilder.IsRuntime(runtime))
+        {
+            LocalBuildPrStatus.Text = "Choose a configured LARP folder containing bin/larp.exe and game-dir.txt.";
+            return;
+        }
+
+        if (MessageBox.Show(this,
+                $"Build {LarpPullRequestBuilder.Repository}/pull/{number}?\n\nCargo will run code from this PR on your PC. Continue only if you trust the source.",
+                "Build LARP pull request", MessageBoxButton.OKCancel, MessageBoxImage.Question,
+                MessageBoxResult.Cancel) != MessageBoxResult.OK)
+            return;
+
+        var logPath = Path.Combine(CnfOriginalFolder, "pr-builds", "logs",
+            $"{number}-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}.log");
+        LocalBuildPrButton.IsEnabled = false;
+        LocalBuildPrNumber.IsEnabled = false;
+        try
+        {
+            var progress = new Progress<string>(message => LocalBuildPrStatus.Text = message);
+            string script = await Task.Run(() => LarpPullRequestBuilder.Build(number, runtime, CnfOriginalFolder, logPath, progress));
+            RefreshLocalBuilds();
+            if (LocalBuildsList.ItemsSource is IEnumerable<LocalBuild> builds)
+                LocalBuildsList.SelectedItem = builds.FirstOrDefault(build => build.ScriptPath == script);
+            LocalBuildPrStatus.Text = $"PR #{number} is ready. Build log: {logPath}";
+        }
+        catch (Exception ex) when (ex is Win32Exception or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            LocalBuildPrStatus.Text = $"Could not build PR #{number}. {ex.Message}\nBuild log: {logPath}";
+        }
+        finally
+        {
+            LocalBuildPrNumber.IsEnabled = true;
+            LocalBuildPrButton.IsEnabled = true;
+        }
+    }
 
     private void LocalBuildsList_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
         UpdateLocalBuildLaunchButton();

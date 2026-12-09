@@ -171,3 +171,8 @@ dotnet publish -c Release -r win-x64 --self-contained false -o publish
 ## Disclaimer
 
 Americas Launcher is an independent open-source project and has **no affiliation, association, authorization, endorsement, or connection whatsoever with Grand Theft Auto (GTA), Rockstar Games, or Take-Two Interactive**. It is also not affiliated with the developers of VIctory, ReVIctory or Portwatch VI. Those projects are developed separately under their own licenses. Use of pirated or leaked content is not supported.
+## Build a LARP pull request
+
+Open **Local Builds**, enter a PR number from [larpcity/larp](https://github.com/larpcity/larp/pulls), and select **Build PR…**. Choose a configured Windows LARP release to supply the runtime files and game path. You need Git, Rust via rustup, and the Visual Studio C++ build tools.
+
+The launcher fetches the PR's head commit and builds the Windows runner locally. Once it succeeds, the Series S and Series X entries appear in Local Builds. Each test runtime has its own cache and game data. The chosen release supplies the launch scripts and runtime DLLs.
