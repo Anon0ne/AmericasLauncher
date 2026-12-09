@@ -147,20 +147,25 @@ public partial class MainWindow
         buttons.Children.Add(BindingRecorder(multiple ? "Replace" : "Record", "Record a new binding.", token => box.Text = token));
         if (multiple)
             buttons.Children.Add(BindingRecorder("Add key", "Keep the current bindings and record another.", token => box.Text = LarpCityBindings.AddAlternative(box.Text, token)));
-        var reset = new Button
+        var revert = new Button
         {
-            Content = "Reset", ToolTip = "Discard edits and restore this binding’s last saved keys.", IsEnabled = false,
+            Content = "Revert edit", ToolTip = "Restore this binding’s last saved keys.", IsEnabled = false,
             Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(6, 2, 6, 2)
         };
-        buttons.Children.Add(reset);
-        box.TextChanged += (_, _) => reset.IsEnabled = box.Text != savedValue;
-        reset.Click += (_, _) =>
+        buttons.Children.Add(revert);
+        var apply = new Button { Content = "Save", IsEnabled = false, Padding = new Thickness(6, 2, 6, 2) };
+        buttons.Children.Add(apply);
+        void UpdateButtons()
+        {
+            revert.IsEnabled = box.Text != savedValue;
+            apply.IsEnabled = revert.IsEnabled && !LarpCityBindings.Equivalent(box.Text, savedValue);
+        }
+        box.TextChanged += (_, _) => UpdateButtons();
+        revert.Click += (_, _) =>
         {
             box.Text = savedValue;
             CnfSettingsStatusText.Text = "Unsaved binding discarded.";
         };
-        var apply = new Button { Content = "Save", Padding = new Thickness(6, 2, 6, 2) };
-        buttons.Children.Add(apply);
         foreach (Button button in buttons.Children) NameCnfButton(button, caption);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
@@ -168,7 +173,7 @@ public partial class MainWindow
             LarpCityBindings.Validate(input);
             savedValue = save(input);
             box.Text = savedValue;
-            reset.IsEnabled = false;
+            UpdateButtons();
         });
     }
 

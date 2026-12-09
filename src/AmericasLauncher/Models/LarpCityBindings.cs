@@ -273,7 +273,7 @@ internal sealed class LarpCityBindings
             if (Code(token) < 0 || token.Contains(';')) throw new ArgumentException("Enter a recognized key, record a key or mouse button, or enter none.");
     }
 
-    private static bool Equivalent(string left, string right)
+    internal static bool Equivalent(string left, string right)
     {
         static string Normalize(string token)
         {

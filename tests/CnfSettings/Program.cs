@@ -67,6 +67,11 @@ Check(autoHdr.Environment(true, 550)["DARNER_HDR_PAPER_WHITE"] == "500", "Respec
 Check(autoHdr.Environment(true, null).Count == 1, "Missing luminance leaves the runner default");
 Check(new LarpCityHdr(true, null, 180).Environment(true, 203)["DARNER_HDR_PAPER_WHITE"] == "180", "Explicit white overrides Windows");
 Check(autoHdr.Environment(true, 240, 600)["DARNER_HDR_MAX_NITS"] == "600", "Pass the selected monitor peak to the runner");
+var legacyMonitor = System.Text.Json.JsonSerializer.Deserialize<LarpCityHdr>("""{"Enable":true,"MonitorId":"display-2"}""")!;
+Check(legacyMonitor is { Enable: true, MonitorId: "display-2", MonitorName: null }, "Read a saved monitor from older launcher configs");
+var namedMonitor = legacyMonitor with { MonitorName = "Dell" };
+Check(System.Text.Json.JsonSerializer.Deserialize<LarpCityHdr>(System.Text.Json.JsonSerializer.Serialize(namedMonitor)) == namedMonitor,
+    "Preserve the saved display name for a disconnected monitor");
 Check(LarpCitySettings.ControlSwitchValue("invert_y", "true") == "1", "Read legacy switch aliases");
 Check(LarpCitySettings.ControlSwitchValue("vehicle_auto_center", "delay") == "auto", "Keep the third camera mode");
 Check(LarpCitySettings.IsControlSwitch("wheel_invert") && !LarpCitySettings.IsControlSwitch("sensitivity"), "Distinguish switches from numbers");
@@ -87,6 +92,8 @@ Check(LarpCityBindings.SupportsAlternatives(dpadUp.Key) && !LarpCityBindings.Sup
 Check(LarpCityBindings.AddAlternative("UP", "T") == "UP, T" && LarpCityBindings.AddAlternative("UP, T", "MOUSE5") == "UP, T, MOUSE5", "Append independent keyboard and mouse bindings");
 Check(LarpCityBindings.AddAlternative("ARROW_UP, T", "UP") == "ARROW_UP, T" && LarpCityBindings.AddAlternative("0x54", "T") == "0x54", "Recognize aliases for an already-bound key");
 Check(LarpCityBindings.AddAlternative("unbound", "UP") == "UP" && LarpCityBindings.AddAlternative("", "T") == "T", "Add the first key to an unbound action");
+Check(LarpCityBindings.Equivalent(" arrow_up, 0x54 ", "UP, T") && !LarpCityBindings.Equivalent("UP, F2", "UP, T"),
+    "Enable binding saves for changed keys and ignore equivalent spellings");
 Check(jump.Label == "Jump / Confirm (A)", "Display the action for the Xbox button");
 foreach (var keys in new[] { "0", "F12, RCTRL", "NUM+, Mouse4", "0xE2", "LBRACKET", "none" }) LarpCityBindings.Validate(keys);
 try { LarpCityBindings.Validate("W, NOTAKEY"); throw new Exception("Accepted an unknown key"); } catch (ArgumentException) { }
