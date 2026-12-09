@@ -154,6 +154,7 @@ var launcherFixtures = new Dictionary<string, string>
 {
     ["series-s.cmd"] = "@echo off",
     ["series-s-v1.2.6-rc.2.cmd"] = "@echo off",
+    ["series-s-v1.3.0-rc.1.cmd"] = "@echo off",
     ["series-s-guards-owner-sampling.cmd"] = "WindowsBuiltInRole]::Administrator",
     ["series-x-a-new-test.CMD"] = "@echo off",
     ["series-something.cmd"] = "@echo off",
@@ -165,7 +166,10 @@ try
     foreach (var entry in launcherFixtures)
         File.WriteAllText(Path.Combine(launcherDir.FullName, entry.Key), entry.Value);
     var builds = LocalBuildCatalog.Discover(launcherDir.FullName);
-    Check(builds.Count == 4 && builds[0].FileName == "series-s-v1.2.6-rc.2.cmd", "Stock rc.2 is the default above the base and test builds");
+    Check(builds.Count == 5 && builds[0].FileName == "series-s-v1.3.0-rc.1.cmd", "Stock 1.3.0 is the default above older builds");
+    File.Delete(Path.Combine(launcherDir.FullName, "series-s-v1.3.0-rc.1.cmd"));
+    Check(LocalBuildCatalog.Discover(launcherDir.FullName)[0].FileName == "series-s-v1.2.6-rc.2.cmd",
+        "The previous release is the default where 1.3.0 is absent");
     Check(builds.Single(build => build.RequiresAdministrator).FileName == "series-s-guards-owner-sampling.cmd",
         "Treat only the wrapper with an administrator guard as elevated");
     Check(builds.Any(build => build.FileName == "series-x-a-new-test.CMD"), "Discover future tests without changes to the catalog");

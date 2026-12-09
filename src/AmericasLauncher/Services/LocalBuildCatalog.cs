@@ -10,10 +10,13 @@ public sealed record LocalBuild(string ScriptPath, string Name, bool RequiresAdm
 
 public static class LocalBuildCatalog
 {
-    private const string RegularScript = "series-s-v1.2.6-rc.2.cmd";
+    private const string RegularScript = "series-s-v1.3.0-rc.1.cmd";
+    private const string PreviousRegularScript = "series-s-v1.2.6-rc.2.cmd";
     private static readonly Dictionary<string, string> Labels = new(StringComparer.OrdinalIgnoreCase)
     {
-        [RegularScript] = "Regular play · LARP v1.2.6-rc.2 · Series S",
+        [RegularScript] = "Regular play · LARP v1.3.0-rc.1 · Series S",
+        ["series-x-v1.3.0-rc.1.cmd"] = "LARP v1.3.0-rc.1 · Series X",
+        [PreviousRegularScript] = "Previous release · LARP v1.2.6-rc.2 · Series S",
         ["series-s-v1.2.4.cmd"] = "Stable reference · LARP v1.2.4 · Series S",
         ["series-s.cmd"] = "Base install · Series S",
         ["series-x.cmd"] = "Base install · Series X",
@@ -60,9 +63,11 @@ public static class LocalBuildCatalog
     {
         if (fileName.Equals(RegularScript, StringComparison.OrdinalIgnoreCase))
             return 0;
-        if (fileName.Equals("series-s.cmd", StringComparison.OrdinalIgnoreCase))
+        if (fileName.Equals(PreviousRegularScript, StringComparison.OrdinalIgnoreCase))
             return 1;
-        return 2;
+        if (fileName.Equals("series-s.cmd", StringComparison.OrdinalIgnoreCase))
+            return 2;
+        return 3;
     }
 
     private static bool RequiresAdministrator(string path) =>
