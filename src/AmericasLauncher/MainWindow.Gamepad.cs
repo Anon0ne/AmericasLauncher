@@ -41,7 +41,19 @@ public partial class MainWindow
             return;
         }
 
-        // Up/Down and Left/Right follow the visual order of the focusable items.
+        // The sidebar is a radio group. WPF's focus traversal skips the other radio buttons of a group, so Up and Down
+        // step through the menu items by their position in the list instead.
+        if (focused is RadioButton focusedNav && NavButtons().Contains(focusedNav) && nav is GamepadService.Nav.Up or GamepadService.Nav.Down)
+        {
+            var items = NavButtons().Where(b => b.IsEnabled && b.IsVisible).ToList();
+            var index = items.IndexOf(focusedNav);
+            if (index < 0) return;
+            var target = nav == GamepadService.Nav.Up ? index - 1 : index + 1;
+            if (target >= 0 && target < items.Count) items[target].Focus();
+            return;
+        }
+
+        // Left/Right and the content follow the visual order of the focusable items.
         var direction = nav is GamepadService.Nav.Up or GamepadService.Nav.Left
             ? FocusNavigationDirection.Previous
             : FocusNavigationDirection.Next;
