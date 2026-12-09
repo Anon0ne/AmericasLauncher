@@ -15,6 +15,8 @@ namespace AmericasLauncher;
 
 public partial class MainWindow
 {
+    private bool _bindingsExpanded;
+
     private void CnfSettings_Expanded(object sender, RoutedEventArgs e)
     {
         if (ReferenceEquals(sender, e.OriginalSource)) LoadCnfSettings();
@@ -51,7 +53,7 @@ public partial class MainWindow
             var canEdit = file != null && (!community || File.Exists(file));
             CnfSettingsStatusText.Text = canEdit ? "The game reads these changes at its next start. Title settings: " + file
                 : "Start the game once to generate its title settings.";
-            var tabs = community ? new LarpCitySettingsTabs() : null;
+            var tabs = community ? new LarpCitySettingsTabs(_bindingsExpanded, expanded => _bindingsExpanded = expanded) : null;
             var packageSetsRate = false;
             if (tabs != null)
             {

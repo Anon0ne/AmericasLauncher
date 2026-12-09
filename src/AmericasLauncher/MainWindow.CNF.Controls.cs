@@ -89,7 +89,7 @@ public partial class MainWindow
                 expected = value.Length > 0 ? value : null;
             }
             var hint = key == "enabled" ? "Used when Input mode is Auto." : $"controls.ini ({key})";
-            var target = tabs.For(key, "bindings");
+            var target = tabs.For(key);
             if (LarpCitySettings.IsControlSwitch(key))
             {
                 (string, string)[] states = key == "vehicle_auto_center"
