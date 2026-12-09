@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -114,19 +115,22 @@ public partial class MainWindow
         if (exists && !string.IsNullOrEmpty(info))
             card.Children.Add(new TextBlock { Text = info, FontSize = 12.5, Foreground = Hex("#CBD5E1"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
+        var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
         var addButton = new Button { Content = Localizer.T("Add local folder"), Style = (Style)FindResource("SecondaryButton"), Margin = new Thickness(0, 0, 8, 0) };
         addButton.Click += (_, _) => add();
-        var moveButton = new Button { Content = Localizer.T("Move folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists };
+        var moveButton = new Button { Content = Localizer.T("Move folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists, Margin = new Thickness(0, 0, 8, 0) };
         moveButton.Click += (_, _) => move();
+        var openButton = new Button { Content = Localizer.T("Open folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists };
+        openButton.Click += (_, _) => Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true });
         buttons.Children.Add(addButton);
         buttons.Children.Add(moveButton);
+        buttons.Children.Add(openButton);
         card.Children.Add(buttons);
 
         FoldersPanel.Children.Add(new Border
         {
             Background = Hex("#212838"), BorderBrush = Hex("#2E3A52"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12), Padding = new Thickness(20), Margin = new Thickness(0, 0, 0, 14),
+            CornerRadius = new CornerRadius(12), Padding = new Thickness(20), Margin = new Thickness(0, 0, 12, 12),
             Child = card
         });
     }
