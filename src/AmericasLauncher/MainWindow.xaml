@@ -904,7 +904,7 @@
                             </StackPanel>
                         </RadioButton>
                         <Button x:Name="CoffeeButton" Style="{StaticResource SidebarActionStyle}" Click="Coffee_Click"
-                                ToolTip="https://ko-fi.com/americaslauncher">
+                                ToolTip="https://buymeacoffee.com/americaslauncher">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="☕" Margin="0,0,8,0" VerticalAlignment="Center" FontFamily="Segoe UI Emoji" Foreground="#FBBF24"/>
                                 <TextBlock Text="Buy me a coffee" VerticalAlignment="Center"/>
