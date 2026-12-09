@@ -44,7 +44,8 @@ public sealed class GamepadService : IDisposable
     public GamepadService(Func<bool> canListen)
     {
         _canListen = canListen;
-        _timer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(16) };
+        // Controller polling is optional background work. Keep it below real mouse/keyboard input in the dispatcher queue.
+        _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(16) };
         _timer.Tick += OnTick;
     }
 
