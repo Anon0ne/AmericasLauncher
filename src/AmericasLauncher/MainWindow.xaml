@@ -852,10 +852,12 @@
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="FoldersNavButton" GroupName="Nav"
-                                     Style="{StaticResource NavRadioStyle}">
+                                     Style="{StaticResource NavRadioStyle}"
+                                     Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📁" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Folders" VerticalAlignment="Center"/>
+                                <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -1903,10 +1905,6 @@
                       <StackPanel x:Name="CnfDetailPanel" Visibility="Collapsed">
                       <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                         <Grid>
-                          <Button x:Name="CnfGearButton" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
-                                  Padding="10,4" ToolTip="More options" Click="CnfGear_Click" Panel.ZIndex="5">
-                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
-                          </Button>
                           <Popup x:Name="CnfGearMenu" PlacementTarget="{Binding ElementName=CnfGearButton}" Placement="Left"
                                  HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                             <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
