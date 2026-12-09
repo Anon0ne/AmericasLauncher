@@ -36,7 +36,8 @@ public partial class MainWindow
                 () => { CnfActive = r; UpdateCnfState(); CnfMoveFolder_Click(this, new RoutedEventArgs()); Refresh(); });
         }
 
-        AddFolderSection("Darner", _config.NvidiaFolder, null,
+        // Darner's base is the darner folder that appears in %LOCALAPPDATA% once darner has run.
+        AddFolderSection("Darner", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner"), null,
             () => { NvidiaChangeFolder_Click(this, new RoutedEventArgs()); Refresh(); },
             () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", f => _config.NvidiaFolder = f));
 
