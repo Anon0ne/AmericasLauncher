@@ -136,10 +136,16 @@ public partial class MainWindow
     private static string CnfAmdModsPath => Path.Combine(CnfAmdFolder, "mods");
 
     /// <summary>Shows one mods folder in its box and creates it when missing. Open is disabled if that fails.</summary>
-    private static void SetModsBox(TextBox? box, Button? open, string folder)
+    private static void SetModsBox(TextBox? box, Button? open, string folder, bool onlyWhenInstalled = false)
     {
         if (box == null || open == null) return;
         box.Text = folder;
+        // A CNF mods folder is made only once its runner is installed; before that the box just shows the path.
+        if (onlyWhenInstalled && !CnfRunnerInstalled(Path.GetDirectoryName(folder) ?? ""))
+        {
+            open.IsEnabled = Directory.Exists(folder);
+            return;
+        }
         try
         {
             Directory.CreateDirectory(folder);
@@ -154,9 +160,9 @@ public partial class MainWindow
     /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp and Larp-AMD.</summary>
     private void RefreshCnfModsBoxes()
     {
-        SetModsBox(CnfModsPathBox, CnfModsOpenButton, CnfModsPath);
-        SetModsBox(ModsCommunityPathBox, ModsCommunityOpenButton, CnfCommunityModsPath);
-        SetModsBox(ModsAmdPathBox, ModsAmdOpenButton, CnfAmdModsPath);
+        SetModsBox(CnfModsPathBox, CnfModsOpenButton, CnfModsPath, onlyWhenInstalled: true);
+        SetModsBox(ModsCommunityPathBox, ModsCommunityOpenButton, CnfCommunityModsPath, onlyWhenInstalled: true);
+        SetModsBox(ModsAmdPathBox, ModsAmdOpenButton, CnfAmdModsPath, onlyWhenInstalled: true);
     }
 
     private void CnfModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();

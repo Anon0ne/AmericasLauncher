@@ -231,6 +231,8 @@ Auto Update: OFF ||| อัปเดตอัตโนมัติ: ปิด
 Auto Update: ON ||| อัปเดตอัตโนมัติ: เปิด
 Discord RPC: OFF ||| Discord RPC: ปิด
 Discord RPC: ON ||| Discord RPC: เปิด
+Show Build: OFF ||| แสดง Build: ปิด
+Show Build: ON ||| แสดง Build: เปิด
 Current version ||| เวอร์ชันปัจจุบัน
 Current version: v{0} ||| เวอร์ชันปัจจุบัน: v{0}
 Update Now ||| อัปเดตทันที
@@ -667,11 +669,19 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| ลบ�
 Delete this local save? This cannot be undone. ||| ลบเซฟในเครื่องนี้ใช่ไหม? ไม่สามารถย้อนกลับได้
 Could not delete the save: {0} ||| ลบเซฟไม่สำเร็จ: {0}
 Deleted {0}. ||| ลบ {0} แล้ว
+Quit ||| ออก
+Folders ||| โฟลเดอร์
+soon ||| เร็วๆ นี้
+Update Available ||| มีการอัปเดตใหม่
+Launcher Language ||| ภาษาของลอนเชอร์
+Show Runners Name: ON ||| แสดงชื่อ runner: เปิด
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ runner บน Discord ขณะเกมทำงาน ปิดเพื่อแสดงเฉพาะ GTA VI
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity
 Pipeline / shared cache for Larp-AMD ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| แสดงสถานะ Americas Launcher บน Discord ขณะที่เปิดตัวเรียกใช้งานอยู่
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ Build ที่ใช้งานอยู่บน Discord ขณะที่เกมทำงานอยู่ ปิดเพื่อแสดงเฉพาะ GTA VI
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| ไฟล์ Original CNF ถูกสงสัยว่ามีไวรัสจากการตรวจจับผิดพลาด (false positive) จริง ๆ แล้วปลอดภัย กรุณาปลดการบล็อกใน Defender ด้วยตนเอง
 Mods for CNF may not work yet. This has not been tested. ||| ม็อดสำหรับ CNF อาจยังใช้ไม่ได้ เนื่องจากยังไม่ได้ทดสอบ
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods หากไม่มี Launcher จะสร้างให้ ไม่สามารถเปลี่ยนโฟลเดอร์ได้ที่นี่
@@ -923,7 +933,7 @@ Highest texture quality of vehicles. Takes effect at once. ||| คุณภา�
 Highest texture quality of weapons. Takes effect at once. ||| คุณภาพพื้นผิวสูงสุดของอาวุธ มีผลทันที
 Imposter quality ||| คุณภาพ Imposter
 Input: {0} ||| อินพุต: {0}
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน nvidia-FULL หรือ amd-FULL จาก github.com/gamingwithhomie/larp แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน nvidia-FULL หรือ amd-FULL จาก github.com/larpcity/larp แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
 Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน zip จาก github.com/iceboerg00/larp-amd แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
 Installed for: {0} ||| ติดตั้งสำหรับ: {0}
 Installed: {0} (up to date). ||| ติดตั้งแล้ว: {0} (เป็นเวอร์ชันล่าสุด)

@@ -1,4 +1,4 @@
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>BUY ME A COFFEE</b></a></h1>
+<h1 align="center">☕ <a href="https://ko-fi.com/americaslauncher"><b>BUY ME A COFFEE</b></a></h1>
 <p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
 
 **English** | [Türkçe](readme/README.tr.md) | [Русский](readme/README.ru.md) | [中文](readme/README.zh.md) | [Español](readme/README.es.md) | [Italiano](readme/README.it.md) | [Polski](readme/README.pl.md) | [Português (BR)](readme/README.pt-BR.md) | [हिन्दी](readme/README.hi.md) | [Українська](readme/README.uk.md) | [Français](readme/README.fr.md) | [ไทย](readme/README.th.md)
@@ -84,7 +84,7 @@ Under **Launch** there are four tabs. Each one has its own page.
 The CNF page has three cards at the top, from left to right. Click a card to open its steps and log below it. Click the same card again to hide them. Only one model is open at a time.
 
 - **Original CNF** (`original CNF build`): The original CNF build. Its folder is `%LOCALAPPDATA%\CNF-Larp` by default.
-- **Community CNF-Larp** (`Community CNF-Larp`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** selects the Windows NVIDIA package from [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (either `-windows-nvidia-FULL.zip` or `-windows-FULL.zip`). When that build is already installed, **Install last** downloads the release's small `-UPDATE.zip` over it instead, and falls back to the FULL zip if the update cannot be applied. Use **Install old** to select an older release or its Linux or Windows AMD build; it always downloads a FULL zip.
+- **Community CNF-Larp** (`Community CNF-Larp`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** selects the Windows NVIDIA package from [larpcity/larp](https://github.com/larpcity/larp) (either `-windows-nvidia-FULL.zip` or `-windows-FULL.zip`). When that build is already installed, **Install last** downloads the release's small `-UPDATE.zip` over it instead, and falls back to the FULL zip if the update cannot be applied. Use **Install old** to select an older release or its Linux or Windows AMD build; it always downloads a FULL zip.
 - **Larp-AMD** (`Community Larp for AMD Gpu`): A separate runner in `%LOCALAPPDATA%\CNF-Larp-AMD`. It installs the release zip from [iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd). Update zips are skipped.
 
 Each model has the same three steps:
@@ -116,7 +116,7 @@ The Home screen lists the runners recommended for each graphics card:
 | FoxHound | [git.gtahub.st/github/readmet3xt-lab--foxhound](https://git.gtahub.st/github/readmet3xt-lab--foxhound) |
 | ReVIctory | [github.com/ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | CNF (Original) | [git.gtahub.st/recklessfish/CNF-Larp](https://git.gtahub.st/recklessfish/CNF-Larp) |
-| Community CNF-Larp | [github.com/gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) |
+| Community CNF-Larp | [github.com/larpcity/larp](https://github.com/larpcity/larp) |
 | Larp-AMD | [github.com/iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd) |
 | Leila | [github.com/tshadofr/Leila](https://github.com/tshadofr/Leila) |
 | VIctory - SandBar | [github.com/SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |

@@ -240,6 +240,8 @@ Auto Update: OFF ||| Actualización automática: NO
 Auto Update: ON ||| Actualización automática: SÍ
 Discord RPC: OFF ||| Discord RPC: NO
 Discord RPC: ON ||| Discord RPC: SÍ
+Show Build: OFF ||| Mostrar compilación: NO
+Show Build: ON ||| Mostrar compilación: SÍ
 Current version ||| Versión actual
 Current version: v{0} ||| Versión actual: v{0}
 Update Now ||| Actualizar ahora
@@ -994,11 +996,19 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| Solo se
 Delete this local save? This cannot be undone. ||| ¿Eliminar este save local? No se puede deshacer.
 Could not delete the save: {0} ||| No se pudo eliminar el save: {0}
 Deleted {0}. ||| Eliminado {0}.
+Quit ||| Salir
+Folders ||| Carpetas
+soon ||| pronto
+Update Available ||| Actualización disponible
+Launcher Language ||| Idioma del launcher
+Show Runners Name: ON ||| Mostrar nombre del runner: ON
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Muestra el nombre del runner en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo GTA VI.
 Pipeline / shared cache for CNF ||| Pipeline / caché compartida de CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / caché compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Muestra el estado de Americas Launcher en Discord mientras el lanzador está abierto.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Muestra el nombre de la compilación activa en Discord mientras un juego está en ejecución. Desactívalo para mostrar solo GTA VI.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Se cree que el archivo de Original CNF contiene un virus por un falso positivo. En realidad es seguro. Debe quitar el bloqueo de Defender manualmente.
 Mods for CNF may not work yet. This has not been tested. ||| Los mods de CNF puede que aún no funcionen. No se ha probado.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. El launcher la crea si falta. La carpeta no se puede cambiar aquí.
@@ -1134,7 +1144,7 @@ original CNF build ||| compilación original de CNF
 Community CNF-Larp ||| CNF-Larp de la comunidad
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp comunitario para GPU AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga la versión nvidia-FULL o amd-FULL de github.com/gamingwithhomie/larp, luego ejecuta configure.cmd en el registro de abajo. Play ejecuta series-s.cmd o series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga la versión nvidia-FULL o amd-FULL de github.com/larpcity/larp, luego ejecuta configure.cmd en el registro de abajo. Play ejecuta series-s.cmd o series-x.cmd.
 Broken for now. It will be fixed later. ||| Por ahora está roto. Se arreglará más adelante.
 Please continue from the log below. ||| Continúe desde el registro de abajo.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga larp.zip, lo extrae y luego ejecuta configure.cmd en el registro de abajo. Play ejecuta series-s.cmd o series-x.cmd.

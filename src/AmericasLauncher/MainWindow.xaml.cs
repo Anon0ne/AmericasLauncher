@@ -58,6 +58,7 @@ public partial class MainWindow : Window
         CnfFolderOverride = _config.CnfFolder;
         CnfCommunityFolderOverride = _config.CnfCommunityFolder;
         CnfAmdFolderOverride = _config.CnfAmdFolder;
+        FoxHoundFolderOverride = _config.FoxHoundFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -83,6 +84,7 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = false;
         DiscordRpcToggle.IsChecked = _config.DiscordRpcEnabled;
+        DiscordRpcShowBuildToggle.IsChecked = _config.DiscordRpcShowBuild;
 
         // Restore the saved launcher language.
         _languageInit = true;
@@ -92,6 +94,8 @@ public partial class MainWindow : Window
         Localizer.Apply(this);
         AutoUpdateToggle.Content = "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
+        DiscordRpcShowBuildToggle.Content = _config.DiscordRpcShowBuild ? "Show Runners Name: ON" : "Show Runners Name: OFF";
+        DiscordRpcService.SetShowBuild(_config.DiscordRpcShowBuild);
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ApplyReviewBeforeBuild();
@@ -108,6 +112,7 @@ public partial class MainWindow : Window
         Loaded += (_, _) => { LocalBuildsNavButton.IsChecked = true; LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
+        Loaded += (_, _) => UpdateTitleSection(LocalBuildsNavButton);
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
@@ -189,13 +194,25 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// A runner install needs the game folder and exe. Without them nothing is installed:
-    /// the status line and the red banner ask for them in Settings.
+    /// a styled dialog names what is missing and offers Settings (the status line
+    /// and the red banner say it too, but those are easy to miss from another page).
     /// </summary>
     private bool RequireGamePaths()
     {
         if (GameSetupDone) return true;
         UpdateMissingPathsBanner();
-        SetStatus("Select Game Folder and Game Exe in Settings before installing a runner.", Hex("#F87171"));
+        var missing = new List<string>();
+        if (string.IsNullOrWhiteSpace(_config.GameFolder)) missing.Add("Game Folder");
+        if (string.IsNullOrWhiteSpace(_config.GameExe)) missing.Add("Game Executable");
+        var msg = $"Select {string.Join(" and ", missing)} in Settings before installing a runner.";
+        SetStatus(msg, Hex("#F87171"));
+        var win = NewDialog("Settings", 500, 210);
+        var open = new Button { Content = "Open Settings", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        open.Click += (_, _) => { win.Close(); SettingsNavButton.IsChecked = true; };
+        cancel.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new UIElement[] { Txt(msg, 14, "#F8FAFC") }, open, cancel);
+        win.ShowDialog();
         return false;
     }
 
@@ -381,6 +398,15 @@ public partial class MainWindow : Window
     }
 
     private string SelectedConsoleMode => "off";
+
+    /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
+    private void UpdateTitleSection(RadioButton? nav)
+    {
+        if (nav == null || TitleSectionText == null) return;
+        // The label is the last TextBlock that is not a badge (Folders has a "New" badge after its name).
+        var label = (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault(t => t.Text != "New")?.Text;
+        TitleSectionText.Text = string.IsNullOrWhiteSpace(label) ? "" : " - " + label;
+    }
 
     private void SetUpdateIndicator(bool available)
     {
@@ -1359,7 +1385,8 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || LocalBuildsView == null) return;
+        UpdateTitleSection(sender as RadioButton);
+        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || FoldersView == null || LocalBuildsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) UpdateOneClickState();
@@ -1368,6 +1395,8 @@ public partial class MainWindow : Window
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        FoldersView.Visibility = FoldersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (FoldersNavButton.IsChecked == true) RefreshFoldersPage();
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }
         if (SaveNavButton.IsChecked == true || ModsNavButton.IsChecked == true) RefreshCnfPaths();
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -2040,9 +2069,11 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Quit_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
-        try { Process.Start(new ProcessStartInfo("https://buymeacoffee.com/americaslauncher") { UseShellExecute = true }); }
+        try { Process.Start(new ProcessStartInfo("https://ko-fi.com/americaslauncher") { UseShellExecute = true }); }
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
@@ -2083,6 +2114,22 @@ public partial class MainWindow : Window
         _config.DiscordRpcEnabled = enabled;
         _configService.Save(_config);
         DiscordRpcService.SetEnabled(enabled);
+    }
+
+    private void DiscordRpcShowBuild_Changed(object sender, RoutedEventArgs e)
+    {
+        // The XAML sets the toggle's state before the config is loaded in the constructor; the constructor applies the saved value.
+        if (_config is null) return;
+        var enabled = DiscordRpcShowBuildToggle.IsChecked == true;
+        DiscordRpcShowBuildToggle.Content = enabled ? "Show Runners Name: ON" : "Show Runners Name: OFF";
+        if (_config.DiscordRpcShowBuild == enabled)
+        {
+            DiscordRpcService.SetShowBuild(enabled);
+            return;
+        }
+        _config.DiscordRpcShowBuild = enabled;
+        _configService.Save(_config);
+        DiscordRpcService.SetShowBuild(enabled);
     }
 
     private void ReviewBeforeBuild_Changed(object sender, RoutedEventArgs e)

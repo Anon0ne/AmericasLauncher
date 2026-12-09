@@ -15,6 +15,8 @@ namespace AmericasLauncher;
 
 public partial class MainWindow
 {
+    private bool _bindingsExpanded;
+
     private void CnfSettings_Expanded(object sender, RoutedEventArgs e)
     {
         if (ReferenceEquals(sender, e.OriginalSource)) LoadCnfSettings();
@@ -51,7 +53,7 @@ public partial class MainWindow
             var canEdit = file != null && (!community || File.Exists(file));
             CnfSettingsStatusText.Text = canEdit ? "The game reads these changes at its next start. Title settings: " + file
                 : "Start the game once to generate its title settings.";
-            var tabs = community ? new LarpCitySettingsTabs() : null;
+            var tabs = community ? new LarpCitySettingsTabs(_bindingsExpanded, expanded => _bindingsExpanded = expanded) : null;
             var packageSetsRate = false;
             if (tabs != null)
             {
@@ -146,6 +148,9 @@ public partial class MainWindow
         LabelCnfInput(picker, monitorLabel);
         if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
         pickerRow.Children.Add(picker);
+        var monitorNotice = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        pickerRow.Children.Add(monitorNotice);
         var updating = false;
         var peakField = NitsField("Peak luminance (nits)", 200, 10000, () => hdr.PeakNits, n => Save(hdr with { PeakNits = n }));
         var whiteField = NitsField("HUD paper white (nits)", 80, 500, () => hdr.PaperWhite, n => Save(hdr with { PaperWhite = n }));
@@ -184,16 +189,26 @@ public partial class MainWindow
         void Refresh(bool changedMonitor = false)
         {
             var displays = LarpCityDisplay.Connected();
-            var display = LarpCityDisplay.Select(displays, hdr.MonitorId);
-            var runner = displays.Find(d => d.DefaultOutput);
+            var selection = LarpCityDisplay.Select(displays, hdr);
+            var display = selection.Effective;
+            var noticeText = selection.FallbackNotice;
+            // Older launcher configs have only the device ID. Remember its label the first time we see it.
+            if (selection.Target is { } target && string.IsNullOrWhiteSpace(hdr.MonitorName))
+            {
+                try { Save(hdr with { MonitorName = target.Name }); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    noticeText = $"Could not save the monitor name: {ex.Message}";
+                }
+            }
             var choices = displays.Select(d => new ComboBoxItem
             {
                 Tag = d.Id,
                 Content = displays.Count(other => other.Name == d.Name) > 1 ? $"{d.Name} ({d.Device})" : d.Name
             }).ToList();
             choices.Insert(0, new ComboBoxItem { Tag = "", Content = "Runner default" });
-            var missing = hdr.MonitorId != null && displays.All(d => !string.Equals(d.Id, hdr.MonitorId, StringComparison.OrdinalIgnoreCase));
-            if (missing) choices.Add(new ComboBoxItem { Tag = hdr.MonitorId, Content = "Disconnected monitor (using runner default)" });
+            if (selection.FallbackNotice != null)
+                choices.Add(new ComboBoxItem { Tag = hdr.MonitorId, Content = hdr.MonitorName ?? "Saved monitor (unavailable)" });
             updating = true;
             try
             {
@@ -201,10 +216,12 @@ public partial class MainWindow
                 if (!picker.Items.Cast<ComboBoxItem>().Select(i => (i.Tag, i.Content))
                     .SequenceEqual(choices.Select(i => (i.Tag, i.Content))))
                     picker.ItemsSource = choices;
-                picker.SelectedValue = hdr.MonitorId ?? "";
+                picker.SelectedValue = selection.Target?.Id ?? hdr.MonitorId ?? "";
             }
             finally { updating = false; }
-            panel.IsEnabled = display?.Active != false && runner?.Active != false;
+            monitorNotice.Text = noticeText ?? "";
+            monitorNotice.Visibility = noticeText == null ? Visibility.Collapsed : Visibility.Visible;
+            panel.IsEnabled = display?.Active != false;
             panel.Opacity = panel.IsEnabled ? 1 : 0.55;
             peakField(display?.PeakNits, changedMonitor);
             whiteField(display?.WhiteNits ?? (display?.Active == true ? 150 : null), changedMonitor);
@@ -213,16 +230,18 @@ public partial class MainWindow
                 null => "Windows display information is unavailable. Manual HDR settings are available.",
                 { Active: false, Supported: false } => $"{display.Name} does not support HDR in its current configuration.",
                 { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
-                _ when runner?.Active == false => $"LarpCity also requires Windows HDR on its first output ({runner.Name}).",
                 _ => $"{display.Name} \u00b7 Windows HDR on" +
                     (display.PeakNits is int peak ? $" \u00b7 Windows peak {peak} nits" : " \u00b7 Windows peak unavailable") +
                     (display.WhiteNits is int white ? $" \u00b7 SDR white {white} nits" : "")
             };
+            if (selection.HdrNotice is { } notice) status.Text += Environment.NewLine + notice;
         }
         picker.SelectionChanged += (_, _) =>
         {
-            if (updating || picker.SelectedValue is not string id || id == (hdr.MonitorId ?? "")) return;
-            var saved = TryCnfSave(() => Save(hdr with { MonitorId = id.Length == 0 ? null : id }));
+            if (updating || picker.SelectedItem is not ComboBoxItem { Tag: string id } item
+                || string.Equals(id, hdr.MonitorId ?? "", StringComparison.OrdinalIgnoreCase)) return;
+            var saved = TryCnfSave(() => Save(hdr with { MonitorId = id.Length == 0 ? null : id,
+                MonitorName = id.Length == 0 ? null : item.Content as string }));
             Refresh(saved);
         };
         void DisplayChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(() => { if (group.IsLoaded) Refresh(); });

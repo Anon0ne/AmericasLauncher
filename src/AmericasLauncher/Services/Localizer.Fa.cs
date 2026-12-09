@@ -231,6 +231,8 @@ Auto Update: OFF ||| به‌روزرسانی خودکار: خاموش
 Auto Update: ON ||| به‌روزرسانی خودکار: روشن
 Discord RPC: OFF ||| Discord RPC: خاموش
 Discord RPC: ON ||| Discord RPC: روشن
+Show Build: OFF ||| نمایش نام نسخه: خاموش
+Show Build: ON ||| نمایش نام نسخه: روشن
 Current version ||| نسخهٔ فعلی
 Current version: v{0} ||| نسخهٔ فعلی: v{0}
 Update Now ||| همین حالا به‌روزرسانی کن
@@ -1076,11 +1078,19 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| فقط 
 Delete this local save? This cannot be undone. ||| این ذخیره محلی حذف شود؟ این کار قابل بازگشت نیست.
 Could not delete the save: {0} ||| حذف ذخیره انجام نشد: {0}
 Deleted {0}. ||| {0} حذف شد.
+Quit ||| خروج
+Folders ||| پوشه‌ها
+soon ||| به‌زودی
+Update Available ||| به‌روزرسانی موجود است
+Launcher Language ||| زبان لانچر
+Show Runners Name: ON ||| نمایش نام runner: روشن
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام runner را در Discord نشان می‌دهد. برای نمایش فقط GTA VI خاموش کنید.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / کش مشترک Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| وقتی لانچر باز است، وضعیت Americas Launcher را در Discord نشان بده.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام نسخه فعال را در Discord نشان بده. برای نمایش فقط GTA VI این گزینه را خاموش کنید.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| فایل Original CNF به‌اشتباه (false positive) ویروس تشخیص داده شده است. در واقع این فایل امن است. مسدودسازی آن را از طریق Defender به‌صورت دستی برطرف کنید.
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
@@ -1128,7 +1138,7 @@ original CNF build ||| نسخهٔ اصلی CNF
 Community CNF-Larp ||| CNF-Larp جامعه
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp جامعه برای GPU مربوط به AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ nvidia-FULL یا amd-FULL را از github.com/gamingwithhomie/larp دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ nvidia-FULL یا amd-FULL را از github.com/larpcity/larp دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
 Broken for now. It will be fixed later. ||| فعلاً خراب است. بعداً رفع خواهد شد.
 Please continue from the log below. ||| لطفاً از گزارش زیر ادامه دهید.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| نصب، فایل larp.zip را دریافت و استخراج می‌کند و سپس configure.cmd را در گزارش زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.

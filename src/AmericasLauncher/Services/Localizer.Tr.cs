@@ -232,6 +232,8 @@ Auto Update: OFF ||| Otomatik güncelleme: KAPALI
 Auto Update: ON ||| Otomatik güncelleme: AÇIK
 Discord RPC: OFF ||| Discord RPC: KAPALI
 Discord RPC: ON ||| Discord RPC: AÇIK
+Show Build: OFF ||| Derlemeyi göster: KAPALI
+Show Build: ON ||| Derlemeyi göster: AÇIK
 Current version ||| Geçerli sürüm
 Current version: v{0} ||| Geçerli sürüm: v{0}
 Update Now ||| Şimdi güncelle
@@ -984,11 +986,19 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| Yalnız
 Delete this local save? This cannot be undone. ||| Bu yerel kayıt silinsin mi? Bu işlem geri alınamaz.
 Could not delete the save: {0} ||| Kayıt silinemedi: {0}
 Deleted {0}. ||| {0} silindi.
+Quit ||| Çıkış
+Folders ||| Klasörler
+soon ||| yakında
+Update Available ||| Güncelleme mevcut
+Launcher Language ||| Launcher dili
+Show Runners Name: ON ||| Runner adını göster: AÇIK
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Bir oyun çalışırken Discord'da runner adını gösterir. Yalnızca GTA VI göstermek için kapatın.
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD için pipeline / ortak önbellek
 Show your Americas Launcher status on Discord while the launcher is open. ||| Launcher açıkken Americas Launcher durumunu Discord'da göster.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Oyun çalışırken etkin derleme adını Discord'da göster. Yalnızca GTA VI göstermek için kapatın.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually
 Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
@@ -1124,7 +1134,7 @@ original CNF build ||| orijinal CNF derlemesi
 Community CNF-Larp ||| Topluluk CNF-Larp
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| AMD Gpu için topluluk Larp'ı
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, github.com/gamingwithhomie/larp üzerinden nvidia-FULL veya amd-FULL sürümünü indirir, ardından aşağıdaki logda configure.cmd çalıştırır. Play, series-s.cmd veya series-x.cmd çalıştırır.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, github.com/larpcity/larp üzerinden nvidia-FULL veya amd-FULL sürümünü indirir, ardından aşağıdaki logda configure.cmd çalıştırır. Play, series-s.cmd veya series-x.cmd çalıştırır.
 Broken for now. It will be fixed later. ||| Şu an bozuk. İleride düzeltilecek.
 Please continue from the log below. ||| Lütfen aşağıdaki logdan ilerleyiniz.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve ardından aşağıdaki logda configure.cmd'yi çalıştırır. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.

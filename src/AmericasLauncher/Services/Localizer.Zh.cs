@@ -230,6 +230,8 @@ Auto Update: OFF ||| 自动更新：关闭
 Auto Update: ON ||| 自动更新：开启
 Discord RPC: OFF ||| Discord RPC：关闭
 Discord RPC: ON ||| Discord RPC：开启
+Show Build: OFF ||| 显示版本：关闭
+Show Build: ON ||| 显示版本：开启
 Current version ||| 当前版本
 Current version: v{0} ||| 当前版本：v{0}
 Update Now ||| 立即更新
@@ -986,11 +988,19 @@ Only local saves can be deleted. Saves from GitHub are not affected. ||| 只能�
 Delete this local save? This cannot be undone. ||| 删除此本地存档？此操作无法撤销。
 Could not delete the save: {0} ||| 无法删除存档：{0}
 Deleted {0}. ||| 已删除 {0}。
+Quit ||| 退出
+Folders ||| 文件夹
+soon ||| 即将推出
+Update Available ||| 有可用更新
+Launcher Language ||| 启动器语言
+Show Runners Name: ON ||| 显示 runner 名称：开
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| 游戏运行时在 Discord 中显示 runner 名称。关闭则只显示 GTA VI。
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD 的管线/共享缓存
 Show your Americas Launcher status on Discord while the launcher is open. ||| 启动器打开时，在 Discord 上显示 Americas Launcher 状态。
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| 游戏运行时在 Discord 上显示当前版本名称。关闭后仅显示 GTA VI。
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Original CNF 文件因误报被认为含有病毒，实际上是安全的。请通过 Defender 手动解除拦截。
 Mods for CNF may not work yet. This has not been tested. ||| CNF 的模组可能暂时无法使用，尚未测试。
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，启动器会创建它。此处无法更改该文件夹。
@@ -1125,7 +1135,7 @@ original CNF build ||| 原版 CNF 构建
 Community CNF-Larp ||| 社区 CNF-Larp
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| 适用于 AMD 显卡的社区 Larp
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安装会从 github.com/gamingwithhomie/larp 下载 nvidia-FULL 或 amd-FULL 版本，然后在下方日志中运行 configure.cmd。Play 运行 series-s.cmd 或 series-x.cmd。
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安装会从 github.com/larpcity/larp 下载 nvidia-FULL 或 amd-FULL 版本，然后在下方日志中运行 configure.cmd。Play 运行 series-s.cmd 或 series-x.cmd。
 Broken for now. It will be fixed later. ||| 目前已损坏，之后会修复。
 Please continue from the log below. ||| 请继续查看下方日志。
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，然后在下方日志中运行 configure.cmd。Play 会运行 series-s.cmd 或 series-x.cmd。

@@ -230,6 +230,8 @@ Auto Update: OFF ||| Actualización automática: non
 Auto Update: ON ||| Actualización automática: SI
 Discord RPC: OFF ||| Discord RPC: non
 Discord RPC: ON ||| Discord RPC: SI
+Show Build: OFF ||| Mostrar compilación: non
+Show Build: ON ||| Mostrar compilación: SI
 Current version ||| Versión actual
 Current version: v{0} ||| Versión actual: v{0}
 Update Now ||| Actualizar agora
@@ -969,6 +971,7 @@ Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Ori
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / caché compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Mostra o estado de Americas Launcher en Discord mentres o lanzador está aberto.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra o nome da compilación activa en Discord mentres un xogo está en execución. Desactívao para mostrar só GTA VI.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Crese que o arquivo de Orixinal CNF contén un virus por un falso positivo. En realidade é seguro. Debe quitar o bloqueo de Defender manualmente.
 Mods for CNF may not work yet. This has not been tested. ||| Os mods de CNF poida que aínda non funcionen. Non se probou.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. O iniciador créao se falta. O cartafol non se pode cambiar aquí.
@@ -1103,7 +1106,7 @@ original CNF build ||| compilación orixinal de CNF
 Community CNF-Larp ||| CNF-Larp da comunidade
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp comunitario para gpu AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga a versión nvidia-FULL ou amd-FULL de github.com/gamingwithhomie/larp, logo executa configure.cmd no rexistro de abaixo. Play executa series-s.cmd ou series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga a versión nvidia-FULL ou amd-FULL de github.com/larpcity/larp, logo executa configure.cmd no rexistro de abaixo. Play executa series-s.cmd ou series-x.cmd.
 Broken for now. It will be fixed later. ||| Por agora está roto. Arranxarase máis adiante.
 Please continue from the log below. ||| Continúe desde o rexistro de abaixo.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descarga larp.zip, extráeo e logo executa configure.cmd no rexistro de abaixo. Play executa series-s.cmd ou series-x.cmd.

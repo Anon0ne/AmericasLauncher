@@ -39,7 +39,10 @@ public sealed class LauncherUpdateService
     private static string GetCurrentVersion()
     {
         var v = typeof(LauncherUpdateService).Assembly.GetName().Version;
-        return v == null ? "0.0.0" : $"{v.Major}.{v.Minor}.{Math.Max(v.Build, 0)}";
+        if (v == null)
+            return "0.0.0";
+        var baseVersion = $"{v.Major}.{v.Minor}.{Math.Max(v.Build, 0)}";
+        return v.Revision > 0 ? $"{baseVersion}.{v.Revision}" : baseVersion;
     }
 
     private const string Repo = "isaac-btw/AmericasLauncher";
