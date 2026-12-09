@@ -191,9 +191,16 @@ public partial class MainWindow
             var displays = LarpCityDisplay.Connected();
             var selection = LarpCityDisplay.Select(displays, hdr);
             var display = selection.Effective;
+            var noticeText = selection.FallbackNotice;
             // Older launcher configs have only the device ID. Remember its label the first time we see it.
             if (selection.Target is { } target && string.IsNullOrWhiteSpace(hdr.MonitorName))
-                _config.CommunityHdr = hdr = hdr with { MonitorName = target.Name };
+            {
+                try { Save(hdr with { MonitorName = target.Name }); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    noticeText = $"Could not save the monitor name: {ex.Message}";
+                }
+            }
             var choices = displays.Select(d => new ComboBoxItem
             {
                 Tag = d.Id,
@@ -212,8 +219,8 @@ public partial class MainWindow
                 picker.SelectedValue = selection.Target?.Id ?? hdr.MonitorId ?? "";
             }
             finally { updating = false; }
-            monitorNotice.Text = selection.FallbackNotice ?? "";
-            monitorNotice.Visibility = selection.FallbackNotice == null ? Visibility.Collapsed : Visibility.Visible;
+            monitorNotice.Text = noticeText ?? "";
+            monitorNotice.Visibility = noticeText == null ? Visibility.Collapsed : Visibility.Visible;
             panel.IsEnabled = display?.Active != false;
             panel.Opacity = panel.IsEnabled ? 1 : 0.55;
             peakField(display?.PeakNits, changedMonitor);
