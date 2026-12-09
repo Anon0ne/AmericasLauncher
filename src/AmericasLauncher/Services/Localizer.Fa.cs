@@ -1083,6 +1083,8 @@ Folders ||| پوشه‌ها
 soon ||| به‌زودی
 Update Available ||| به‌روزرسانی موجود است
 Launcher Language ||| زبان لانچر
+Show Runners Name: ON ||| نمایش نام runner: روشن
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام runner را در Discord نشان می‌دهد. برای نمایش فقط GTA VI خاموش کنید.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

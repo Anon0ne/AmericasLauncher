@@ -993,6 +993,8 @@ Folders ||| 文件夹
 soon ||| 即将推出
 Update Available ||| 有可用更新
 Launcher Language ||| 启动器语言
+Show Runners Name: ON ||| 显示 runner 名称：开
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| 游戏运行时在 Discord 中显示 runner 名称。关闭则只显示 GTA VI。
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

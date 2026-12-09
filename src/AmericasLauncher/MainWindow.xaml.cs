@@ -91,7 +91,7 @@ public partial class MainWindow : Window
         Localizer.Apply(this);
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
-        DiscordRpcShowBuildToggle.Content = _config.DiscordRpcShowBuild ? "Show Build: ON" : "Show Build: OFF";
+        DiscordRpcShowBuildToggle.Content = _config.DiscordRpcShowBuild ? "Show Runners Name: ON" : "Show Runners Name: OFF";
         DiscordRpcService.SetShowBuild(_config.DiscordRpcShowBuild);
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
@@ -2102,7 +2102,7 @@ public partial class MainWindow : Window
         // The XAML sets the toggle's state before the config is loaded in the constructor; the constructor applies the saved value.
         if (_config is null) return;
         var enabled = DiscordRpcShowBuildToggle.IsChecked == true;
-        DiscordRpcShowBuildToggle.Content = enabled ? "Show Build: ON" : "Show Build: OFF";
+        DiscordRpcShowBuildToggle.Content = enabled ? "Show Runners Name: ON" : "Show Runners Name: OFF";
         if (_config.DiscordRpcShowBuild == enabled)
         {
             DiscordRpcService.SetShowBuild(enabled);

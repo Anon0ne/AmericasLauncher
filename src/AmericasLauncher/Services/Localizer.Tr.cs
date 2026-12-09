@@ -991,6 +991,8 @@ Folders ||| Klasörler
 soon ||| yakında
 Update Available ||| Güncelleme mevcut
 Launcher Language ||| Launcher dili
+Show Runners Name: ON ||| Runner adını göster: AÇIK
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Bir oyun çalışırken Discord'da runner adını gösterir. Yalnızca GTA VI göstermek için kapatın.
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

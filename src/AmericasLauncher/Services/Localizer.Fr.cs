@@ -1001,6 +1001,8 @@ Folders ||| Dossiers
 soon ||| bientôt
 Update Available ||| Mise à jour disponible
 Launcher Language ||| Langue du launcher
+Show Runners Name: ON ||| Afficher le nom du runner : ON
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Affiche le nom du runner sur Discord pendant qu'un jeu tourne. Désactivez pour n'afficher que GTA VI.
 Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache partagé pour Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache partagé pour Larpcity

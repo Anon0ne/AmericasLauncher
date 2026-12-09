@@ -649,7 +649,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <!-- Title centered over the sidebar column, then the current page in grey -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Image Source="/assets/logo.png" FlowDirection="LeftToRight" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
                     <TextBlock x:Name="TitleBarText"
                                Text="Americas Launcher"
@@ -2473,6 +2473,7 @@
                     <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820" Margin="0,0,0,16">
@@ -3154,7 +3155,8 @@
 
 
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Width="300" Margin="24,72,0,16" VerticalAlignment="Top">
+                    <Border Grid.Column="1" Width="1" Background="#3B4659" Margin="12,0,12,16" VerticalAlignment="Stretch"/>
+                    <StackPanel Grid.Column="2" Width="300" Margin="0,72,0,16" VerticalAlignment="Top">
                         <!-- Launcher language -->
                         <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
                             <StackPanel>
@@ -3179,50 +3181,53 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Options: toggles only; each description shows on hover -->
                         <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
-                            <StackPanel>
-                                <ToggleButton x:Name="ReviewBeforeBuildToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Review Before Build: OFF"
-                                              IsChecked="False"
-                                              ToolTip="Splits Install / Update into Update Source (downloads the runner with git, builds and runs nothing) and Build (builds the downloaded source without updating it), so a runner's new code can be checked before it is built."
-                                              Margin="0,0,0,14"
-                                              Checked="ReviewBeforeBuild_Changed"
-                                              Unchecked="ReviewBeforeBuild_Changed"/>
-                                <ToggleButton x:Name="ShowPreLaunchTipsToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Show Pre-launch Tips: ON"
-                                              IsChecked="True"
-                                              ToolTip="Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time."
-                                              Margin="0,0,0,14"
-                                              Checked="ShowPreLaunchTips_Changed"
-                                              Unchecked="ShowPreLaunchTips_Changed"/>
-                                <ToggleButton x:Name="ControllerNavToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Controller Navigation: ON"
-                                              IsChecked="True"
-                                              ToolTip="Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows."
-                                              Margin="0,0,0,14"
-                                              Checked="ControllerNav_Changed"
-                                              Unchecked="ControllerNav_Changed"/>
-                                <ToggleButton x:Name="DiscordRpcToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Discord RPC: ON"
-                                              IsChecked="True"
-                                              ToolTip="Show your Americas Launcher status on Discord while the launcher is open."
-                                              Margin="0,0,0,14"
-                                              Checked="DiscordRpc_Changed"
-                                              Unchecked="DiscordRpc_Changed"/>
-                                <ToggleButton x:Name="DiscordRpcShowBuildToggle"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Show Build: ON"
-                                              IsChecked="True"
-                                              ToolTip="Show the active build name on Discord while a game is running. Turn this off to only show GTA VI."
-                                              Margin="0"
-                                              Checked="DiscordRpcShowBuild_Changed"
-                                              Unchecked="DiscordRpcShowBuild_Changed"/>
-                            </StackPanel>
+                            <ToggleButton x:Name="ReviewBeforeBuildToggle"
+                                          Style="{StaticResource SwitchToggleStyle}"
+                                          Content="Review Before Build: OFF"
+                                          IsChecked="False"
+                                          ToolTip="Splits Install / Update into Update Source (downloads the runner with git, builds and runs nothing) and Build (builds the downloaded source without updating it), so a runner's new code can be checked before it is built."
+                                          Margin="0,0,0,0"
+                                          Checked="ReviewBeforeBuild_Changed"
+                                          Unchecked="ReviewBeforeBuild_Changed"/>
+                        </Border>
+                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <ToggleButton x:Name="ShowPreLaunchTipsToggle"
+                                          Style="{StaticResource SwitchToggleStyle}"
+                                          Content="Show Pre-launch Tips: ON"
+                                          IsChecked="True"
+                                          ToolTip="Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time."
+                                          Margin="0,0,0,0"
+                                          Checked="ShowPreLaunchTips_Changed"
+                                          Unchecked="ShowPreLaunchTips_Changed"/>
+                        </Border>
+                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <ToggleButton x:Name="ControllerNavToggle"
+                                          Style="{StaticResource SwitchToggleStyle}"
+                                          Content="Controller Navigation: ON"
+                                          IsChecked="True"
+                                          ToolTip="Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows."
+                                          Margin="0,0,0,0"
+                                          Checked="ControllerNav_Changed"
+                                          Unchecked="ControllerNav_Changed"/>
+                        </Border>
+                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <ToggleButton x:Name="DiscordRpcToggle"
+                                          Style="{StaticResource SwitchToggleStyle}"
+                                          Content="Discord RPC: ON"
+                                          IsChecked="True"
+                                          ToolTip="Show your Americas Launcher status on Discord while the launcher is open."
+                                          Margin="0,0,0,14"
+                                          Checked="DiscordRpc_Changed"
+                                          Unchecked="DiscordRpc_Changed"/>
+                            <ToggleButton x:Name="DiscordRpcShowBuildToggle"
+                                          Style="{StaticResource SwitchToggleStyle}"
+                                          Content="Show Runners Name: ON"
+                                          IsChecked="True"
+                                          ToolTip="Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI."
+                                          Margin="24,0,0,0" IsEnabled="{Binding IsChecked, ElementName=DiscordRpcToggle}"
+                                          Checked="DiscordRpcShowBuild_Changed"
+                                          Unchecked="DiscordRpcShowBuild_Changed"/>
                         </Border>
                     </StackPanel>
                     </Grid>

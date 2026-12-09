@@ -674,6 +674,8 @@ Folders ||| โฟลเดอร์
 soon ||| เร็วๆ นี้
 Update Available ||| มีการอัปเดตใหม่
 Launcher Language ||| ภาษาของลอนเชอร์
+Show Runners Name: ON ||| แสดงชื่อ runner: เปิด
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ runner บน Discord ขณะเกมทำงาน ปิดเพื่อแสดงเฉพาะ GTA VI
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity
