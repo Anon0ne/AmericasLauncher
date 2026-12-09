@@ -61,7 +61,10 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
         var hwnd = new HWND(handle);
         Span<char> name = stackalloc char[64];
         var length = PInvoke.GetClassName(hwnd, name);
-        if (!name[..length].SequenceEqual("larp") || !PInvoke.GetWindowRect(hwnd, out var rect)) return false;
+        // LarpCity presents into the title's window when available, or its own "larp" window as a fallback.
+        var windowClass = name[..length];
+        if (!(windowClass.SequenceEqual("sgaWindowClass") || windowClass.SequenceEqual("larp"))
+            || !PInvoke.GetWindowRect(hwnd, out var rect)) return false;
         var source = new MONITORINFO { cbSize = (uint)Marshal.SizeOf<MONITORINFO>() };
         if (!PInvoke.GetMonitorInfo(PInvoke.MonitorFromWindow(hwnd, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST), ref source)) return false;
         if (source.rcMonitor.Equals(Bounds)) return true;
@@ -76,9 +79,11 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
             width = targetWidth;
             height = targetHeight - trim;
         }
-        return PInvoke.SetWindowPos(hwnd, default, Bounds.left + Math.Max(0, (targetWidth - width) / 2),
+        if (!PInvoke.SetWindowPos(hwnd, default, Bounds.left + Math.Max(0, (targetWidth - width) / 2),
             Bounds.top + Math.Max(0, (targetHeight - height) / 2), width, height,
-            SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER);
+            SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER)) return false;
+        return PInvoke.GetMonitorInfo(PInvoke.MonitorFromWindow(hwnd, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST), ref source)
+            && source.rcMonitor.Equals(Bounds);
     }
 
     private static unsafe (string Id, string Name, bool? Supported, int? White) TargetInfo(string device)
