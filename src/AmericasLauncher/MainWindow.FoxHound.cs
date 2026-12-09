@@ -20,7 +20,10 @@ public partial class MainWindow
     private bool _foxBusy;
     private string? _foxNote;   // the last result or problem, shown instead of the default status line
 
-    private static string FoxHoundRoot => Path.Combine(Paths.Root, "foxhound");
+    /// <summary>The folder the user picked for FoxHound (Folders page). Empty means the default folder.</summary>
+    internal static string FoxHoundFolderOverride = "";
+
+    private static string FoxHoundRoot => string.IsNullOrWhiteSpace(FoxHoundFolderOverride) ? Path.Combine(Paths.Root, "foxhound") : FoxHoundFolderOverride;
     private static string FoxHoundExe => Path.Combine(FoxHoundRoot, "Foxhound.exe");
     private static bool FoxHoundInstalled => File.Exists(FoxHoundExe);
 

@@ -852,12 +852,10 @@
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="FoldersNavButton" GroupName="Nav"
-                                     Style="{StaticResource NavRadioStyle}"
-                                     IsEnabled="False">
+                                     Style="{StaticResource NavRadioStyle}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📁" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Folders" VerticalAlignment="Center"/>
-                                <TextBlock Text="soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="Normal" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -1334,10 +1332,6 @@
                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                     <StackPanel MinWidth="200">
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Change folder" Margin="0,0,0,6"
-                                                ToolTip="Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded." Click="NvidiaChangeFolder_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Check manually added exe"
-                                                ToolTip="Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown." Click="NvidiaCheckManual_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
                                                 ToolTip="Deletes the darner.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about darner" Margin="0,6,0,0"
@@ -1801,8 +1795,6 @@
                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                     <StackPanel MinWidth="200">
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Check manually added exe"
-                                                ToolTip="Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches." Click="ReVIctoryCheckManual_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete victory.exe in folder"
                                                 ToolTip="Deletes the victory.exe in the game folder." Click="ReVIctoryDeleteExe_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about ReVIctory" Margin="0,6,0,0"
@@ -1919,10 +1911,6 @@
                                  HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
                             <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                               <StackPanel MinWidth="200">
-                                <Button Style="{StaticResource SecondaryButton}" Content="Check manually added CNF" Margin="0,6,0,0"
-                                        ToolTip="Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder." Click="CnfCheckFolder_Click"/>
-                                <Button Style="{StaticResource SecondaryButton}" Content="Move CNF folder" Margin="0,6,0,0"
-                                        ToolTip="Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place." Click="CnfMoveFolder_Click"/>
                                 <Button x:Name="CnfSetDefaultFolderButton" Style="{StaticResource SecondaryButton}" Content="Set default folder" Margin="0,6,0,0" Visibility="Collapsed"
                                         ToolTip="Use the standard CNF-Larp folder in your AppData again. Files are not moved." Click="CnfSetDefaultFolder_Click"/>
                               </StackPanel>
@@ -2299,6 +2287,9 @@
                 </ScrollViewer>
 
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
+                <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="FoldersPanel" Margin="24,20" MaxWidth="820" HorizontalAlignment="Left"/>
+                </ScrollViewer>
                 <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <Grid Margin="0,0,0,16">
                         <Grid.ColumnDefinitions>

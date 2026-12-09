@@ -22,6 +22,7 @@ public sealed class AppConfig
     /// <summary>The Larp-AMD folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp-AMD.</summary>
     public string CnfAmdFolder { get; set; } = "";
     public string ReVIctoryFolder { get; set; } = "";
+    public string FoxHoundFolder { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>
     public string NvidiaTag { get; set; } = "";
