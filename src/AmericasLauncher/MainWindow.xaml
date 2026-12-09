@@ -3144,7 +3144,7 @@
 
 
                     </StackPanel>
-                    <Border Grid.Column="1" Width="1" Background="#3B4659" Margin="0,0,0,16" VerticalAlignment="Stretch"/>
+                    <Border Grid.Column="1" Width="1" Background="#3B4659" Margin="4,0,4,16" VerticalAlignment="Stretch"/>
                     <StackPanel Grid.Column="2" Width="300" Margin="0,72,0,16" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <!-- Launcher language -->
                         <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
