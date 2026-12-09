@@ -1136,7 +1136,7 @@ original CNF build ||| build original do CNF
 Community CNF-Larp ||| CNF-Larp da comunidade
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp da comunidade para GPU AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install baixa a versão nvidia-FULL ou amd-FULL de github.com/gamingwithhomie/larp e depois executa configure.cmd no log abaixo. Play executa series-s.cmd ou series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install baixa a versão nvidia-FULL ou amd-FULL de github.com/larpcity/larp e depois executa configure.cmd no log abaixo. Play executa series-s.cmd ou series-x.cmd.
 Broken for now. It will be fixed later. ||| Está quebrado no momento. Será corrigido depois.
 Please continue from the log below. ||| Continue pelo log abaixo.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install baixa o larp.zip, extrai e depois executa o configure.cmd no log abaixo. Play executa series-s.cmd ou series-x.cmd.

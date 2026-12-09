@@ -9,15 +9,15 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// The community runners. Community CNF-Larp (gamingwithhomie/larp) installs the FULL builds:
+/// The community runners. Community CNF-Larp (larpcity/larp) installs the FULL builds:
 /// Windows NVIDIA builds use -windows-nvidia-FULL.zip or, since v1.2.0, -windows-FULL.zip.
 /// Install of the newest release over an installed folder downloads the matching -UPDATE.zip instead.
 /// Larp-AMD (iceboerg00/larp-amd) downloads its release zip, skipping update zips.
 /// </summary>
 public partial class MainWindow
 {
-    private const string CommunityApi = "https://api.github.com/repos/gamingwithhomie/larp";
-    private const string CommunityPage = "https://github.com/gamingwithhomie/larp";
+    private const string CommunityApi = "https://api.github.com/repos/larpcity/larp";
+    private const string CommunityPage = "https://github.com/larpcity/larp";
     private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
     private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
 
@@ -236,6 +236,7 @@ public partial class MainWindow
                     _cnfLatestTag = JsonText(found, "tag_name");
                     _cnfLatestUrl = chosenUrl;
                     _cnfLatestUpdateUrl = CnfActive == CnfRunner.Community ? CommunityUpdateUrl(found, chosenUrl) : null;
+                    _cnfUnreachable = false;
                     return true;
                 }
             }
@@ -246,7 +247,9 @@ public partial class MainWindow
             _cnfLatestTag = null;
             _cnfLatestUrl = null;
             _cnfLatestUpdateUrl = null;
-            _cnfNote = CnfReadError("Could not read the community releases", ex);
+            _cnfUnreachable = IsNetworkError(ex);
+            _cnfNote = CnfReadError("Could not read the community releases", ex,
+                CnfActive == CnfRunner.Amd ? AmdApi : CommunityApi);
             return false;
         }
     }

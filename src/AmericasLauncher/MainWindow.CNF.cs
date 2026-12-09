@@ -22,11 +22,22 @@ public partial class MainWindow
     private const string CnfUnreachableText = "Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again.";
 
     /// <summary>The text for a failed CNF page request. A network failure (site blocked or down) gets a plain explanation; other errors keep their message.</summary>
-    private static string CnfReadError(string what, Exception ex)
+    private static string CnfReadError(string what, Exception ex, string? site = null)
     {
-        var network = ex is System.Net.Http.HttpRequestException or System.Threading.Tasks.TaskCanceledException or System.Net.Sockets.SocketException
+        if (!IsNetworkError(ex)) return what + ": " + ex.Message;
+        if (string.IsNullOrEmpty(site) || string.Equals(site, CnfSite, StringComparison.OrdinalIgnoreCase))
+            return CnfUnreachableText;
+        var host = Uri.TryCreate(site, UriKind.Absolute, out var uri) ? uri.Host : site;
+        return $"Could not connect to {host}. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again.";
+    }
+
+    /// <summary>True for a connection-level failure (the site is blocked or down). An HTTP error answer
+    /// (a 403 rate limit, a 404, ...) is not one: it keeps its message, so the real cause is shown.</summary>
+    private static bool IsNetworkError(Exception ex)
+    {
+        if (ex is System.Net.Http.HttpRequestException http && http.StatusCode.HasValue) return false;
+        return ex is System.Net.Http.HttpRequestException or System.Threading.Tasks.TaskCanceledException or System.Net.Sockets.SocketException
             || ex.InnerException is System.Net.Sockets.SocketException;
-        return network ? CnfUnreachableText : what + ": " + ex.Message;
     }
 
     private const string CnfSite = "https://git.gtahub.st";
@@ -38,6 +49,8 @@ public partial class MainWindow
     private bool _cnfRunning;
     private bool _cnfConfiguring;
     private string? _cnfNote;
+    /// <summary>True when the last CNF request failed at the connection level (its site is unreachable).</summary>
+    private bool _cnfUnreachable;
     private string? _cnfLatestTag;
     private string? _cnfLatestUrl;
     /// <summary>The UPDATE zip of the newest Community CNF-Larp release, null when it has none.</summary>
@@ -152,7 +165,7 @@ public partial class MainWindow
         }
         if (CnfManualHintText != null)
         {
-            var unreachable = _cnfNote == CnfUnreachableText;
+            var unreachable = _cnfUnreachable;
             CnfManualHintText.Visibility = unreachable ? Visibility.Visible : Visibility.Collapsed;
             if (unreachable && CnfManualHintText.Inlines.Count == 0)
             {
@@ -174,6 +187,7 @@ public partial class MainWindow
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
+        if (CnfGitHubButton != null) CnfGitHubButton.ToolTip = CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage;
         // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.
         CnfInstallOldButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Select Build(All)" : "Install old");
         CnfInstallLastButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Stable Last" : "Install last");
@@ -220,12 +234,14 @@ public partial class MainWindow
             if (tag.Length == 0 || url.Length == 0) throw new InvalidOperationException($"the newest release has no {CnfZipName}.");
             _cnfLatestTag = tag;
             _cnfLatestUrl = url;
+            _cnfUnreachable = false;
             return true;
         }
         catch (Exception ex)
         {
             _cnfLatestTag = null;
             _cnfLatestUrl = null;
+            _cnfUnreachable = IsNetworkError(ex);
             _cnfNote = CnfReadError("Could not read the CNF release page", ex);
             return false;
         }
@@ -307,13 +323,14 @@ public partial class MainWindow
         CnfActive = runner;
         _cnfExpanded = true;
         _cnfNote = null;
+        _cnfUnreachable = false;
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
         CnfDetailPanel.Visibility = Visibility.Visible;
         UpdateCnfCards();
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
-            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
@@ -333,6 +350,7 @@ public partial class MainWindow
         _cnfExpanded = !(_cnfExpanded && CnfActive == runner);
         CnfActive = runner;
         _cnfNote = null;
+        _cnfUnreachable = false;
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
         _cnfLatestUpdateUrl = null;
@@ -340,7 +358,7 @@ public partial class MainWindow
         UpdateCnfCards();
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
-            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
@@ -678,12 +696,14 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            _cnfNote = CnfReadError("Could not load the CNF releases", ex);
+            _cnfNote = CnfReadError("Could not load the CNF releases", ex,
+                CnfActive == CnfRunner.Amd ? AmdApi : CnfActive == CnfRunner.Community ? CommunityApi : CnfSite);
+            _cnfUnreachable = IsNetworkError(ex);
         }
         finally
         {
             _cnfBusy = false;
-            if (list.Count > 0) _cnfNote = null;
+            if (list.Count > 0) { _cnfNote = null; _cnfUnreachable = false; }
             UpdateCnfState();
         }
         if (list.Count == 0)

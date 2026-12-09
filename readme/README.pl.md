@@ -84,7 +84,7 @@ Pod **Launch** znajdują się cztery zakładki. Każda ma własną stronę.
 Strona CNF ma trzy karty na górze, od lewej do prawej. Kliknij kartę, aby otworzyć jej kroki i log poniżej. Kliknij tę samą kartę ponownie, aby je ukryć. Naraz otwarty jest tylko jeden model.
 
 - **Original CNF** (`original CNF build`): Oryginalna kompilacja CNF. Jej domyślny folder to `%LOCALAPPDATA%\CNF-Larp`.
-- **Community CNF-Larp** (`Community CNF-Larp`): Osobny runner w `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** wybiera paczkę Windows NVIDIA z [gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) (`-windows-nvidia-FULL.zip` lub od v1.2.0 `-windows-FULL.zip`). Gdy ta wersja jest już zainstalowana, **Install last** pobiera zamiast tego małą paczkę `-UPDATE.zip` i nakłada ją na instalację, a w razie problemów wraca do pobrania paczki FULL. Użyj **Install old**, aby wybrać starsze wydanie albo kompilację Linux lub Windows AMD — ta opcja zawsze pobiera paczkę FULL.
+- **Community CNF-Larp** (`Community CNF-Larp`): Osobny runner w `%LOCALAPPDATA%\CNF-Larp-Community`. **Install last** wybiera paczkę Windows NVIDIA z [larpcity/larp](https://github.com/larpcity/larp) (`-windows-nvidia-FULL.zip` lub od v1.2.0 `-windows-FULL.zip`). Gdy ta wersja jest już zainstalowana, **Install last** pobiera zamiast tego małą paczkę `-UPDATE.zip` i nakłada ją na instalację, a w razie problemów wraca do pobrania paczki FULL. Użyj **Install old**, aby wybrać starsze wydanie albo kompilację Linux lub Windows AMD — ta opcja zawsze pobiera paczkę FULL.
 - **Larp-AMD** (`Community Larp for AMD Gpu`): Osobny runner w `%LOCALAPPDATA%\CNF-Larp-AMD`. Instaluje paczkę zip wydania z [iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd). Paczki aktualizacyjne są pomijane.
 
 Każdy model ma te same trzy kroki:
@@ -114,7 +114,7 @@ Ekran główny wyświetla runnery polecane dla każdej karty graficznej:
 | FoxHound | [git.gtahub.st/github/readmet3xt-lab--foxhound](https://git.gtahub.st/github/readmet3xt-lab--foxhound) |
 | ReVIctory | [github.com/ReTerryDavis/ReVIctory](https://github.com/ReTerryDavis/ReVIctory) |
 | CNF (Original) | [git.gtahub.st/recklessfish/CNF-Larp](https://git.gtahub.st/recklessfish/CNF-Larp) |
-| Community CNF-Larp | [github.com/gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) |
+| Community CNF-Larp | [github.com/larpcity/larp](https://github.com/larpcity/larp) |
 | Larp-AMD | [github.com/iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd) |
 | Leila | [github.com/tshadofr/Leila](https://github.com/tshadofr/Leila) |
 | VIctory - SandBar | [github.com/SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |
