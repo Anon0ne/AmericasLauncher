@@ -452,7 +452,7 @@ public partial class MainWindow
         try
         {
             var releases = await GetCommunityApiAsync(CnfRunner.Community, "releases?per_page=30");
-            if (releases.ValueKind == JsonValueKind.Array)
+            if (releases.ValueKind == System.Text.Json.JsonValueKind.Array)
                 foreach (var release in releases.EnumerateArray())
                 {
                     var tag = JsonText(release, "tag_name");
