@@ -87,8 +87,13 @@ internal sealed class LarpCitySettingsTabs
                 if (section == "Bindings")
                 {
                     // Long list of keys: a collapsed expander, closed on first open.
-                    content.Children.Add(new Expander { Header = section, IsExpanded = false, Margin = new Thickness(0, 10, 0, 6),
-                        Foreground = Brushes.White, Content = rows });
+                    // The header is a white TextBlock: a string header takes the theme's dark text color.
+                    content.Children.Add(new Expander
+                    {
+                        Header = new TextBlock { Text = section, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+                        IsExpanded = false, Margin = new Thickness(0, 10, 0, 6),
+                        Foreground = Brushes.White, Content = rows,
+                    });
                     continue;
                 }
                 content.Children.Add(new TextBlock { Text = section, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White,
