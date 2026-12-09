@@ -992,6 +992,7 @@ Quit ||| 退出
 Folders ||| 文件夹
 soon ||| 即将推出
 Update Available ||| 有可用更新
+Launcher Language ||| 启动器语言
 Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
 Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存

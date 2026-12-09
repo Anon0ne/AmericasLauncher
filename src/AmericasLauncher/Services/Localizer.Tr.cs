@@ -990,6 +990,7 @@ Quit ||| Çıkış
 Folders ||| Klasörler
 soon ||| yakında
 Update Available ||| Güncelleme mevcut
+Launcher Language ||| Launcher dili
 Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak önbellek
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek

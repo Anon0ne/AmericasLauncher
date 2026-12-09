@@ -1000,6 +1000,7 @@ Quit ||| Выход
 Folders ||| Папки
 soon ||| скоро
 Update Available ||| Доступно обновление
+Launcher Language ||| Язык лаунчера
 Pipeline / shared cache for CNF ||| Pipeline / общий кэш для CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / общий кэш для Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Larpcity

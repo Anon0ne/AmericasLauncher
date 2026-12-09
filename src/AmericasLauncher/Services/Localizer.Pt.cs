@@ -998,6 +998,7 @@ Quit ||| Sair
 Folders ||| Pastas
 soon ||| em breve
 Update Available ||| Atualização disponível
+Launcher Language ||| Idioma do launcher
 Pipeline / shared cache for CNF ||| Pipeline / cache compartilhado do CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache compartilhado do Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache compartilhado do Larpcity

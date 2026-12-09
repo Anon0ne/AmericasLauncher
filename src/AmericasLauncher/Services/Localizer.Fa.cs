@@ -1082,6 +1082,7 @@ Quit ||| خروج
 Folders ||| پوشه‌ها
 soon ||| به‌زودی
 Update Available ||| به‌روزرسانی موجود است
+Launcher Language ||| زبان لانچر
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

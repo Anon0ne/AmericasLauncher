@@ -673,6 +673,7 @@ Quit ||| ออก
 Folders ||| โฟลเดอร์
 soon ||| เร็วๆ นี้
 Update Available ||| มีการอัปเดตใหม่
+Launcher Language ||| ภาษาของลอนเชอร์
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity

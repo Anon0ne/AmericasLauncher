@@ -989,6 +989,7 @@ Quit ||| Zakończ
 Folders ||| Foldery
 soon ||| wkrótce
 Update Available ||| Dostępna aktualizacja
+Launcher Language ||| Język launchera
 Pipeline / shared cache for CNF ||| Pipeline / wspólny cache dla CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / wspólny cache dla Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / wspólny cache dla Larpcity

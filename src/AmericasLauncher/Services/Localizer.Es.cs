@@ -1000,6 +1000,7 @@ Quit ||| Salir
 Folders ||| Carpetas
 soon ||| pronto
 Update Available ||| Actualización disponible
+Launcher Language ||| Idioma del launcher
 Pipeline / shared cache for CNF ||| Pipeline / caché compartida de CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / caché compartida de Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / caché compartida de Larpcity

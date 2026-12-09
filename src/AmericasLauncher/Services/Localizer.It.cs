@@ -1000,6 +1000,7 @@ Quit ||| Esci
 Folders ||| Cartelle
 soon ||| presto
 Update Available ||| Aggiornamento disponibile
+Launcher Language ||| Lingua del launcher
 Pipeline / shared cache for CNF ||| Pipeline / cache condivisa per CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache condivisa per Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache condivisa per Larpcity
