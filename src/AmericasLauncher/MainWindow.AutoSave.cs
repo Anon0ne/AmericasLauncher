@@ -59,7 +59,11 @@ public partial class MainWindow
         if (AutoSaveInstallButton == null) return;
         AutoSaveInstallButton.IsEnabled = !_autoSaveBusy;
         AutoSaveReSaveButton.IsEnabled = !_autoSaveBusy && AutoSaveHasBackup();
+        AutoSaveDeleteButton.IsEnabled = !_autoSaveBusy
+            && AutoSaveListBox.SelectedItem is AutoSaveItem selected && IsLocalSave(selected);
     }
+
+    private void AutoSaveListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) => UpdateAutoSaveButtons();
 
     /// <summary>
     /// Builds the raw download URL with the file name percent-encoded. GitHub's contents API leaves

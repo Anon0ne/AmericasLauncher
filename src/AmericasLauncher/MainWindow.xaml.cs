@@ -97,6 +97,9 @@ public partial class MainWindow : Window
         ApplyReviewBeforeBuild();
         ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
         ApplyShowPreLaunchTips();
+        ControllerNavToggle.IsChecked = _config.EnableControllerNavigation;
+        ApplyControllerNav();
+        InitControllerNavigation();
         UpdateMissingPathsBanner();
         UpdateCustomDirBoxes();
         EnsureLogTimer();
@@ -104,7 +107,7 @@ public partial class MainWindow : Window
 
         Loaded += (_, _) => { LocalBuildsNavButton.IsChecked = true; LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };
 
-        Loaded += async (_, _) => { await CheckAllRunnersHealthAsync(); _ = CheckCnfUpdatesAsync(); };
+        Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
@@ -182,6 +185,18 @@ public partial class MainWindow : Window
         if (MissingPathsBanner == null) return;
         var missing = string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe);
         MissingPathsBanner.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>
+    /// A runner install needs the game folder and exe. Without them nothing is installed:
+    /// the status line and the red banner ask for them in Settings.
+    /// </summary>
+    private bool RequireGamePaths()
+    {
+        if (GameSetupDone) return true;
+        UpdateMissingPathsBanner();
+        SetStatus("Select Game Folder and Game Exe in Settings before installing a runner.", Hex("#F87171"));
+        return false;
     }
 
     private string SelectedGpu => "off";
@@ -490,7 +505,11 @@ public partial class MainWindow : Window
         return (list, warning);
     }
 
-    private void NvidiaInstall_Click(object sender, RoutedEventArgs e) => NvidiaInstallMenu.IsOpen = true;
+    private void NvidiaInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        NvidiaInstallMenu.IsOpen = true;
+    }
 
     private void NvidiaGear_Click(object sender, RoutedEventArgs e) => NvidiaGearMenu.IsOpen = true;
 
@@ -1702,9 +1721,9 @@ public partial class MainWindow : Window
             // Built-in runners first, then the three CNF runners, then Custom Runners that have a GitHub link (last).
             // A Custom Runner without a link is not shown here.
             var list = _profiles.Where(p => !p.IsCustom).Select(StorageItemFor).ToList();
-            list.Add(CnfStorageItem("Original CNF", CnfOriginalFolder));
-            list.Add(CnfStorageItem("Larpcity (Community)", CnfCommunityFolder));
-            list.Add(CnfStorageItem("Larp-AMD", CnfAmdFolder));
+            list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Original), CnfOriginalFolder));
+            list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Community), CnfCommunityFolder));
+            list.Add(CnfStorageItem(CnfDisplayName(CnfRunner.Amd), CnfAmdFolder));
             list.AddRange(_profiles.Where(p => p.IsCustom && !string.IsNullOrWhiteSpace(p.GitUrl)).Select(StorageItemFor));
             return (cBytes, list);
         });
@@ -1754,9 +1773,9 @@ public partial class MainWindow : Window
         loadingText.Visibility = Visibility.Collapsed;
     }
 
-    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfCommunityFolder, "Larpcity (Community)");
-    private async void DeleteCnfOriginalCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfOriginalFolder, "Original CNF");
-    private async void DeleteCnfAmdCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfAmdFolder, "Larp-AMD");
+    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfCommunityFolder, CnfDisplayName(CnfRunner.Community));
+    private async void DeleteCnfOriginalCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfOriginalFolder, CnfDisplayName(CnfRunner.Original));
+    private async void DeleteCnfAmdCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfAmdFolder, CnfDisplayName(CnfRunner.Amd));
 
     private async Task DeleteCnfCacheAsync(string folder, string name)
     {
@@ -2313,11 +2332,31 @@ public partial class MainWindow : Window
         DiscordRpcService.ClearBuild();
     }
 
-    private static string DiscordBuildName(RunnerProfile profile) => profile.Id switch
+    private static string DiscordBuildName(CnfRunner runner) => CnfDisplayName(runner);
+
+    private string DiscordBuildName(RunnerProfile profile)
     {
-        "nvidia" => "Darner",
-        _ => string.IsNullOrWhiteSpace(profile.Name) ? profile.Id : profile.Name
-    };
+        if (string.Equals(profile.Id, "nvidia", StringComparison.OrdinalIgnoreCase))
+            return "Darner";
+        if (profile.IsCustom
+            && (!_config.CustomRunnerNames.TryGetValue(profile.Id, out var customName) || string.IsNullOrWhiteSpace(customName))
+            && RepoNameFromUrl(profile.GitUrl) is { } repoName)
+            return repoName;
+        return string.IsNullOrWhiteSpace(profile.Name) ? profile.Id : profile.Name;
+    }
+
+    private static string? RepoNameFromUrl(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return null;
+        var trimmed = url.Trim();
+        var path = Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) ? uri.AbsolutePath : trimmed;
+        path = path.TrimEnd('/');
+        if (path.EndsWith(".git", StringComparison.OrdinalIgnoreCase))
+            path = path[..^4];
+        var sep = path.LastIndexOfAny(['/', ':']);
+        var name = sep >= 0 ? path[(sep + 1)..] : path;
+        return string.IsNullOrWhiteSpace(name) ? null : name;
+    }
 
     /// <summary>
     /// Works at any time after Launch was clicked: while the game runs.
@@ -2369,7 +2408,6 @@ public partial class MainWindow : Window
             });
         });
         await Task.WhenAll(tasks);
-        RefreshUpdateDots();
     }
 
     private void UpdateRunnerLegendAndButtons(RunnerProfile? profile)
@@ -2464,6 +2502,7 @@ public partial class MainWindow : Window
     private async void Install_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } profile) return;
+        if (!RequireGamePaths()) return;
         if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
         SetBusy(true);
         try

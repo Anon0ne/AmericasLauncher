@@ -1,0 +1,204 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows.Threading;
+
+namespace AmericasLauncher.Services;
+
+/// <summary>
+/// Reads the first connected XInput controller (Xbox, and PlayStation pads when Steam Input or
+/// DS4Windows exposes them as XInput) and turns it into launcher navigation events.
+/// Events are raised on the UI thread.
+/// </summary>
+public sealed class GamepadService : IDisposable
+{
+    public enum Nav { Up, Down, Left, Right }
+
+    public event Action<Nav>? Navigate;
+    public event Action? Confirm;   // A
+    public event Action? Back;      // B
+    public event Action? PreviousTab;   // LB
+    public event Action? NextTab;       // RB
+
+    private const ushort ButtonDpadUp = 0x0001;
+    private const ushort ButtonDpadDown = 0x0002;
+    private const ushort ButtonDpadLeft = 0x0004;
+    private const ushort ButtonDpadRight = 0x0008;
+    private const ushort ButtonLeftShoulder = 0x0100;
+    private const ushort ButtonRightShoulder = 0x0200;
+    private const ushort ButtonA = 0x1000;
+    private const ushort ButtonB = 0x2000;
+
+    private const uint ErrorSuccess = 0;
+    private const short StickDeadzone = 16000;   // of 32767
+    private const int FirstRepeatMs = 400;
+    private const int RepeatMs = 120;
+
+    private readonly DispatcherTimer _timer;
+    private readonly Func<bool> _canListen;
+    private int _activeIndex = -1;
+    private ushort _lastButtons;
+    private readonly Repeater[] _repeaters = { new(), new(), new(), new() };   // Up, Down, Left, Right
+    private bool _disposed;
+
+    /// <param name="canListen">Checked every tick. False pauses input (no window focus, a game running, or the setting is off).</param>
+    public GamepadService(Func<bool> canListen)
+    {
+        _canListen = canListen;
+        _timer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(16) };
+        _timer.Tick += OnTick;
+    }
+
+    public void Start() => _timer.Start();
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        _timer.Stop();
+        _timer.Tick -= OnTick;
+    }
+
+    private void OnTick(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (!TryReadPad(out var pad))
+            {
+                ResetInput();
+                return;
+            }
+
+            if (!_canListen())
+            {
+                // Keep the last state up to date, so a button held while paused does not fire on resume.
+                _lastButtons = pad.Buttons;
+                ResetInput();
+                return;
+            }
+
+            var now = DateTime.UtcNow;
+            var buttons = pad.Buttons;
+            var pressed = (buttons & ~_lastButtons);
+            _lastButtons = buttons;
+
+            // Left stick: dominant axis gives the direction; repeats while held.
+            bool stickUp = false, stickDown = false, stickLeft = false, stickRight = false;
+            int x = pad.ThumbLX, y = pad.ThumbLY;
+            if (Math.Abs(x) > StickDeadzone || Math.Abs(y) > StickDeadzone)
+            {
+                if (Math.Abs(x) >= Math.Abs(y))
+                {
+                    stickRight = x > 0;
+                    stickLeft = x < 0;
+                }
+                else
+                {
+                    stickUp = y > 0;
+                    stickDown = y < 0;
+                }
+            }
+
+            FireIfDue(_repeaters[0], (buttons & ButtonDpadUp) != 0 || stickUp, now, GamepadService.Nav.Up);
+            FireIfDue(_repeaters[1], (buttons & ButtonDpadDown) != 0 || stickDown, now, GamepadService.Nav.Down);
+            FireIfDue(_repeaters[2], (buttons & ButtonDpadLeft) != 0 || stickLeft, now, GamepadService.Nav.Left);
+            FireIfDue(_repeaters[3], (buttons & ButtonDpadRight) != 0 || stickRight, now, GamepadService.Nav.Right);
+
+            // Buttons fire once per press.
+            if ((pressed & ButtonA) != 0) Confirm?.Invoke();
+            if ((pressed & ButtonB) != 0) Back?.Invoke();
+            if ((pressed & ButtonLeftShoulder) != 0) PreviousTab?.Invoke();
+            if ((pressed & ButtonRightShoulder) != 0) NextTab?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            // A failed poll must never take the launcher down.
+            Debug.WriteLine($"Controller input: {ex.Message}");
+        }
+    }
+
+    private void FireIfDue(Repeater repeater, bool down, DateTime now, Nav nav)
+    {
+        if (repeater.Update(down, now, FirstRepeatMs, RepeatMs))
+            Navigate?.Invoke(nav);
+    }
+
+    private void ResetInput()
+    {
+        foreach (var r in _repeaters) r.Reset();
+    }
+
+    /// <summary>Reads the connected pad. Looks for a controller only when none is known yet.</summary>
+    private bool TryReadPad(out XInputGamepad pad)
+    {
+        pad = default;
+        if (_activeIndex >= 0)
+        {
+            if (XInputGetState((uint)_activeIndex, out var state) == ErrorSuccess)
+            {
+                pad = state.Gamepad;
+                return true;
+            }
+            _activeIndex = -1;   // unplugged
+        }
+
+        for (var i = 0; i < 4; i++)
+        {
+            if (XInputGetState((uint)i, out var state) == ErrorSuccess)
+            {
+                _activeIndex = i;
+                pad = state.Gamepad;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>Edge-triggered with a delay before repeating, for held directions.</summary>
+    private sealed class Repeater
+    {
+        private bool _held;
+        private DateTime _next;
+
+        public bool Update(bool down, DateTime now, int firstMs, int repeatMs)
+        {
+            if (!down)
+            {
+                _held = false;
+                return false;
+            }
+            if (!_held)
+            {
+                _held = true;
+                _next = now.AddMilliseconds(firstMs);
+                return true;
+            }
+            if (now < _next) return false;
+            _next = now.AddMilliseconds(repeatMs);
+            return true;
+        }
+
+        public void Reset() => _held = false;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct XInputGamepad
+    {
+        public ushort Buttons;
+        public byte LeftTrigger;
+        public byte RightTrigger;
+        public short ThumbLX;
+        public short ThumbLY;
+        public short ThumbRX;
+        public short ThumbRY;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct XInputState
+    {
+        public uint PacketNumber;
+        public XInputGamepad Gamepad;
+    }
+
+    [DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")]
+    private static extern uint XInputGetState(uint dwUserIndex, out XInputState pState);
+}

@@ -105,12 +105,7 @@ public partial class MainWindow
         _ => "cnf:original"
     };
 
-    private static string QuickCnfName(CnfRunner r) => r switch
-    {
-        CnfRunner.Community => "Larpcity (Community)",
-        CnfRunner.Amd => "Larp-AMD",
-        _ => "Original CNF"
-    };
+    private static string QuickCnfName(CnfRunner r) => CnfDisplayName(r);
 
     private CnfRunner? OneClickCnf => QuickCnfRunner(_config.OneClickRunnerId);
 
@@ -280,9 +275,9 @@ public partial class MainWindow
         win.Content = DialogLayout(new UIElement[]
         {
             Txt("Which CNF version should Quick Play use?", 14, "#F8FAFC"),
-            Choice("Original CNF", CnfRunner.Original),
-            Choice("Larpcity (Community)", CnfRunner.Community),
-            Choice("Larp-AMD", CnfRunner.Amd),
+            Choice(CnfDisplayName(CnfRunner.Original), CnfRunner.Original),
+            Choice(CnfDisplayName(CnfRunner.Community), CnfRunner.Community),
+            Choice(CnfDisplayName(CnfRunner.Amd), CnfRunner.Amd),
         }, cancel);
         win.ShowDialog();
         if (chosen is { } r) StartCnfQuickSetup(r);

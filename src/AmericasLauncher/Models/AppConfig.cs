@@ -50,6 +50,9 @@ public sealed class AppConfig
     /// <summary>Shows the "Before you launch" tips before the game starts. Turned off from the dialog or in Settings.</summary>
     public bool ShowPreLaunchTips { get; set; } = true;
 
+    /// <summary>Xbox (XInput) controller moves focus and clicks in the launcher. Paused while a game runs.</summary>
+    public bool EnableControllerNavigation { get; set; } = true;
+
     /// <summary>Launcher language code, including "fa" for Persian.</summary>
     public string Language { get; set; } = "en";
 

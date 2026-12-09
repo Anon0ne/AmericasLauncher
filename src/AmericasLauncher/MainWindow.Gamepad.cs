@@ -1,0 +1,89 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using AmericasLauncher.Services;
+
+namespace AmericasLauncher;
+
+// Controller navigation: D-pad / left stick moves focus, A clicks the focused control,
+// B returns focus to the sidebar, LB/RB switch between sidebar pages.
+// Paused while the window is inactive, a game is running, or the setting is off.
+public partial class MainWindow
+{
+    private GamepadService? _gamepad;
+
+    private void InitControllerNavigation()
+    {
+        _gamepad = new GamepadService(() =>
+            IsActive && _runningProcess == null && _config.EnableControllerNavigation);
+        _gamepad.Navigate += MoveControllerFocus;
+        _gamepad.Confirm += ControllerConfirm;
+        _gamepad.Back += ControllerBack;
+        _gamepad.PreviousTab += () => CycleNavPage(-1);
+        _gamepad.NextTab += () => CycleNavPage(1);
+        _gamepad.Start();
+        Closed += (_, _) => _gamepad?.Dispose();
+    }
+
+    private IEnumerable<RadioButton> NavButtons() => new[]
+    {
+        HomeNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
+        ReVIctoryNavButton, SaveNavButton, ModsNavButton, ReleaseNotesNavButton,
+        PortStatusNavButton, SettingsNavButton,
+    };
+
+    private void MoveControllerFocus(GamepadService.Nav nav)
+    {
+        if (Keyboard.FocusedElement is not UIElement focused)
+        {
+            (NavButtons().FirstOrDefault(b => b.IsChecked == true) ?? HomeNavButton).Focus();
+            return;
+        }
+
+        // Up/Down and Left/Right follow the visual order of the focusable items.
+        var direction = nav is GamepadService.Nav.Up or GamepadService.Nav.Left
+            ? FocusNavigationDirection.Previous
+            : FocusNavigationDirection.Next;
+        focused.MoveFocus(new TraversalRequest(direction));
+    }
+
+    private void ControllerConfirm()
+    {
+        if (Keyboard.FocusedElement is ButtonBase { IsEnabled: true, IsVisible: true } button)
+            button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+    }
+
+    private void ControllerBack()
+    {
+        if (Keyboard.FocusedElement is RadioButton focusedNav && NavButtons().Contains(focusedNav)) return;
+        (NavButtons().FirstOrDefault(b => b.IsChecked == true) ?? HomeNavButton).Focus();
+    }
+
+    private void CycleNavPage(int step)
+    {
+        var items = NavButtons().Where(b => b.IsEnabled && b.IsVisible).ToList();
+        if (items.Count == 0) return;
+        var current = items.FindIndex(b => b.IsChecked == true);
+        var next = items[(Math.Max(current, 0) + step + items.Count) % items.Count];
+        next.IsChecked = true;   // Nav_Checked loads the page
+        next.Focus();
+    }
+
+    private void ControllerNav_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_config is null) return;   // the XAML sets IsChecked before the config is loaded
+        var enabled = ControllerNavToggle.IsChecked == true;
+        if (_config.EnableControllerNavigation == enabled) return;
+        _config.EnableControllerNavigation = enabled;
+        _configService.Save(_config);
+        ApplyControllerNav();
+    }
+
+    private void ApplyControllerNav()
+    {
+        ControllerNavToggle.Content = _config.EnableControllerNavigation
+            ? "Controller Navigation: ON"
+            : "Controller Navigation: OFF";
+    }
+}

@@ -58,6 +58,15 @@ public partial class MainWindow
     /// <summary>Which runner the CNF page shows: the original CNF, the Community CNF-Larp or the Larp-AMD.</summary>
     internal enum CnfRunner { Original, Community, Amd }
 
+    /// <summary>Canonical display name for a CNF runner (used by Discord RPC, Quick Play and storage views).</summary>
+    internal static string CnfDisplayName(CnfRunner runner) => runner switch
+    {
+        CnfRunner.Original => "Original CNF",
+        CnfRunner.Community => "Larpcity (Community)",
+        CnfRunner.Amd => "Larp-AMD",
+        _ => runner.ToString()
+    };
+
     /// <summary>True for the community runners (their own folder, releases and settings path).</summary>
     private static bool CnfIsCommunity => CnfActive != CnfRunner.Original;
 
@@ -134,7 +143,6 @@ public partial class MainWindow
     private void UpdateCnfState()
     {
         if (CnfStatusText == null) return;
-        RefreshUpdateDots();
         if (CnfConfigureHintText != null)
         {
             CnfConfigureHintText.Visibility = _cnfConfiguring ? Visibility.Visible : Visibility.Collapsed;
@@ -165,6 +173,9 @@ public partial class MainWindow
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
+        // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.
+        CnfInstallOldButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Select Build(All)" : "Install old");
+        CnfInstallLastButton.Content = Localizer.T(CnfActive == CnfRunner.Community ? "Stable Last" : "Install last");
         CnfCheckButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfSetDefaultFolderButton != null)
             CnfSetDefaultFolderButton.Visibility = string.IsNullOrWhiteSpace(CnfActiveFolderOverride) ? Visibility.Collapsed : Visibility.Visible;
@@ -604,7 +615,11 @@ public partial class MainWindow
     private void CnfGitHub_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage) { UseShellExecute = true });
 
-    private void CnfInstall_Click(object sender, RoutedEventArgs e) => CnfInstallMenu.IsOpen = true;
+    private void CnfInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        CnfInstallMenu.IsOpen = true;
+    }
 
     private async void CnfInstallLast_Click(object sender, RoutedEventArgs e)
     {
@@ -925,7 +940,7 @@ public partial class MainWindow
         var autoStopped = false;
         _cnfNote = null;
         UpdateCnfState();
-        DiscordRpcService.SetBuild("CNF");
+        DiscordRpcService.SetBuild(DiscordBuildName(CnfActive));
         CnfLog($"> {script}");
         try
         {

@@ -1066,6 +1066,16 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} �
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)
+Select Build(All) ||| انتخاب نسخه (همه)
+Stable Last ||| آخرین نسخهٔ پایدار
+Controller Navigation: ON ||| ناوبری با کنترلر: روشن
+Controller Navigation: OFF ||| ناوبری با کنترلر: خاموش
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| با کنترلر Xbox (XInput) در لانچر حرکت کنید: دکمه‌های جهت‌نما یا آنالوگ چپ برای حرکت، A برای انتخاب، B برای بازگشت، LB/RB برای تغییر صفحه. هنگام اجرای بازی متوقف می‌شود. کنترلرهای PlayStation از طریق Steam Input یا DS4Windows کار می‌کنند.
+Delete the selected local save. GitHub saves cannot be deleted. ||| ذخیره محلی انتخاب‌شده را حذف می‌کند. ذخیره‌های GitHub قابل حذف نیستند.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| فقط ذخیره‌های محلی قابل حذف‌اند. ذخیره‌های GitHub تغییر نمی‌کنند.
+Delete this local save? This cannot be undone. ||| این ذخیره محلی حذف شود؟ این کار قابل بازگشت نیست.
+Could not delete the save: {0} ||| حذف ذخیره انجام نشد: {0}
+Deleted {0}. ||| {0} حذف شد.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity

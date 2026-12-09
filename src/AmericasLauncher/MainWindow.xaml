@@ -773,7 +773,6 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🚀" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Launch" VerticalAlignment="Center"/>
-                                <Ellipse x:Name="LaunchNavDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -796,7 +795,6 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="CNF" VerticalAlignment="Center"/>
-                                <Ellipse x:Name="CnfNavDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                             </StackPanel>
                         </RadioButton>
                         <!-- Darner: a sub-page of Launch -->
@@ -1934,19 +1932,19 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="CnfCardCommunity" Grid.Column="0" Margin="0,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardCommunity_Click">
                           <StackPanel>
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardCommunityDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
+                            <TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
                         <Border x:Name="CnfCardAmd" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardAmd_Click">
                           <StackPanel>
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Larp-AMD" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardAmdDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
+                            <TextBlock Text="Larp-AMD" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community Larp for AMD Gpu" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
                         <Border x:Name="CnfCardOriginal" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardOriginal_Click">
                           <StackPanel>
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Original CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/><Ellipse x:Name="CnfCardOriginalDot" Width="8" Height="8" Fill="#FACC15" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/></StackPanel>
+                            <TextBlock Text="Original CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="original CNF build" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
@@ -1986,8 +1984,8 @@
                             <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding ElementName=CnfInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
                               <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
                                 <StackPanel MinWidth="170">
-                                  <Button Style="{StaticResource SecondaryButton}" Content="Install old" Margin="0,0,0,6" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
-                                  <Button Style="{StaticResource SecondaryButton}" Content="Install last" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                  <Button x:Name="CnfInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                  <Button x:Name="CnfInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
                                 </StackPanel>
                               </Border>
                             </Popup>
@@ -2234,10 +2232,14 @@
                                                 </StackPanel>
                                             </Border>
                                         </Popup>
+                                        <Button x:Name="AutoSaveDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete"
+                                                IsEnabled="False" Margin="10,0,0,0"
+                                                ToolTip="Delete the selected local save. GitHub saves cannot be deleted." Click="AutoSaveDelete_Click"/>
                                     </WrapPanel>
                                     <TextBlock x:Name="AutoSaveInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
                                 </StackPanel>
-                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5">
+                                <ListBox x:Name="AutoSaveListBox" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" Foreground="#E2E8F0" FontSize="12.5"
+                                         SelectionChanged="AutoSaveListBox_SelectionChanged">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" Margin="2,3">
@@ -3245,6 +3247,35 @@
                             </Grid>
                         </Border>
 
+
+                        <!-- Controller navigation: Xbox (XInput) pad moves focus and clicks -->
+                        <Border Background="#212838"
+                                BorderBrush="#2E3A52"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="ControllerNavToggle"
+                                              Grid.Column="0"
+                                              Style="{StaticResource SwitchToggleStyle}"
+                                              Content="Controller Navigation: ON"
+                                              IsChecked="True"
+                                              Checked="ControllerNav_Changed"
+                                              Unchecked="ControllerNav_Changed"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="16,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="#94A3B8"
+                                           TextWrapping="Wrap"
+                                           Text="Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows."/>
+                            </Grid>
+                        </Border>
 
                         <!-- Discord RPC: last on the Settings page, on by default -->
                         <Border Background="#212838"

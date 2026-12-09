@@ -92,7 +92,11 @@ public partial class MainWindow
         return list;
     }
 
-    private void ReVIctoryInstall_Click(object sender, RoutedEventArgs e) => ReVIctoryInstallMenu.IsOpen = true;
+    private void ReVIctoryInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (!RequireGamePaths()) return;
+        ReVIctoryInstallMenu.IsOpen = true;
+    }
 
     private async void ReVIctoryInstallLast_Click(object sender, RoutedEventArgs e)
     {

@@ -982,6 +982,16 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| Excluir winmm.dll de
 Could not install MFG Unlocker: {0} ||| Não foi possível instalar o MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| O zip não tem MFGUnlocker.dll.
 (newest) ||| (mais recente)
+Select Build(All) ||| Escolher build (todos)
+Stable Last ||| Última estável
+Controller Navigation: ON ||| Navegação com controle: ON
+Controller Navigation: OFF ||| Navegação com controle: OFF
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navegue pelo launcher com um controle Xbox (XInput): direcional ou analógico esquerdo para mover, A para selecionar, B para voltar, LB/RB para trocar de página. Pausado enquanto um jogo está em execução. Controles PlayStation funcionam via Steam Input ou DS4Windows.
+Delete the selected local save. GitHub saves cannot be deleted. ||| Exclui o save local selecionado. Saves do GitHub não podem ser excluídos.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Só é possível excluir saves locais. Os saves do GitHub não são afetados.
+Delete this local save? This cannot be undone. ||| Excluir este save local? Não é possível desfazer.
+Could not delete the save: {0} ||| Não foi possível excluir o save: {0}
+Deleted {0}. ||| {0} excluído.
 Pipeline / shared cache for CNF ||| Pipeline / cache compartilhado do CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / cache compartilhado do Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / cache compartilhado do Larpcity

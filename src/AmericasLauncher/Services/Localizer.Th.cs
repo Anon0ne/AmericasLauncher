@@ -657,6 +657,16 @@ Delete winmm.dll from: {0}? Other mods are not touched. ||| ลบ winmm.dll จ
 Could not install MFG Unlocker: {0} ||| ติดตั้ง MFG Unlocker ไม่ได้: {0}
 The zip has no MFGUnlocker.dll. ||| ไฟล์ zip ไม่มี MFGUnlocker.dll
 (newest) ||| (ล่าสุด)
+Select Build(All) ||| เลือกบิลด์ (ทั้งหมด)
+Stable Last ||| เวอร์ชันเสถียรล่าสุด
+Controller Navigation: ON ||| นำทางด้วยจอย: เปิด
+Controller Navigation: OFF ||| นำทางด้วยจอย: ปิด
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| ใช้จอย Xbox (XInput) เลื่อนดูในลอนเชอร์: ปุ่มทิศทางหรือสติกซ้ายเพื่อเลื่อน A เลือก B ย้อนกลับ LB/RB สลับหน้า หยุดชั่วคราวขณะเกมทำงาน จอย PlayStation ใช้ได้ผ่าน Steam Input หรือ DS4Windows
+Delete the selected local save. GitHub saves cannot be deleted. ||| ลบเซฟในเครื่องที่เลือก เซฟจาก GitHub ลบไม่ได้
+Only local saves can be deleted. Saves from GitHub are not affected. ||| ลบได้เฉพาะเซฟในเครื่องเท่านั้น เซฟจาก GitHub ไม่ได้รับผลกระทบ
+Delete this local save? This cannot be undone. ||| ลบเซฟในเครื่องนี้ใช่ไหม? ไม่สามารถย้อนกลับได้
+Could not delete the save: {0} ||| ลบเซฟไม่สำเร็จ: {0}
+Deleted {0}. ||| ลบ {0} แล้ว
 Pipeline / shared cache for CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ CNF
 Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Original CNF
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity
