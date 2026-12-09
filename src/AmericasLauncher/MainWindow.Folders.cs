@@ -68,6 +68,8 @@ public partial class MainWindow
         void Refresh() => Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(RefreshFoldersPage));
     }
 
+    private void FoldersRefresh_Click(object sender, RoutedEventArgs e) => RefreshFoldersPage();
+
     /// <summary>The folder a CNF runner uses: its override, or its default folder.</summary>
     private static string CnfFolderOf(CnfRunner runner) => runner switch
     {
@@ -76,28 +78,28 @@ public partial class MainWindow
         _ => string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride,
     };
 
-    /// <summary>BUILD.txt's first line when the folder has one; otherwise a note that the folder was added by hand.</summary>
+    /// <summary>True when the game files of a CNF runner are in the folder (the same check as Installed).</summary>
+    private static bool CnfRunnerInstalled(string folder) =>
+        Directory.Exists(folder)
+        && File.Exists(Path.Combine(folder, "bin", "larp.exe"))
+        && (File.Exists(Path.Combine(folder, "series-s.cmd")) || File.Exists(Path.Combine(folder, "series-x.cmd")));
+
+    /// <summary>"Build: vX.Y.Z" from the version on the first line of BUILD.txt; "Not installed" when the runner is not there.</summary>
     private static string CnfBuildInfo(string folder)
     {
-        if (!Directory.Exists(folder)) return "";
-        var buildFile = Path.Combine(folder, "BUILD.txt");
-        if (!File.Exists(buildFile)) return "No BUILD.txt found: added manually.";
-        try
-        {
-            var first = File.ReadLines(buildFile).FirstOrDefault()?.Trim();
-            return string.IsNullOrEmpty(first) ? "BUILD.txt is empty: added manually." : "Build: " + first;
-        }
-        catch
-        {
-            return "BUILD.txt could not be read: added manually.";
-        }
+        if (!CnfRunnerInstalled(folder)) return "Not installed";
+        string first;
+        try { first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? ""; }
+        catch { first = ""; }
+        var m = System.Text.RegularExpressions.Regex.Match(first, @"v?\d+(?:\.\d+)+");
+        return "Build: " + (m.Success ? m.Value : "unknown");
     }
 
     private void AddFolderSection(string title, string folder, string? info, Action add, Action move)
     {
         var exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
         var card = new StackPanel();
-        card.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.Bold, Foreground = Hex("#F8FAFC") });
+        card.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.Bold, Foreground = Hex("#F8FAFC") });
 
         var where = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
         if (exists)
@@ -112,7 +114,7 @@ public partial class MainWindow
         }
         card.Children.Add(where);
 
-        if (exists && !string.IsNullOrEmpty(info))
+        if (!string.IsNullOrEmpty(info))
             card.Children.Add(new TextBlock { Text = info, FontSize = 12.5, Foreground = Hex("#CBD5E1"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
 
         var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
@@ -130,7 +132,7 @@ public partial class MainWindow
         FoldersPanel.Children.Add(new Border
         {
             Background = Hex("#212838"), BorderBrush = Hex("#2E3A52"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12), Padding = new Thickness(20), Margin = new Thickness(0, 0, 12, 12),
+            CornerRadius = new CornerRadius(12), Padding = new Thickness(14), Margin = new Thickness(0, 0, 10, 10),
             Child = card
         });
     }

@@ -2286,7 +2286,13 @@
 
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
                 <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <UniformGrid x:Name="FoldersPanel" Columns="2" Margin="24,20" MaxWidth="900" HorizontalAlignment="Left"/>
+                    <StackPanel Margin="16,12,16,0">
+                        <Button x:Name="FoldersRefreshButton" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}"
+                                Padding="10,4" ToolTip="Refresh" Click="FoldersRefresh_Click">
+                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                        </Button>
+                        <UniformGrid x:Name="FoldersPanel" Columns="3" Margin="0,12,0,0" MaxWidth="960" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <Grid Margin="0,0,0,16">
