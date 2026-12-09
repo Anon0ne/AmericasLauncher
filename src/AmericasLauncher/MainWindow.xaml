@@ -98,21 +98,20 @@
                                 Padding="6,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="4"/>
-                                    <ColumnDefinition Width="8"/>
                                     <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left"/>
                                 <Border x:Name="Indicator"
-                                        Grid.Column="0"
+                                        Grid.Column="1"
                                         Width="4"
                                         Height="16"
                                         CornerRadius="2"
                                         Background="Transparent"
-                                        HorizontalAlignment="Left"
+                                        HorizontalAlignment="Right"
                                         VerticalAlignment="Center"/>
-                                <ContentPresenter Grid.Column="2"
-                                                  VerticalAlignment="Center"
-                                                  HorizontalAlignment="Left"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
