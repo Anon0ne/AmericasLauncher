@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
         DiscordRpcToggle.IsChecked = _config.DiscordRpcEnabled;
+        DiscordRpcShowBuildToggle.IsChecked = _config.DiscordRpcShowBuild;
 
         // Restore the saved launcher language.
         _languageInit = true;
@@ -90,6 +91,8 @@ public partial class MainWindow : Window
         Localizer.Apply(this);
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
         DiscordRpcToggle.Content = _config.DiscordRpcEnabled ? "Discord RPC: ON" : "Discord RPC: OFF";
+        DiscordRpcShowBuildToggle.Content = _config.DiscordRpcShowBuild ? "Show Build: ON" : "Show Build: OFF";
+        DiscordRpcService.SetShowBuild(_config.DiscordRpcShowBuild);
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ApplyReviewBeforeBuild();
@@ -2080,6 +2083,22 @@ public partial class MainWindow : Window
         _config.DiscordRpcEnabled = enabled;
         _configService.Save(_config);
         DiscordRpcService.SetEnabled(enabled);
+    }
+
+    private void DiscordRpcShowBuild_Changed(object sender, RoutedEventArgs e)
+    {
+        // The XAML sets the toggle's state before the config is loaded in the constructor; the constructor applies the saved value.
+        if (_config is null) return;
+        var enabled = DiscordRpcShowBuildToggle.IsChecked == true;
+        DiscordRpcShowBuildToggle.Content = enabled ? "Show Build: ON" : "Show Build: OFF";
+        if (_config.DiscordRpcShowBuild == enabled)
+        {
+            DiscordRpcService.SetShowBuild(enabled);
+            return;
+        }
+        _config.DiscordRpcShowBuild = enabled;
+        _configService.Save(_config);
+        DiscordRpcService.SetShowBuild(enabled);
     }
 
     private void ReviewBeforeBuild_Changed(object sender, RoutedEventArgs e)

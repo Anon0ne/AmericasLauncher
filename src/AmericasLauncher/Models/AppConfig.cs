@@ -47,6 +47,8 @@ public sealed class AppConfig
 
     /// <summary>Show "Playing Americas Launcher" as Discord Rich Presence while the launcher is running.</summary>
     public bool DiscordRpcEnabled { get; set; } = true;
+    /// <summary>Show the active build name ("Build: ...") in Discord Rich Presence while a game is running.</summary>
+    public bool DiscordRpcShowBuild { get; set; } = true;
     /// <summary>Shows the "Before you launch" tips before the game starts. Turned off from the dialog or in Settings.</summary>
     public bool ShowPreLaunchTips { get; set; } = true;
 
