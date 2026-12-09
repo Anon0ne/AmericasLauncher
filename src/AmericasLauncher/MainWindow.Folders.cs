@@ -109,7 +109,7 @@ public partial class MainWindow
         }
         else
         {
-            where.Text = "Folder not found" + (string.IsNullOrWhiteSpace(folder) ? "." : ": " + folder);
+            where.Text = "Folder not found";
             where.Foreground = Hex("#FACC15");
         }
         card.Children.Add(where);
