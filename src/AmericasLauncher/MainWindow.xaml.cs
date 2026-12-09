@@ -402,7 +402,8 @@ public partial class MainWindow : Window
     private void UpdateTitleSection(RadioButton? nav)
     {
         if (nav == null || TitleSectionText == null) return;
-        var label = (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault()?.Text;
+        // The label is the last TextBlock that is not a badge (Folders has a "New" badge after its name).
+        var label = (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault(t => t.Text != "New")?.Text;
         TitleSectionText.Text = string.IsNullOrWhiteSpace(label) ? "" : " - " + label;
     }
 
