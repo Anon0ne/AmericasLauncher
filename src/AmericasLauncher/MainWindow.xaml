@@ -1282,13 +1282,13 @@
                                         <StackPanel>
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in CNF"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original in CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
                                             <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD in CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in CNF"/>
                                         </StackPanel>
                                     </Border>
                                     <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
@@ -1885,19 +1885,19 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="CnfCardCommunity" Grid.Column="0" Margin="0,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardCommunity_Click">
                           <StackPanel>
-                            <TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Larpcity in CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
                         <Border x:Name="CnfCardAmd" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardAmd_Click">
                           <StackPanel>
-                            <TextBlock Text="Larp-AMD" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Larp-AMD in CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community Larp for AMD Gpu" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
                         <Border x:Name="CnfCardOriginal" Grid.Column="2" Margin="8,0,0,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" MouseLeftButtonUp="CnfCardOriginal_Click">
                           <StackPanel>
-                            <TextBlock Text="Original CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Original in CNF" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="original CNF build" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
