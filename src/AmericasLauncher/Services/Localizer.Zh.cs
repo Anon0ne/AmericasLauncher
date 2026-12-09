@@ -230,6 +230,8 @@ Auto Update: OFF ||| 自动更新：关闭
 Auto Update: ON ||| 自动更新：开启
 Discord RPC: OFF ||| Discord RPC：关闭
 Discord RPC: ON ||| Discord RPC：开启
+Show Build: OFF ||| 显示版本：关闭
+Show Build: ON ||| 显示版本：开启
 Current version ||| 当前版本
 Current version: v{0} ||| 当前版本：v{0}
 Update Now ||| 立即更新
@@ -991,6 +993,7 @@ Pipeline / shared cache for Original CNF ||| Original CNF 的管线/共享缓存
 Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD 的管线/共享缓存
 Show your Americas Launcher status on Discord while the launcher is open. ||| 启动器打开时，在 Discord 上显示 Americas Launcher 状态。
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| 游戏运行时在 Discord 上显示当前版本名称。关闭后仅显示 GTA VI。
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Original CNF 文件因误报被认为含有病毒，实际上是安全的。请通过 Defender 手动解除拦截。
 Mods for CNF may not work yet. This has not been tested. ||| CNF 的模组可能暂时无法使用，尚未测试。
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，启动器会创建它。此处无法更改该文件夹。

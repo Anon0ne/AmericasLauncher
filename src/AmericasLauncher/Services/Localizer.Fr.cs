@@ -240,6 +240,8 @@ Auto Update: OFF ||| Mise à jour automatique : NON
 Auto Update: ON ||| Mise à jour automatique : OUI
 Discord RPC: OFF ||| Discord RPC: NON
 Discord RPC: ON ||| Discord RPC: OUI
+Show Build: OFF ||| Afficher le build : NON
+Show Build: ON ||| Afficher le build : OUI
 Current version ||| Version actuelle
 Current version: v{0} ||| Version actuelle : v{0}
 Update Now ||| Mettre à jour maintenant
@@ -999,6 +1001,7 @@ Pipeline / shared cache for Original CNF ||| Pipeline / cache partagé pour Orig
 Pipeline / shared cache for Larpcity ||| Pipeline / cache partagé pour Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / cache partagé pour Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Affiche l'état d'Americas Launcher sur Discord pendant que le lanceur est ouvert.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Affiche le nom du build actif sur Discord pendant qu'un jeu tourne. Désactivez cette option pour n'afficher que GTA VI.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Le fichier Original CNF est soupçonné de contenir un virus (faux positif). Il est en réalité sûr. Supprimez manuellement le blocage dans Defender.
 Mods for CNF may not work yet. This has not been tested. ||| Les mods pour CNF ne fonctionnent peut-être pas encore. Cela n'a pas été testé.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Le lanceur la crée si elle manque. Le dossier ne peut pas être modifié ici.

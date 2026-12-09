@@ -3232,26 +3232,53 @@
                                 CornerRadius="12"
                                 Padding="20"
                                 Margin="0,0,0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="210"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <ToggleButton x:Name="DiscordRpcToggle"
-                                              Grid.Column="0"
-                                              Style="{StaticResource SwitchToggleStyle}"
-                                              Content="Discord RPC: ON"
-                                              IsChecked="True"
-                                              Checked="DiscordRpc_Changed"
-                                              Unchecked="DiscordRpc_Changed"/>
-                                <TextBlock Grid.Column="1"
-                                           Margin="16,0,0,0"
-                                           VerticalAlignment="Center"
-                                           FontSize="13"
-                                           Foreground="#CBD5E1"
-                                           Text="Show your Americas Launcher status on Discord while the launcher is open."
-                                           TextWrapping="Wrap"/>
-                            </Grid>
+                            <StackPanel Grid.IsSharedSizeScope="True">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="210" SharedSizeGroup="DiscordRpcToggleCol"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ToggleButton x:Name="DiscordRpcToggle"
+                                                  Grid.Column="0"
+                                                  Style="{StaticResource SwitchToggleStyle}"
+                                                  Content="Discord RPC: ON"
+                                                  IsChecked="True"
+                                                  Checked="DiscordRpc_Changed"
+                                                  Unchecked="DiscordRpc_Changed"/>
+                                    <TextBlock Grid.Column="1"
+                                               Margin="16,0,0,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="13"
+                                               Foreground="#CBD5E1"
+                                               Text="Show your Americas Launcher status on Discord while the launcher is open."
+                                               TextWrapping="Wrap"/>
+                                </Grid>
+
+                                <Border Height="1"
+                                        Background="#2E3A52"
+                                        Margin="0,14"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="210" SharedSizeGroup="DiscordRpcToggleCol"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ToggleButton x:Name="DiscordRpcShowBuildToggle"
+                                                  Grid.Column="0"
+                                                  Style="{StaticResource SwitchToggleStyle}"
+                                                  Content="Show Build: ON"
+                                                  IsChecked="True"
+                                                  Checked="DiscordRpcShowBuild_Changed"
+                                                  Unchecked="DiscordRpcShowBuild_Changed"/>
+                                    <TextBlock Grid.Column="1"
+                                               Margin="16,0,0,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="13"
+                                               Foreground="#CBD5E1"
+                                               Text="Show the active build name on Discord while a game is running. Turn this off to only show GTA VI."
+                                               TextWrapping="Wrap"/>
+                                </Grid>
+                            </StackPanel>
                         </Border>
                     </StackPanel>
                 </ScrollViewer>

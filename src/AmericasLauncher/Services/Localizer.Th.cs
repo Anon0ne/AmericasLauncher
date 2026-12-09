@@ -231,6 +231,8 @@ Auto Update: OFF ||| อัปเดตอัตโนมัติ: ปิด
 Auto Update: ON ||| อัปเดตอัตโนมัติ: เปิด
 Discord RPC: OFF ||| Discord RPC: ปิด
 Discord RPC: ON ||| Discord RPC: เปิด
+Show Build: OFF ||| แสดง Build: ปิด
+Show Build: ON ||| แสดง Build: เปิด
 Current version ||| เวอร์ชันปัจจุบัน
 Current version: v{0} ||| เวอร์ชันปัจจุบัน: v{0}
 Update Now ||| อัปเดตทันที
@@ -672,6 +674,7 @@ Pipeline / shared cache for Original CNF ||| แคช Pipeline / แคชท�
 Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larpcity
 Pipeline / shared cache for Larp-AMD ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| แสดงสถานะ Americas Launcher บน Discord ขณะที่เปิดตัวเรียกใช้งานอยู่
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ Build ที่ใช้งานอยู่บน Discord ขณะที่เกมทำงานอยู่ ปิดเพื่อแสดงเฉพาะ GTA VI
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| ไฟล์ Original CNF ถูกสงสัยว่ามีไวรัสจากการตรวจจับผิดพลาด (false positive) จริง ๆ แล้วปลอดภัย กรุณาปลดการบล็อกใน Defender ด้วยตนเอง
 Mods for CNF may not work yet. This has not been tested. ||| ม็อดสำหรับ CNF อาจยังใช้ไม่ได้ เนื่องจากยังไม่ได้ทดสอบ
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods หากไม่มี Launcher จะสร้างให้ ไม่สามารถเปลี่ยนโฟลเดอร์ได้ที่นี่

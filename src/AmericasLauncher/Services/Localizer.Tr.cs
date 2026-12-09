@@ -232,6 +232,8 @@ Auto Update: OFF ||| Otomatik güncelleme: KAPALI
 Auto Update: ON ||| Otomatik güncelleme: AÇIK
 Discord RPC: OFF ||| Discord RPC: KAPALI
 Discord RPC: ON ||| Discord RPC: AÇIK
+Show Build: OFF ||| Derlemeyi göster: KAPALI
+Show Build: ON ||| Derlemeyi göster: AÇIK
 Current version ||| Geçerli sürüm
 Current version: v{0} ||| Geçerli sürüm: v{0}
 Update Now ||| Şimdi güncelle
@@ -989,6 +991,7 @@ Pipeline / shared cache for Original CNF ||| Original CNF için pipeline / ortak
 Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbellek
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD için pipeline / ortak önbellek
 Show your Americas Launcher status on Discord while the launcher is open. ||| Launcher açıkken Americas Launcher durumunu Discord'da göster.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Oyun çalışırken etkin derleme adını Discord'da göster. Yalnızca GTA VI göstermek için kapatın.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually
 Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
