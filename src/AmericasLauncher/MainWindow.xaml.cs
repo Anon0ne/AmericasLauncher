@@ -2070,7 +2070,7 @@ public partial class MainWindow : Window
 
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
-        try { Process.Start(new ProcessStartInfo("https://buymeacoffee.com/americaslauncher") { UseShellExecute = true }); }
+        try { Process.Start(new ProcessStartInfo("https://ko-fi.com/americaslauncher") { UseShellExecute = true }); }
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
