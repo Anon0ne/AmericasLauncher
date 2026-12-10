@@ -118,18 +118,10 @@ public partial class MainWindow
         if (ModsPathBox == null) return;
         RefreshWorldSmithPanel();
         RefreshMfgPanel();
+        // The mods folder is never created here: it appears only when the runner makes it (or on install).
         _modsFolder = Path.Combine(VictoryHome(), "mods");
-        try { Directory.CreateDirectory(_modsFolder); }
-        catch (Exception)
-        {
-            ModsOpenButton.IsEnabled = false;
-            ModsPathBox.Text = _modsFolder;
-        }
-        if (Directory.Exists(_modsFolder))
-        {
-            ModsOpenButton.IsEnabled = true;
-            ModsPathBox.Text = _modsFolder;
-        }
+        ModsPathBox.Text = _modsFolder;
+        ModsOpenButton.IsEnabled = Directory.Exists(_modsFolder);
         RefreshVictoryModsPage();
         RefreshCnfModsBoxes();
     }
@@ -137,7 +129,7 @@ public partial class MainWindow
     private static string CnfCommunityModsPath => Path.Combine(CnfCommunityFolder, "mods");
     private static string CnfAmdModsPath => Path.Combine(CnfAmdFolder, "mods");
 
-    /// <summary>Shows one mods folder in its box and creates it when missing. Open is disabled if that fails.</summary>
+    /// <summary>Shows one mods folder in its box. It is not created here; Open is enabled only when the folder exists.</summary>
     private static void SetModsBox(TextBox? box, Button? open, string folder, bool onlyWhenInstalled = false)
     {
         if (box == null || open == null) return;
@@ -148,15 +140,8 @@ public partial class MainWindow
             open.IsEnabled = Directory.Exists(folder);
             return;
         }
-        try
-        {
-            Directory.CreateDirectory(folder);
-            open.IsEnabled = true;
-        }
-        catch (Exception)
-        {
-            open.IsEnabled = false;
-        }
+        // Never created here: a mods folder that is not there yet stays missing until the runner makes it.
+        open.IsEnabled = Directory.Exists(folder);
     }
 
     /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp and Larp-AMD.</summary>
@@ -174,8 +159,7 @@ public partial class MainWindow
 
     private void ModsCommunityOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfCommunityModsPath);
-        OpenFolder(CnfCommunityModsPath);
+        if (Directory.Exists(CnfCommunityModsPath)) OpenFolder(CnfCommunityModsPath);
     }
 
     private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
@@ -185,8 +169,7 @@ public partial class MainWindow
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfAmdModsPath);
-        OpenFolder(CnfAmdModsPath);
+        if (Directory.Exists(CnfAmdModsPath)) OpenFolder(CnfAmdModsPath);
     }
 
     private void ModsAmdRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
@@ -299,15 +282,9 @@ public partial class MainWindow
     {
         if (ModsVicPathBox == null) return;
         _vicModsFolder = Path.Combine(VictoryBasedHome(), "mods");
-        try { Directory.CreateDirectory(_vicModsFolder); }
-        catch (Exception ex)
-        {
-            ModsVicOpenButton.IsEnabled = false;
-            ModsVicPathBox.Text = _vicModsFolder;
-            return;
-        }
-        ModsVicOpenButton.IsEnabled = true;
+        // Never created here: the folder appears only when the runner makes it (or on install).
         ModsVicPathBox.Text = _vicModsFolder;
+        ModsVicOpenButton.IsEnabled = Directory.Exists(_vicModsFolder);
     }
 
     private void ModsVicRefresh_Click(object sender, RoutedEventArgs e) => RefreshVictoryModsPage();
