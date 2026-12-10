@@ -1298,13 +1298,19 @@
                                     <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available)."/>
+                                                                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                                       Text="•  Easier setup: a getting-started guide will be added so new users can get going faster."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
+                                                       Text="•  Vodka, Larp-dilih and Gimzzy runners will be added."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
-                                        </StackPanel>
+                                                       Text="•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  The Mods section will be improved and its mod list expanded."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  Adding OptiScaler will be available from the mod list."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                       Text="•  Quick Play will be more useful and better looking."/>
+</StackPanel>
                                     </Border>
                                 
                                 </StackPanel>
