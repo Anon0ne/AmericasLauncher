@@ -756,13 +756,10 @@
                                    FontWeight="Bold"
                                    Foreground="#F8FAFC"
                                    HorizontalAlignment="Center"/>
-                        <TextBlock FontSize="11.5" HorizontalAlignment="Center">
-                            <Hyperlink NavigateUri="https://github.com/isaac-btw/AmericasLauncher"
-                                       Foreground="#60A5FA"
-                                       RequestNavigate="Hyperlink_RequestNavigate">
-                                <Run Text="Github Page"/>
-                            </Hyperlink>
-                        </TextBlock>
+                        <Button x:Name="GithubPageButton" Content="Github Page" FontSize="11.5" HorizontalAlignment="Center"
+                                Cursor="Hand" Foreground="#60A5FA" Background="Transparent" BorderThickness="0"
+                                Padding="6,2" Click="GithubPageButton_Click"
+                                ToolTip="https://github.com/isaac-btw/AmericasLauncher"/>
                     </StackPanel>
 
                     <Border Grid.Row="1" Height="1" Background="#252E42" VerticalAlignment="Center"/>
@@ -792,6 +789,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🚀" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Launch" VerticalAlignment="Center"/>
+                                <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="LocalBuildsNavButton" GroupName="Nav"
@@ -978,8 +976,20 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
+                        <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
                         <ListBox x:Name="RunnerBox"
-                                 Grid.Column="0"
+                                 Grid.RowSpan="3"
+                                 Grid.ColumnSpan="3"
                                  Style="{StaticResource RunnerListStyle}"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -1038,6 +1048,21 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
 
+                        <!-- Notes in the empty space right of the Vodka card (row 3, columns 2-3) -->
+                        <Border x:Name="VodkaNoteBorder" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                                Visibility="Collapsed"
+                                Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1"
+                                CornerRadius="10" Padding="14,10" Margin="0,0,8,0"
+                                VerticalAlignment="Stretch" IsHitTestVisible="False">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Game settings: to change the game's settings, press F10 in the game."
+                                           FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap"/>
+                                <TextBlock Text="Before you start the game, press Runtime and download the required files."
+                                           FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        </Grid>
+
                         <Grid Grid.Column="1" Margin="4,0,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
@@ -1064,6 +1089,15 @@
                                                FontSize="11.5"
                                                Foreground="#94A3B8"
                                                TextWrapping="Wrap"/>
+                                    <StackPanel x:Name="VodkaConsolePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                        <TextBlock Text="Console" FontSize="11.5" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,4"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="VodkaSeriesSButton" GroupName="VodkaConsole" Content="Series S"
+                                                         Foreground="#F8FAFC" Margin="0,0,14,0" Click="VodkaConsole_Click"/>
+                                            <RadioButton x:Name="VodkaSeriesXButton" GroupName="VodkaConsole" Content="Series X"
+                                                         Foreground="#F8FAFC" Click="VodkaConsole_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -1101,6 +1135,13 @@
                                     Content="▶  Launch Game"
                                     Margin="10,0,0,0"
                                     Click="Launch_Click"/>
+                            <Button x:Name="RuntimeButton"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Content="Runtime"
+                                    Margin="10,0,0,0"
+                                    Visibility="Collapsed"
+                                    ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
+                                    Click="Runtime_Click"/>
                             <Button x:Name="RunnerGithubButton"
                                     Style="{StaticResource SecondaryButton}"
                                     Content="GitHub"
@@ -1296,7 +1337,7 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="16"/>
-                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Border Grid.Row="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
                                         <StackPanel>
@@ -1314,10 +1355,12 @@
                                     <Border Grid.Row="2" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                                                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                                       Text="•  The UI will be completely changed and moved to a more modern UI."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  Easier setup: a getting-started guide will be added so new users can get going faster."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Vodka, Larp-dilih and Gimzzy runners will be added."/>
+                                                       Text="•  Larp-dilih and Gimzzy runners will be added."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
@@ -2484,6 +2527,8 @@
                                 <TextBlock Text="World Smith Trainer VI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <TextBlock Text="For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                     <Button x:Name="WorldSmithInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="WorldSmithInstallMenu_Click"/>
                                     <Popup x:Name="WorldSmithInstallMenu" PlacementTarget="{Binding ElementName=WorldSmithInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
@@ -3240,8 +3285,10 @@
                                     <ComboBoxItem Tag="ca" Content="Català"/>
                                     <ComboBoxItem Tag="gl" Content="Galego"/>
                                     <ComboBoxItem Tag="de" Content="Deutsch"/>
+                                    <ComboBoxItem Tag="nl" Content="Nederlands"/>
                                     <ComboBoxItem Tag="it" Content="Italiano"/>
                                     <ComboBoxItem Tag="fa" Content="فارسی"/>
+                                    <ComboBoxItem Tag="ar" Content="العربية"/>
                                     <ComboBoxItem Tag="th" Content="ไทย"/>
                                 </ComboBox>
                             </StackPanel>

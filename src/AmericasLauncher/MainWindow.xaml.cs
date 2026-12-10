@@ -216,7 +216,8 @@ public partial class MainWindow : Window
         return false;
     }
 
-    private string SelectedGpu => "off";
+    // "both": a runner's recommended settings that name no graphics card (Vodka). "off" would skip them.
+    private string SelectedGpu => "both";
 
     private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
 
@@ -272,6 +273,11 @@ public partial class MainWindow : Window
         }
 
         UpdateRunnerLegendAndButtons(Selected);
+
+        // The health check (git ls-remote) that colours the card and gates its buttons only runs at
+        // startup or after Update Source / Build / Delete. Without this, a slot saved after an earlier
+        // failed check (e.g. the URL was empty before) stays red forever, even though it now builds fine.
+        if (custom != null) _ = CheckAllRunnersHealthAsync();
     }
 
     private void UpdateCustomDirBoxes()
@@ -426,7 +432,9 @@ public partial class MainWindow : Window
         }
     }
 
-    private string SelectedConsoleMode => "off";
+    /// <summary>The console a launch uses: Vodka's own choice (Series S by default), other runners keep none.</summary>
+    private string ConsoleModeFor(RunnerProfile profile) =>
+        IsVodka(profile) ? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
 
     /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
     private void UpdateTitleSection(RadioButton? nav)
@@ -460,11 +468,18 @@ public partial class MainWindow : Window
         ("v2026.12.02.01", "https://fluxerusercontent.com/attachments/1577726860270252033/1577736132261576705/darner.exe?ex=6b11a4c6&is=6b105346&hm=9b58ddccadfeb75327e40f28155650c1e674093461dfc9018423ca5d6406398f"),
     };
 
-    private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
+    /// <summary>Downloads: a large zip or exe on a slow connection needs minutes.</summary>
+    private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateHttp(TimeSpan.FromMinutes(15));
 
-    private static System.Net.Http.HttpClient CreateNvidiaHttp()
+    /// <summary>
+    /// Release and API checks: a small JSON answer. A server that stops answering fails within seconds instead of
+    /// leaving "Checking for updates..." and its disabled buttons on screen for the downloads' 15 minutes.
+    /// </summary>
+    private static readonly System.Net.Http.HttpClient ApiHttp = CreateHttp(TimeSpan.FromSeconds(20));
+
+    private static System.Net.Http.HttpClient CreateHttp(TimeSpan timeout)
     {
-        var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMinutes(15) };
+        var client = new System.Net.Http.HttpClient { Timeout = timeout };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("AmericasLauncher");
         return client;
     }
@@ -499,7 +514,7 @@ public partial class MainWindow : Window
     /// <summary>Reads a JSON answer of the Darner releases API (on the release host).</summary>
     private static async Task<System.Text.Json.JsonElement> GetNvidiaApiAsync(string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/{path}");
+        using var resp = await ApiHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();
@@ -1320,26 +1335,7 @@ public partial class MainWindow : Window
 
             wanted.AddRange(NvOtherWanted());
 
-            var path = NvSettingsPath();
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
-
-            foreach (var (key, value, def) in wanted)
-            {
-                var found = false;
-                for (var i = 0; i < lines.Count; i++)
-                {
-                    var eq = lines[i].IndexOf('=');
-                    if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
-                    lines[i] = key + "=" + value;
-                    found = true;
-                }
-                if (!found && value != def) lines.Add(key + "=" + value);
-            }
-            if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
-                lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
-
-            File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+            var path = NvWriteSettings(wanted);
             _nvDirty = false;
             NvSettingsStatus.Text = "Saved. Applies at the next start of darner.exe.";
             NvidiaLog("Settings saved to " + path);
@@ -1348,6 +1344,31 @@ public partial class MainWindow : Window
         {
             NvSettingsStatus.Text = "Could not save: " + ex.Message;
         }
+    }
+
+    private static string NvWriteSettings(IEnumerable<(string Key, string Value, string Default)> wanted)
+    {
+        var path = NvSettingsPath();
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
+
+        foreach (var (key, value, def) in wanted)
+        {
+            var found = false;
+            for (var i = 0; i < lines.Count; i++)
+            {
+                var eq = lines[i].IndexOf('=');
+                if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
+                lines[i] = key + "=" + value;
+                found = true;
+            }
+            if (!found && value != def) lines.Add(key + "=" + value);
+        }
+        if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
+            lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
+
+        File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+        return path;
     }
 
     // ---- Home: every release note ---------------------------------------------------------------------------------
@@ -1936,6 +1957,9 @@ public partial class MainWindow : Window
         }
     }
 
+    private void GithubPageButton_Click(object sender, RoutedEventArgs e) =>
+        Process.Start(new ProcessStartInfo("https://github.com/isaac-btw/AmericasLauncher") { UseShellExecute = true });
+
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {
         Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
@@ -2200,9 +2224,7 @@ public partial class MainWindow : Window
     {
         var review = _config.ReviewBeforeBuild;
         ReviewBeforeBuildToggle.Content = review ? "Review Before Build: ON" : "Review Before Build: OFF";
-        UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
-        InstallButton.Content = review ? "⚙  Build" : "Install / Update";
-        InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
+        ApplyActionButtons(Selected);
         UpdateRunnerLegendAndButtons(Selected);
     }
 
@@ -2494,6 +2516,7 @@ public partial class MainWindow : Window
 
     private void UpdateRunnerLegendAndButtons(RunnerProfile? profile)
     {
+        ApplyActionButtons(profile);
         if (profile == null)
         {
             RunnerColorLegendText.Text = "Please select a runner";
@@ -2589,7 +2612,7 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
-            var ok = _config.ReviewBeforeBuild
+            var ok = _config.ReviewBeforeBuild || IsVodka(profile)
                 ? await _runners.BuildAsync(profile, _config, Log)
                 : await _runners.InstallOrUpdateAsync(profile, _config, Log);
             _config.SelectedRunnerId = profile.Id;
@@ -2690,7 +2713,8 @@ public partial class MainWindow : Window
 
         if (!RunnerInstalled(profile))
         {
-            Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
+            Log(IsVodka(profile) ? "Click 'Install / Update source', then 'Build' first."
+                : _config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe))
@@ -2744,7 +2768,7 @@ public partial class MainWindow : Window
                 },
                 ct: cts.Token,
                 options: options,
-                consoleMode: SelectedConsoleMode,
+                consoleMode: ConsoleModeFor(profile),
                 gpu: SelectedGpu,
                 useRecommended: _config.UseRecommended);
 

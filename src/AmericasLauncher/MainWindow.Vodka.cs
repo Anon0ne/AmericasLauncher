@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: GPL-2.0-only
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using AmericasLauncher.Models;
+using AmericasLauncher.Services;
+
+namespace AmericasLauncher;
+
+/// <summary>
+/// Vodka (github.com/skuza-oss/vodka): built from source, then run as vodka.exe with the launcher.
+/// Its runtime files (D3D12, DLSS, Streamline, MFG, ...) are downloaded next to vodka.exe with the
+/// repository's own scripts/get-runtimes.ps1, which checks every file's SHA-256 before it is kept.
+/// </summary>
+public partial class MainWindow
+{
+    private sealed record VodkaRuntime(string Key, string Label, string Marker);
+
+    // The -Components names of scripts/get-runtimes.ps1, with a file that shows the component is there.
+    private static readonly VodkaRuntime[] VodkaRuntimes =
+    [
+        new("D3D12", "Direct3D 12 Agility SDK 1.620.2", @"D3D12\D3D12Core.dll"),
+        new("SDL3", "SDL3 3.4.20", "SDL3.dll"),
+        new("DLSS", "NVIDIA DLSS 310.9.16", @"dlss\nvngx_dlss.dll"),
+        new("DLSSRR", "NVIDIA DLSS Ray Reconstruction 310.9.16 (optional)", @"dlss\nvngx_dlssd.dll"),
+        new("DLSSINT8", "DLSS INT8 Accelerator 0.4.3-bugfix2 (optional)", @"dlss-int8\dlssg_sm86.dll"),
+        new("Streamline", "NVIDIA Streamline 2.14.16", @"streamline\sl.interposer.dll"),
+        new("MFG", "Universal MFG-Unlocker 1.7.3", @"mfg\MFGUnlocker.dll"),
+        new("FSR", "AMD FidelityFX SDK 2.4.0", @"fsr\amd_fidelityfx_loader_dx12.dll"),
+        new("XeSS", "Intel XeSS SDK 3.0.2", @"xess\libxess.dll"),
+    ];
+
+    private static bool IsVodka(RunnerProfile? profile) => profile?.Id == "vodka";
+
+    /// <summary>
+    /// The Install / Update source, Build and Runtime buttons. Vodka gets its own labels; other runners keep
+    /// the normal buttons (Update Source and Build only with "Review Before Build").
+    /// </summary>
+    private void ApplyActionButtons(RunnerProfile? profile)
+    {
+        VodkaConsolePanel.Visibility = IsVodka(profile) ? Visibility.Visible : Visibility.Collapsed;
+        if (IsVodka(profile))
+        {
+            VodkaSeriesSButton.IsChecked = ConsoleModeFor(profile!) != "x";
+            VodkaSeriesXButton.IsChecked = ConsoleModeFor(profile!) == "x";
+            RuntimeButton.Visibility = Visibility.Visible;
+            VodkaNoteBorder.Visibility = Visibility.Visible;
+            UpdateSourceButton.Visibility = Visibility.Visible;
+            UpdateSourceButton.Content = "↻  Install / Update source";
+            UpdateSourceButton.ToolTip = "Download or update Vodka's source with git. Nothing is built or run.";
+            InstallButton.Content = "⚙  Build";
+            InstallButton.ToolTip = "Build the downloaded Vodka source (vodka.exe).";
+            return;
+        }
+
+        var review = _config.ReviewBeforeBuild;
+        RuntimeButton.Visibility = Visibility.Collapsed;
+        VodkaNoteBorder.Visibility = Visibility.Collapsed;
+        UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
+        UpdateSourceButton.Content = "↻  Update Source";
+        UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
+        InstallButton.Content = review ? "⚙  Build" : "Install / Update";
+        InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
+    }
+
+    /// <summary>Remembers the console Vodka starts with. Series S is the default.</summary>
+    private void VodkaConsole_Click(object sender, RoutedEventArgs e)
+    {
+        var mode = ReferenceEquals(sender, VodkaSeriesXButton) ? "x" : "s";
+        _config.ConsoleMode["vodka"] = mode;
+        _configService.Save(_config);
+        Log($"Vodka console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
+    }
+
+    private void Runtime_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || !IsVodka(profile)) return;
+        ShowVodkaRuntimeDialog(profile);
+    }
+
+    /// <summary>
+    /// The folder where the runtime files go: the folder of vodka.exe, which is target\release. It is used even
+    /// before the build succeeds (cargo creates it), so a failed build does not block the Runtime downloads.
+    /// Null only when the source is not downloaded.
+    /// </summary>
+    private static string? VodkaOutputDir(RunnerProfile profile)
+    {
+        var exe = RunnerService.ExePath(profile);
+        if (File.Exists(exe)) return Path.GetDirectoryName(exe);
+        var source = RunnerService.SourceDir(profile);
+        if (!Directory.Exists(source)) return null;
+        var dir = Path.Combine(source, "target", "release");
+        Directory.CreateDirectory(dir);
+        return dir;
+    }
+
+    private void ShowVodkaRuntimeDialog(RunnerProfile profile)
+    {
+        var win = NewDialog("Runtime - Vodka", 580, 600);
+        var rows = new StackPanel();
+        var status = Txt("", 12, "#94A3B8");
+        var busy = false;
+
+        var downloadAll = new Button
+        {
+            Content = "Download all", Style = (Style)FindResource("PatriotBlueButton"),
+            Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 0, 12),
+            HorizontalAlignment = HorizontalAlignment.Left
+        };
+        var close = new Button
+        {
+            Content = "Close", Style = (Style)FindResource("SecondaryButton"),
+            Padding = new Thickness(18, 8, 18, 8), IsCancel = true
+        };
+
+        async Task RunAsync(string[] keys)
+        {
+            busy = true;
+            Refresh();
+            status.Text = "Downloading...";
+            try
+            {
+                var ok = await DownloadVodkaRuntimesAsync(profile, keys, line =>
+                    win.Dispatcher.BeginInvoke(new Action(() => status.Text = line)));
+                status.Text = ok ? "Done. The runtime files are next to vodka.exe." : "Did not finish. Check the log.";
+            }
+            catch (Exception ex)
+            {
+                Log("ERROR: " + ex.Message);
+                status.Text = ex.Message;
+            }
+            finally
+            {
+                busy = false;
+                Refresh();
+            }
+        }
+
+        void Refresh()
+        {
+            rows.Children.Clear();
+            var dir = VodkaOutputDir(profile);
+            downloadAll.IsEnabled = !busy;
+            foreach (var runtime in VodkaRuntimes)
+            {
+                var installed = dir != null && File.Exists(Path.Combine(dir, runtime.Marker));
+                var grid = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+                grid.Children.Add(new TextBlock
+                {
+                    Text = runtime.Label, FontSize = 12.5, Foreground = Hex("#CBD5E1"),
+                    TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center
+                });
+                var state = new TextBlock
+                {
+                    Text = installed ? "Installed" : "Missing", FontSize = 12, FontWeight = FontWeights.SemiBold,
+                    Foreground = Hex(installed ? "#4ADE80" : "#FBBF24"),
+                    VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 10, 0)
+                };
+                Grid.SetColumn(state, 1);
+                grid.Children.Add(state);
+
+                var install = new Button
+                {
+                    Content = installed ? "Reinstall" : "Install",
+                    Style = (Style)FindResource("SecondaryButton"),
+                    Padding = new Thickness(12, 4, 12, 4),
+                    IsEnabled = !busy
+                };
+                var key = runtime.Key;
+                install.Click += async (_, _) => await RunAsync(new[] { key });
+                Grid.SetColumn(install, 2);
+                grid.Children.Add(install);
+
+                rows.Children.Add(grid);
+            }
+        }
+
+        downloadAll.Click += async (_, _) => await RunAsync(VodkaRuntimes.Select(r => r.Key).ToArray());
+
+        Refresh();
+        win.Content = DialogLayout(new UIElement[]
+        {
+            Txt("Download the runtime files that Vodka uses. \"Download all\" puts every file next to vodka.exe. " +
+                "Each file is checked against its SHA-256 before it is kept.", 13, "#F8FAFC"),
+            downloadAll,
+            new ScrollViewer { Content = rows, Height = 380, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
+            status
+        }, close);
+        win.ShowDialog();
+    }
+
+    /// <summary>Runs the repository's get-runtimes.ps1 for the given components, into the folder of vodka.exe.</summary>
+    private async Task<bool> DownloadVodkaRuntimesAsync(RunnerProfile profile, string[] keys, Action<string> log)
+    {
+        var source = RunnerService.SourceDir(profile);
+        var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
+        if (!File.Exists(script))
+        {
+            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            return false;
+        }
+
+        var dir = VodkaOutputDir(profile);
+        if (dir == null)
+        {
+            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
+            return false;
+        }
+
+        log($"=== Runtime: {string.Join(", ", keys)} into {dir} ===");
+        // -Command gives a real PowerShell array for -Components ('A','B'); -File does not split values.
+        static string Q(string s) => "'" + s.Replace("'", "''") + "'";
+        var components = string.Join(",", keys.Select(Q));
+        var command = $"& {Q(script)} -Destination {Q(dir)} -Components {components}";
+        var args = $"-NoProfile -ExecutionPolicy Bypass -Command \"{command}\"";
+        var code = await ProcessRunner.RunAsync("powershell.exe", args, source, line => { Log(line); log(line); }, CancellationToken.None);
+        if (code != 0)
+        {
+            log($"[!!] The runtime download did not finish (exit code {code}). Check the messages above.");
+            return false;
+        }
+
+        log("[ok] Runtime files are next to vodka.exe.");
+        return true;
+    }
+}

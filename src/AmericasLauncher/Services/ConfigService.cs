@@ -34,9 +34,40 @@ public sealed class ConfigService
         File.WriteAllText(Paths.ConfigFile, JsonSerializer.Serialize(config, Options));
     }
 
+    /// <summary>
+    /// The runner list. It is read from Data\runners.json next to the exe; if that file is missing, unreadable or
+    /// broken, the copy built into the exe is used and written back, so the launcher still starts (and repairs itself).
+    /// </summary>
     public static List<RunnerProfile> LoadProfiles()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Data", "runners.json");
-        return JsonSerializer.Deserialize<List<RunnerProfile>>(File.ReadAllText(path)) ?? new();
+        var dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+        var path = Path.Combine(dataDir, "runners.json");
+        try
+        {
+            var list = JsonSerializer.Deserialize<List<RunnerProfile>>(File.ReadAllText(path));
+            if (list is { Count: > 0 }) return list;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+
+        var embedded = ReadEmbeddedRunners();
+        try
+        {
+            Directory.CreateDirectory(dataDir);
+            File.WriteAllText(path, embedded);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        try
+        {
+            return JsonSerializer.Deserialize<List<RunnerProfile>>(embedded) ?? new();
+        }
+        catch (JsonException) { return new(); }
+    }
+
+    private static string ReadEmbeddedRunners()
+    {
+        using var stream = typeof(ConfigService).Assembly.GetManifestResourceStream("Data/runners.json");
+        if (stream == null) return "[]";
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 }

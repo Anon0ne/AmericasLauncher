@@ -27,10 +27,29 @@ public sealed class AnsiLogBox : RichTextBox
         Document.Blocks.Clear();
     }
 
+    /// <summary>Follow new lines only while the view is already at the bottom; otherwise keep the reader's position.</summary>
+    private bool IsAtBottom()
+    {
+        var viewer = FindScrollViewer(this);
+        return viewer == null || viewer.ScrollableHeight <= 0 || viewer.VerticalOffset >= viewer.ScrollableHeight - 2;
+    }
+
+    private static ScrollViewer? FindScrollViewer(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is ScrollViewer viewer) return viewer;
+            if (FindScrollViewer(child) is { } found) return found;
+        }
+        return null;
+    }
+
     internal void AppendLines(IReadOnlyList<string> lines)
     {
         if (lines.Count == 0) return;
 
+        var followTail = Selection.IsEmpty && IsAtBottom();
         BeginChange();
         try
         {
@@ -70,7 +89,7 @@ public sealed class AnsiLogBox : RichTextBox
         {
             EndChange();
         }
-        if (Selection.IsEmpty) ScrollToEnd();
+        if (followTail) ScrollToEnd();
     }
 
     private Run CreateRun(string text, TerminalText.Style style)
