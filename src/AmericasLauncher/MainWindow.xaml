@@ -1298,13 +1298,22 @@
                                                Visibility="Collapsed" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
                                                Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
-                                    <!-- Darkening: 50% at the left edge fading to 1% at the right edge -->
+                                    <!-- Darkening from the left corners: 50% at the top-left and bottom-left corners,
+                                         fading out to 1% towards the centre. -->
                                     <Rectangle IsHitTestVisible="False">
                                         <Rectangle.Fill>
-                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <RadialGradientBrush GradientOrigin="0,0" Center="0,0" RadiusX="0.6" RadiusY="1.1">
                                                 <GradientStop Color="#80000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
-                                            </LinearGradientBrush>
+                                            </RadialGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <Rectangle IsHitTestVisible="False">
+                                        <Rectangle.Fill>
+                                            <RadialGradientBrush GradientOrigin="0,1" Center="0,1" RadiusX="0.6" RadiusY="1.1">
+                                                <GradientStop Color="#80000000" Offset="0"/>
+                                                <GradientStop Color="#03000000" Offset="1"/>
+                                            </RadialGradientBrush>
                                         </Rectangle.Fill>
                                     </Rectangle>
 
