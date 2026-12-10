@@ -3186,6 +3186,7 @@
                                     <ComboBoxItem Tag="nl" Content="Nederlands"/>
                                     <ComboBoxItem Tag="it" Content="Italiano"/>
                                     <ComboBoxItem Tag="fa" Content="فارسی"/>
+                                    <ComboBoxItem Tag="ar" Content="العربية"/>
                                     <ComboBoxItem Tag="th" Content="ไทย"/>
                                 </ComboBox>
                             </StackPanel>
