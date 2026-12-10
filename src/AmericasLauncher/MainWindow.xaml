@@ -1079,6 +1079,15 @@
                                                FontSize="11.5"
                                                Foreground="#94A3B8"
                                                TextWrapping="Wrap"/>
+                                    <StackPanel x:Name="VodkaConsolePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                        <TextBlock Text="Console" FontSize="11.5" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,0,0,4"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="VodkaSeriesSButton" GroupName="VodkaConsole" Content="Series S"
+                                                         Foreground="#F8FAFC" Margin="0,0,14,0" Click="VodkaConsole_Click"/>
+                                            <RadioButton x:Name="VodkaSeriesXButton" GroupName="VodkaConsole" Content="Series X"
+                                                         Foreground="#F8FAFC" Click="VodkaConsole_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </Grid>

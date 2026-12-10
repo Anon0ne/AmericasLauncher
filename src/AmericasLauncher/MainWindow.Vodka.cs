@@ -39,8 +39,11 @@ public partial class MainWindow
     /// </summary>
     private void ApplyActionButtons(RunnerProfile? profile)
     {
+        VodkaConsolePanel.Visibility = IsVodka(profile) ? Visibility.Visible : Visibility.Collapsed;
         if (IsVodka(profile))
         {
+            VodkaSeriesSButton.IsChecked = ConsoleModeFor(profile!) != "x";
+            VodkaSeriesXButton.IsChecked = ConsoleModeFor(profile!) == "x";
             RuntimeButton.Visibility = Visibility.Visible;
             VodkaNoteBorder.Visibility = Visibility.Visible;
             UpdateSourceButton.Visibility = Visibility.Visible;
@@ -59,6 +62,15 @@ public partial class MainWindow
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
         InstallButton.Content = review ? "⚙  Build" : "Install / Update";
         InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
+    }
+
+    /// <summary>Remembers the console Vodka starts with. Series S is the default.</summary>
+    private void VodkaConsole_Click(object sender, RoutedEventArgs e)
+    {
+        var mode = ReferenceEquals(sender, VodkaSeriesXButton) ? "x" : "s";
+        _config.ConsoleMode["vodka"] = mode;
+        _configService.Save(_config);
+        Log($"Vodka console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
     }
 
     private void Runtime_Click(object sender, RoutedEventArgs e)

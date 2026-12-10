@@ -220,7 +220,24 @@
       "xcopy \"target\\shader-replace\" \"target\\release\\shader-replace\" /E /I /Y >NUL"
     ],
     "exe": "target\\release\\vodka.exe",
-    "launchArgs": "run \"{gameExe}\" --execute --console series-s",
-    "notes": "Built from source (skuza-oss/vodka). NVIDIA RTX only. Before the first launch, press Runtime and download the required files."
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Built from source (skuza-oss/vodka). NVIDIA RTX only. Before the first launch, press Runtime and download the required files.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for Vodka",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+          },
+          {
+            "name": "LARP_MFG_UNLOCKER",
+            "value": "{sourceDir}\\target\\release\\mfg\\MFGUnlocker.dll",
+            "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          }
+        ]
+      }
+    }
   }
 ]

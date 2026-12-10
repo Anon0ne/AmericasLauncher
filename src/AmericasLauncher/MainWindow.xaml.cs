@@ -430,7 +430,9 @@ public partial class MainWindow : Window
         }
     }
 
-    private string SelectedConsoleMode => "off";
+    /// <summary>The console a launch uses: Vodka's own choice (Series S by default), other runners keep none.</summary>
+    private string ConsoleModeFor(RunnerProfile profile) =>
+        IsVodka(profile) ? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
 
     /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
     private void UpdateTitleSection(RadioButton? nav)
@@ -2756,7 +2758,7 @@ public partial class MainWindow : Window
                 },
                 ct: cts.Token,
                 options: options,
-                consoleMode: SelectedConsoleMode,
+                consoleMode: ConsoleModeFor(profile),
                 gpu: SelectedGpu,
                 useRecommended: _config.UseRecommended);
 
