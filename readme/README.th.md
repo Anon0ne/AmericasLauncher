@@ -1,7 +1,7 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>เลี้ยงกาแฟผมสักแก้ว</b></a></h1>
 <p align="center"><b>คุณสามารถเลี้ยงกาแฟผมเพื่อสนับสนุนและพัฒนา Americas Launcher ต่อไปได้ อย่าลืมว่า Launcher นี้ฟรี และจะฟรีตลอดไป!</b></p>
 
-[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md) | **ไทย**
+[English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md) | **ไทย** | [العربية](README.ar.md)
 
 **Windows Build:** ✅ ใช้งานได้ &nbsp;·&nbsp;
 
