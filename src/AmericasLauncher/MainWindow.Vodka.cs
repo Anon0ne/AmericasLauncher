@@ -192,7 +192,7 @@ public partial class MainWindow
         }
 
         log($"=== Runtime: {string.Join(", ", keys)} into {dir} ===");
-        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\" -Destination \"{dir}\" -Components {string.Join(',', keys)}";
+        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\" -Destination \"{dir}\" -Components {string.Join(' ', keys)}";   // separate values: with -File, a comma-joined string is one invalid name
         var code = await ProcessRunner.RunAsync("powershell.exe", args, source, line => { Log(line); log(line); }, CancellationToken.None);
         if (code != 0)
         {
