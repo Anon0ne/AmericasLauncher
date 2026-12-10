@@ -16,8 +16,8 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
-    private const string CommunityApi = "https://git.gtahub.st/api/v1/repos/gamingwithhomie69/larpcity";
-    private const string CommunityPage = "https://git.gtahub.st/gamingwithhomie69/larpcity";
+    private const string CommunityApi = "https://git.larpcity.xyz/api/v1/repos/larpcity/larp";
+    private const string CommunityPage = "https://git.larpcity.xyz/larpcity/larp";
     private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
     private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
 
