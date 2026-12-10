@@ -1330,18 +1330,18 @@
                                         </Border>
                                     </Popup>
 
-                                    <!-- Quick Play: text and buttons, bottom right (no box) -->
-                                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,18" MaxWidth="560">
+                                    <!-- Quick Play: text and buttons, bottom left (no box) -->
+                                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,18" MaxWidth="560">
                                         <StackPanel.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.9" Color="Black"/></StackPanel.Effect>
-                                        <TextBlock Text="Quick Play" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" HorizontalAlignment="Right"/>
-                                        <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Right" Margin="0,4,0,12"/>
-                                        <WrapPanel HorizontalAlignment="Right">
+                                        <TextBlock Text="Quick Play" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" HorizontalAlignment="Left"/>
+                                        <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Left" Margin="0,4,0,12"/>
+                                        <WrapPanel HorizontalAlignment="Left">
                                             <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
                                             <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
                                             <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
                                             <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
                                         </WrapPanel>
-                                        <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Right"/>
+                                        <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Left"/>
                                     </StackPanel>
                                     <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
                                            StaysOpen="False" AllowsTransparency="True">
