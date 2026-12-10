@@ -235,6 +235,26 @@
             "name": "LARP_MFG_UNLOCKER",
             "value": "{sourceDir}\\target\\release\\mfg\\MFGUnlocker.dll",
             "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\target\\release\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\target\\release\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\target\\release\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\target\\release\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
           }
         ]
       }
