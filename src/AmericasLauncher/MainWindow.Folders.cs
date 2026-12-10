@@ -124,7 +124,17 @@ public partial class MainWindow
         var moveButton = new Button { Content = Localizer.T("Move folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists, Margin = new Thickness(0, 0, 8, 0) };
         moveButton.Click += (_, _) => move();
         var openButton = new Button { Content = Localizer.T("Open folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists };
-        openButton.Click += (_, _) => Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true });
+        openButton.Click += (_, _) =>
+        {
+            // The folder may have been deleted since this page was drawn: check again, never start a missing path.
+            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
+            {
+                LocBox.Show("The folder is gone. Start the runner once, then reopen this page.", title, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            try { Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true }); }
+            catch (Exception ex) { LocBox.Show("Could not open the folder: " + ex.Message, title, MessageBoxButton.OK, MessageBoxImage.Warning); }
+        };
         buttons.Children.Add(addButton);
         buttons.Children.Add(moveButton);
         buttons.Children.Add(openButton);
