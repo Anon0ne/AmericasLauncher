@@ -972,7 +972,7 @@ Could not read the MFG Unlocker releases: {0} ||| MFG Unlocker sürümleri okuna
 No MFG Unlocker release with a zip was found. ||| Zip dosyası olan bir MFG Unlocker sürümü bulunamadı.
 Choose an MFG Unlocker version to download: ||| İndirmek için bir MFG Unlocker sürümü seçin:
 Install an older MFG Unlocker ||| Eski bir MFG Unlocker sürümü kur
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
 Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
 The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)
@@ -1157,5 +1157,79 @@ Preparing the move... ||| Taşıma hazırlanıyor...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp taşınıyor: %{0} ({1} / {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasörü içinde otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp klasörü içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+  by ReTerryDavis |||   tarafından ReTerryDavis
+  by TrustNo1-Coder |||   tarafından TrustNo1-Coder
+  by readmet3xt-lab |||   tarafından readmet3xt-lab
+  by recklessfish |||   tarafından recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Yerel klasör ekle
+CNF-Larp was copied to  ||| CNF-Larp şuraya kopyalandı: 
+Change Console ||| Konsolu Değiştir
+Choose the Game Folder and the Game Executable in Settings first. ||| Önce Ayarlar'dan Oyun Klasörünü ve Oyun Çalıştırılabilirini seçin.
+Cool Start failed:  ||| Cool Start başarısız oldu: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start, yüklü tüm runner'ları (Victory / XCL), pipeline/shader önbelleğini siler ve Americas Launcher yerel dosyalarını sıfırlar.\n\nSıfırdan başlamak istediğinizden emin misiniz?
+Could not check the release page:  ||| Sürüm sayfası kontrol edilemedi: 
+Could not delete darner.exe:  ||| darner.exe silinemedi: 
+Could not delete everything about ReVIctory:  ||| ReVIctory ile ilgili her şey silinemedi: 
+Could not delete everything about darner:  ||| darner ile ilgili her şey silinemedi: 
+Could not delete everything:  ||| Her şey silinemedi: 
+Could not delete victory.exe:  ||| victory.exe silinemedi: 
+Could not install World Smith Trainer VI:  ||| World Smith Trainer VI yüklenemedi: 
+Could not load the other releases from the release page:  ||| Sürüm sayfasındaki diğer sürümler yüklenemedi: 
+Could not make the saves.old backup:  ||| saves.old yedeği oluşturulamadı: 
+Could not move CNF-Larp:  ||| CNF-Larp taşınamadı: 
+Could not move everything:  ||| Her şey taşınamadı: 
+Could not move the file:  ||| Dosya taşınamadı: 
+Could not open browser:  ||| Tarayıcı açılamadı: 
+Could not open the file:  ||| Dosya açılamadı: 
+Could not open the folder:  ||| Klasör açılamadı: 
+Could not read the World Smith Trainer VI release page:  ||| World Smith Trainer VI sürüm sayfası okunamadı: 
+Could not read the World Smith Trainer VI releases:  ||| World Smith Trainer VI sürümleri okunamadı: 
+Could not rename the folder to CNF-Larp:  ||| Klasör CNF-Larp olarak yeniden adlandırılamadı: 
+Could not start darner.exe:  ||| darner.exe başlatılamadı: 
+Data is fetched live from  ||| Veriler canlı olarak şuradan alınır: 
+Delete everything in the mods folder of  ||| Şunun mods klasöründeki her şeyi sil: 
+Delete worldsmith.dll from:  ||| worldsmith.dll dosyasını şuradan sil: 
+Export a save from this PC into a local zip, or import one back. ||| Bu PC'deki bir kaydı yerel bir zip'e aktarın veya geri içe aktarın.
+Export/Import ▾ ||| Dışa/İçe Aktar ▾
+Failed to delete Darner cache:  ||| Darner önbelleği silinemedi: 
+Failed to delete pipeline cache:  ||| Pipeline önbelleği silinemedi: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-AMD klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-Community klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulundu: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulundu: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Install failed:  ||| Kurulum başarısız oldu: 
+Launch Options ||| Başlatma Seçenekleri
+Move folder ||| Klasörü taşı
+New ||| Yeni
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\\TITLE_ID\\saves klasörü oluşsun diye CNF'yi bir kez başlatın, ardından Yenile'ye basın.
+Open this runner's GitHub page in your browser. ||| Bu runner'ın GitHub sayfasını tarayıcınızda açın.
+Please select the required information from the log. ||| Lütfen günlükten gerekli bilgileri seçin.
+Re-Save brings back the saves from before Install for:  ||| Re-Save, şunun için Kurulumdan önceki kayıtları geri getirir: 
+Re-Save failed:  ||| Re-Save başarısız oldu: 
+Setup completed. ||| Kurulum tamamlandı.
+Some files could not be deleted:\n ||| Bazı dosyalar silinemedi:\n
+Start  ||| Başlat 
+Streamline folder (bin\\x64) ||| Streamline klasörü (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+The folder must be named \ ||| Klasör şu adla olmalı: \
+This deletes darner.exe and the whole folder  ||| Bu, darner.exe dosyasını ve tüm klasörü siler: 
+This deletes victory.exe and the whole folder  ||| Bu, victory.exe dosyasını ve tüm klasörü siler: 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Bu klasör CNF-Larp gibi görünmüyor. bin\\larp.exe, series-s.cmd veya series-x.cmd içeren klasörü seçin.
+Top 10 of The race, from  ||| Yarışın İlk 10'u, kaynak: 
+Wait until the CNF runner has finished, then delete it. ||| CNF runner'ı tamamlanana kadar bekleyin, sonra silin.
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Mevcut kaydınız, saves klasörünün yanındaki saves.old adlı bir yedek klasöre alındı: 
+Your own extra arguments and environment variables for each runner. ||| Her runner için kendi ek argümanlarınız ve ortam değişkenleriniz.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe, oyun dosyalarınızın ve oyunun exe dosyasının bulunduğu klasöre indirilmelidir 
+•  Adding OptiScaler will be available from the mod list. ||| •  OptiScaler ekleme, mod listesinden kullanılabilir olacak.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Daha kolay kurulum: yeni kullanıcıların hızlı başlaması için bir başlangıç rehberi eklenecek.
+•  Larp-AMD in CNF ||| •  CNF içinde Larp-AMD
+•  Larpcity in CNF ||| •  CNF içinde Larpcity
+•  Original CNF in CNF ||| •  CNF içinde orijinal CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play daha kullanışlı ve daha güzel olacak.
+•  The Mods section will be improved and its mod list expanded. ||| •  Mods bölümü geliştirilecek ve mod listesi genişletilecek.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Vodka, Larp-dilih ve Gimzzy runner'ları eklenecek.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Launcher'da yeni bir dil mi istiyorsunuz? Sol alttaki Sorular ve İstekler bağlantısından dil talebinizi gönderin.
 """;
 }

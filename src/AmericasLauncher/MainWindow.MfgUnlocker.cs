@@ -11,7 +11,7 @@ namespace AmericasLauncher;
 /// <summary>
 /// Auto Mod Installer (Mods page): MFG Unlocker for Nvidia (dashdogy/MFG-Unlocker). Install downloads the MFGUnlocker zip of
 /// the newest release, Install old lets the user pick an earlier release. The zip's MFGUnlocker.dll is copied into the mods
-/// folder of the chosen runners under the name winmm.dll. Delete removes only that winmm.dll. Nvidia only: AMD runners
+/// folder of the chosen runners under its own name, MFGUnlocker.dll. Delete removes only that file. Nvidia only: AMD runners
 /// are not offered.
 /// </summary>
 public partial class MainWindow
@@ -20,7 +20,7 @@ public partial class MainWindow
     private const string MfgReleasesApi = "https://api.github.com/repos/dashdogy/MFG-Unlocker/releases?per_page=30";
     private const string MfgPage = "https://github.com/dashdogy/MFG-Unlocker";
     private const string MfgDllInZip = "MFGUnlocker.dll";
-    private const string MfgFileName = "winmm.dll";
+    private const string MfgFileName = "MFGUnlocker.dll";
 
     private string? _mfgLatestTag;   // null until "Check for updates" (or Install) has read the release
     private string? _mfgLatestUrl;
@@ -121,13 +121,13 @@ public partial class MainWindow
     private void MfgGitHub_Click(object sender, RoutedEventArgs e) =>
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(MfgPage) { UseShellExecute = true });
 
-    /// <summary>Deletes only the winmm.dll this mod placed, from the runners it is installed for.</summary>
+    /// <summary>Deletes only the MFGUnlocker.dll this mod placed, from the runners it is installed for.</summary>
     private void MfgDelete_Click(object sender, RoutedEventArgs e)
     {
         if (_mfgBusy) return;
         var installed = MfgInstalledRunners();
         if (installed.Count == 0) return;
-        if (LocBox.Show(string.Format(Localizer.T("Delete winmm.dll from: {0}? Other mods are not touched."),
+        if (LocBox.Show(string.Format(Localizer.T("Delete MFGUnlocker.dll from: {0}? Other mods are not touched."),
                 string.Join(", ", installed.Select(WorldSmithRunnerName))),
                 "MFG Unlocker for Nvidia", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
@@ -296,7 +296,7 @@ public partial class MainWindow
         entry.ExtractToFile(dllPath, overwrite: true);
     }
 
-    /// <summary>Downloads one release's zip, takes its MFGUnlocker.dll as winmm.dll, and copies it into each chosen runner.</summary>
+    /// <summary>Downloads one release's zip, copies its MFGUnlocker.dll under the same name, and copies it into each chosen runner.</summary>
     private async Task MfgInstallAsync(string tag, string url)
     {
         var chosen = MfgAskRunners(MfgInstalledRunners());

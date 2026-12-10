@@ -29,7 +29,7 @@ public sealed class GamepadService : IDisposable
     private const ushort ButtonB = 0x2000;
 
     private const uint ErrorSuccess = 0;
-    private const short StickDeadzone = 16000;   // of 32767
+    private const short StickDeadzone = 7849;   // XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE
     private const int FirstRepeatMs = 400;
     private const int RepeatMs = 120;
 

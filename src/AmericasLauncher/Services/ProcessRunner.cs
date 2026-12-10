@@ -22,6 +22,8 @@ public static class ProcessRunner
         env["GIT_CONFIG_COUNT"] = "1";           // credential.helper cleared for these git runs (git 2.31+)
         env["GIT_CONFIG_KEY_0"] = "credential.helper";
         env["GIT_CONFIG_VALUE_0"] = "";
+        env["GIT_CONFIG_NOSYSTEM"] = "1";   // skips etc/gitconfig, where credential.helper=manager lives
+        env["GIT_CONFIG_GLOBAL"] = "NUL";   // skips the user's ~/.gitconfig (git 2.32+)
     }
 
     /// <summary>

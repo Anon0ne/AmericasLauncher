@@ -185,7 +185,7 @@
       }
     ],
     "buildCommands": [
-      "pwsh -NoProfile -File ./scripts/BUILD_AMD.ps1 -CpuTarget generic"
+      "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/BUILD_AMD.ps1 -CpuTarget generic"
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",

@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -30,7 +32,7 @@ public partial class MainWindow
     private IEnumerable<RadioButton> NavButtons() => new[]
     {
         HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton, FoxHoundNavButton,
-        ReVIctoryNavButton, SaveNavButton, ModsNavButton, PortStatusNavButton, SettingsNavButton,
+        ReVIctoryNavButton, SaveNavButton, ModsNavButton, FoldersNavButton, PortStatusNavButton, SettingsNavButton,
     };
 
     private void MoveControllerFocus(GamepadService.Nav nav)
@@ -62,7 +64,17 @@ public partial class MainWindow
 
     private void ControllerConfirm()
     {
-        if (Keyboard.FocusedElement is ButtonBase { IsEnabled: true, IsVisible: true } button)
+        if (Keyboard.FocusedElement is not ButtonBase { IsEnabled: true, IsVisible: true } button)
+            return;
+
+        // A raw ClickEvent bypasses ButtonBase.OnClick, so toggle state and ICommand execution are skipped.
+        // Use the control automation pattern to invoke the same action as a real click.
+        var peer = UIElementAutomationPeer.CreatePeerForElement(button);
+        if (peer?.GetPattern(PatternInterface.Toggle) is IToggleProvider toggle)
+            toggle.Toggle();
+        else if (peer?.GetPattern(PatternInterface.Invoke) is IInvokeProvider invoke)
+            invoke.Invoke();
+        else
             button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
     }
 

@@ -282,9 +282,34 @@ public partial class MainWindow : Window
             CustomCacheDirBox.Text = string.IsNullOrWhiteSpace(_config.CustomCacheDir) ? RunnerService.PipelineCacheDir : _config.CustomCacheDir;
     }
 
+    private static string GetFolderDialogInitialDirectory(string? candidate)
+    {
+        if (!string.IsNullOrWhiteSpace(candidate))
+        {
+            try
+            {
+                var fullPath = Path.GetFullPath(candidate);
+                if (Directory.Exists(fullPath)) return fullPath;
+
+                var parent = Path.GetDirectoryName(fullPath);
+                if (!string.IsNullOrWhiteSpace(parent) && Directory.Exists(parent)) return parent;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                // A stale or malformed saved path should not prevent the folder picker from opening.
+            }
+        }
+
+        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        return Directory.Exists(userProfile) ? userProfile : AppContext.BaseDirectory;
+    }
     private void BrowseCustomRunnersDir_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = Localizer.T("Select Custom Runners Directory") };
+        var dlg = new OpenFolderDialog
+        {
+            Title = Localizer.T("Select Custom Runners Directory"),
+            InitialDirectory = GetFolderDialogInitialDirectory(CustomRunnersDirBox?.Text)
+        };
         if (dlg.ShowDialog() == true)
         {
             _config.CustomRunnersDir = dlg.FolderName;
@@ -310,7 +335,11 @@ public partial class MainWindow : Window
 
     private void BrowseCustomCacheDir_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFolderDialog { Title = Localizer.T("Select Custom Pipeline / Shader Cache Directory") };
+        var dlg = new OpenFolderDialog
+        {
+            Title = Localizer.T("Select Custom Pipeline / Shader Cache Directory"),
+            InitialDirectory = GetFolderDialogInitialDirectory(CustomCacheDirBox?.Text)
+        };
         if (dlg.ShowDialog() == true)
         {
             _config.CustomCacheDir = dlg.FolderName;
@@ -2073,7 +2102,13 @@ public partial class MainWindow : Window
 
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
-        try { Process.Start(new ProcessStartInfo("https://ko-fi.com/americaslauncher") { UseShellExecute = true }); }
+        try { Process.Start(new ProcessStartInfo("https://buymeacoffee.com/americaslauncher") { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
+    private void Discussions_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo("https://github.com/isaac-btw/AmericasLauncher/discussions") { UseShellExecute = true }); }
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
@@ -2692,7 +2727,7 @@ public partial class MainWindow : Window
                 {
                     Log("=== Running scripts\\PLAY_AMD.ps1 ===");
                     var code = await ProcessRunner.RunAsync(
-                        "pwsh", $"-NoProfile -File \"{playScript}\"", sourceDir, Log, cts.Token);
+                        "powershell.exe", $"-NoProfile -ExecutionPolicy Bypass -File \"{playScript}\"", sourceDir, Log, cts.Token);
                     Log($"PLAY_AMD.ps1 exited with code {code}.");
                     EndLaunch(cts);
                     return;

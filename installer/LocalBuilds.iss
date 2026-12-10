@@ -29,5 +29,9 @@ SolidCompression=yes
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut"
+
 [Icons]
 Name: "{autoprograms}\Americas Launcher Local Builds"; Filename: "{app}\AmericasLauncher.LocalBuilds.exe"
+Name: "{autodesktop}\Americas Launcher Local Builds"; Filename: "{app}\AmericasLauncher.LocalBuilds.exe"; Tasks: desktopicon

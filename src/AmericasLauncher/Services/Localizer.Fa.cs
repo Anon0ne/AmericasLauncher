@@ -1064,7 +1064,7 @@ Could not read the MFG Unlocker releases: {0} ||| خواندن انتشارها�
 No MFG Unlocker release with a zip was found. ||| هیچ انتشار MFG Unlocker با فایل zip پیدا نشد.
 Choose an MFG Unlocker version to download: ||| یک نسخهٔ MFG Unlocker برای دانلود انتخاب کنید:
 Install an older MFG Unlocker ||| نصب نسخهٔ قدیمی‌تر MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)
@@ -1163,5 +1163,77 @@ Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID 
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ CNF-Larp. اگر نباشد لانچر آن را می‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
 Export/Import ▾ ||| برون‌بری / درون‌ریزی ▾
 Export a save from this PC into a local zip, or import one back. ||| یک ذخیرهٔ بازی را از این رایانه به یک فایل ZIP محلی صادر کنید یا دوباره از یک فایل ZIP وارد کنید.
+  by ReTerryDavis |||   توسط ReTerryDavis
+  by TrustNo1-Coder |||   توسط TrustNo1-Coder
+  by readmet3xt-lab |||   توسط readmet3xt-lab
+  by recklessfish |||   توسط recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| افزودن پوشه محلی
+CNF-Larp was copied to  ||| CNF-Larp در این مسیر کپی شد: 
+Change Console ||| تغییر کنسول
+Choose the Game Folder and the Game Executable in Settings first. ||| ابتدا پوشه بازی و فایل اجرایی بازی را در تنظیمات انتخاب کنید.
+Cool Start failed:  ||| Cool Start ناموفق بود: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start همه ران‌نرهای نصب‌شده (Victory / XCL)، کش pipeline/shader را حذف کرده و فایل‌های محلی Americas Launcher را بازنشانی می‌کند.\n\nآیا مطمئن هستید که می‌خواهید از نو شروع کنید؟
+Could not check the release page:  ||| بررسی صفحه نسخه‌ها ممکن نشد: 
+Could not delete darner.exe:  ||| حذف darner.exe ممکن نشد: 
+Could not delete everything about ReVIctory:  ||| حذف کامل ReVIctory ممکن نشد: 
+Could not delete everything about darner:  ||| حذف کامل darner ممکن نشد: 
+Could not delete everything:  ||| حذف همه‌چیز ممکن نشد: 
+Could not delete victory.exe:  ||| حذف victory.exe ممکن نشد: 
+Could not install World Smith Trainer VI:  ||| نصب World Smith Trainer VI ممکن نشد: 
+Could not load the other releases from the release page:  ||| بارگذاری سایر نسخه‌ها از صفحه نسخه‌ها ممکن نشد: 
+Could not make the saves.old backup:  ||| ایجاد نسخه پشتیبان saves.old ممکن نشد: 
+Could not move CNF-Larp:  ||| انتقال CNF-Larp ممکن نشد: 
+Could not move everything:  ||| انتقال همه‌چیز ممکن نشد: 
+Could not move the file:  ||| انتقال فایل ممکن نشد: 
+Could not open browser:  ||| باز کردن مرورگر ممکن نشد: 
+Could not open the file:  ||| باز کردن فایل ممکن نشد: 
+Could not open the folder:  ||| باز کردن پوشه ممکن نشد: 
+Could not read the World Smith Trainer VI release page:  ||| خواندن صفحه نسخه‌های World Smith Trainer VI ممکن نشد: 
+Could not read the World Smith Trainer VI releases:  ||| خواندن نسخه‌های World Smith Trainer VI ممکن نشد: 
+Could not rename the folder to CNF-Larp:  ||| تغییر نام پوشه به CNF-Larp ممکن نشد: 
+Could not start darner.exe:  ||| اجرای darner.exe ممکن نشد: 
+Data is fetched live from  ||| داده‌ها به‌صورت زنده از این مسیر دریافت می‌شوند: 
+Delete everything in the mods folder of  ||| حذف همه موارد پوشه mods این مسیر: 
+Delete worldsmith.dll from:  ||| حذف worldsmith.dll از: 
+Failed to delete Darner cache:  ||| حذف کش Darner ممکن نشد: 
+Failed to delete pipeline cache:  ||| حذف کش pipeline ممکن نشد: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp-AMD پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp-Community پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار پیدا شد: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار پیدا شد: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Install failed:  ||| نصب ناموفق بود: 
+Launch Options ||| گزینه‌های اجرا
+Move folder ||| انتقال پوشه
+New ||| جدید
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| هنوز پیدا نشد. یک بار CNF را اجرا کنید تا پوشه data\\TITLE_ID\\saves ساخته شود، سپس روی تازه‌سازی بزنید.
+Open this runner's GitHub page in your browser. ||| صفحه GitHub این ران‌نر را در مرورگر باز کنید.
+Please select the required information from the log. ||| لطفاً اطلاعات لازم را از گزارش انتخاب کنید.
+Re-Save brings back the saves from before Install for:  ||| Re-Save ذخیره‌های قبل از نصب را برای این موارد بازمی‌گرداند: 
+Re-Save failed:  ||| Re-Save ناموفق بود: 
+Setup completed. ||| نصب کامل شد.
+Some files could not be deleted:\n ||| برخی فایل‌ها حذف نشدند:\n
+Start  ||| شروع 
+Streamline folder (bin\\x64) ||| پوشه Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+The folder must be named \ ||| نام پوشه باید \ باشد
+This deletes darner.exe and the whole folder  ||| این کار darner.exe و کل پوشه را حذف می‌کند: 
+This deletes victory.exe and the whole folder  ||| این کار victory.exe و کل پوشه را حذف می‌کند: 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| این پوشه شبیه CNF-Larp نیست. پوشه‌ای را انتخاب کنید که bin\\larp.exe، series-s.cmd یا series-x.cmd در آن است.
+Top 10 of The race, from  ||| ۱۰ برتر مسابقه، از 
+Wait until the CNF runner has finished, then delete it. ||| صبر کنید تا ران‌نر CNF کارش تمام شود، سپس آن را حذف کنید.
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| ذخیره فعلی شما در پوشه پشتیبانی به نام saves.old، کنار پوشه saves نگه داشته شد، برای: 
+Your own extra arguments and environment variables for each runner. ||| آرگومان‌ها و متغیرهای محیطی اضافی خودتان برای هر ران‌نر.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe باید در پوشه‌ای دانلود شود که فایل‌های بازی و فایل exe بازی در آن قرار دارند 
+•  Adding OptiScaler will be available from the mod list. ||| •  افزودن OptiScaler از فهرست mods در دسترس خواهد بود.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  راه‌اندازی ساده‌تر: یک راهنمای شروع اضافه می‌شود تا کاربران جدید سریع‌تر شروع کنند.
+•  Larp-AMD in CNF ||| •  Larp-AMD در CNF
+•  Larpcity in CNF ||| •  Larpcity در CNF
+•  Original CNF in CNF ||| •  CNF اصلی در CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play کاربردی‌تر و زیباتر خواهد شد.
+•  The Mods section will be improved and its mod list expanded. ||| •  بخش Mods بهبود می‌یابد و فهرست mods آن گسترش می‌یابد.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  ران‌نرهای Vodka، Larp-dilih و Gimzzy اضافه خواهند شد.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  زبان جدیدی برای لانچر می‌خواهید؟ درخواست زبان خود را از طریق پیوند پرسش‌ها و درخواست‌ها در پایین سمت چپ بفرستید.
 """;
 }
