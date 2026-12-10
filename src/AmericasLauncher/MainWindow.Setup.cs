@@ -156,7 +156,12 @@ public partial class MainWindow
                 bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
                 bmp.UriSource = new Uri(file, UriKind.Absolute);
                 bmp.EndInit();
-                QuickPlayImage.Source = bmp;
+                QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp)
+                {
+                    Stretch = System.Windows.Media.Stretch.UniformToFill,
+                    AlignmentX = System.Windows.Media.AlignmentX.Center,   // centre crop
+                    AlignmentY = System.Windows.Media.AlignmentY.Center
+                };
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
                 return;
@@ -166,7 +171,7 @@ public partial class MainWindow
                 hint = "xbs_splash.png could not be read.";
             }
         }
-        QuickPlayImage.Source = null;
+        QuickPlayImage.Fill = null;
         QuickPlayImage.Visibility = Visibility.Collapsed;
         QuickPlayImageHint.Text = hint;
         QuickPlayImageHint.Visibility = Visibility.Visible;

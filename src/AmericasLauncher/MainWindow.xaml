@@ -1293,8 +1293,9 @@
                                  It is darkened from the left (50%) to the right (1%). Runner name top left, gear top right, Quick Play bottom right. -->
                             <Border x:Name="QuickPlayImageCard" Height="317" Background="#FF0F1420" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
                                 <Grid>
-                                    <Image x:Name="QuickPlayImage" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                                           Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <!-- An ImageBrush is used (not an Image) so the picture is cut from its exact centre, not from the top left. -->
+                                    <Rectangle x:Name="QuickPlayImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                               Visibility="Collapsed" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
                                                Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
                                     <!-- Darkening: 50% at the left edge fading to 1% at the right edge -->
