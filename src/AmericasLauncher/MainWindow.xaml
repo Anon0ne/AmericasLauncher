@@ -1039,7 +1039,8 @@
                         </ListBox>
 
                         <!-- Notes in the empty space right of the Vodka card (row 3, columns 2-3) -->
-                        <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                        <Border x:Name="VodkaNoteBorder" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                                Visibility="Collapsed"
                                 Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1"
                                 CornerRadius="10" Padding="14,10" Margin="0,0,8,0"
                                 VerticalAlignment="Stretch" IsHitTestVisible="False">

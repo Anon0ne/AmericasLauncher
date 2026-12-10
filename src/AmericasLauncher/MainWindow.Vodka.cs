@@ -42,6 +42,7 @@ public partial class MainWindow
         if (IsVodka(profile))
         {
             RuntimeButton.Visibility = Visibility.Visible;
+            VodkaNoteBorder.Visibility = Visibility.Visible;
             UpdateSourceButton.Visibility = Visibility.Visible;
             UpdateSourceButton.Content = "↻  Install / Update source";
             UpdateSourceButton.ToolTip = "Download or update Vodka's source with git. Nothing is built or run.";
@@ -52,6 +53,7 @@ public partial class MainWindow
 
         var review = _config.ReviewBeforeBuild;
         RuntimeButton.Visibility = Visibility.Collapsed;
+        VodkaNoteBorder.Visibility = Visibility.Collapsed;
         UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
         UpdateSourceButton.Content = "↻  Update Source";
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
