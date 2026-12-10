@@ -270,7 +270,7 @@ Installed runners, the pipeline / shader cache and custom folders. Cool Start re
 Cool Start (Reset) ||| Cool Start (Zurücksetzen)
 Delete all runners, cache, and Americas Launcher local files to start fresh ||| Alle Runner, den Cache und die lokalen Dateien des Americas Launchers löschen, um neu zu starten
 Refresh Sizes ||| Größen aktualisieren
-Custom Directories ||| Eigene Verzeichnisse
+Custom Directories ||| Eigene Ordner
 Runners Folder ||| Runner-Ordner
 Browse... ||| Durchsuchen...
 Reset ||| Zurücksetzen
