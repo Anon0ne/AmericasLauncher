@@ -24,10 +24,15 @@ public partial class MainWindow
         e.Handled = true;   // not a click on the card
         if (sender is not Button { Tag: RunnerProfile profile } || !profile.IsCustom) return;
         var name = AskText("Rename runner", "Name for this Custom Runner:", profile.Name);
-        if (name == null) return;
+        if (name != null) SetCustomRunnerName(profile, name);
+    }
+
+    private void SetCustomRunnerName(RunnerProfile profile, string name)
+    {
         name = name.Trim();
         if (name.Length == 0) return;
         if (name.Length > 40) name = name[..40];
+        if (name == profile.Name) return;
         profile.Name = name;
         _config.CustomRunnerNames[profile.Id] = name;
         _configService.Save(_config);
@@ -39,8 +44,8 @@ public partial class MainWindow
     {
         var box = new TextBox
         {
-            Text = initial, Background = Hex("#131823"), Foreground = Hex("#F8FAFC"), CaretBrush = Hex("#F8FAFC"),
-            BorderBrush = Hex("#2E3A52"), Padding = new Thickness(10, 8, 10, 8), FontSize = 13, MaxLength = 40
+            Text = initial, Background = Themed("Surface.Field"), Foreground = Themed("Text.Heading"), CaretBrush = Themed("Text.Heading"),
+            BorderBrush = Themed("Border.Card"), Padding = new Thickness(10, 8, 10, 8), FontSize = 13, MaxLength = 40
         };
         string? result = null;
         var win = NewDialog(title, 420, 190);
@@ -54,11 +59,12 @@ public partial class MainWindow
         return result;
     }
 
-    private static Brush Hex(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
+    /// <summary>A colour token from Themes/ModernTheme.xaml (see <see cref="ThemeBrushes"/>).</summary>
+    private static Brush Themed(string key) => ThemeBrushes.Get(key);
 
-    private static TextBlock Txt(string text, double size = 13, string color = "#CBD5E1") => new()
+    private static TextBlock Txt(string text, double size = 13, string color = "Text.BodyMuted") => new()
     {
-        Text = text, FontSize = size, Foreground = Hex(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
+        Text = text, FontSize = size, Foreground = Themed(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
     };
 
     private Window NewDialog(string title, double width, double height)
@@ -66,7 +72,7 @@ public partial class MainWindow
         var win = new Window
         {
             Title = title, Owner = this, Width = width, Height = height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Background = Hex("#191E29"), Foreground = Hex("#F8FAFC"), ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize
+            Background = Themed("Surface.Dialog"), Foreground = Themed("Text.Heading"), ShowInTaskbar = false, ResizeMode = ResizeMode.CanResize
         };
         win.Loaded += (_, _) => Localizer.Apply(win);   // the launcher language
         return win;
@@ -119,20 +125,101 @@ public partial class MainWindow
         if (GameSetupDone)
         {
             SettingsNavLabel.ClearValue(TextBlock.ForegroundProperty);
-            GameSetupCard.BorderBrush = Hex("#2E3A52");
+            GameSetupCard.BorderBrush = Themed("Border.Card");
             GameSetupCard.BorderThickness = new Thickness(1);
         }
         else
         {
-            SettingsNavLabel.Foreground = Hex("#EF4444");
-            GameSetupCard.BorderBrush = Hex("#EF4444");
+            SettingsNavLabel.Foreground = Themed("Status.DangerStrong");
+            GameSetupCard.BorderBrush = Themed("Status.DangerStrong");
             GameSetupCard.BorderThickness = new Thickness(2);
         }
+    }
+
+    private string? _bannerArtFile;
+    private bool _bannerArtApplied;
+
+    /// <summary>Reads a picture from the Game Folder (the launcher ships no game art), or null when it is not there.</summary>
+    private System.Windows.Media.Imaging.BitmapImage? LoadGameImage(string fileName)
+    {
+        if (string.IsNullOrEmpty(_config.GameFolder)) return null;
+        var file = Path.Combine(_config.GameFolder, fileName);
+        if (!File.Exists(file)) return null;
+        try
+        {
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
+            bmp.UriSource = new Uri(file, UriKind.Absolute);
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch (Exception) { return null; }
+    }
+
+    /// <summary>Home, Launch and CNF show the game's own splash (xbs_splash.png in the Game Folder). Without it the
+    /// banners are a plain dark surface.</summary>
+    private void UpdateBannerArt()
+    {
+        if (HomeBannerArt == null || LaunchBannerArt == null || CnfBannerArt == null) return;
+        string? file = string.IsNullOrEmpty(_config.GameFolder) ? null : Path.Combine(_config.GameFolder, "xbs_splash.png");
+        if (_bannerArtApplied && file == _bannerArtFile) return;
+        _bannerArtApplied = true;
+        _bannerArtFile = file;
+
+        var art = LoadGameImage("xbs_splash.png");
+        if (art == null)
+        {
+            HomeBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
+            LaunchBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
+            CnfBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
+            return;
+        }
+        HomeBanner.Background = HomeBannerArt;
+        LaunchBanner.Background = LaunchBannerArt;
+        CnfBanner.Background = CnfBannerArt;
+        // The splash's title sits dead centre, a little above the middle to clear the Quick Play strip.
+        PinBannerArt(HomeBanner, HomeBannerArt, art, 1400, 0.5, -28);
+        // Launch and CNF carry text on the left, so their art is pushed right: the logo clears the content column.
+        PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, 0, 240);
+        PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, 0, 240);
+    }
+
+    /// <summary>Draws the art at a fixed width (in DIPs), centred in its banner, instead of stretching it to the banner:
+    /// resizing the window then only shows more or less of its sides, and nothing zooms or drifts.</summary>
+    private static void PinBannerArt(FrameworkElement host, System.Windows.Media.ImageBrush brush,
+                                     System.Windows.Media.ImageSource src, double width, double anchorY, double shiftY, double shiftX = 0,
+                                     Rect? crop = null)
+    {
+        var box = crop ?? new Rect(0, 0, 1, 1);   // the part of the picture to show, in 0..1 units
+        brush.ImageSource = src;
+        brush.Viewbox = box;
+        brush.Stretch = System.Windows.Media.Stretch.Fill;
+        brush.ViewportUnits = System.Windows.Media.BrushMappingMode.Absolute;
+        var height = src.Width > 0 ? width * (src.Height * box.Height) / (src.Width * box.Width) : width * 9 / 16;
+        void Place()
+        {
+            var w = host.ActualWidth; var h = host.ActualHeight;
+            if (w <= 0 || h <= 0) return;
+            // anchorY: 0 = top edge, 0.5 = centred, 1 = bottom edge
+            brush.Viewport = new Rect((w - width) / 2 + shiftX, (h - height) * anchorY + shiftY, width, height);
+        }
+        // Each brush's latest placement lives in the host's Tag, so new art (and the slide layers) follow every resize.
+        if (host.Tag is not Dictionary<System.Windows.Media.ImageBrush, Action> placements)
+        {
+            placements = new Dictionary<System.Windows.Media.ImageBrush, Action>();
+            host.Tag = placements;
+            host.SizeChanged += (_, _) => { foreach (var place in placements.Values) place(); };
+        }
+        placements[brush] = Place;
+        Place();
     }
 
     /// <summary>The game picture (xbs_logo_480.png in the Game Folder): shown above Quick Play once its setup is done.</summary>
     private void UpdateQuickPlayImage()
     {
+        UpdateBannerArt();
         if (QuickPlayImage == null) return;
         var setupDone = OneClickProfile != null || OneClickCnf != null;
         string? file = null;
@@ -149,22 +236,15 @@ public partial class MainWindow
         }
         if (file != null)
         {
-            try
+            var bmp = LoadGameImage("xbs_logo_480.png");
+            if (bmp != null)
             {
-                var bmp = new System.Windows.Media.Imaging.BitmapImage();
-                bmp.BeginInit();
-                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
-                bmp.UriSource = new Uri(file, UriKind.Absolute);
-                bmp.EndInit();
                 QuickPlayImage.Source = bmp;
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
                 return;
             }
-            catch (Exception)
-            {
-                hint = "xbs_logo_480.png could not be read.";
-            }
+            hint = "xbs_logo_480.png could not be read.";
         }
         QuickPlayImage.Source = null;
         QuickPlayImage.Visibility = Visibility.Collapsed;
@@ -237,8 +317,8 @@ public partial class MainWindow
         items.AddRange(_profiles.Where(p => !p.IsCustom));   // Custom Runners are not offered in Quick Play
         var list = new ListBox
         {
-            ItemsSource = items, DisplayMemberPath = "Name", Background = Hex("#131823"), Foreground = Hex("#F8FAFC"),
-            BorderBrush = Hex("#2E3A52"), FontSize = 13, Height = 260, SelectedIndex = 0
+            ItemsSource = items, DisplayMemberPath = "Name", Background = Themed("Surface.Field"), Foreground = Themed("Text.Heading"),
+            BorderBrush = Themed("Border.Card"), FontSize = 13, Height = 260, SelectedIndex = 0
         };
         object? picked = null;
         var win = NewDialog("New Setup", 460, 440);
@@ -247,7 +327,7 @@ public partial class MainWindow
         next.Click += (_, _) => { picked = list.SelectedItem; if (picked != null) win.Close(); };
         cancel.Click += (_, _) => win.Close();
         list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem; if (picked != null) win.Close(); };
-        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cancel);
+        win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "Text.Heading"), list }, next, cancel);
         win.ShowDialog();
         if (picked is CnfListItem) { PickCnfQuickRunner(); return; }
         if (picked is RunnerProfile profile) ShowRunnerSettingsPopup(profile, finishSetup: true);
@@ -274,7 +354,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Which CNF version should Quick Play use?", 14, "#F8FAFC"),
+            Txt("Which CNF version should Quick Play use?", 14, "Text.Heading"),
             Choice(CnfDisplayName(CnfRunner.Original), CnfRunner.Original),
             Choice(CnfDisplayName(CnfRunner.Community), CnfRunner.Community),
             Choice(CnfDisplayName(CnfRunner.Amd), CnfRunner.Amd),
@@ -334,7 +414,7 @@ public partial class MainWindow
     /// Shows the runner's own settings (the same controls as on the Nvidia page, or in Settings) in a pop-up: the controls are
     /// moved into the pop-up and put back when it closes. "Save" saves them, closes the pop-up and, for a new setup, finishes it.
     /// </summary>
-    private void ShowRunnerSettingsPopup(RunnerProfile profile, bool finishSetup)
+    private bool ShowRunnerSettingsPopup(RunnerProfile profile, bool finishSetup, bool isNew = false)
     {
         Expander host;
         string title;
@@ -347,7 +427,7 @@ public partial class MainWindow
         else if (profile.IsCustom)
         {
             host = CustomRunnersExpander;
-            title = $"{profile.Name}: Custom Runner settings";
+            title = isNew ? "New Custom Runner" : $"{profile.Name}: settings";
         }
         else
         {
@@ -357,33 +437,66 @@ public partial class MainWindow
             LoadLaunchOptionsEditor();
         }
 
-        if (host.Content is not UIElement content) return;
+        if (host.Content is not UIElement content) return false;
         host.Content = null;
+        if (profile.IsCustom) { _customPopupSlot = profile.Id; UpdateCustomRunnerBlocks(); }   // this runner's URL only, even if something refreshes the blocks while the pop-up is open
+        var restoreCustom = profile.IsCustom ? PrepareCustomBlockForPopup(profile.Id) : null;
 
         var scroller = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = content };
         var save = new Button
         {
-            Content = finishSetup ? "Save and finish setup" : "Save and close", Style = (Style)FindResource("PatriotBlueButton"),
+            Content = finishSetup ? "Save and finish setup" : isNew ? "Add runner" : "Save and close", Style = (Style)FindResource("PatriotBlueButton"),
             Padding = new Thickness(22, 8, 22, 8), Margin = new Thickness(0, 0, 8, 0)
         };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        var win = NewDialog(title, 940, 760);
-        win.MinWidth = 700;
+        var win = NewDialog(title, profile.IsCustom ? 720 : 940, profile.IsCustom ? 300 : 760);
+        win.MinWidth = profile.IsCustom ? 560 : 700;
+        if (profile.IsCustom) win.SizeToContent = SizeToContent.Height;   // as tall as its content, no empty gap above the buttons
         var grid = new Grid { Margin = new Thickness(20) };
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        // Custom Runners: the name next to the URL, so a new one is set up in one place.
+        TextBox? nameBox = null;
+        if (profile.IsCustom)
+        {
+            nameBox = new TextBox { Text = profile.Name, Style = (Style)FindResource("ModernTextBox"), MaxLength = 40, Margin = new Thickness(0, 8, 0, 16) };
+            var header = new StackPanel();
+            header.Children.Add(new TextBlock { Text = "Name", FontSize = (double)FindResource("Type.BodyStrong"), FontWeight = FontWeights.SemiBold, Foreground = Themed("Text.Heading") });
+            header.Children.Add(nameBox);
+            grid.Children.Add(header);
+        }
+
+        Grid.SetRow(scroller, 1);
         grid.Children.Add(scroller);
-        var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
+        var barRow = new Grid { Margin = new Thickness(0, 14, 0, 0) };
+        Grid.SetRow(barRow, 2);
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
         bar.Children.Add(save);
         bar.Children.Add(cancel);
-        Grid.SetRow(bar, 1);
-        grid.Children.Add(bar);
+        barRow.Children.Add(bar);
+
+        var removeRequested = false;
+        if (profile.IsCustom && !isNew)   // a new runner is undone by Cancel
+        {
+            var remove = new Button { Content = "Remove", Style = (Style)FindResource("QuietDangerButton"), HorizontalAlignment = HorizontalAlignment.Left };
+            remove.Click += (_, _) =>
+            {
+                if (!ConfirmRemoveRunner(win)) return;
+                removeRequested = true;
+                win.Close();
+            };
+            barRow.Children.Add(remove);
+        }
+        grid.Children.Add(barRow);
         win.Content = grid;
 
         var saved = false;
         save.Click += (_, _) =>
         {
             if (!SaveRunnerSettings(profile)) return;
+            if (nameBox != null) SetCustomRunnerName(profile, nameBox.Text);
             saved = true;
             win.Close();
         };
@@ -392,8 +505,12 @@ public partial class MainWindow
         {
             scroller.Content = null;   // the controls go back where they were
             host.Content = content;
+            if (profile.IsCustom) { _customPopupSlot = null; restoreCustom?.Invoke(); UpdateCustomRunnerBlocks(); }
         };
+        if (nameBox != null) win.Loaded += (_, _) => { nameBox.Focus(); nameBox.SelectAll(); };
         win.ShowDialog();
+
+        if (removeRequested) RemoveCustomRunner(profile);
 
         if (saved && finishSetup)
         {
@@ -404,6 +521,58 @@ public partial class MainWindow
             UpdateOneClickState();
             OneClickStatusText.Text = "Setup saved. Press Check Update.";
         }
+        return saved || removeRequested;
+    }
+
+    /// <summary>
+    /// The Custom Runner's URL block is shared with Settings. In the pop-up its label says what to enter, a hint shows an
+    /// example, and the inline Save is hidden ("Save and close" saves the URL). The returned action puts it all back.
+    /// </summary>
+    private Action PrepareCustomBlockForPopup(string id)
+    {
+        var block = CustomBlock(id);
+        if (block.Children.Count < 2 || block.Children[0] is not TextBlock label || block.Children[1] is not Grid row)
+            return () => { };
+        var oldText = label.Text;
+        label.Text = "GitHub repository URL";
+        label.FontWeight = FontWeights.SemiBold;
+        var hint = new TextBlock
+        {
+            Text = "Example: https://github.com/Marvisak/VIctory (no .git at the end)", FontSize = (double)FindResource("Type.Small"),
+            Foreground = Themed("Text.Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0), FlowDirection = FlowDirection.LeftToRight
+        };
+        block.Children.Insert(1, hint);
+        var inlineSave = row.Children.OfType<Button>().FirstOrDefault();
+        if (inlineSave != null) inlineSave.Visibility = Visibility.Collapsed;
+        return () =>
+        {
+            label.Text = oldText;
+            label.FontWeight = FontWeights.Bold;
+            block.Children.Remove(hint);
+            if (inlineSave != null) inlineSave.Visibility = Visibility.Visible;
+        };
+    }
+
+    /// <summary>The app's own confirm dialog for removing a Custom Runner. Cancel is the default.</summary>
+    private bool ConfirmRemoveRunner(Window owner)
+    {
+        var win = NewDialog("Remove", 440, 200);
+        win.Owner = owner;
+        win.ResizeMode = ResizeMode.NoResize;
+        win.SizeToContent = SizeToContent.Height;
+        var remove = new Button { Content = "Remove", Style = (Style)FindResource("QuietDangerButton"), Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true, IsCancel = true };
+        var confirmed = false;
+        remove.Click += (_, _) => { confirmed = true; win.Close(); };
+        cancel.Click += (_, _) => win.Close();
+        var question = Txt("Remove this custom runner?", 14, "Text.Heading");
+        question.Margin = new Thickness(0, 0, 0, 4);
+        var detail = Txt("Its name and URL are cleared. Installed files are kept.", 12, "Text.Muted");
+        detail.Margin = new Thickness(0);
+        win.Content = DialogLayout(new UIElement[] { question, detail }, remove, cancel);
+        win.Loaded += (_, _) => cancel.Focus();
+        win.ShowDialog();
+        return confirmed;
     }
 
     /// <summary>Saves what the pop-up shows; false (pop-up stays open) when something is missing.</summary>
