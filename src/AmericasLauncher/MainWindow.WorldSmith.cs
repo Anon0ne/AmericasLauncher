@@ -92,7 +92,7 @@ public partial class MainWindow
     {
         try
         {
-            using var resp = await NvidiaHttp.GetAsync(WorldSmithApi);
+            using var resp = await ApiHttp.GetAsync(WorldSmithApi);
             resp.EnsureSuccessStatusCode();
             using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
             var (tag, url) = WorldSmithReadRelease(doc.RootElement);
@@ -114,7 +114,7 @@ public partial class MainWindow
     private static async Task<List<(string Tag, string Url)>> WorldSmithFetchReleasesAsync()
     {
         var list = new List<(string Tag, string Url)>();
-        using var resp = await NvidiaHttp.GetAsync(WorldSmithReleasesApi);
+        using var resp = await ApiHttp.GetAsync(WorldSmithReleasesApi);
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Array) return list;

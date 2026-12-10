@@ -26,7 +26,7 @@ public partial class MainWindow
     private static async Task<JsonElement> GetCommunityApiAsync(CnfRunner runner, string path)
     {
         var api = runner == CnfRunner.Amd ? AmdApi : CommunityApi;
-        using var resp = await NvidiaHttp.GetAsync($"{api}/{path}");
+        using var resp = await ApiHttp.GetAsync($"{api}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();
