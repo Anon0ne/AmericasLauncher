@@ -65,8 +65,15 @@ public partial class MainWindow
     private static string CnfDefaultFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CNF-Larp");
 
-    private static string CnfFolderPath => CnfIsCommunity ? CnfRunnerFolder
-        : string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride;
+    private static string CnfFolderPath => CnfFolderFor(CnfActive);
+
+    /// <summary>The folder of the given CNF version (its override, else its default folder).</summary>
+    private static string CnfFolderFor(CnfRunner runner) => runner switch
+    {
+        CnfRunner.Community => CnfCommunityFolder,
+        CnfRunner.Amd => CnfAmdFolder,
+        _ => string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride,
+    };
 
     /// <summary>Which runner the CNF page shows: the original CNF, the Community CNF-Larp or the Larp-AMD.</summary>
     internal enum CnfRunner { Original, Community, Amd }
@@ -120,8 +127,6 @@ public partial class MainWindow
     /// <summary>The folder name of the runner that is shown: CNF-Larp, CNF-Larp-Community or CNF-Larp-AMD.</summary>
     private static string CnfActiveFolderName => Path.GetFileName(CnfActiveDefaultFolder);
 
-    private static string CnfRunnerFolder => CnfActive == CnfRunner.Amd ? CnfAmdFolder : CnfCommunityFolder;
-
     /// <summary>The installed tag of the runner that is shown.</summary>
     private string CnfActiveTag
     {
@@ -143,9 +148,11 @@ public partial class MainWindow
 
     /// <summary>CNF files are present. The launcher's own Install also records a tag in the
     /// config, but a manual zip extract (see the manual-install hint) may not have one.</summary>
-    private bool CnfFilesPresent => Directory.Exists(CnfFolderPath)
-        && File.Exists(Path.Combine(CnfFolderPath, "bin", "larp.exe"))
-        && (File.Exists(Path.Combine(CnfFolderPath, "series-s.cmd")) || File.Exists(Path.Combine(CnfFolderPath, "series-x.cmd")));
+    private bool CnfFilesPresent => CnfFilesPresentIn(CnfFolderPath);
+
+    private static bool CnfFilesPresentIn(string folder) => Directory.Exists(folder)
+        && File.Exists(Path.Combine(folder, "bin", "larp.exe"))
+        && (File.Exists(Path.Combine(folder, "series-s.cmd")) || File.Exists(Path.Combine(folder, "series-x.cmd")));
 
     // Installed means the game files are there. A saved tag or an existing (mods) folder alone does not count: both stay
     // behind after the files are deleted.
@@ -196,9 +203,9 @@ public partial class MainWindow
             if (unreachable && CnfManualHintText.Inlines.Count == 0)
             {
                 CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually and set it up by choosing the CNF folder with the gear icon at the top right."))
-                    { Foreground = Hex("#FACC15") });
+                    { Foreground = Themed("Status.Attention") });
                 CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(" " + Localizer.T("(please extract the file from the zip)"))
-                    { Foreground = Hex("#94A3B8") });
+                    { Foreground = Themed("Text.Muted") });
             }
         }
         var installed = CnfInstalled;
@@ -224,6 +231,7 @@ public partial class MainWindow
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
+        UpdateCnfCards(hasUpdate);
     }
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
@@ -296,9 +304,9 @@ public partial class MainWindow
 
     private void CnfGear_Click(object sender, RoutedEventArgs e) => CnfGearMenu.IsOpen = true;
 
-    private void CnfCardOriginal_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Original);
+    private void CnfCardOriginal_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Original);
 
-    private void CnfCardCommunity_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    private void CnfCardCommunity_Click(object sender, RoutedEventArgs e)
     {
         CnfSelectRunner(CnfRunner.Community);
         SyncCnfPlatformBox();
@@ -328,24 +336,42 @@ public partial class MainWindow
         _configService.Save(_config);
     }
 
-    private void CnfCardAmd_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => CnfSelectRunner(CnfRunner.Amd);
+    private void CnfCardAmd_Click(object sender, RoutedEventArgs e) => CnfSelectRunner(CnfRunner.Amd);
 
     /// <summary>
-    /// Shows the runner's sections and log under the cards. Clicking the shown runner again hides them.
-    /// The sections, the log and the settings then work on this runner's folder.
+    /// The version list on the left, styled like the Launch runner list: the shown version is the selected row, and each
+    /// row's status tile says whether that version is installed (a check), has a newer release (the shown one, after a check)
+    /// or is not installed yet (a download arrow).
     /// </summary>
-    /// <summary>The card of the open runner is blue; the others, and every card when all are closed, keep the normal color.</summary>
-    private void UpdateCnfCards()
+    private void UpdateCnfCards(bool activeHasUpdate = false)
     {
-        var normal = Hex("#E0212838");
-        var selected = Hex("#2563EB");
-        CnfCardOriginal.Background = _cnfExpanded && CnfActive == CnfRunner.Original ? selected : normal;
-        CnfCardCommunity.Background = _cnfExpanded && CnfActive == CnfRunner.Community ? selected : normal;
-        CnfCardAmd.Background = _cnfExpanded && CnfActive == CnfRunner.Amd ? selected : normal;
+        var rows = new (CnfRunner Runner, Button Card, Border Tint, TextBlock Icon)[]
+        {
+            (CnfRunner.Community, CnfCardCommunity, CnfCardCommunityTint, CnfCardCommunityIcon),
+            (CnfRunner.Amd, CnfCardAmd, CnfCardAmdTint, CnfCardAmdIcon),
+            (CnfRunner.Original, CnfCardOriginal, CnfCardOriginalTint, CnfCardOriginalIcon),
+        };
+        foreach (var (runner, card, tint, icon) in rows)
+        {
+            card.Tag = _cnfExpanded && CnfActive == runner ? "Selected" : null;
+            var installed = CnfFilesPresentIn(CnfFolderFor(runner));
+            var update = installed && activeHasUpdate && CnfActive == runner;
+            if (installed) tint.SetResourceReference(Border.BackgroundProperty, update ? "Status.Warning" : "Status.Success");
+            else tint.Background = System.Windows.Media.Brushes.Transparent;
+            icon.Text = update ? "\uE895" : installed ? "\uE73E" : "\uE896";
+            icon.SetResourceReference(TextBlock.ForegroundProperty, installed ? "Text.Heading" : "Text.Muted");
+        }
     }
 
-    /// <summary>Opens the given CNF section on the CNF page (as clicking its card does), so Quick Play works in that section.</summary>
-    private void OpenCnfSection(CnfRunner runner)
+    /// <summary>The version the CNF page showed last; Community when none was chosen yet.</summary>
+    private CnfRunner SavedCnfRunner =>
+        Enum.TryParse<CnfRunner>(_config.CnfSelected, out var saved) && Enum.IsDefined(saved) ? saved : CnfRunner.Community;
+
+    /// <summary>
+    /// Shows the given version on the right: its state, actions, notices, settings and log all work on its folder from now on.
+    /// The choice is remembered, so the page opens on it next time.
+    /// </summary>
+    private void ShowCnfRunner(CnfRunner runner, bool clearUpdateUrl = true)
     {
         CnfActive = runner;
         _cnfExpanded = true;
@@ -353,45 +379,107 @@ public partial class MainWindow
         _cnfUnreachable = false;
         _cnfLatestTag = null;
         _cnfLatestUrl = null;
+        if (clearUpdateUrl) _cnfLatestUpdateUrl = null;
         CnfDetailPanel.Visibility = Visibility.Visible;
-        UpdateCnfCards();
+        CnfBannerName.Text = Localizer.T(CnfDisplayName(runner));
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
             CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.gtahub.st/gamingwithhomie69/larpcity, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
+        if (_config.CnfSelected != runner.ToString())
+        {
+            _config.CnfSelected = runner.ToString();
+            _configService.Save(_config);
+        }
         RefreshCnfPaths();
         LoadCnfSettings();
         UpdateCnfState();
+    }
+
+    /// <summary>Opening the CNF page always shows one version: the one shown last, else Community (while CNF works, the
+    /// version it works on). False when that version is already shown.</summary>
+    private bool EnsureCnfShown()
+    {
+        var target = _cnfBusy || _cnfRunning ? CnfActive : SavedCnfRunner;
+        if (_cnfExpanded && CnfActive == target) return false;
+        ShowCnfRunner(target);
+        return true;
+    }
+
+    /// <summary>Opens the given CNF section on the CNF page (as clicking its card does), so Quick Play works in that section.</summary>
+    private void OpenCnfSection(CnfRunner runner)
+    {
+        ShowCnfRunner(runner, clearUpdateUrl: false);
         CnfNavButton.IsChecked = true;
     }
 
+    /// <summary>A click on a version selects it. Clicking the shown one again keeps it: one version is always selected.</summary>
     private void CnfSelectRunner(CnfRunner runner)
     {
+        if (_cnfExpanded && CnfActive == runner) return;
         if (_cnfBusy || _cnfRunning)
         {
             LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        _cnfExpanded = !(_cnfExpanded && CnfActive == runner);
-        CnfActive = runner;
-        _cnfNote = null;
-        _cnfUnreachable = false;
-        _cnfLatestTag = null;
-        _cnfLatestUrl = null;
-        _cnfLatestUpdateUrl = null;
-        CnfDetailPanel.Visibility = _cnfExpanded ? Visibility.Visible : Visibility.Collapsed;
-        UpdateCnfCards();
-        CnfHeaderDescription.Text = Localizer.T(runner switch
-        {
-            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.gtahub.st/gamingwithhomie69/larpcity, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
-            CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
-            _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
-        });
-        RefreshCnfPaths();
+        ShowCnfRunner(runner);
+    }
+
+    /// <summary>
+    /// Game Settings: the shown version's settings in a pop-up. As in ShowRunnerSettingsPopup, the controls are moved into
+    /// the pop-up and put back when it closes; each one still saves as it changes.
+    /// </summary>
+    private void CnfGameSettings_Click(object sender, RoutedEventArgs e)
+    {
         LoadCnfSettings();
-        UpdateCnfState();
+        if (CnfSettingsExpander.Content is not UIElement content) return;
+        CnfSettingsExpander.Content = null;
+
+        var scroller = new ScrollViewer
+        {
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Padding = new Thickness(0, 0, 8, 0), Content = content
+        };
+        var heading = new TextBlock
+        {
+            Text = "Game Settings", FontFamily = (System.Windows.Media.FontFamily)FindResource("Font.Display"),
+            FontSize = (double)FindResource("Type.Subtitle"), FontWeight = FontWeights.SemiBold, Foreground = Themed("Text.Heading")
+        };
+        var subtitle = new TextBlock
+        {
+            Text = CnfDisplayName(CnfActive), FontSize = (double)FindResource("Type.Small"), Foreground = Themed("Text.Muted"),
+            Margin = new Thickness(0, 2, 0, 16)
+        };
+        var close = new Button { Content = "Close", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsCancel = true };
+
+        var win = NewDialog($"{Localizer.T(CnfDisplayName(CnfActive))}: {Localizer.T("Game Settings")}", 980, 800);
+        win.MinWidth = 700;
+        win.MinHeight = 460;
+        var grid = new Grid { Margin = new Thickness(24, 20, 20, 20) };
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.Children.Add(heading);
+        Grid.SetRow(subtitle, 1);
+        grid.Children.Add(subtitle);
+        Grid.SetRow(scroller, 2);
+        grid.Children.Add(scroller);
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
+        bar.Children.Add(close);
+        Grid.SetRow(bar, 3);
+        grid.Children.Add(bar);
+        win.Content = grid;
+
+        close.Click += (_, _) => win.Close();
+        win.Closed += (_, _) =>
+        {
+            scroller.Content = null;   // the controls go back where they were
+            CnfSettingsExpander.Content = content;
+        };
+        win.ShowDialog();
     }
 
     /// <summary>Remembers the folder of the runner that is shown (its default folder is stored as empty) and refreshes everything that uses it.</summary>
@@ -543,7 +631,7 @@ public partial class MainWindow
         }
 
         // Progress window: a percentage line and a bar that fills while the folder moves.
-        var label = Txt(Localizer.T("Preparing the move..."), 13, "#F8FAFC");
+        var label = Txt(Localizer.T("Preparing the move..."), 13, "Text.Heading");
         var bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 18, Margin = new Thickness(0, 4, 0, 0) };
         var win = NewDialog(Localizer.T("Move CNF folder"), 460, 150);
         win.ResizeMode = ResizeMode.NoResize;
@@ -767,7 +855,7 @@ public partial class MainWindow
 
         var win = NewDialog("Install an older version", 520, 560);
         var stack = new StackPanel();
-        stack.Children.Add(Txt("Only Install \"Update\" if you have a full build!", 13, "#FACC15"));
+        stack.Children.Add(Txt("Only Install \"Update\" if you have a full build!", 13, "Status.Attention"));
         foreach (var (tag, url, pre, baseLabel) in list)
         {
             // The installed mark goes on the Windows FULL build of the installed tag only.
@@ -790,7 +878,7 @@ public partial class MainWindow
             stack.Children.Add(button);
         }
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a CNF release to download:", 14, "#F8FAFC"), new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a CNF release to download:", 14, "Text.Heading"), new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }, close);
         win.ShowDialog();
     }
 
@@ -801,9 +889,9 @@ public partial class MainWindow
         var message = new TextBlock
         {
             Text = Localizer.T(text),
-            FontSize = 22,
+            FontSize = 24,
             FontWeight = FontWeights.Bold,
-            Foreground = Hex("#FCA5A5"),
+            Foreground = Themed("Status.DangerText"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 10)
         };
