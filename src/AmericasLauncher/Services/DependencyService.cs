@@ -33,10 +33,35 @@ public sealed class DependencyService
         return false;
     }
 
+    /// <summary>rustup's folder (CARGO_HOME\bin or %USERPROFILE%\.cargo\bin). rustup and cargo live here.</summary>
+    public static string CargoBinDir
+    {
+        get
+        {
+            var cargoHome = Environment.GetEnvironmentVariable("CARGO_HOME");
+            return string.IsNullOrWhiteSpace(cargoHome)
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cargo", "bin")
+                : Path.Combine(cargoHome, "bin");
+        }
+    }
+
     public static async Task<bool> IsCommandAvailableAsync(string command, CancellationToken ct = default)
     {
         var code = await ProcessRunner.RunAsync("where.exe", command, null, _ => { }, ct);
-        return code == 0;
+        if (code == 0) return true;
+
+        // winget can install rustup and find it "already installed" while its folder is not on this process's PATH
+        // yet (a fresh install does not change PATH for the running launcher). Use it from its own folder then.
+        try
+        {
+            var bin = CargoBinDir;
+            if (!File.Exists(Path.Combine(bin, command + ".exe"))) return false;
+            var path = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Process) ?? "";
+            if (!path.Split(';').Any(p => string.Equals(p.TrimEnd('\\'), bin.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)))
+                Environment.SetEnvironmentVariable("Path", bin + ";" + path, EnvironmentVariableTarget.Process);
+            return true;
+        }
+        catch { return false; }
     }
 
     private static string VsInstallerDir => Path.Combine(

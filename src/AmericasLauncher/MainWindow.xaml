@@ -966,8 +966,20 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
+                        <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
                         <ListBox x:Name="RunnerBox"
-                                 Grid.Column="0"
+                                 Grid.RowSpan="3"
+                                 Grid.ColumnSpan="3"
                                  Style="{StaticResource RunnerListStyle}"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -1025,6 +1037,20 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
+
+                        <!-- Notes in the empty space right of the Vodka card (row 3, columns 2-3) -->
+                        <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                                Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1"
+                                CornerRadius="10" Padding="14,10" Margin="0,0,8,0"
+                                VerticalAlignment="Stretch" IsHitTestVisible="False">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Game settings: to change the game's settings, press F10 in the game."
+                                           FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap"/>
+                                <TextBlock Text="Before you start the game, press Runtime and download the required files."
+                                           FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        </Grid>
 
                         <Grid Grid.Column="1" Margin="4,0,0,0">
                             <Grid.RowDefinitions>
@@ -1089,6 +1115,13 @@
                                     Content="▶  Launch Game"
                                     Margin="10,0,0,0"
                                     Click="Launch_Click"/>
+                            <Button x:Name="RuntimeButton"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Content="Runtime"
+                                    Margin="10,0,0,0"
+                                    Visibility="Collapsed"
+                                    ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
+                                    Click="Runtime_Click"/>
                             <Button x:Name="RunnerGithubButton"
                                     Style="{StaticResource SecondaryButton}"
                                     Content="GitHub"
@@ -1284,7 +1317,7 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="16"/>
-                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Border Grid.Row="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
                                         <StackPanel>
@@ -1302,10 +1335,12 @@
                                     <Border Grid.Row="2" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
                                         <StackPanel>
                                             <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                                                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                                       Text="•  The UI will be completely changed and moved to a more modern UI."/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  Easier setup: a getting-started guide will be added so new users can get going faster."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Vodka, Larp-dilih and Gimzzy runners will be added."/>
+                                                       Text="•  Larp-dilih and Gimzzy runners will be added."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
                                                        Text="•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left."/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"

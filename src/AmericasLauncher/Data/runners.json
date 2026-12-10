@@ -190,5 +190,37 @@
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
     "notes": "Best with AMD (engine/v1)"
+  },
+  {
+    "id": "vodka",
+    "name": "Vodka",
+    "gitUrl": "https://github.com/skuza-oss/vodka",
+    "dependencies": [
+      {
+        "name": "Git",
+        "wingetId": "Git.Git",
+        "check": "command:git"
+      },
+      {
+        "name": "Visual Studio Build Tools (C++)",
+        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+        "check": "vsbuildtools",
+        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+      },
+      {
+        "name": "Rust (rustup)",
+        "wingetId": "Rustlang.Rustup",
+        "check": "command:rustup"
+      }
+    ],
+    "buildCommands": [
+      "set \"RUSTFLAGS=-C target-cpu=x86-64-v3\"",
+      "cargo build --release --locked -p larp",
+      "if not exist \"target\\release\\shader-replace\" mkdir \"target\\release\\shader-replace\"",
+      "xcopy \"target\\shader-replace\" \"target\\release\\shader-replace\" /E /I /Y >NUL"
+    ],
+    "exe": "target\\release\\vodka.exe",
+    "launchArgs": "run \"{gameExe}\" --execute --console series-s",
+    "notes": "Built from source (skuza-oss/vodka). NVIDIA RTX only. Before the first launch, press Runtime and download the required files."
   }
 ]

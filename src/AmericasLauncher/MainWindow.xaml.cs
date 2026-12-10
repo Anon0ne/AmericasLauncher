@@ -2205,9 +2205,7 @@ public partial class MainWindow : Window
     {
         var review = _config.ReviewBeforeBuild;
         ReviewBeforeBuildToggle.Content = review ? "Review Before Build: ON" : "Review Before Build: OFF";
-        UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
-        InstallButton.Content = review ? "⚙  Build" : "Install / Update";
-        InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
+        ApplyActionButtons(Selected);
         UpdateRunnerLegendAndButtons(Selected);
     }
 
@@ -2499,6 +2497,7 @@ public partial class MainWindow : Window
 
     private void UpdateRunnerLegendAndButtons(RunnerProfile? profile)
     {
+        ApplyActionButtons(profile);
         if (profile == null)
         {
             RunnerColorLegendText.Text = "Please select a runner";
@@ -2594,7 +2593,7 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
-            var ok = _config.ReviewBeforeBuild
+            var ok = _config.ReviewBeforeBuild || IsVodka(profile)
                 ? await _runners.BuildAsync(profile, _config, Log)
                 : await _runners.InstallOrUpdateAsync(profile, _config, Log);
             _config.SelectedRunnerId = profile.Id;
@@ -2695,7 +2694,8 @@ public partial class MainWindow : Window
 
         if (!RunnerInstalled(profile))
         {
-            Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
+            Log(IsVodka(profile) ? "Click 'Install / Update source', then 'Build' first."
+                : _config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe))
