@@ -414,12 +414,20 @@ public sealed class RunnerService
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
+        // Vodka's shader build needs a dxc that accepts -HV 2021. Name one for the build (unless DXC is already set).
+        string? dxcLine = null;
+        if (p.Id == "vodka" && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))
+        {
+            var dxc = await DxcService.FindCompatibleAsync(log, ct);
+            if (dxc != null && dxc != "dxc") dxcLine = $"set \"DXC={dxc}\"";
+        }
         foreach (var command in p.BuildCommands)
         {
             log($"> {command}");
             // Run through a script file instead of one long "cmd /c" line: no quoting surprises with "(x86)" paths,
             // vcvars' own noise ("The system cannot find the file specified.") is hidden, and a missing LIB is reported.
             var lines = new List<string> { "@echo off", "chcp 65001 >NUL" };
+            if (dxcLine != null) lines.Add(dxcLine);
             if (vcvars != null)
             {
                 lines.Add("set \"VSCMD_SKIP_SENDTELEMETRY=1\"");
