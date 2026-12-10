@@ -19,7 +19,47 @@ public sealed class RunnerService
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 
     public static string SourceDir(RunnerProfile p) => Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
-    public static string ExePath(RunnerProfile p) => Path.Combine(SourceDir(p), p.Exe);
+    /// <summary>
+    /// The runner's exe. A build that produced a different file name (larp.exe, a custom name) is remembered in a
+    /// small marker file in the source folder, so the name is found again on the next start.
+    /// </summary>
+    public static string ExePath(RunnerProfile p)
+    {
+        var rel = p.Exe;
+        try
+        {
+            var marker = ExeMarkerPath(p);
+            if (File.Exists(marker))
+            {
+                var text = File.ReadAllText(marker).Trim();
+                if (text.Length > 0) rel = text;
+            }
+        }
+        catch { /* unreadable marker: use the exe from the runner profile */ }
+        return Path.Combine(SourceDir(p), rel);
+    }
+
+    private static string ExeMarkerPath(RunnerProfile p) => Path.Combine(SourceDir(p), ".al-exe.txt");
+
+    /// <summary>
+    /// The newest .exe that a build wrote into the folder of the profile's exe (for example target\release).
+    /// Returns its path relative to the source folder, or null when the build wrote none.
+    /// </summary>
+    private static string? DetectBuiltExe(RunnerProfile p, DateTime since, Action<string> log)
+    {
+        var rel = Path.GetDirectoryName(p.Exe) ?? "";
+        var dir = Path.Combine(SourceDir(p), rel);
+        if (!Directory.Exists(dir)) return null;
+        var candidates = Directory.GetFiles(dir, "*.exe", SearchOption.TopDirectoryOnly)
+            .Where(f => File.GetLastWriteTimeUtc(f) >= since.AddSeconds(-2))
+            .OrderByDescending(f => new FileInfo(f).Length)
+            .ToList();
+        if (candidates.Count == 0) return null;
+        if (candidates.Count > 1)
+            log("[..] The build wrote more than one exe: " + string.Join(", ", candidates.Select(Path.GetFileName)) +
+                ". Using the largest one.");
+        return Path.Combine(rel, Path.GetFileName(candidates[0]));
+    }
     public static string PipelineCacheDir =>
         !string.IsNullOrWhiteSpace(CustomCacheRoot)
             ? CustomCacheRoot
@@ -364,6 +404,7 @@ public sealed class RunnerService
 
         // 2) Build
         log($"=== Building {after} from the local source (this can take several minutes) ===");
+        var buildStart = DateTime.UtcNow;
         var buildEnv = await AgilityService.BuildEnvironmentAsync(log, dir, ct);
         var vcvars = await DependencyService.FindVcvars64Async(ct) ?? FindVcvars64();
         // No vcvars64.bat (a Visual Studio layout that lacks it): LIB and INCLUDE are set from the MSVC and Windows SDK folders.
@@ -426,6 +467,15 @@ public sealed class RunnerService
             }
         }
 
+        if (!IsInstalled(p))
+        {
+            // The build may have made the exe under another name (larp.exe, a custom name): use the new one.
+            if (DetectBuiltExe(p, buildStart, log) is { } detected)
+            {
+                File.WriteAllText(ExeMarkerPath(p), detected);
+                log($"[ok] Found the built exe: {detected}. It is used from now on.");
+            }
+        }
         if (!IsInstalled(p))
         {
             log($"[!!] Build finished, but '{p.Exe}' was not found.");
