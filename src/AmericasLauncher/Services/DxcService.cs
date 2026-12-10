@@ -6,23 +6,47 @@ namespace AmericasLauncher.Services;
 
 /// <summary>
 /// Finds a DirectX shader compiler (dxc.exe) that accepts "-HV 2021". Vodka compiles its shaders with that flag,
-/// and an older dxc (the one in an old Windows SDK, or on PATH) stops with "Unknown HLSL version: 2021".
-/// Every installed Windows Kits version is tried, newest first, with a small test shader.
+/// and an older dxc (from an old Windows SDK, or on PATH) stops with "Unknown HLSL version: 2021".
+/// If none works, the Windows SDK 10.0.22621 is installed with winget (it includes a newer dxc) and the search runs again.
 /// </summary>
 public static class DxcService
 {
     private static readonly string KitsBin = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10", "bin");
 
-    /// <summary>The path of a dxc.exe that compiles with -HV 2021, or null when none is installed.</summary>
+    /// <summary>The dxc to use for the build (a full path, or "dxc" from PATH), or null when none accepts HLSL 2021.</summary>
     public static async Task<string?> FindCompatibleAsync(Action<string> log, CancellationToken ct)
     {
-        var candidates = new List<string>();
+        var dxc = await FirstCompatibleAsync(ct);
+        if (dxc != null) { log($"[ok] Shader compiler: {dxc}"); return dxc; }
+
+        log("[..] No installed shader compiler (dxc.exe) accepts HLSL 2021. Installing Windows SDK 10.0.22621 (it includes one)...");
+        try
+        {
+            await ProcessRunner.RunAsync("winget",
+                "install --id Microsoft.WindowsSDK.10.0.22621 --exact --accept-package-agreements --accept-source-agreements --silent",
+                null, log, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            log("[!!] winget could not install the Windows SDK: " + ex.Message);
+        }
+
+        dxc = await FirstCompatibleAsync(ct);
+        if (dxc != null) { log($"[ok] Shader compiler: {dxc}"); return dxc; }
+        log("[!!] No shader compiler that accepts HLSL 2021 is available. Install the Windows SDK 10.0.22621 (or newer) and try again.");
+        return null;
+    }
+
+    /// <summary>Every dxc.exe of the installed Windows Kits, newest first, then "dxc" from PATH.</summary>
+    private static List<string> Candidates()
+    {
+        var list = new List<string>();
         try
         {
             if (Directory.Exists(KitsBin))
             {
-                candidates.AddRange(Directory.EnumerateDirectories(KitsBin)
+                list.AddRange(Directory.EnumerateDirectories(KitsBin)
                     .Select(v => (Dir: v, Version: Version.TryParse(Path.GetFileName(v), out var ver) ? ver : new Version(0, 0)))
                     .OrderByDescending(v => v.Version)
                     .Select(v => Path.Combine(v.Dir, "x64", "dxc.exe"))
@@ -30,17 +54,16 @@ public static class DxcService
             }
         }
         catch { /* no kits */ }
-        candidates.Add("dxc");
+        list.Add("dxc");
+        return list;
+    }
 
-        foreach (var dxc in candidates)
+    private static async Task<string?> FirstCompatibleAsync(CancellationToken ct)
+    {
+        foreach (var dxc in Candidates())
         {
-            if (await SupportsHlsl2021Async(dxc, ct))
-            {
-                log($"[ok] Shader compiler: {dxc}");
-                return dxc;
-            }
+            if (await SupportsHlsl2021Async(dxc, ct)) return dxc;
         }
-        log("[!!] No installed shader compiler (dxc.exe) accepts HLSL 2021. Vodka needs a newer Windows SDK.");
         return null;
     }
 
@@ -54,18 +77,16 @@ public static class DxcService
             var source = Path.Combine(dir, "probe.hlsl");
             var output = Path.Combine(dir, "probe.dxil");
             await File.WriteAllTextAsync(source, "[numthreads(1,1,1)] void main() { }\n", ct);
-            var psi = new ProcessStartInfo(dxc,
-                $"-nologo -T cs_6_0 -E main -HV 2021 \"{source}\" -Fo \"{output}\"")
+            var psi = new ProcessStartInfo(dxc, $"-nologo -T cs_6_0 -E main -HV 2021 \"{source}\" -Fo \"{output}\"")
             {
                 UseShellExecute = false, CreateNoWindow = true,
                 RedirectStandardOutput = true, RedirectStandardError = true
             };
             using var proc = Process.Start(psi);
             if (proc == null) return false;
-            var stdout = proc.StandardOutput.ReadToEndAsync(ct);
-            var stderr = proc.StandardError.ReadToEndAsync(ct);
+            var drain = Task.WhenAll(proc.StandardOutput.ReadToEndAsync(), proc.StandardError.ReadToEndAsync());
             await proc.WaitForExitAsync(ct).WaitAsync(TimeSpan.FromSeconds(30), ct);
-            await Task.WhenAll(stdout, stderr);
+            await drain;
             return proc.ExitCode == 0;
         }
         catch (OperationCanceledException) { throw; }
