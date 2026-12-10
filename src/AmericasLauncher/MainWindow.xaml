@@ -770,7 +770,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🏠" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🏠" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Home" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -778,7 +778,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📝" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="📝" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -787,7 +787,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🚀" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🚀" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Launch" VerticalAlignment="Center"/>
                                 <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
@@ -841,7 +841,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="💾" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="💾" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Save" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -849,7 +849,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🧩" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="🧩" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mods" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -857,7 +857,7 @@
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📁" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="📁" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Folders" VerticalAlignment="Center"/>
                                 <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
@@ -866,7 +866,7 @@
                         <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
                                      Style="{StaticResource NavRadioStyle}" ToolTip="Coming soon">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="✏️" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="✏️" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Runtime" VerticalAlignment="Center"/>
                                 <TextBlock Text="Soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#94A3B8" Opacity="0.7"/>
                             </StackPanel>
@@ -875,8 +875,8 @@
                         <RadioButton x:Name="DownloadGameNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
                                      Style="{StaticResource NavRadioStyle}" ToolTip="Coming soon">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⬇️" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Download game" VerticalAlignment="Center"/>
+                                <TextBlock Text="⬇️" FontSize="18" Width="24" TextAlignment="Center" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Game" VerticalAlignment="Center"/>
                                 <TextBlock Text="Soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#94A3B8" Opacity="0.7"/>
                             </StackPanel>
                         </RadioButton>
@@ -1310,18 +1310,18 @@
                                                Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
                                     <!-- Darkening from the left corners: 50% at the top-left and bottom-left corners,
                                          fading out to 1% towards the centre. -->
-                                    <Rectangle IsHitTestVisible="False">
+                                    <Rectangle IsHitTestVisible="False" Stretch="Fill">
                                         <Rectangle.Fill>
                                             <RadialGradientBrush GradientOrigin="0,0" Center="0,0" RadiusX="0.6" RadiusY="1.1">
-                                                <GradientStop Color="#80000000" Offset="0"/>
+                                                <GradientStop Color="#E6000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Rectangle.Fill>
                                     </Rectangle>
-                                    <Rectangle IsHitTestVisible="False">
+                                    <Rectangle IsHitTestVisible="False" Stretch="Fill">
                                         <Rectangle.Fill>
                                             <RadialGradientBrush GradientOrigin="0,1" Center="0,1" RadiusX="0.6" RadiusY="1.1">
-                                                <GradientStop Color="#80000000" Offset="0"/>
+                                                <GradientStop Color="#E6000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Rectangle.Fill>
