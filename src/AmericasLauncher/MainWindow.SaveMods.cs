@@ -106,7 +106,9 @@ public partial class MainWindow
 
     private void SaveOpen_Click(object sender, RoutedEventArgs e)
     {
+        RefreshSavePage();
         if (_savesFolder != null && Directory.Exists(_savesFolder)) OpenFolder(_savesFolder);
+        else LocBox.Show("The save folder is gone. Start the runner once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private string? _modsFolder;
@@ -260,7 +262,9 @@ public partial class MainWindow
 
     private void SaveVodkaOpen_Click(object sender, RoutedEventArgs e)
     {
+        RefreshVodkaSavePage();
         if (_vodkaSavesFolder != null && Directory.Exists(_vodkaSavesFolder)) OpenFolder(_vodkaSavesFolder);
+        else LocBox.Show("The save folder is gone. Start Vodka once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void RefreshVictorySavePage()
@@ -284,7 +288,9 @@ public partial class MainWindow
 
     private void SaveVicOpen_Click(object sender, RoutedEventArgs e)
     {
+        RefreshVictorySavePage();
         if (_vicSavesFolder != null && Directory.Exists(_vicSavesFolder)) OpenFolder(_vicSavesFolder);
+        else LocBox.Show("The save folder is gone. Start a Victory based runner once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private string? _vicModsFolder;
