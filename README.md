@@ -6,7 +6,7 @@
 
 **Windows Build:** ✅ Working &nbsp;·&nbsp;
 
-**Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; Source: [AmericasLauncher-linux](https://github.com/isaac-btw/AmericasLauncher-linux), open for pull requests &nbsp;·&nbsp;
+**Linux Build:** ✅ Working &nbsp;·&nbsp; Source: [AmericasLauncher-linux](https://github.com/isaac-btw/AmericasLauncher-linux)
 
 **Mac Build:** ✅ Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
