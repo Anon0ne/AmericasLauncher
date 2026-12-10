@@ -2473,6 +2473,8 @@
                                 <TextBlock Text="World Smith Trainer VI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included."
                                            FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <TextBlock Text="For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                     <Button x:Name="WorldSmithInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="WorldSmithInstallMenu_Click"/>
                                     <Popup x:Name="WorldSmithInstallMenu" PlacementTarget="{Binding ElementName=WorldSmithInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">

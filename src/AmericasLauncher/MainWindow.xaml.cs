@@ -1334,26 +1334,7 @@ public partial class MainWindow : Window
 
             wanted.AddRange(NvOtherWanted());
 
-            var path = NvSettingsPath();
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
-
-            foreach (var (key, value, def) in wanted)
-            {
-                var found = false;
-                for (var i = 0; i < lines.Count; i++)
-                {
-                    var eq = lines[i].IndexOf('=');
-                    if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
-                    lines[i] = key + "=" + value;
-                    found = true;
-                }
-                if (!found && value != def) lines.Add(key + "=" + value);
-            }
-            if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
-                lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
-
-            File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+            var path = NvWriteSettings(wanted);
             _nvDirty = false;
             NvSettingsStatus.Text = "Saved. Applies at the next start of darner.exe.";
             NvidiaLog("Settings saved to " + path);
@@ -1362,6 +1343,31 @@ public partial class MainWindow : Window
         {
             NvSettingsStatus.Text = "Could not save: " + ex.Message;
         }
+    }
+
+    private static string NvWriteSettings(IEnumerable<(string Key, string Value, string Default)> wanted)
+    {
+        var path = NvSettingsPath();
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
+
+        foreach (var (key, value, def) in wanted)
+        {
+            var found = false;
+            for (var i = 0; i < lines.Count; i++)
+            {
+                var eq = lines[i].IndexOf('=');
+                if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
+                lines[i] = key + "=" + value;
+                found = true;
+            }
+            if (!found && value != def) lines.Add(key + "=" + value);
+        }
+        if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
+            lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
+
+        File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+        return path;
     }
 
     // ---- Home: every release note ---------------------------------------------------------------------------------

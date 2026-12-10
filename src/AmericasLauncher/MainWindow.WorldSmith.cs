@@ -308,6 +308,10 @@ public partial class MainWindow
     {
         var chosen = WorldSmithAskRunners(WorldSmithInstalledRunners());
         if (chosen == null || chosen.Count == 0) return;
+        var enableDarnerMods = chosen.Contains(WorldSmithKeyDarner) &&
+            NvReadSettings().GetValueOrDefault("DARNER_MODS") != "1" &&
+            LocBox.Show("Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts.",
+                "World Smith Trainer VI", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         var tempPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-" + WorldSmithFile);
 
         _wsBusy = true;
@@ -332,6 +336,8 @@ public partial class MainWindow
                     if (File.Exists(target)) File.Delete(target);
                     File.Copy(tempPath, target, overwrite: true);
                     _config.WorldSmithInstalled[key] = tag;
+                    if (key == WorldSmithKeyDarner && enableDarnerMods)
+                        NvWriteSettings(new[] { ("DARNER_MODS", "1", "") });
                 }
                 catch (Exception ex) { errors.Add(WorldSmithRunnerName(key) + ": " + ex.Message); }
             }
