@@ -271,6 +271,11 @@ public partial class MainWindow : Window
         }
 
         UpdateRunnerLegendAndButtons(Selected);
+
+        // The health check (git ls-remote) that colours the card and gates its buttons only runs at
+        // startup or after Update Source / Build / Delete. Without this, a slot saved after an earlier
+        // failed check (e.g. the URL was empty before) stays red forever, even though it now builds fine.
+        if (custom != null) _ = CheckAllRunnersHealthAsync();
     }
 
     private void UpdateCustomDirBoxes()
