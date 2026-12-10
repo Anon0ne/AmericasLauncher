@@ -12,6 +12,10 @@ Close ||| إغلاق
 Github Page ||| صفحة GitHub
 Home ||| الرئيسية
 Launch ||| التشغيل
+Local Builds ||| الإصدارات المحلية
+LARP PR number ||| رقم طلب السحب في LARP
+Build PR… ||| بناء طلب السحب…
+Back Up Saved Games ||| نسخ ملفات حفظ اللعبة احتياطياً
 Save ||| الحفظ
 Mods ||| المودات
 Port Status ||| حالة البورت
