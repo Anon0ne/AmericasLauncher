@@ -862,6 +862,14 @@
                                 <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
                         </RadioButton>
+                        <!-- Coming soon: not clickable yet -->
+                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
+                                     Style="{StaticResource NavRadioStyle}" ToolTip="Coming soon">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Runtime" VerticalAlignment="Center"/>
+                                <TextBlock Text="Soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#94A3B8" Opacity="0.7"/>
+                            </StackPanel>
+                        </RadioButton>
                     </StackPanel>
 
                     <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Margin="0,0,0,10">
