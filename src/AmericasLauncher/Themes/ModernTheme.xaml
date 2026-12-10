@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:AmericasLauncher.Services">
 
     <!--
         Americas Launcher - Modern dark theme.
@@ -870,6 +871,11 @@
 
     <!-- ================================ ToolTip =============================== -->
 
+    <DataTemplate x:Key="TooltipTextTemplate">
+        <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="396"/>
+    </DataTemplate>
+    <local:TooltipTemplateSelector x:Key="TooltipTemplateSelector" TextTemplate="{StaticResource TooltipTextTemplate}"/>
+
     <Style TargetType="{x:Type ToolTip}">
         <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -882,7 +888,7 @@
                             CornerRadius="8"
                             Padding="12,8"
                             MaxWidth="420">
-                        <ContentPresenter/>
+                        <ContentPresenter ContentTemplateSelector="{StaticResource TooltipTemplateSelector}"/>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
