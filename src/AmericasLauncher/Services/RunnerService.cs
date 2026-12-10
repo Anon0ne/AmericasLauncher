@@ -420,7 +420,9 @@ public sealed class RunnerService
         if (p.Id == "vodka" && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))
         {
             var dxc = await DxcService.FindCompatibleAsync(log, ct);
-            if (dxc != null && dxc != "dxc") dxcLine = $"set \"DXC={dxc}\"";
+            // Always named, also when it is "dxc" from PATH: build.rs would otherwise pick the newest Windows Kits dxc,
+            // which may not accept -HV 2021.
+            if (dxc != null) dxcLine = $"set \"DXC={dxc}\"";
         }
         foreach (var command in p.BuildCommands)
         {
