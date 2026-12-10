@@ -1443,7 +1443,7 @@ public partial class MainWindow : Window
         ReleaseNotesView.Visibility = ReleaseNotesNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (ReleaseNotesNavButton.IsChecked == true) LoadReleaseNotes();
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
+        if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); RefreshVodkaSavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         FoldersView.Visibility = FoldersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoldersNavButton.IsChecked == true) RefreshFoldersPage();

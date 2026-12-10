@@ -2325,6 +2325,23 @@
                         <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
                             <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                 <Expander.Header>
+                                    <TextBlock Text="Vodka Save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                                </Expander.Header>
+                                <StackPanel>
+                                    <TextBlock Text="Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
+                                               FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                    <TextBox x:Name="SaveVodkaPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Style="{StaticResource ModernTextBox}" FontFamily="Consolas" FontSize="12.5" Margin="0,0,0,10"/>
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <Button x:Name="SaveVodkaOpenButton" Style="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="SaveVodkaOpen_Click"/>
+                                        <Button Style="{StaticResource SecondaryButton}" Content="Refresh" Click="SaveVodkaRefresh_Click"/>
+                                    </WrapPanel>
+                                    <TextBlock x:Name="SaveVodkaInfoText" FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </Expander>
+                        </Border>
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                            <Expander Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                                <Expander.Header>
                                     <TextBlock Text="Original CNF save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                                 </Expander.Header>
                                 <StackPanel>

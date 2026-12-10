@@ -233,6 +233,36 @@ public partial class MainWindow
 
     private string? _vicSavesFolder;
 
+    /// <summary>Vodka's data folder: %LOCALAPPDATA%\larp\data (its saves are data\TITLE_ID\saves).</summary>
+    private static string VodkaDataHome() =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp", "data");
+
+    private string? _vodkaSavesFolder;
+
+    private void RefreshVodkaSavePage()
+    {
+        if (SaveVodkaPathBox == null) return;
+        var data = VodkaDataHome();
+        _vodkaSavesFolder = FindSavesFolderIn(data);
+        SaveVodkaOpenButton.IsEnabled = _vodkaSavesFolder != null;
+        if (_vodkaSavesFolder == null)
+        {
+            SaveVodkaPathBox.Text = Path.Combine(data, "<TITLE_ID>", "saves");
+            SaveVodkaInfoText.Text = "Not found yet. Start Vodka once so its data\\TITLE_ID\\saves folder is created, then press Refresh.";
+            SaveVodkaInfoText.Visibility = Visibility.Visible;
+            return;
+        }
+        SaveVodkaPathBox.Text = _vodkaSavesFolder;
+        SaveVodkaInfoText.Visibility = Visibility.Collapsed;
+    }
+
+    private void SaveVodkaRefresh_Click(object sender, RoutedEventArgs e) => RefreshVodkaSavePage();
+
+    private void SaveVodkaOpen_Click(object sender, RoutedEventArgs e)
+    {
+        if (_vodkaSavesFolder != null && Directory.Exists(_vodkaSavesFolder)) OpenFolder(_vodkaSavesFolder);
+    }
+
     private void RefreshVictorySavePage()
     {
         if (SaveVicPathBox == null) return;
