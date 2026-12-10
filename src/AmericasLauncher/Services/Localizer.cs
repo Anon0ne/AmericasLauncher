@@ -35,6 +35,7 @@ public static partial class Localizer
     public const string Catalan = "ca";
     public const string Galician = "gl";
     public const string German = "de";
+    public const string Dutch = "nl";
     public const string SimplifiedChineseRegion = "zh-CN";
 
     /// <summary>True while a language other than English is on.</summary>
@@ -75,6 +76,7 @@ public static partial class Localizer
             Catalan => CaData,
             Galician => GlData,
             German => DeData,
+            Dutch => NlData,
             _ => RuData
         };
         foreach (var raw in data.Split('\n'))
@@ -211,6 +213,7 @@ public static partial class Localizer
             Catalan => Catalan,
             Galician => Galician,
             German => German,
+            Dutch => Dutch,
             _ => English
         };
         Cache.Clear();
@@ -388,7 +391,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData, ZhHantData, CaData, GlData, DeData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
