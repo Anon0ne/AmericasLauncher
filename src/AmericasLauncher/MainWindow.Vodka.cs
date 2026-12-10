@@ -40,6 +40,7 @@ public partial class MainWindow
     private void ApplyActionButtons(RunnerProfile? profile)
     {
         VodkaConsolePanel.Visibility = IsVodka(profile) ? Visibility.Visible : Visibility.Collapsed;
+        UpdateRuntimeButtonColor(profile);
         if (IsVodka(profile))
         {
             VodkaSeriesSButton.IsChecked = ConsoleModeFor(profile!) != "x";
@@ -71,6 +72,23 @@ public partial class MainWindow
         _config.ConsoleMode["vodka"] = mode;
         _configService.Save(_config);
         Log($"Vodka console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
+    }
+
+    /// <summary>Yellow while no runtime file is downloaded yet, the normal grey once at least one is.</summary>
+    private void UpdateRuntimeButtonColor(RunnerProfile? profile)
+    {
+        var dir = profile != null && IsVodka(profile) ? VodkaOutputDir(profile) : null;
+        var anyInstalled = dir != null && VodkaRuntimes.Any(r => File.Exists(Path.Combine(dir, r.Marker)));
+        if (anyInstalled)
+        {
+            RuntimeButton.ClearValue(Control.BackgroundProperty);
+            RuntimeButton.ClearValue(Control.ForegroundProperty);
+            RuntimeButton.ClearValue(Control.BorderBrushProperty);
+            return;
+        }
+        RuntimeButton.Background = Hex("#FACC15");
+        RuntimeButton.Foreground = Hex("#1F2937");
+        RuntimeButton.BorderBrush = Hex("#EAB308");
     }
 
     private void Runtime_Click(object sender, RoutedEventArgs e)
@@ -192,6 +210,7 @@ public partial class MainWindow
             status
         }, close);
         win.ShowDialog();
+        UpdateRuntimeButtonColor(profile);
     }
 
     /// <summary>Runs the repository's get-runtimes.ps1 for the given components, into the folder of vodka.exe.</summary>
