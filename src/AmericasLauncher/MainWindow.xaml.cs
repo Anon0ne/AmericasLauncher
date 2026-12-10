@@ -215,7 +215,8 @@ public partial class MainWindow : Window
         return false;
     }
 
-    private string SelectedGpu => "off";
+    // "both": a runner's recommended settings that name no graphics card (Vodka). "off" would skip them.
+    private string SelectedGpu => "both";
 
     private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
 
