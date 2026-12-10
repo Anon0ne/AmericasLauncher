@@ -789,6 +789,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🚀" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Launch" VerticalAlignment="Center"/>
+                                <TextBlock Text="New" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#FACC15" Opacity="0.45"/>
                             </StackPanel>
                         </RadioButton>
                         <RadioButton x:Name="CnfNavButton" GroupName="Nav"
