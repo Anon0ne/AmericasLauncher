@@ -1167,5 +1167,79 @@ Preparing the move... ||| Подготовка перемещения...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| Перемещение CNF-Larp: {0}% ({1} из {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически в папке CNF-Larp: data\<TITLE_ID>\saves. ID игры у каждого компьютера свой, поэтому лаунчер находит папку сам. Папку здесь изменить нельзя.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Папка модов внутри папки CNF-Larp. Лаунчер создаст её, если её нет. Папку здесь изменить нельзя.
+  by ReTerryDavis |||   автор: ReTerryDavis
+  by TrustNo1-Coder |||   автор: TrustNo1-Coder
+  by readmet3xt-lab |||   автор: readmet3xt-lab
+  by recklessfish |||   автор: recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Добавить локальную папку
+CNF-Larp was copied to  ||| CNF-Larp скопирован в 
+Change Console ||| Сменить консоль
+Choose the Game Folder and the Game Executable in Settings first. ||| Сначала выберите папку игры и исполняемый файл игры в настройках.
+Cool Start failed:  ||| Не удалось выполнить Cool Start: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start удалит все установленные раннеры (Victory / XCL), кэш конвейеров и шейдеров и сбросит локальные файлы Americas Launcher.\n\nВы уверены, что хотите начать с нуля?
+Could not check the release page:  ||| Не удалось проверить страницу релизов: 
+Could not delete darner.exe:  ||| Не удалось удалить darner.exe: 
+Could not delete everything about ReVIctory:  ||| Не удалось полностью удалить ReVIctory: 
+Could not delete everything about darner:  ||| Не удалось полностью удалить darner: 
+Could not delete everything:  ||| Не удалось всё удалить: 
+Could not delete victory.exe:  ||| Не удалось удалить victory.exe: 
+Could not install World Smith Trainer VI:  ||| Не удалось установить World Smith Trainer VI: 
+Could not load the other releases from the release page:  ||| Не удалось загрузить другие релизы со страницы релизов: 
+Could not make the saves.old backup:  ||| Не удалось создать резервную копию saves.old: 
+Could not move CNF-Larp:  ||| Не удалось переместить CNF-Larp: 
+Could not move everything:  ||| Не удалось переместить всё: 
+Could not move the file:  ||| Не удалось переместить файл: 
+Could not open browser:  ||| Не удалось открыть браузер: 
+Could not open the file:  ||| Не удалось открыть файл: 
+Could not open the folder:  ||| Не удалось открыть папку: 
+Could not read the World Smith Trainer VI release page:  ||| Не удалось прочитать страницу релизов World Smith Trainer VI: 
+Could not read the World Smith Trainer VI releases:  ||| Не удалось прочитать релизы World Smith Trainer VI: 
+Could not rename the folder to CNF-Larp:  ||| Не удалось переименовать папку в CNF-Larp: 
+Could not start darner.exe:  ||| Не удалось запустить darner.exe: 
+Data is fetched live from  ||| Данные загружаются в реальном времени с 
+Delete everything in the mods folder of  ||| Удалить всё в папке модов из 
+Delete worldsmith.dll from:  ||| Удалить worldsmith.dll из: 
+Export a save from this PC into a local zip, or import one back. ||| Экспортируйте сохранение с этого ПК в локальный zip или импортируйте его обратно.
+Export/Import ▾ ||| Экспорт/импорт ▾
+Failed to delete Darner cache:  ||| Не удалось удалить кэш Darner: 
+Failed to delete pipeline cache:  ||| Не удалось удалить кэш конвейеров: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Найдено автоматически в папке CNF-Larp: data\&lt;TITLE_ID&gt;\saves. Идентификатор титула отличается на каждом компьютере, поэтому лаунчер находит его сам. Эту папку здесь нельзя изменить.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Найдено автоматически в папке CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves. Идентификатор титула отличается на каждом компьютере, поэтому лаунчер находит его сам. Эту папку здесь нельзя изменить.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Найдено автоматически в папке CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves. Идентификатор титула отличается на каждом компьютере, поэтому лаунчер находит его сам. Эту папку здесь нельзя изменить.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Найдено автоматически: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. Идентификатор титула отличается на каждом компьютере, поэтому лаунчер находит его сам. Эту папку здесь нельзя изменить.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Найдено автоматически: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. Идентификатор титула отличается на каждом компьютере, поэтому лаунчер находит его сам. Эту папку здесь нельзя изменить.
+Install failed:  ||| Не удалось установить: 
+Launch Options ||| Параметры запуска
+Move folder ||| Переместить папку
+New ||| Новый
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Пока не найдено. Запустите CNF один раз, чтобы создалась папка data\\TITLE_ID\\saves, затем нажмите «Обновить».
+Open this runner's GitHub page in your browser. ||| Открыть страницу GitHub этого раннера в браузере.
+Please select the required information from the log. ||| Выберите нужную информацию из журнала.
+Re-Save brings back the saves from before Install for:  ||| Re-Save восстанавливает сохранения, созданные до установки, для: 
+Re-Save failed:  ||| Не удалось выполнить Re-Save: 
+Setup completed. ||| Установка завершена.
+Some files could not be deleted:\n ||| Не удалось удалить некоторые файлы:\n
+Start  ||| Начать 
+Streamline folder (bin\\x64) ||| Папка Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| Выбранная здесь версия консоли будет сохранена, и последующие запуски будут сразу открывать выбранную консоль. Эту настройку можно изменить позже в параметрах в правом верхнем углу Quick Play.
+The folder must be named \ ||| Папка должна называться \
+This deletes darner.exe and the whole folder  ||| Это удалит darner.exe и всю папку 
+This deletes victory.exe and the whole folder  ||| Это удалит victory.exe и всю папку 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Эта папка не похожа на CNF-Larp. Выберите папку, содержащую bin\\larp.exe, series-s.cmd или series-x.cmd.
+Top 10 of The race, from  ||| Топ-10 гонки, из 
+Wait until the CNF runner has finished, then delete it. ||| Дождитесь завершения работы раннера CNF, затем удалите его.
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Ваше текущее сохранение оставлено в резервной папке saves.old рядом с папкой saves для: 
+Your own extra arguments and environment variables for each runner. ||| Ваши собственные дополнительные аргументы и переменные окружения для каждого раннера.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe нужно скачать в папку, где находятся файлы игры и exe игры 
+•  Adding OptiScaler will be available from the mod list. ||| •  Добавление OptiScaler будет доступно из списка модов.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Упрощение настройки: будет добавлено руководство для начала работы, чтобы новые пользователи быстрее освоились.
+•  Larp-AMD in CNF ||| •  Larp-AMD в CNF
+•  Larpcity in CNF ||| •  Larpcity в CNF
+•  Original CNF in CNF ||| •  Оригинальный CNF в CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play станет полезнее и красивее.
+•  The Mods section will be improved and its mod list expanded. ||| •  Раздел модов будет улучшен, а список модов расширен.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Будут добавлены раннеры Vodka, Larp-dilih и Gimzzy.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Хотите новый язык в лаунчере? Отправьте запрос по ссылке «Вопросы и запросы» в левом нижнем углу.
 """;
 }

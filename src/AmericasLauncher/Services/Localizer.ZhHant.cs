@@ -1148,5 +1148,94 @@ Wait until the CNF runner has finished, then delete it. ||| 請等 CNF 執行器
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| {0} 中已有名為 CNF-Larp 的資料夾。請先將它重新命名或移至其他位置。
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| 已將 CNF-Larp 複製到 {0}。CNF 現在使用這個資料夾。{1}
 Delete {0}? Its whole folder is removed, including everything saved in it. ||| 要刪除 {0} 嗎？這會移除整個資料夾及其所有內容。
+  by ReTerryDavis |||   作者：ReTerryDavis
+  by TrustNo1-Coder |||   作者：TrustNo1-Coder
+  by readmet3xt-lab |||   作者：readmet3xt-lab
+  by recklessfish |||   作者：recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| 新增本機資料夾
+CNF-Larp was copied to  ||| CNF-Larp 已複製到 
+Change Console ||| 更換主機
+Check for Updates ||| 檢查更新
+Controller Navigation: OFF ||| 控制器導覽：關閉
+Controller Navigation: ON ||| 控制器導覽：開啟
+Cool Start failed:  ||| Cool Start 失敗： 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start 將刪除所有已安裝的執行器（Victory / XCL）、管線/著色器快取，並重設 Americas Launcher 本機檔案。\n\n確定要重新開始嗎？
+Could not check the release page:  ||| 無法檢查發佈頁面： 
+Could not delete darner.exe:  ||| 無法刪除 darner.exe： 
+Could not delete everything about ReVIctory:  ||| 無法完整刪除 ReVIctory 相關檔案： 
+Could not delete everything about darner:  ||| 無法完整刪除 darner 相關檔案： 
+Could not delete everything:  ||| 無法全部刪除： 
+Could not delete the save: {0} ||| 無法刪除存檔：{0}
+Could not delete victory.exe:  ||| 無法刪除 victory.exe： 
+Could not install World Smith Trainer VI:  ||| 無法安裝 World Smith Trainer VI： 
+Could not load the other releases from the release page:  ||| 無法從發佈頁面載入其他版本： 
+Could not make the saves.old backup:  ||| 無法建立 saves.old 備份： 
+Could not move CNF-Larp:  ||| 無法移動 CNF-Larp： 
+Could not move everything:  ||| 無法全部移動： 
+Could not move the file:  ||| 無法移動檔案： 
+Could not open browser:  ||| 無法開啟瀏覽器： 
+Could not open the file:  ||| 無法開啟檔案： 
+Could not open the folder:  ||| 無法開啟資料夾： 
+Could not read the World Smith Trainer VI release page:  ||| 無法讀取 World Smith Trainer VI 發佈頁面： 
+Could not read the World Smith Trainer VI releases:  ||| 無法讀取 World Smith Trainer VI 版本： 
+Could not rename the folder to CNF-Larp:  ||| 無法將資料夾重新命名為 CNF-Larp： 
+Could not start darner.exe:  ||| 無法啟動 darner.exe： 
+Data is fetched live from  ||| 資料即時取自 
+Delete everything in the mods folder of  ||| 刪除以下 mods 資料夾中的所有內容： 
+Delete the selected local save. GitHub saves cannot be deleted. ||| 刪除所選的本機存檔。無法刪除 GitHub 存檔。
+Delete this local save? This cannot be undone. ||| 刪除此本機存檔？此操作無法復原。
+Delete worldsmith.dll from:  ||| 從以下位置刪除 worldsmith.dll： 
+Deleted {0}. ||| 已刪除 {0}。
+FRAME GENERATION ||| 幀生成
+FRAME RATE ||| 幀率
+Failed to delete Darner cache:  ||| 無法刪除 Darner 快取： 
+Failed to delete pipeline cache:  ||| 無法刪除管線快取： 
+Folders ||| 資料夾
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 於 CNF-Larp 資料夾自動找到：data\&lt;TITLE_ID&gt;\saves。每台電腦的標題 ID 不同，啟動器會為您尋找。此處無法變更此資料夾。
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 於 CNF-Larp-AMD 資料夾自動找到：data\&lt;TITLE_ID&gt;\saves。每台電腦的標題 ID 不同，啟動器會為您尋找。此處無法變更此資料夾。
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 於 CNF-Larp-Community 資料夾自動找到：data\&lt;TITLE_ID&gt;\saves。每台電腦的標題 ID 不同，啟動器會為您尋找。此處無法變更此資料夾。
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自動找到：%LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves。每台電腦的標題 ID 不同，啟動器會為您尋找。此處無法變更此資料夾。
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自動找到：%LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves。每台電腦的標題 ID 不同，啟動器會為您尋找。此處無法變更此資料夾。
+Game exe (game_scarlett_master.exe) ||| 遊戲 exe（game_scarlett_master.exe）
+Install failed:  ||| 安裝失敗： 
+Launch Options ||| 啟動選項
+Launcher Language ||| 啟動器語言
+Move folder ||| 移動資料夾
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| 使用 Xbox（XInput）控制器瀏覽啟動器：方向鍵或左搖桿移動，A 選取，B 返回，LB/RB 切換頁面。遊戲執行時暫停。PlayStation 控制器可透過 Steam Input 或 DS4Windows 使用。
+New ||| 新增
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| 尚未找到。請先啟動一次 CNF 以建立 data\\TITLE_ID\\saves 資料夾，然後按下重新整理。
+Only local saves can be deleted. Saves from GitHub are not affected. ||| 只能刪除本機存檔。GitHub 存檔不受影響。
+Open this runner's GitHub page in your browser. ||| 在瀏覽器中開啟此執行器的 GitHub 頁面。
+Quit ||| 結束
+Re-Save brings back the saves from before Install for:  ||| Re-Save 會還原安裝前的以下存檔： 
+Re-Save failed:  ||| Re-Save 失敗： 
+Select Build(All) ||| 選取 Build(All)
+Show Runners Name: ON ||| 顯示執行器名稱：開啟
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| 遊戲執行時在 Discord 上顯示執行器名稱。關閉後只顯示 GTA VI。
+Some files could not be deleted:\n ||| 部分檔案無法刪除：\n
+Stable Last ||| 最新穩定版
+Start  ||| 開始 
+Streamline folder (bin\\x64) ||| Streamline 資料夾（bin\\x64）
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| 您在此選擇的主機版本會被儲存，之後啟動時將直接啟動所選主機。您可以稍後在 Quick Play 右上角的設定中變更此選項。
+The folder must be named \ ||| 資料夾名稱必須為 \
+This deletes darner.exe and the whole folder  ||| 這會刪除 darner.exe 以及整個資料夾： 
+This deletes victory.exe and the whole folder  ||| 這會刪除 victory.exe 以及整個資料夾： 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| 此資料夾看起來不是 CNF-Larp。請選擇包含 bin\\larp.exe、series-s.cmd 或 series-x.cmd 的資料夾。
+Top 10 of The race, from  ||| 賽事前 10 名，來自 
+Update Available ||| 有可用更新
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| 您目前的存檔已保留在與 saves 資料夾相鄰的 saves.old 備份資料夾中，用於： 
+Your own extra arguments and environment variables for each runner. ||| 每個執行器專用的額外引數與環境變數。
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe 必須下載到存放遊戲檔案與遊戲 exe 的資料夾中 
+soon ||| 即將推出
+•  Adding OptiScaler will be available from the mod list. ||| •  新增 OptiScaler 的功能將可從 mod 清單中使用。
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  更簡單的設定：將新增入門指南，幫助新使用者更快上手。
+•  Larp-AMD in CNF ||| •  CNF 中的 Larp-AMD
+•  Larpcity in CNF ||| •  CNF 中的 Larpcity
+•  Original CNF in CNF ||| •  CNF 中的原版 CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play 將更實用，外觀也更漂亮。
+•  The Mods section will be improved and its mod list expanded. ||| •  Mods 區塊將改善，mod 清單也會擴充。
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  將新增 Vodka、Larp-dilih 與 Gimzzy 執行器。
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  想在啟動器中使用新語言？請透過左下角的問題與需求連結提交語言需求。
 """;
 }

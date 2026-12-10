@@ -1167,5 +1167,79 @@ Could not rename the folder to CNF-Larp: {0} ||| Nie udało się zmienić nazwy 
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| W {0} istnieje już folder o nazwie CNF-Larp. Najpierw zmień jego nazwę lub go przenieś.
 A folder named {0} already exists in {1}. Pick another place. ||| W {1} istnieje już folder o nazwie {0}. Wybierz inne miejsce.
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| Skopiowano CNF-Larp do {0} i CNF korzysta teraz z tego folderu. {1}
+  by ReTerryDavis |||   przez ReTerryDavis
+  by TrustNo1-Coder |||   przez TrustNo1-Coder
+  by readmet3xt-lab |||   przez readmet3xt-lab
+  by recklessfish |||   przez recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Dodaj folder lokalny
+CNF-Larp was copied to  ||| CNF-Larp został skopiowany do 
+Change Console ||| Zmień konsolę
+Check for Updates ||| Sprawdź aktualizacje
+Cool Start failed:  ||| Nie udało się Cool Start: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start usunie wszystkie zainstalowane runnery (Victory / XCL), pamięć podręczną potoków i shaderów oraz zresetuje lokalne pliki Americas Launcher.\n\nCzy na pewno chcesz zacząć od nowa?
+Could not check the release page:  ||| Nie można sprawdzić strony wydań: 
+Could not delete darner.exe:  ||| Nie można usunąć darner.exe: 
+Could not delete everything about ReVIctory:  ||| Nie można usunąć wszystkiego o ReVIctory: 
+Could not delete everything about darner:  ||| Nie można usunąć wszystkiego o darner: 
+Could not delete everything:  ||| Nie można usunąć wszystkiego: 
+Could not delete victory.exe:  ||| Nie można usunąć victory.exe: 
+Could not install World Smith Trainer VI:  ||| Nie można zainstalować World Smith Trainer VI: 
+Could not load the other releases from the release page:  ||| Nie można wczytać pozostałych wydań ze strony wydań: 
+Could not make the saves.old backup:  ||| Nie można utworzyć kopii zapasowej saves.old: 
+Could not move CNF-Larp:  ||| Nie można przenieść CNF-Larp: 
+Could not move everything:  ||| Nie można przenieść wszystkiego: 
+Could not move the file:  ||| Nie można przenieść pliku: 
+Could not open browser:  ||| Nie można otworzyć przeglądarki: 
+Could not open the file:  ||| Nie można otworzyć pliku: 
+Could not open the folder:  ||| Nie można otworzyć folderu: 
+Could not read the World Smith Trainer VI release page:  ||| Nie można odczytać strony wydań World Smith Trainer VI: 
+Could not read the World Smith Trainer VI releases:  ||| Nie można odczytać wydań World Smith Trainer VI: 
+Could not rename the folder to CNF-Larp:  ||| Nie można zmienić nazwy folderu na CNF-Larp: 
+Could not start darner.exe:  ||| Nie można uruchomić darner.exe: 
+Data is fetched live from  ||| Dane są pobierane na żywo z 
+Delete everything in the mods folder of  ||| Usuń wszystko w folderze mods z 
+Delete worldsmith.dll from:  ||| Usuń worldsmith.dll z: 
+Export a save from this PC into a local zip, or import one back. ||| Wyeksportuj zapis z tego komputera do lokalnego pliku zip lub zaimportuj zapis z powrotem.
+Export/Import ▾ ||| Eksport/Import ▾
+FRAME GENERATION ||| GENEROWANIE KLATEK
+FRAME RATE ||| CZĘSTOTLIWOŚĆ KLATEK
+Failed to delete Darner cache:  ||| Nie udało się usunąć pamięci podręcznej Darner: 
+Failed to delete pipeline cache:  ||| Nie udało się usunąć pamięci podręcznej potoków: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie w folderze CNF-Larp: data\&lt;TITLE_ID&gt;\saves. Identyfikator tytułu jest inny na każdym komputerze, dlatego launcher wyszukuje go za Ciebie. Tego folderu nie można tutaj zmienić.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie w folderze CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves. Identyfikator tytułu jest inny na każdym komputerze, dlatego launcher wyszukuje go za Ciebie. Tego folderu nie można tutaj zmienić.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie w folderze CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves. Identyfikator tytułu jest inny na każdym komputerze, dlatego launcher wyszukuje go za Ciebie. Tego folderu nie można tutaj zmienić.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. Identyfikator tytułu jest inny na każdym komputerze, dlatego launcher wyszukuje go za Ciebie. Tego folderu nie można tutaj zmienić.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Znajdowany automatycznie: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. Identyfikator tytułu jest inny na każdym komputerze, dlatego launcher wyszukuje go za Ciebie. Tego folderu nie można tutaj zmienić.
+GAME EXE (game_scarlett_master.exe) ||| PLIK EXE GRY (game_scarlett_master.exe)
+Install failed:  ||| Instalacja nie powiodła się: 
+Launch Options ||| Opcje uruchamiania
+Move folder ||| Przenieś folder
+New ||| Nowy
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Jeszcze nie znaleziono. Uruchom CNF raz, aby utworzyć folder data\\TITLE_ID\\saves, a następnie naciśnij Odśwież.
+Open this runner's GitHub page in your browser. ||| Otwórz stronę GitHub tego runnera w przeglądarce.
+Re-Save brings back the saves from before Install for:  ||| Re-Save przywraca zapisy sprzed instalacji dla: 
+Re-Save failed:  ||| Re-Save nie powiodło się: 
+Some files could not be deleted:\n ||| Nie udało się usunąć niektórych plików:\n
+Start  ||| Start 
+Streamline folder (bin\\x64) ||| Folder Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| Wybrana tutaj wersja konsoli zostanie zapisana, a kolejne uruchomienia będą bezpośrednio uruchamiać wybraną konsolę. Tę opcję możesz później zmienić w ustawieniach w prawym górnym rogu Quick Play.
+The folder must be named \ ||| Folder musi nosić nazwę \
+This deletes darner.exe and the whole folder  ||| To usuwa darner.exe i cały folder 
+This deletes victory.exe and the whole folder  ||| To usuwa victory.exe i cały folder 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Ten folder nie wygląda na CNF-Larp. Wybierz folder zawierający bin\\larp.exe, series-s.cmd lub series-x.cmd.
+Top 10 of The race, from  ||| Top 10 wyścigu z 
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Twój bieżący zapis został zachowany w folderze kopii zapasowej o nazwie saves.old, obok folderu saves, dla: 
+Your own extra arguments and environment variables for each runner. ||| Twoje własne dodatkowe argumenty i zmienne środowiskowe dla każdego runnera.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe należy pobrać do folderu, w którym znajdują się pliki gry i exe gry 
+•  Adding OptiScaler will be available from the mod list. ||| •  Dodawanie OptiScaler będzie dostępne z listy modów.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Łatwiejsza konfiguracja: zostanie dodany przewodnik dla początkujących, aby nowi użytkownicy szybciej zaczęli.
+•  Larp-AMD in CNF ||| •  Larp-AMD w CNF
+•  Larpcity in CNF ||| •  Larpcity w CNF
+•  Original CNF in CNF ||| •  Oryginalny CNF w CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play będzie bardziej przydatny i ładniejszy.
+•  The Mods section will be improved and its mod list expanded. ||| •  Sekcja Mody zostanie ulepszona, a lista modów rozszerzona.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Zostaną dodane runnery Vodka, Larp-dilih i Gimzzy.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Chcesz nowy język w launcherze? Wyślij prośbę przez link Pytania i prośby w lewym dolnym rogu.
 """;
 }

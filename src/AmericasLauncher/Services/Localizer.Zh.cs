@@ -1158,5 +1158,79 @@ Preparing the move... ||| 正在准备移动...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| 正在移动 CNF-Larp：{0}%（{1} / {2}）
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找于 CNF-Larp 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp 文件夹内的模组文件夹。如果缺失，启动器会创建它。此处无法更改该文件夹。
+  by ReTerryDavis |||   作者：ReTerryDavis
+  by TrustNo1-Coder |||   作者：TrustNo1-Coder
+  by readmet3xt-lab |||   作者：readmet3xt-lab
+  by recklessfish |||   作者：recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| 添加本地文件夹
+CNF-Larp was copied to  ||| CNF-Larp 已复制到 
+Change Console ||| 更改控制台
+Choose the Game Folder and the Game Executable in Settings first. ||| 请先在设置中选择游戏文件夹和游戏可执行文件。
+Cool Start failed:  ||| Cool Start 失败： 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start 将删除所有已安装的运行器（Victory / XCL）、管线/着色器缓存，并重置 Americas Launcher 本地文件。\n\n确定要重新开始吗？
+Could not check the release page:  ||| 无法检查发布页面： 
+Could not delete darner.exe:  ||| 无法删除 darner.exe： 
+Could not delete everything about ReVIctory:  ||| 无法彻底删除 ReVIctory： 
+Could not delete everything about darner:  ||| 无法彻底删除 darner： 
+Could not delete everything:  ||| 无法全部删除： 
+Could not delete victory.exe:  ||| 无法删除 victory.exe： 
+Could not install World Smith Trainer VI:  ||| 无法安装 World Smith Trainer VI： 
+Could not load the other releases from the release page:  ||| 无法从发布页面加载其他版本： 
+Could not make the saves.old backup:  ||| 无法创建 saves.old 备份： 
+Could not move CNF-Larp:  ||| 无法移动 CNF-Larp： 
+Could not move everything:  ||| 无法全部移动： 
+Could not move the file:  ||| 无法移动文件： 
+Could not open browser:  ||| 无法打开浏览器： 
+Could not open the file:  ||| 无法打开文件： 
+Could not open the folder:  ||| 无法打开文件夹： 
+Could not read the World Smith Trainer VI release page:  ||| 无法读取 World Smith Trainer VI 发布页面： 
+Could not read the World Smith Trainer VI releases:  ||| 无法读取 World Smith Trainer VI 版本： 
+Could not rename the folder to CNF-Larp:  ||| 无法将文件夹重命名为 CNF-Larp： 
+Could not start darner.exe:  ||| 无法启动 darner.exe： 
+Data is fetched live from  ||| 数据实时获取自 
+Delete everything in the mods folder of  ||| 删除以下 mods 文件夹中的所有内容： 
+Delete worldsmith.dll from:  ||| 删除 worldsmith.dll，位置： 
+Export a save from this PC into a local zip, or import one back. ||| 将本机存档导出为本地 zip，或将其导入回来。
+Export/Import ▾ ||| 导出/导入 ▾
+Failed to delete Darner cache:  ||| 无法删除 Darner 缓存： 
+Failed to delete pipeline cache:  ||| 无法删除管线缓存： 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 在 CNF-Larp 文件夹中自动查找：data\&lt;TITLE_ID&gt;\saves。每台电脑的标题 ID 不同，启动器会为您查找。此处无法更改该文件夹。
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 在 CNF-Larp-AMD 文件夹中自动查找：data\&lt;TITLE_ID&gt;\saves。每台电脑的标题 ID 不同，启动器会为您查找。此处无法更改该文件夹。
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 在 CNF-Larp-Community 文件夹中自动查找：data\&lt;TITLE_ID&gt;\saves。每台电脑的标题 ID 不同，启动器会为您查找。此处无法更改该文件夹。
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves。每台电脑的标题 ID 不同，启动器会为您查找。此处无法更改该文件夹。
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves。每台电脑的标题 ID 不同，启动器会为您查找。此处无法更改该文件夹。
+Install failed:  ||| 安装失败： 
+Launch Options ||| 启动选项
+Move folder ||| 移动文件夹
+New ||| 新建
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| 尚未找到。请先启动一次 CNF，以创建 data\\TITLE_ID\\saves 文件夹，然后点击刷新。
+Open this runner's GitHub page in your browser. ||| 在浏览器中打开此运行器的 GitHub 页面。
+Please select the required information from the log. ||| 请从日志中选择所需信息。
+Re-Save brings back the saves from before Install for:  ||| Re-Save 将恢复以下内容在安装前的存档： 
+Re-Save failed:  ||| Re-Save 失败： 
+Setup completed. ||| 安装完成。
+Some files could not be deleted:\n ||| 部分文件无法删除：\n
+Start  ||| 开始 
+Streamline folder (bin\\x64) ||| Streamline 文件夹（bin\\x64）
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| 您在此选择的主机版本会被保存，之后启动时将直接启动所选主机。您可以稍后在 Quick Play 右上角的设置中更改此选项。
+The folder must be named \ ||| 文件夹必须命名为 \
+This deletes darner.exe and the whole folder  ||| 这将删除 darner.exe 以及整个文件夹： 
+This deletes victory.exe and the whole folder  ||| 这将删除 victory.exe 以及整个文件夹： 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| 此文件夹看起来不是 CNF-Larp。请选择包含 bin\\larp.exe、series-s.cmd 或 series-x.cmd 的文件夹。
+Top 10 of The race, from  ||| 赛事前十名，来自 
+Wait until the CNF runner has finished, then delete it. ||| 请等待 CNF 运行器结束后再删除它。
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| 您当前的存档已保留在与 saves 文件夹相邻的 saves.old 备份文件夹中，用于： 
+Your own extra arguments and environment variables for each runner. ||| 每个运行器的额外参数和环境变量。
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe 必须下载到存放游戏文件和游戏 exe 的文件夹中 
+•  Adding OptiScaler will be available from the mod list. ||| •  添加 OptiScaler 的功能将在 mod 列表中提供。
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  更简单的设置：将添加入门指南，帮助新用户更快上手。
+•  Larp-AMD in CNF ||| •  CNF 中的 Larp-AMD
+•  Larpcity in CNF ||| •  CNF 中的 Larpcity
+•  Original CNF in CNF ||| •  CNF 中的原版 CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play 将更实用，外观也更好看。
+•  The Mods section will be improved and its mod list expanded. ||| •  Mods 板块将得到改进，mod 列表也将扩展。
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  将添加 Vodka、Larp-dilih 和 Gimzzy 运行器。
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  想在启动器中使用新语言？请通过左下角的问题与请求链接提交您的语言请求。
 """;
 }

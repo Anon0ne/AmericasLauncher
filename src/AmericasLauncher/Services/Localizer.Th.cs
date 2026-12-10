@@ -1158,5 +1158,79 @@ Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title
 •  Larpcity (Community) ||| •  Larpcity (Community)
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
+  by ReTerryDavis |||   โดย ReTerryDavis
+  by TrustNo1-Coder |||   โดย TrustNo1-Coder
+  by readmet3xt-lab |||   โดย readmet3xt-lab
+  by recklessfish |||   โดย recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| เพิ่มโฟลเดอร์ในเครื่อง
+CNF-Larp was copied to  ||| คัดลอก CNF-Larp ไปยัง 
+Change Console ||| เปลี่ยนคอนโซล
+Choose the Game Folder and the Game Executable in Settings first. ||| โปรดเลือกโฟลเดอร์เกมและไฟล์ .exe ของเกมในการตั้งค่าก่อน
+Cool Start failed:  ||| Cool Start ล้มเหลว: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start จะลบ runner ทั้งหมดที่ติดตั้งไว้ (Victory / XCL), แคชไปป์ไลน์/เชเดอร์ และรีเซ็ตไฟล์ในเครื่องของ Americas Launcher\n\nคุณแน่ใจหรือไม่ว่าต้องการเริ่มใหม่?
+Could not check the release page:  ||| ไม่สามารถตรวจสอบหน้าเวอร์ชันได้: 
+Could not delete darner.exe:  ||| ไม่สามารถลบ darner.exe ได้: 
+Could not delete everything about ReVIctory:  ||| ไม่สามารถลบทุกอย่างเกี่ยวกับ ReVIctory ได้: 
+Could not delete everything about darner:  ||| ไม่สามารถลบทุกอย่างเกี่ยวกับ darner ได้: 
+Could not delete everything:  ||| ไม่สามารถลบทุกอย่างได้: 
+Could not delete victory.exe:  ||| ไม่สามารถลบ victory.exe ได้: 
+Could not install World Smith Trainer VI:  ||| ไม่สามารถติดตั้ง World Smith Trainer VI ได้: 
+Could not load the other releases from the release page:  ||| ไม่สามารถโหลดเวอร์ชันอื่นจากหน้าเวอร์ชันได้: 
+Could not make the saves.old backup:  ||| ไม่สามารถสร้างสำรอง saves.old ได้: 
+Could not move CNF-Larp:  ||| ไม่สามารถย้าย CNF-Larp ได้: 
+Could not move everything:  ||| ไม่สามารถย้ายทุกอย่างได้: 
+Could not move the file:  ||| ไม่สามารถย้ายไฟล์ได้: 
+Could not open browser:  ||| ไม่สามารถเปิดเบราว์เซอร์ได้: 
+Could not open the file:  ||| ไม่สามารถเปิดไฟล์ได้: 
+Could not open the folder:  ||| ไม่สามารถเปิดโฟลเดอร์ได้: 
+Could not read the World Smith Trainer VI release page:  ||| ไม่สามารถอ่านหน้าเวอร์ชันของ World Smith Trainer VI ได้: 
+Could not read the World Smith Trainer VI releases:  ||| ไม่สามารถอ่านเวอร์ชันของ World Smith Trainer VI ได้: 
+Could not rename the folder to CNF-Larp:  ||| ไม่สามารถเปลี่ยนชื่อโฟลเดอร์เป็น CNF-Larp ได้: 
+Could not start darner.exe:  ||| ไม่สามารถเริ่ม darner.exe ได้: 
+Data is fetched live from  ||| ดึงข้อมูลแบบสดจาก 
+Delete everything in the mods folder of  ||| ลบทุกอย่างในโฟลเดอร์ mods ของ 
+Delete worldsmith.dll from:  ||| ลบ worldsmith.dll จาก: 
+Export a save from this PC into a local zip, or import one back. ||| ส่งออกเซฟจากพีซีเครื่องนี้เป็นไฟล์ zip ในเครื่อง หรือนำเข้าเซฟกลับมา
+Export/Import ▾ ||| ส่งออก/นำเข้า ▾
+Failed to delete Darner cache:  ||| ไม่สามารถลบแคช Darner ได้: 
+Failed to delete pipeline cache:  ||| ไม่สามารถลบแคชไปป์ไลน์ได้: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp: data\&lt;TITLE_ID&gt;\saves รหัสชื่อเกมแตกต่างกันในแต่ละคอมพิวเตอร์ ดังนั้นลอนเชอร์จะค้นหาให้คุณ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้ที่นี่
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves รหัสชื่อเกมแตกต่างกันในแต่ละคอมพิวเตอร์ ดังนั้นลอนเชอร์จะค้นหาให้คุณ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้ที่นี่
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves รหัสชื่อเกมแตกต่างกันในแต่ละคอมพิวเตอร์ ดังนั้นลอนเชอร์จะค้นหาให้คุณ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้ที่นี่
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติ: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves รหัสชื่อเกมแตกต่างกันในแต่ละคอมพิวเตอร์ ดังนั้นลอนเชอร์จะค้นหาให้คุณ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้ที่นี่
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติ: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves รหัสชื่อเกมแตกต่างกันในแต่ละคอมพิวเตอร์ ดังนั้นลอนเชอร์จะค้นหาให้คุณ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ได้ที่นี่
+Install failed:  ||| การติดตั้งล้มเหลว: 
+Launch Options ||| ตัวเลือกการเปิดเกม
+Move folder ||| ย้ายโฟลเดอร์
+New ||| ใหม่
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| ยังไม่พบ เปิด CNF หนึ่งครั้งเพื่อให้สร้างโฟลเดอร์ data\\TITLE_ID\\saves แล้วกดรีเฟรช
+Open this runner's GitHub page in your browser. ||| เปิดหน้า GitHub ของ runner นี้ในเบราว์เซอร์ของคุณ
+Please select the required information from the log. ||| โปรดเลือกข้อมูลที่จำเป็นจากบันทึก
+Re-Save brings back the saves from before Install for:  ||| Re-Save จะนำเซฟจากก่อนการติดตั้งกลับมาสำหรับ: 
+Re-Save failed:  ||| Re-Save ล้มเหลว: 
+Setup completed. ||| การตั้งค่าเสร็จสมบูรณ์
+Some files could not be deleted:\n ||| ไม่สามารถลบบางไฟล์ได้:\n
+Start  ||| เริ่ม 
+Streamline folder (bin\\x64) ||| โฟลเดอร์ Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| เวอร์ชันคอนโซลที่คุณเลือกที่นี่จะถูกบันทึก และการเปิดครั้งต่อไปจะเปิดคอนโซลที่เลือกโดยตรง คุณเปลี่ยนตัวเลือกนี้ทีหลังได้จากการตั้งค่ามุมขวาบนของ Quick Play
+The folder must be named \ ||| ชื่อโฟลเดอร์ต้องเป็น \
+This deletes darner.exe and the whole folder  ||| การดำเนินการนี้จะลบ darner.exe และทั้งโฟลเดอร์ 
+This deletes victory.exe and the whole folder  ||| การดำเนินการนี้จะลบ victory.exe และทั้งโฟลเดอร์ 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| โฟลเดอร์นี้ไม่เหมือน CNF-Larp โปรดเลือกโฟลเดอร์ที่มี bin\\larp.exe, series-s.cmd หรือ series-x.cmd
+Top 10 of The race, from  ||| 10 อันดับแรกของการแข่งขัน จาก 
+Wait until the CNF runner has finished, then delete it. ||| รอจนกว่า runner CNF จะทำงานเสร็จ แล้วจึงลบ
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| เซฟปัจจุบันของคุณถูกเก็บไว้ในโฟลเดอร์สำรองชื่อ saves.old ข้างโฟลเดอร์ saves สำหรับ: 
+Your own extra arguments and environment variables for each runner. ||| อาร์กิวเมนต์เพิ่มเติมและตัวแปรสภาพแวดล้อมของคุณเองสำหรับแต่ละ runner
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe ต้องดาวน์โหลดไปยังโฟลเดอร์ที่มีไฟล์เกมและไฟล์ exe ของเกม 
+•  Adding OptiScaler will be available from the mod list. ||| •  การเพิ่ม OptiScaler จะพร้อมใช้งานจากรายการ mod
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  ตั้งค่าได้ง่ายขึ้น: จะเพิ่มคู่มือเริ่มต้นใช้งาน เพื่อให้ผู้ใช้ใหม่เริ่มได้เร็วขึ้น
+•  Larp-AMD in CNF ||| •  Larp-AMD ใน CNF
+•  Larpcity in CNF ||| •  Larpcity ใน CNF
+•  Original CNF in CNF ||| •  CNF ดั้งเดิมใน CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play จะมีประโยชน์และดูดีขึ้น
+•  The Mods section will be improved and its mod list expanded. ||| •  ส่วน Mods จะถูกปรับปรุงและขยายรายการ mod
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  จะเพิ่ม runner Vodka, Larp-dilih และ Gimzzy
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  อยากได้ภาษาใหม่ในลอนเชอร์หรือไม่? ส่งคำขอภาษาผ่านลิงก์คำถามและคำขอที่มุมล่างซ้าย
 """;
 }

@@ -1148,5 +1148,94 @@ Wait until the CNF runner has finished, then delete it. ||| Espera que l’execu
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| Ja hi ha una carpeta anomenada CNF-Larp a {0}. Primer canvia-li el nom o mou-la.
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| S’ha copiat CNF-Larp a {0}. CNF ara fa servir aquesta carpeta. {1}
 Delete {0}? Its whole folder is removed, including everything saved in it. ||| Vols eliminar {0}? Se suprimiran la carpeta sencera i tot el que conté.
+  by ReTerryDavis |||   per ReTerryDavis
+  by TrustNo1-Coder |||   per TrustNo1-Coder
+  by readmet3xt-lab |||   per readmet3xt-lab
+  by recklessfish |||   per recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Afegeix una carpeta local
+CNF-Larp was copied to  ||| CNF-Larp s'ha copiat a 
+Change Console ||| Canvia la consola
+Check for updates ||| Comprova si hi ha actualitzacions
+Controller Navigation: OFF ||| Navegació amb comandament: DESACTIVADA
+Controller Navigation: ON ||| Navegació amb comandament: ACTIVADA
+Cool Start failed:  ||| Ha fallat Cool Start: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start eliminarà tots els runners instal·lats (Victory / XCL), la memòria cau de pipeline/shaders i restablirà els fitxers locals d'Americas Launcher.\n\nEstàs segur que vols començar de nou?
+Could not check the release page:  ||| No s'ha pogut comprovar la pàgina de versions: 
+Could not delete darner.exe:  ||| No s'ha pogut eliminar darner.exe: 
+Could not delete everything about ReVIctory:  ||| No s'ha pogut eliminar tot el relacionat amb ReVIctory: 
+Could not delete everything about darner:  ||| No s'ha pogut eliminar tot el relacionat amb darner: 
+Could not delete everything:  ||| No s'ha pogut eliminar tot: 
+Could not delete the save: {0} ||| No s'ha pogut eliminar la partida desada: {0}
+Could not delete victory.exe:  ||| No s'ha pogut eliminar victory.exe: 
+Could not install World Smith Trainer VI:  ||| No s'ha pogut instal·lar World Smith Trainer VI: 
+Could not load the other releases from the release page:  ||| No s'han pogut carregar les altres versions de la pàgina de versions: 
+Could not make the saves.old backup:  ||| No s'ha pogut fer la còpia de seguretat saves.old: 
+Could not move CNF-Larp:  ||| No s'ha pogut moure CNF-Larp: 
+Could not move everything:  ||| No s'ha pogut moure tot: 
+Could not move the file:  ||| No s'ha pogut moure el fitxer: 
+Could not open browser:  ||| No s'ha pogut obrir el navegador: 
+Could not open the file:  ||| No s'ha pogut obrir el fitxer: 
+Could not open the folder:  ||| No s'ha pogut obrir la carpeta: 
+Could not read the World Smith Trainer VI release page:  ||| No s'ha pogut llegir la pàgina de versions de World Smith Trainer VI: 
+Could not read the World Smith Trainer VI releases:  ||| No s'han pogut llegir les versions de World Smith Trainer VI: 
+Could not rename the folder to CNF-Larp:  ||| No s'ha pogut canviar el nom de la carpeta a CNF-Larp: 
+Could not start darner.exe:  ||| No s'ha pogut iniciar darner.exe: 
+Data is fetched live from  ||| Les dades s'obtenen en directe de 
+Delete everything in the mods folder of  ||| Elimina tot el contingut de la carpeta de mods de 
+Delete the selected local save. GitHub saves cannot be deleted. ||| Elimina la partida desada local seleccionada. Les partides de GitHub no es poden eliminar.
+Delete this local save? This cannot be undone. ||| Vols eliminar aquesta partida desada local? Aquesta acció no es pot desfer.
+Delete worldsmith.dll from:  ||| Elimina worldsmith.dll de: 
+Deleted {0}. ||| S'ha eliminat {0}.
+FRAME GENERATION ||| GENERACIÓ DE FOTOGRAMES
+FRAME RATE ||| TAXA DE FOTOGRAMES
+Failed to delete Darner cache:  ||| No s'ha pogut eliminar la memòria cau de Darner: 
+Failed to delete pipeline cache:  ||| No s'ha pogut eliminar la memòria cau de la pipeline: 
+Folders ||| Carpetes
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+GAME EXE (game_scarlett_master.exe) ||| EXE DEL JOC (game_scarlett_master.exe)
+Install failed:  ||| Ha fallat la instal·lació: 
+Launch Options ||| Opcions d'inici
+Launcher Language ||| Idioma del launcher
+Move folder ||| Mou la carpeta
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navega pel launcher amb un comandament Xbox (XInput): creu direccional o palanca esquerra per moure't, A per seleccionar, B per tornar, LB/RB per canviar de pàgina. Es pausa mentre hi ha un joc en marxa. Els comandaments de PlayStation funcionen amb Steam Input o DS4Windows.
+New ||| Nou
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Encara no s'ha trobat. Inicia CNF una vegada perquè es creï la carpeta data\\TITLE_ID\\saves i després prem Actualitza.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Només es poden eliminar les partides desades locals. Les partides de GitHub no es veuen afectades.
+Open this runner's GitHub page in your browser. ||| Obre la pàgina de GitHub d'aquest runner al navegador.
+Quit ||| Surt
+Re-Save brings back the saves from before Install for:  ||| Re-Save recupera les partides desades d'abans de la instal·lació de: 
+Re-Save failed:  ||| Ha fallat Re-Save: 
+Select Build(All) ||| Selecciona Build(All)
+Show Runners Name: ON ||| Mostra el nom dels runners: ACTIVAT
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra el nom del runner a Discord mentre hi ha un joc en marxa. Desactiva-ho per mostrar només GTA VI.
+Some files could not be deleted:\n ||| No s'han pogut eliminar alguns fitxers:\n
+Stable Last ||| Última estable
+Start  ||| Inicia 
+Streamline folder (bin\\x64) ||| Carpeta Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| La versió de consola que triïs aquí es desarà i els següents inicis obriran directament la consola seleccionada. Més endavant pots canviar aquesta opció a la configuració de dalt a la dreta de Quick Play.
+The folder must be named \ ||| La carpeta s'ha d'anomenar \
+This deletes darner.exe and the whole folder  ||| Això elimina darner.exe i tota la carpeta 
+This deletes victory.exe and the whole folder  ||| Això elimina victory.exe i tota la carpeta 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Aquesta carpeta no sembla CNF-Larp. Tria la carpeta que conté bin\\larp.exe, series-s.cmd o series-x.cmd.
+Top 10 of The race, from  ||| Top 10 de The race, des de 
+Update Available ||| Hi ha una actualització disponible
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| La teva partida desada actual s'ha conservat en una carpeta de còpia de seguretat anomenada saves.old, al costat de la carpeta saves, per a: 
+Your own extra arguments and environment variables for each runner. ||| Els teus propis arguments addicionals i variables d'entorn per a cada runner.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe s'ha de descarregar a la carpeta on són els fitxers del joc i l'exe del joc 
+soon ||| aviat
+•  Adding OptiScaler will be available from the mod list. ||| •  L'addició d'OptiScaler estarà disponible des de la llista de mods.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Configuració més fàcil: s'afegirà una guia d'inici perquè els usuaris nous comencin més de pressa.
+•  Larp-AMD in CNF ||| •  Larp-AMD a CNF
+•  Larpcity in CNF ||| •  Larpcity a CNF
+•  Original CNF in CNF ||| •  CNF original a CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play serà més útil i es veurà millor.
+•  The Mods section will be improved and its mod list expanded. ||| •  La secció de Mods es millorarà i la llista de mods s'ampliarà.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  S'afegiran els runners Vodka, Larp-dilih i Gimzzy.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Vols un nou idioma al launcher? Envia la teva sol·licitud a través de l'enllaç de Preguntes i sol·licituds, a baix a l'esquerra.
 """;
 }

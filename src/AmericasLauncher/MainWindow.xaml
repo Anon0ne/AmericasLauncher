@@ -3185,6 +3185,7 @@
                                     <ComboBoxItem Tag="zh-Hant" Content="繁體中文"/>
                                     <ComboBoxItem Tag="ca" Content="Català"/>
                                     <ComboBoxItem Tag="gl" Content="Galego"/>
+                                    <ComboBoxItem Tag="de" Content="Deutsch"/>
                                     <ComboBoxItem Tag="it" Content="Italiano"/>
                                     <ComboBoxItem Tag="fa" Content="فارسی"/>
                                     <ComboBoxItem Tag="th" Content="ไทย"/>

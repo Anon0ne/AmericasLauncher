@@ -1148,5 +1148,94 @@ Wait until the CNF runner has finished, then delete it. ||| Agarda a que o execu
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| Xa hai un cartafol chamado CNF-Larp en {0}. Primeiro cámbialle o nome ou móveo.
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| Copiouse CNF-Larp en {0}. CNF agora usa ese cartafol. {1}
 Delete {0}? Its whole folder is removed, including everything saved in it. ||| Queres eliminar {0}? Eliminarase todo o cartafol co seu contido.
+  by ReTerryDavis |||   por ReTerryDavis
+  by TrustNo1-Coder |||   por TrustNo1-Coder
+  by readmet3xt-lab |||   por readmet3xt-lab
+  by recklessfish |||   por recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Engadir cartafol local
+CNF-Larp was copied to  ||| CNF-Larp copiouse en 
+Change Console ||| Cambiar consola
+Check for updates ||| Buscar actualizacións
+Controller Navigation: OFF ||| Navegación con mando: DESACTIVADA
+Controller Navigation: ON ||| Navegación con mando: ACTIVADA
+Cool Start failed:  ||| Fallou Cool Start: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start eliminará todos os runners instalados (Victory / XCL), a caché de pipeline/shaders e restablecerá os ficheiros locais de Americas Launcher.\n\nSeguro que queres comezar de cero?
+Could not check the release page:  ||| Non se puido comprobar a páxina de versións: 
+Could not delete darner.exe:  ||| Non se puido eliminar darner.exe: 
+Could not delete everything about ReVIctory:  ||| Non se puido eliminar todo o relacionado con ReVIctory: 
+Could not delete everything about darner:  ||| Non se puido eliminar todo o relacionado con darner: 
+Could not delete everything:  ||| Non se puido eliminar todo: 
+Could not delete the save: {0} ||| Non se puido eliminar o gardado: {0}
+Could not delete victory.exe:  ||| Non se puido eliminar victory.exe: 
+Could not install World Smith Trainer VI:  ||| Non se puido instalar World Smith Trainer VI: 
+Could not load the other releases from the release page:  ||| Non se puideron cargar as outras versións da páxina de versións: 
+Could not make the saves.old backup:  ||| Non se puido crear a copia de seguranza saves.old: 
+Could not move CNF-Larp:  ||| Non se puido mover CNF-Larp: 
+Could not move everything:  ||| Non se puido mover todo: 
+Could not move the file:  ||| Non se puido mover o ficheiro: 
+Could not open browser:  ||| Non se puido abrir o navegador: 
+Could not open the file:  ||| Non se puido abrir o ficheiro: 
+Could not open the folder:  ||| Non se puido abrir o cartafol: 
+Could not read the World Smith Trainer VI release page:  ||| Non se puido ler a páxina de versións de World Smith Trainer VI: 
+Could not read the World Smith Trainer VI releases:  ||| Non se puideron ler as versións de World Smith Trainer VI: 
+Could not rename the folder to CNF-Larp:  ||| Non se puido cambiar o nome do cartafol a CNF-Larp: 
+Could not start darner.exe:  ||| Non se puido iniciar darner.exe: 
+Data is fetched live from  ||| Os datos obtéñense en directo de 
+Delete everything in the mods folder of  ||| Elimina todo o contido do cartafol de mods de 
+Delete the selected local save. GitHub saves cannot be deleted. ||| Elimina o gardado local seleccionado. Os gardados de GitHub non se poden eliminar.
+Delete this local save? This cannot be undone. ||| Eliminar este gardado local? Esta acción non se pode desfacer.
+Delete worldsmith.dll from:  ||| Elimina worldsmith.dll de: 
+Deleted {0}. ||| Eliminouse {0}.
+FRAME GENERATION ||| XERACIÓN DE FOTOGRAMAS
+FRAME RATE ||| TAXA DE FOTOGRAMAS
+Failed to delete Darner cache:  ||| Non se puido eliminar a caché de Darner: 
+Failed to delete pipeline cache:  ||| Non se puido eliminar a caché de pipeline: 
+Folders ||| Cartafoles
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Atopado automaticamente no cartafol CNF-Larp: data\&lt;TITLE_ID&gt;\saves. O ID do título é diferente en cada ordenador, polo que o launcher o busca por ti. Aquí non se pode cambiar o cartafol.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Atopado automaticamente no cartafol CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves. O ID do título é diferente en cada ordenador, polo que o launcher o busca por ti. Aquí non se pode cambiar o cartafol.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Atopado automaticamente no cartafol CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves. O ID do título é diferente en cada ordenador, polo que o launcher o busca por ti. Aquí non se pode cambiar o cartafol.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Atopado automaticamente: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. O ID do título é diferente en cada ordenador, polo que o launcher o busca por ti. Aquí non se pode cambiar o cartafol.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Atopado automaticamente: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. O ID do título é diferente en cada ordenador, polo que o launcher o busca por ti. Aquí non se pode cambiar o cartafol.
+GAME EXE (game_scarlett_master.exe) ||| EXE DO XOGO (game_scarlett_master.exe)
+Install failed:  ||| Fallou a instalación: 
+Launch Options ||| Opcións de inicio
+Launcher Language ||| Idioma do launcher
+Move folder ||| Mover cartafol
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navega polo launcher cun mando de Xbox (XInput): cruceta ou stick esquerdo para moverte, A para seleccionar, B para volver, LB/RB para cambiar de páxina. Detense mentres hai un xogo en execución. Os mandos de PlayStation funcionan a través de Steam Input ou DS4Windows.
+New ||| Novo
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Aínda non se atopou. Inicia CNF unha vez para que se cree o cartafol data\\TITLE_ID\\saves e logo preme en Actualizar.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Só se poden eliminar os gardados locais. Os gardados de GitHub non se ven afectados.
+Open this runner's GitHub page in your browser. ||| Abre a páxina de GitHub deste runner no navegador.
+Quit ||| Sair
+Re-Save brings back the saves from before Install for:  ||| Re-Save recupera os gardados de antes da instalación de: 
+Re-Save failed:  ||| Fallou Re-Save: 
+Select Build(All) ||| Seleccionar Build(All)
+Show Runners Name: ON ||| Amosar nome dos runners: ACTIVADO
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Amosa o nome do runner en Discord mentres hai un xogo en execución. Desactiva para amosar só GTA VI.
+Some files could not be deleted:\n ||| Non se puideron eliminar algúns ficheiros:\n
+Stable Last ||| Última estable
+Start  ||| Iniciar 
+Streamline folder (bin\\x64) ||| Cartafol Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| A versión de consola que escollas aquí gardarase e os seguintes inicios abrirán directamente a consola seleccionada. Máis tarde podes cambiar esta opción na configuración de arriba á dereita de Quick Play.
+The folder must be named \ ||| O cartafol debe chamarse \
+This deletes darner.exe and the whole folder  ||| Isto elimina darner.exe e todo o cartafol 
+This deletes victory.exe and the whole folder  ||| Isto elimina victory.exe e todo o cartafol 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Este cartafol non parece CNF-Larp. Escolle o cartafol que contén bin\\larp.exe, series-s.cmd ou series-x.cmd.
+Top 10 of The race, from  ||| Top 10 de The race, desde 
+Update Available ||| Hai unha actualización dispoñible
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| O teu gardado actual consérvase nun cartafol de copia de seguranza chamado saves.old, xunto ao cartafol saves, para: 
+Your own extra arguments and environment variables for each runner. ||| Os teus propios argumentos adicionais e variables de contorno para cada runner.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe hai que descargalo no cartafol onde están os ficheiros do xogo e o exe do xogo 
+soon ||| en breve
+•  Adding OptiScaler will be available from the mod list. ||| •  A engadir OptiScaler estará dispoñible desde a lista de mods.
+•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Configuración máis doada: engadirase unha guía de iniciación para que as novas usuarias e os novos usuarios comecen máis rápido.
+•  Larp-AMD in CNF ||| •  Larp-AMD en CNF
+•  Larpcity in CNF ||| •  Larpcity en CNF
+•  Original CNF in CNF ||| •  CNF orixinal en CNF
+•  Quick Play will be more useful and better looking. ||| •  Quick Play será máis útil e terá mellor aspecto.
+•  The Mods section will be improved and its mod list expanded. ||| •  A sección de Mods mellorarase e a súa lista de mods ampliarase.
+•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Engadiranse os runners Vodka, Larp-dilih e Gimzzy.
+•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Queres un novo idioma no launcher? Envía a túa solicitude a través da ligazón de Preguntas e solicitudes, abaixo á esquerda.
 """;
 }
