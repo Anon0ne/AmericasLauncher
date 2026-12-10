@@ -80,6 +80,9 @@ public sealed class AppConfig
     /// <summary>Runner id -> "x", "s", or "off" (default "x").</summary>
     public Dictionary<string, string> ConsoleMode { get; set; } = new();
 
+    /// <summary>Runner id -> the LARP_RESOLUTION to start with ("default" or a size such as "1920x1080").</summary>
+    public Dictionary<string, string> Resolution { get; set; } = new();
+
     /// <summary>Runner id -> "amd", "nvidia", or "off": the graphics card whose recommended settings are used.</summary>
     public Dictionary<string, string> RunnerGpu { get; set; } = new();
 

@@ -2766,6 +2766,7 @@ public partial class MainWindow : Window
                 ct: cts.Token,
                 options: options,
                 consoleMode: ConsoleModeFor(profile),
+                resolution: ResolutionFor(profile),
                 gpu: SelectedGpu,
                 useRecommended: _config.UseRecommended);
 

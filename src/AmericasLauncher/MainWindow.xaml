@@ -1088,6 +1088,15 @@
                                             <RadioButton x:Name="VodkaSeriesXButton" GroupName="VodkaConsole" Content="Series X"
                                                          Foreground="#F8FAFC" Click="VodkaConsole_Click"/>
                                         </StackPanel>
+                                        <TextBlock Text="Resolution" FontSize="11.5" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,8,0,4"/>
+                                        <ComboBox x:Name="VodkaResolutionBox" HorizontalAlignment="Left" Width="200" SelectionChanged="VodkaResolution_Changed">
+                                            <ComboBoxItem Content="Default (the game's saved setting)" Tag="default"/>
+                                            <ComboBoxItem Content="3840x2160" Tag="3840x2160"/>
+                                            <ComboBoxItem Content="2560x1440" Tag="2560x1440"/>
+                                            <ComboBoxItem Content="1920x1080" Tag="1920x1080"/>
+                                            <ComboBoxItem Content="1664x936" Tag="1664x936"/>
+                                            <ComboBoxItem Content="1280x720" Tag="1280x720"/>
+                                        </ComboBox>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
