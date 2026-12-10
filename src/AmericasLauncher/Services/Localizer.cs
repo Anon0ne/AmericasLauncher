@@ -303,7 +303,7 @@ public static partial class Localizer
             // Arabic keeps Western digits: otherwise dates, versions and sizes mix two kinds of digits.
             if (Language == Arabic)
                 window.SetCurrentValue(NumberSubstitution.SubstitutionProperty, NumberSubstitutionMethod.European);
-            else if (window.ReadLocalValue(NumberSubstitution.SubstitutionProperty) != DependencyProperty.UnsetValue)
+            else if (NumberSubstitution.GetSubstitution(window) == NumberSubstitutionMethod.European)
                 window.ClearValue(NumberSubstitution.SubstitutionProperty);
         }
         try { Walk(root, new HashSet<DependencyObject>()); }

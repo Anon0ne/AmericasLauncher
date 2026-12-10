@@ -130,7 +130,7 @@ Checks whether the runner has a newer release. ||| يتحقق مما إذا كا
 2. Play ||| 2. العب
 Play with Framegen ||| اللعب مع Framegen
 Starts the downloaded darner.exe. ||| يشغّل darner.exe الذي تم تنزيله.
-Stop ||| إيقاف
+Stop ||| إنهاء
 3. DLSS settings ||| 3. إعدادات DLSS
 The same settings as the game's F1 menu, saved to darner-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| الإعدادات نفسها الموجودة في قائمة F1 داخل اللعبة، وتُحفظ في darner-settings.txt (تتغير هذه الإعدادات فقط ويبقى باقي الملف كما هو). تُطبَّق عند التشغيل التالي.
 To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs. ||| لتغيير هذه الإعدادات، ثبّت مشغّل Darner وشغّل اللعبة مرة واحدة. يُنشأ ملف الإعدادات تلقائيًا عند تشغيلها.
@@ -141,7 +141,7 @@ CONSOLE ||| الكونسول
 SERIES X PICTURE ||| صورة SERIES X
 SERIES S PICTURE (sets the DLSS mode) ||| صورة SERIES S (تحدد وضع DLSS)
 DLSS MODEL ||| نموذج DLSS
-MFG Unlocker (mod, RTX 20/30) ||| MFG Unlocker (مود، RTX ⁦20/30⁩)
+MFG Unlocker (mod, RTX 20/30) ||| MFG Unlocker (مود، RTX ‎20‎/30‎)
 A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards. ||| مود ليس من هذا المشروع: توليد إطارات DLSS على كروت RTX 20 و30.
 FPS at the top ||| عدد الإطارات في الأعلى
 Shows the frame rate at the top of the picture. ||| يعرض معدل الإطارات أعلى الصورة.
@@ -197,7 +197,7 @@ D-pad left ||| الأسهم: يسار
 D-pad right ||| الأسهم: يمين
 Data is fetched live from  ||| تُجلب البيانات مباشرةً من 
 Loading... ||| جارٍ التحميل...
-Refresh ||| تحديث
+Refresh ||| إعادة تحميل
 Overall progress · closest effort to playable ||| التقدّم العام · أقرب محاولة إلى قابلية اللعب
 Top 3 avg: --% ||| متوسط أفضل 3: --%
 Top 3 avg: {0}% · Reached: {1} ||| متوسط أفضل 3: {0}% · تم الوصول إلى: {1}
@@ -213,12 +213,12 @@ Report a test ||| الإبلاغ عن تجربة
 Failed to load: {0} ||| فشل التحميل: {0}
 All Victory-based runners support this page. ||| كل المشغّلات المبنية على Victory تدعم هذه الصفحة.
 Save folder ||| مجلد الحفظ
-Found automatically: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ⁦%LOCALAPPDATA%\darner\data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\darner\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 Open save folder ||| فتح مجلد الحفظ
 No save folder yet. Install the Darner runner and run the game once; the folder is created automatically. ||| لا يوجد مجلد حفظ بعد. ثبّت مشغّل Darner وشغّل اللعبة مرة واحدة؛ سيُنشأ المجلد تلقائيًا.
 Only works with the Darner based runner. ||| يعمل فقط مع المشغّل المبني على Darner.
 Mods folder ||| مجلد المودات
-%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| ⁦%LOCALAPPDATA%\darner\mods⁩. ينشئه اللانشر إذا لم يكن موجودًا. يحمّل المشغّل كل ملفات .dll الموجودة فيه عند التشغيل التالي. لا يمكن تغيير المجلد من هنا.
+%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| ‎%LOCALAPPDATA%\darner\mods‎. ينشئه اللانشر إذا لم يكن موجودًا. يحمّل المشغّل كل ملفات .dll الموجودة فيه عند التشغيل التالي. لا يمكن تغيير المجلد من هنا.
 Open mods folder ||| فتح مجلد المودات
 No mods are installed. ||| لا توجد مودات مثبّتة.
 Installed in the mods folder: {0} ||| المثبّت في مجلد المودات: {0}
@@ -233,14 +233,14 @@ Discord RPC: ON ||| Discord RPC: تشغيل
 Show Build: OFF ||| عرض البناء: إيقاف
 Show Build: ON ||| عرض البناء: تشغيل
 Current version ||| الإصدار الحالي
-Current version: v{0} ||| الإصدار الحالي: ⁦v{0}⁩
+Current version: v{0} ||| الإصدار الحالي: {0}
 Update Now ||| التحديث الآن
 Game Folder ||| مجلد اللعبة
 Select Game Folder ||| اختيار مجلد اللعبة
 Game Executable ||| ملف تشغيل اللعبة
 Select Game Exe ||| اختيار ملف تشغيل اللعبة
 Custom Runners ||| المشغّلات المخصصة
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| ثلاث خانات لمشغّلاتك الخاصة. أدخل رابط مستودع GitHub بدون .git في آخره. مثال: https://⁦github.com/Marvisak/VIctory⁩
+Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| ثلاث خانات لمشغّلاتك الخاصة. أدخل رابط مستودع GitHub بدون .git في آخره. مثال: https://‎github.com/Marvisak/VIctory‎
 Recommended Settings & Launch Options ||| الإعدادات الموصى بها وخيارات التشغيل
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| ما يوصي به مشروع كل مشغّل (اختر كرت الشاشة من شاشة التشغيل)، بالإضافة إلى الوسائط والمتغيرات الإضافية الخاصة بك. إعداداتك لها الأولوية على الإعدادات الموصى بها.
 Recommended settings ||| الإعدادات الموصى بها
@@ -305,10 +305,10 @@ Saved. {n0} variable(s). ||| تم الحفظ. عدد المتغيرات: {n0}.
 Add a name. ||| أضف اسمًا.
 A name cannot contain =. ||| لا يمكن أن يحتوي الاسم على =.
 This name is already in a row above. ||| هذا الاسم موجود بالفعل في صف أعلاه.
-No releases published yet (current: v{0}). ||| لم تُنشر أي إصدارات بعد (الحالي: ⁦v{0}⁩).
-Update available: {0} (current: v{1}). ||| يتوفر تحديث: {0} (الحالي: ⁦v{1}⁩).
-You are up to date (v{0}). ||| لديك أحدث إصدار (⁦v{0}⁩).
-Latest release: {0} (current: v{1}). ||| أحدث إصدار: {0} (الحالي: ⁦v{1}⁩).
+No releases published yet (current: v{0}). ||| لم تُنشر أي إصدارات بعد (الحالي: {0}).
+Update available: {0} (current: v{1}). ||| يتوفر تحديث: {0} (الحالي: {1}).
+You are up to date (v{0}). ||| لديك أحدث إصدار ({0}).
+Latest release: {0} (current: v{1}). ||| أحدث إصدار: {0} (الحالي: {1}).
 Could not check for updates: {0} ||| تعذّر البحث عن تحديثات: {0}
 Update failed: {0} ||| فشل التحديث: {0}
 Update {0} found, but its download is not ready yet. ||| تم العثور على التحديث {0}، لكن تنزيله غير جاهز بعد.
@@ -461,7 +461,7 @@ Quality ||| جودة
 RESOLUTION ||| الدقة
 Releases page ||| صفحة الإصدارات
 Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| يعمل بشكل مستقل. زر التثبيت ينزّل ملف FoxHound المضغوط ويفك ضغطه؛ و«فتح FoxHound» يشغّل Foxhound.exe الذي له نافذة إعدادات خاصة (اضغط F1 داخل اللعبة لإعداداته).
-STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| مجلد STREAMLINE (لـ DLSS؛ مجلد ⁦bin\x64⁩ من Streamline SDK من NVIDIA)
+STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| مجلد STREAMLINE (لـ DLSS؛ مجلد ‎bin\x64‎ من Streamline SDK من NVIDIA)
 Series S (faster) ||| Series S (أسرع)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| يشغّل Foxhound.exe. إعداداته (الدقة، DLSS، المجلدات ...) موجودة في نافذته الخاصة.
 TEXTURE LOADING ||| تحميل الخامات
@@ -476,7 +476,7 @@ Could not save: ||| تعذّر الحفظ:
 Downloading FoxHound... ||| جارٍ تنزيل FoxHound...
 Run Foxhound.exe once first: the settings file is created then. ||| شغّل Foxhound.exe مرة واحدة أولًا: يُنشأ ملف الإعدادات حينها.
 Saved. FoxHound uses them the next time it starts. ||| تم الحفظ. سيستخدمها FoxHound عند تشغيله في المرة القادمة.
-Streamline folder (bin\x64) ||| مجلد Streamline (⁦bin\x64⁩)
+Streamline folder (bin\x64) ||| مجلد Streamline (‎bin\x64‎)
 Unpacking... ||| جارٍ فك الضغط...
 The mods folder could not be created: ||| تعذّر إنشاء مجلد المودات:
 Could not check: ||| تعذّر البحث:
@@ -505,8 +505,8 @@ Darner Mods ||| مودات Darner
 VIctory Based Runners Mods ||| مودات المشغّلات المبنية على VIctory
 Works with the Victory based runners. ||| يعمل مع المشغّلات المبنية على Victory.
 No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| لا يوجد مجلد حفظ بعد. شغّل مشغّلًا مبنيًا على Victory مرة واحدة؛ سيُنشأ المجلد تلقائيًا.
-Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ⁦%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ⁦%LOCALAPPDATA%\victory\mods⁩. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ‎%LOCALAPPDATA%\victory\mods‎. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
 Recommended Runners for now ||| المشغّلات الموصى بها حاليًا
 NVIDIA ||| NVIDIA
 AMD ||| AMD
@@ -634,7 +634,7 @@ Unknown error ||| خطأ غير معروف
 Memory ||| الذاكرة
 Tools ||| الأدوات
 Keyboard ||| لوحة المفاتيح
-Gamepad ||| يد التحكم
+Gamepad ||| يد التحكم (Gamepad)
 DualSense (native) ||| DualSense (أصلي)
 Left out ||| مُستبعد
 Run (slower, smears) ||| تشغيل (أبطأ، يسبب تلطيخًا)
@@ -974,10 +974,10 @@ Show your Americas Launcher status on Discord while the launcher is open. ||| ا
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| اعرض اسم البناء النشط على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض GTA VI فقط.
 The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| ملف CNF الأصلي يُصنَّف كفيروس بسبب إنذار كاذب. هو آمن فعليًا، لكن عليك إزالة الحظر يدويًا من Windows Defender
 Mods for CNF may not work yet. This has not been tested. ||| قد لا تعمل مودات CNF بعد. لم يتم اختبار ذلك.
-%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ⁦%LOCALAPPDATA%\CNF-Larp\mods⁩. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
-Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ⁦%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| لم يُعثر عليه بعد. شغّل CNF مرة واحدة حتى يُنشأ مجلد ⁦data\TITLE_ID\saves⁩ الخاص به، ثم اضغط «تحديث».
-Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| لم يُعثر عليه بعد. شغّل CNF مرة واحدة حتى يُنشأ مجلد ⁦data\TITLE_ID⁩ الخاص به، ثم افتح هذه الصفحة مجددًا.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ‎%LOCALAPPDATA%\CNF-Larp\mods‎. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| لم يُعثر عليه بعد. شغّل CNF مرة واحدة حتى يُنشأ مجلد ‎data\TITLE_ID\saves‎ الخاص به، ثم اضغط «تحديث».
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| لم يُعثر عليه بعد. شغّل CNF مرة واحدة حتى يُنشأ مجلد ‎data\TITLE_ID‎ الخاص به، ثم افتح هذه الصفحة مجددًا.
 Play Series S ||| العب Series S
 Play Series X ||| العب Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| روابط GitHub للمشغّلات موجودة هنا. اضغط على أي مشغّل لفتح صفحته في المتصفح.
@@ -986,7 +986,7 @@ There is no saves.old backup to bring back yet. A backup is made the first time 
 Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| «إعادة الحفظ» تستعيد ملفات الحفظ التي كانت قبل التثبيت لـ: {0}. سيُحذف مجلد saves الحالي. هل تريد المتابعة؟
 Re-Saved: {0}. ||| تمت إعادة الحفظ: {0}.
 Installed {0} into {1}. ||| تم تثبيت {0} في {1}.
-Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| شغّل {0} مرة واحدة أولًا حتى يُنشأ مجلد الحفظ الخاص به (⁦data\<TITLE_ID>\saves⁩). لم يتم تثبيت أي شيء هناك.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| شغّل {0} مرة واحدة أولًا حتى يُنشأ مجلد الحفظ الخاص به (‎data\<TITLE_ID>\saves‎). لم يتم تثبيت أي شيء هناك.
 Choose a save in the list first. ||| اختر ملف حفظ من القائمة أولًا.
 Loading saves... ||| جارٍ تحميل ملفات الحفظ...
 No saves in the list yet. ||| لا توجد ملفات حفظ في القائمة بعد.
@@ -1098,15 +1098,15 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| لم يُ
 Original CNF save folder ||| مجلد حفظ CNF الأصلي
 Larpcity (Community) save folder ||| مجلد حفظ Larpcity (المجتمع)
 Larp-AMD save folder ||| مجلد حفظ Larp-AMD
-Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ⁦data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ⁦data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل الإصدار المضغوط من ⁦github.com/iceboerg00/larp-amd⁩، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل الإصدار المضغوط من ‎github.com/iceboerg00‎/larp-amd‎، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
 Original CNF ||| CNF الأصلي
 original CNF build ||| بناء CNF الأصلي
 Community CNF-Larp ||| CNF-Larp الخاص بالمجتمع
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp من المجتمع لكروت AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل إصدار nvidia-FULL أو amd-FULL من ⁦github.com/larpcity/larp⁩، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل إصدار nvidia-FULL أو amd-FULL من ‎github.com/larpcity/larp‎، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
 Broken for now. It will be fixed later. ||| معطّل حاليًا. سيتم إصلاحه لاحقًا.
 Please continue from the log below. ||| يرجى المتابعة من السجل أدناه.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل larp.zip ويفك ضغطه ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
@@ -1118,7 +1118,7 @@ Use the standard CNF-Larp folder in your AppData again. Files are not moved. |||
 Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| نقل مجلد CNF-Larp بالكامل إلى مكان آخر. ستستخدم التحديثات والكاش المشترك وملفات الحفظ المكان الجديد.
 Choose the CNF-Larp folder ||| اختر مجلد CNF-Larp
 Choose where to move CNF-Larp ||| اختر المكان الذي تريد نقل CNF-Larp إليه
-This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| لا يبدو أن هذا المجلد هو CNF-Larp. اختر المجلد الذي يحتوي على ⁦bin\larp.exe⁩ أو series-s.cmd أو series-x.cmd.
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| لا يبدو أن هذا المجلد هو CNF-Larp. اختر المجلد الذي يحتوي على ‎bin\larp.exe‎ أو series-s.cmd أو series-x.cmd.
 The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| سيُنقل مجلد CNF-Larp إلى مكان جديد. قد يؤدي نقله إلى تعطيل إعدادات النظام التي تشير إلى المجلد القديم، مثل الاختصارات أو الروابط. هل تريد المتابعة بحذر؟
 CNF is not installed here, so there is nothing to move. ||| CNF غير مثبّت هنا، لذا لا يوجد ما يُنقل.
 A folder named CNF-Larp already exists in {0}. Pick another place. ||| يوجد مجلد باسم CNF-Larp بالفعل في {0}. اختر مكانًا آخر.
@@ -1127,7 +1127,7 @@ CNF-Larp was moved to: {0} ||| تم نقل CNF-Larp إلى: {0}
 Pick a place outside the CNF-Larp folder. ||| اختر مكانًا خارج مجلد CNF-Larp.
 Preparing the move... ||| جارٍ التحضير للنقل...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| جارٍ نقل CNF-Larp: {0}% ({1} من {2})
-Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp: ⁦data\<TITLE_ID>\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| مجلد المودات داخل مجلد CNF-Larp. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
 Export/Import ▾ ||| تصدير/استيراد ▾
 Export a save from this PC into a local zip, or import one back. ||| صدّر ملف حفظ من هذا الجهاز إلى ملف مضغوط محلي، أو استورده مجددًا.
@@ -1137,7 +1137,7 @@ by ReTerryDavis ||| بواسطة ReTerryDavis
 by TrustNo1-Coder ||| بواسطة TrustNo1-Coder
 by recklessfish ||| بواسطة recklessfish
 by readmet3xt-lab ||| بواسطة readmet3xt-lab
-%LocalAppData%\CNF-Larp\cache ||| ⁦%LocalAppData%\CNF-Larp\cache⁩
+%LocalAppData%\CNF-Larp\cache ||| ‎%LocalAppData%\CNF-Larp\cache‎
 Please select the required information from the log. ||| يرجى اختيار المعلومات المطلوبة من السجل.
 Choose the Game Folder and the Game Executable in Settings first. ||| اختر مجلد اللعبة وملف تشغيل اللعبة من الإعدادات أولًا.
 A folder named {0} already exists in {1}. Pick another place. ||| يوجد مجلد باسم {0} بالفعل في {1}. اختر مكانًا آخر.
@@ -1148,7 +1148,7 @@ Wait until the CNF runner has finished, then delete it. ||| انتظر حتى ي
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| يوجد مجلد باسم CNF-Larp بالفعل في {0}. أعد تسميته أو انقله أولًا.
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| تم نسخ CNF-Larp إلى {0}، وأصبح CNF يستخدم ذلك المجلد. {1}
 Delete {0}? Its whole folder is removed, including everything saved in it. ||| حذف {0}؟ سيُزال مجلده بالكامل، بما فيه كل ما حُفظ داخله.
-%LocalAppData%\darner\cache ||| ⁦%LocalAppData%\darner\cache⁩
+%LocalAppData%\darner\cache ||| ‎%LocalAppData%\darner\cache‎
 Add local folder ||| إضافة مجلد محلي
 CNF-Larp was copied to  ||| تم نسخ CNF-Larp إلى 
 Change Console ||| تغيير الكونسول
@@ -1184,11 +1184,11 @@ Deleted {0}. ||| تم حذف {0}.
 Failed to delete Darner cache:  ||| فشل حذف كاش Darner: 
 Failed to delete pipeline cache:  ||| فشل حذف كاش البايبلاين: 
 Folders ||| المجلدات
-Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp: ⁦data\&lt;TITLE_ID&gt;\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ⁦data\&lt;TITLE_ID&gt;\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ⁦data\&lt;TITLE_ID&gt;\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ⁦%LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ⁦%LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves⁩. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp: ‎data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ‎data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ‎data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 Install failed:  ||| فشل التثبيت: 
 Launcher Language ||| لغة اللانشر
 Move folder ||| نقل المجلد
@@ -1266,7 +1266,7 @@ The game reads these changes at its next start. Title settings: {0} ||| تقرأ
 Windows HDR is off or unavailable on {0}. ||| HDR في ويندوز متوقف أو غير متاح على {0}.
 {0} does not support HDR in its current configuration. ||| {0} لا يدعم HDR في إعداداته الحالية.
 Windows display information is unavailable. Manual HDR settings are available. ||| معلومات الشاشة من ويندوز غير متاحة. إعدادات HDR اليدوية متاحة.
-Install downloads the nvidia-FULL or amd-FULL release from git.gtahub.st/gamingwithhomie69/larpcity, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل إصدار nvidia-FULL أو amd-FULL من ⁦git.gtahub.st/gamingwithhomie69/larpcity⁩، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from git.gtahub.st/gamingwithhomie69/larpcity, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل إصدار nvidia-FULL أو amd-FULL من ‎git.gtahub.st/gamingwithhomie69‎/larpcity‎، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
 # The CNF (LarpCity) settings panel
 Small ||| صغيرة
 Classic PC (default) ||| كمبيوتر كلاسيكي (افتراضي)
@@ -1438,5 +1438,6 @@ Restore this binding’s last saved keys. ||| استعادة آخر أزرار �
 Unsaved binding discarded. ||| تم تجاهل التعيين غير المحفوظ.
 Press a key or mouse button. Esc cancels. ||| اضغط زرًا من لوحة المفاتيح أو الفأرة. Esc للإلغاء.
 Press input… ||| اضغط على زر…
+HDR10 output ||| إخراج HDR10
 """;
 }
