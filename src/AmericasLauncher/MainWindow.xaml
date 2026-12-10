@@ -1299,9 +1299,9 @@
                             <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="13.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,20"/>
 
-                            <!-- Game picture banner: xbs_splash.png from the Game Folder, shown 317 px high across the full width (centre cropped).
+                            <!-- Game picture banner: xbs_splash.png from the Game Folder, shown 356 px high across the full width (centre cropped).
                                  It is darkened from the left (50%) to the right (1%). Runner name top left, gear top right, Quick Play bottom right. -->
-                            <Border x:Name="QuickPlayImageCard" Height="317" Background="#FF0F1420" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+                            <Border x:Name="QuickPlayImageCard" Height="356" Background="#FF0F1420" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
                                 <Grid>
                                     <!-- An ImageBrush is used (not an Image) so the picture is cut from its exact centre, not from the top left. -->
                                     <Rectangle x:Name="QuickPlayImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
@@ -1313,7 +1313,7 @@
                                     <Rectangle IsHitTestVisible="False" Stretch="Fill">
                                         <Rectangle.Fill>
                                             <RadialGradientBrush GradientOrigin="0,0" Center="0,0" RadiusX="0.6" RadiusY="1.1">
-                                                <GradientStop Color="#E6000000" Offset="0"/>
+                                                <GradientStop Color="#FF000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Rectangle.Fill>
@@ -1321,7 +1321,7 @@
                                     <Rectangle IsHitTestVisible="False" Stretch="Fill">
                                         <Rectangle.Fill>
                                             <RadialGradientBrush GradientOrigin="0,1" Center="0,1" RadiusX="0.6" RadiusY="1.1">
-                                                <GradientStop Color="#E6000000" Offset="0"/>
+                                                <GradientStop Color="#FF000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Rectangle.Fill>
