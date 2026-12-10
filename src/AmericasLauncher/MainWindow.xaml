@@ -756,13 +756,10 @@
                                    FontWeight="Bold"
                                    Foreground="#F8FAFC"
                                    HorizontalAlignment="Center"/>
-                        <TextBlock FontSize="11.5" HorizontalAlignment="Center">
-                            <Hyperlink NavigateUri="https://github.com/isaac-btw/AmericasLauncher"
-                                       Foreground="#60A5FA"
-                                       RequestNavigate="Hyperlink_RequestNavigate">
-                                <Run Text="Github Page"/>
-                            </Hyperlink>
-                        </TextBlock>
+                        <Button x:Name="GithubPageButton" Content="Github Page" FontSize="11.5" HorizontalAlignment="Center"
+                                Cursor="Hand" Foreground="#60A5FA" Background="Transparent" BorderThickness="0"
+                                Padding="6,2" Click="GithubPageButton_Click"
+                                ToolTip="https://github.com/isaac-btw/AmericasLauncher"/>
                     </StackPanel>
 
                     <Border Grid.Row="1" Height="1" Background="#252E42" VerticalAlignment="Center"/>

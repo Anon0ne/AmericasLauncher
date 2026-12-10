@@ -1938,6 +1938,9 @@ public partial class MainWindow : Window
         }
     }
 
+    private void GithubPageButton_Click(object sender, RoutedEventArgs e) =>
+        Process.Start(new ProcessStartInfo("https://github.com/isaac-btw/AmericasLauncher") { UseShellExecute = true });
+
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {
         Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
