@@ -91,6 +91,9 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     /// <summary>The three Custom Runner slots: their names can be changed on the Launch page.</summary>
     [JsonIgnore]
     public bool IsCustom => Id.StartsWith("custom", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Shows a "New" badge beside the name on the Launch page.</summary>
+    [JsonPropertyName("isNew")] public bool IsNew { get; set; }
     [JsonPropertyName("gitUrl")] public string GitUrl { get; set; } = "";
     [JsonPropertyName("branch")] public string? Branch { get; set; }
     [JsonPropertyName("dependencies")] public List<Dependency> Dependencies { get; set; } = new();
