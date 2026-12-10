@@ -107,6 +107,9 @@ Darner: DLSS settings ||| Darner: DLSS-instellingen
 {0}: Recommended settings & Launch options ||| {0}: aanbevolen instellingen & startopties
 Save and finish setup ||| Opslaan en installatie afronden
 Save and close ||| Opslaan en sluiten
+New Custom Runner ||| Nieuwe aangepaste runner
+{0}: settings ||| {0}: instellingen
+Add runner ||| Runner toevoegen
 Enter the GitHub URL of this Custom Runner first. ||| Voer eerst de GitHub-URL van deze aangepaste runner in.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Quick Play-installatie verwijderen? Geïnstalleerde runners en hun instellingen blijven behouden.
 Start a new setup? It replaces the current one. ||| Een nieuwe installatie starten? Die vervangt de huidige.
@@ -242,7 +245,11 @@ Select Game Folder ||| Spelmap selecteren
 Game Executable ||| Spel-exe
 Select Game Exe ||| Spel-exe selecteren
 Custom Runners ||| Aangepaste runners
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Drie plekken voor je eigen runners. Voer de GitHub-repository-URL in zonder .git aan het eind. Voorbeeld: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runners die je hebt toegevoegd vanuit de Start-lijst. Voer de GitHub-repository-URL in zonder .git aan het eind. Voorbeeld: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| De naam en URL worden gewist. Geïnstalleerde bestanden blijven bewaard.
+GitHub repository URL ||| GitHub-repository-URL
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Voorbeeld: https://github.com/Marvisak/VIctory (zonder .git aan het eind)
+Progress and logs for {0} are on its page. ||| Voortgang en logs van {0} staan op de bijbehorende pagina.
 Recommended Settings & Launch Options ||| Aanbevolen instellingen & startopties
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Wat het project van elke runner aanbeveelt (kies je GPU op het startscherm), plus je eigen extra argumenten en variabelen daarvoor. Die van jou gaan voor op de aanbevolen.
 Recommended settings ||| Aanbevolen instellingen
@@ -1157,5 +1164,16 @@ Preparing the move... ||| Verplaatsen voorbereiden...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp verplaatsen: {0}% ({1} van {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| De modsmap binnen de CNF-Larp-map. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Add Custom Runner ||| Aangepaste runner toevoegen
+Add to favourites ||| Aan favorieten toevoegen
+Remove from favourites ||| Uit favorieten verwijderen
+Remove this custom runner? ||| Deze aangepaste runner verwijderen?
+Open page ||| Pagina openen
+Installed ||| Geïnstalleerd
+Has its own page: Launch > {0} ||| Heeft een eigen pagina: Starten > {0}
+Settings on its own page ||| Instellingen op eigen pagina
+UI design by ||| UI-ontwerp door
+Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
+Game Settings ||| Spelinstellingen
 """;
 }

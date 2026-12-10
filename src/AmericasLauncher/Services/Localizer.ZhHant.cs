@@ -107,6 +107,9 @@ Darner: DLSS settings ||| Darner：DLSS 設定
 {0}: Recommended settings & Launch options ||| {0}：建議設定與啟動選項
 Save and finish setup ||| 儲存並完成配置
 Save and close ||| 儲存並關閉
+New Custom Runner ||| 新增自訂執行器
+{0}: settings ||| {0}：設定
+Add runner ||| 新增執行器
 Enter the GitHub URL of this Custom Runner first. ||| 請先輸入此自訂執行器的 GitHub 網址。
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| 刪除快速開始配置？已安裝的執行器及其設定會保留。
 Start a new setup? It replaces the current one. ||| 開始新的配置？它將替換當前配置。
@@ -240,7 +243,11 @@ Select Game Folder ||| 選擇遊戲資料夾
 Game Executable ||| 遊戲執行檔
 Select Game Exe ||| 選擇遊戲執行檔
 Custom Runners ||| 自訂執行器
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| 三個自訂執行器槽位。輸入 GitHub 存放庫網址，末尾不要帶 .git。示例：https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| 你從「啟動」清單中加入的執行器。輸入 GitHub 存放庫網址，末尾不要帶 .git。範例：https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| 其名稱和網址將被清除。已安裝的檔案會保留。
+GitHub repository URL ||| GitHub 存放庫網址
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| 範例：https://github.com/Marvisak/VIctory（末尾不帶 .git）
+Progress and logs for {0} are on its page. ||| {0} 的進度和記錄在其頁面上。
 Recommended Settings & Launch Options ||| 建議設定與啟動選項
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| 各執行器專案推薦的設定（在啟動頁面選擇你的 GPU），以及你自己為其新增的額外引數和變數。你的設定優先於建議設定。
 Recommended settings ||| 建議設定
@@ -1228,14 +1235,25 @@ Your current save was kept in a backup folder called saves.old, next to the save
 Your own extra arguments and environment variables for each runner. ||| 每個執行器專用的額外引數與環境變數。
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe 必須下載到存放遊戲檔案與遊戲 exe 的資料夾中 
 soon ||| 即將推出
-•  Adding OptiScaler will be available from the mod list. ||| •  新增 OptiScaler 的功能將可從 mod 清單中使用。
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  更簡單的設定：將新增入門指南，幫助新使用者更快上手。
+Adding OptiScaler will be available from the mod list. ||| 新增 OptiScaler 的功能將可從 mod 清單中使用。
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| 更簡單的設定：將新增入門指南，幫助新使用者更快上手。
 •  Larp-AMD in CNF ||| •  CNF 中的 Larp-AMD
 •  Larpcity in CNF ||| •  CNF 中的 Larpcity
 •  Original CNF in CNF ||| •  CNF 中的原版 CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play 將更實用，外觀也更漂亮。
-•  The Mods section will be improved and its mod list expanded. ||| •  Mods 區塊將改善，mod 清單也會擴充。
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  將新增 Vodka、Larp-dilih 與 Gimzzy 執行器。
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  想在啟動器中使用新語言？請透過左下角的問題與需求連結提交語言需求。
+Quick Play will be more useful and better looking. ||| Quick Play 將更實用，外觀也更漂亮。
+The Mods section will be improved and its mod list expanded. ||| Mods 區塊將改善，mod 清單也會擴充。
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| 將新增 Vodka、Larp-dilih 與 Gimzzy 執行器。
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| 想在啟動器中使用新語言？請透過左下角的問題與需求連結提交語言需求。
+Add Custom Runner ||| 新增自訂執行器
+Add to favourites ||| 加入我的最愛
+Remove from favourites ||| 從我的最愛移除
+Remove this custom runner? ||| 要移除此自訂執行器嗎？
+Open page ||| 開啟頁面
+Installed ||| 已安裝
+Has its own page: Launch > {0} ||| 有自己的頁面：啟動 > {0}
+Settings on its own page ||| 設定在專屬頁面
+UI design by ||| 介面設計：
+Open its page: settings, updates and the log. ||| 開啟它的頁面：設定、更新和記錄。
+Game Settings ||| 遊戲設定
 """;
 }

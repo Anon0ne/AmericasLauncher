@@ -427,7 +427,8 @@ public static partial class Localizer
             if (Entries.TryGetValue(owner, out var back) && back.Slots[slot].Original is { } original)
                 return original == current ? null : original;
             var english = ToEnglish(current);
-            return english == current ? null : english;
+            // A word that is the same in English and its translation (Gamma) is not a change: keep a label's own letter case.
+            return string.Equals(english, current, StringComparison.OrdinalIgnoreCase) ? null : english;
         }
         if (!Entries.TryGetValue(owner, out var entry))
         {

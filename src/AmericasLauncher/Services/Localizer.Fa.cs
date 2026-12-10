@@ -108,6 +108,9 @@ Darner: DLSS settings ||| Darner: تنظیمات DLSS
 {0}: Recommended settings & Launch options ||| {0}: تنظیمات پیشنهادی و گزینه‌های اجرا
 Save and finish setup ||| ذخیره و پایان راه‌اندازی
 Save and close ||| ذخیره و بستن
+New Custom Runner ||| اجراکنندهٔ دلخواه جدید
+{0}: settings ||| {0}: تنظیمات
+Add runner ||| افزودن اجراکننده
 Enter the GitHub URL of this Custom Runner first. ||| ابتدا نشانی GitHub این اجراکنندهٔ دلخواه را وارد کنید.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| تنظیمات اجرای سریع حذف شود؟ اجراکننده‌های نصب‌شده و تنظیمات آن‌ها باقی می‌مانند.
 Start a new setup? It replaces the current one. ||| راه‌اندازی جدید شروع شود؟ تنظیمات فعلی جایگزین می‌شوند.
@@ -241,7 +244,11 @@ Select Game Folder ||| انتخاب پوشهٔ بازی
 Game Executable ||| فایل اجرایی بازی
 Select Game Exe ||| انتخاب فایل اجرایی بازی
 Custom Runners ||| اجراکننده‌های دلخواه
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| سه جایگاه برای اجراکننده‌های دلخواه شما. نشانی مخزن GitHub را بدون .git در انتها وارد کنید. نمونه: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| اجراکننده‌هایی که از فهرست اجرا اضافه کرده‌اید. نشانی مخزن GitHub را بدون .git در انتها وارد کنید. نمونه: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| نام و نشانی آن پاک می‌شود. فایل‌های نصب‌شده باقی می‌مانند.
+GitHub repository URL ||| نشانی مخزن GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| نمونه: https://github.com/Marvisak/VIctory (بدون .git در انتها)
+Progress and logs for {0} are on its page. ||| پیشرفت و گزارش‌های {0} در صفحه خودش است.
 Recommended Settings & Launch Options ||| تنظیمات پیشنهادی و گزینه‌های اجرا
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| پیشنهادهای پروژهٔ هر اجراکننده (کارت گرافیک را در صفحهٔ اجرا انتخاب کنید) و آرگومان‌ها و متغیرهای اضافی شما. تنظیمات شما بر مقادیر پیشنهادی اولویت دارند.
 Recommended settings ||| تنظیمات پیشنهادی
@@ -1226,14 +1233,25 @@ Wait until the CNF runner has finished, then delete it. ||| صبر کنید تا
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| ذخیره فعلی شما در پوشه پشتیبانی به نام saves.old، کنار پوشه saves نگه داشته شد، برای: 
 Your own extra arguments and environment variables for each runner. ||| آرگومان‌ها و متغیرهای محیطی اضافی خودتان برای هر ران‌نر.
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe باید در پوشه‌ای دانلود شود که فایل‌های بازی و فایل exe بازی در آن قرار دارند 
-•  Adding OptiScaler will be available from the mod list. ||| •  افزودن OptiScaler از فهرست mods در دسترس خواهد بود.
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  راه‌اندازی ساده‌تر: یک راهنمای شروع اضافه می‌شود تا کاربران جدید سریع‌تر شروع کنند.
+Adding OptiScaler will be available from the mod list. ||| افزودن OptiScaler از فهرست mods در دسترس خواهد بود.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| راه‌اندازی ساده‌تر: یک راهنمای شروع اضافه می‌شود تا کاربران جدید سریع‌تر شروع کنند.
 •  Larp-AMD in CNF ||| •  Larp-AMD در CNF
 •  Larpcity in CNF ||| •  Larpcity در CNF
 •  Original CNF in CNF ||| •  CNF اصلی در CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play کاربردی‌تر و زیباتر خواهد شد.
-•  The Mods section will be improved and its mod list expanded. ||| •  بخش Mods بهبود می‌یابد و فهرست mods آن گسترش می‌یابد.
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  ران‌نرهای Vodka، Larp-dilih و Gimzzy اضافه خواهند شد.
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  زبان جدیدی برای لانچر می‌خواهید؟ درخواست زبان خود را از طریق پیوند پرسش‌ها و درخواست‌ها در پایین سمت چپ بفرستید.
+Quick Play will be more useful and better looking. ||| Quick Play کاربردی‌تر و زیباتر خواهد شد.
+The Mods section will be improved and its mod list expanded. ||| بخش Mods بهبود می‌یابد و فهرست mods آن گسترش می‌یابد.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| ران‌نرهای Vodka، Larp-dilih و Gimzzy اضافه خواهند شد.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| زبان جدیدی برای لانچر می‌خواهید؟ درخواست زبان خود را از طریق پیوند پرسش‌ها و درخواست‌ها در پایین سمت چپ بفرستید.
+Add Custom Runner ||| افزودن اجراکنندهٔ دلخواه
+Add to favourites ||| افزودن به علاقه‌مندی‌ها
+Remove from favourites ||| حذف از علاقه‌مندی‌ها
+Remove this custom runner? ||| این اجراکنندهٔ دلخواه حذف شود؟
+Open page ||| باز کردن صفحه
+Installed ||| نصب شده
+Has its own page: Launch > {0} ||| صفحهٔ جداگانهٔ خود را دارد: اجرا > {0}
+Settings on its own page ||| تنظیمات در صفحهٔ خودش
+UI design by ||| طراحی رابط کاربری توسط
+Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
+Game Settings ||| تنظیمات بازی
 """;
 }

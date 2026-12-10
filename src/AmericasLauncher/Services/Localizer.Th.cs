@@ -107,6 +107,9 @@ Darner: DLSS settings ||| Darner: ตั้งค่า DLSS
 {0}: Recommended settings & Launch options ||| {0}: การตั้งค่าที่แนะนำและตัวเลือกการเปิดเกม
 Save and finish setup ||| บันทึกและเสร็จสิ้นการตั้งค่า
 Save and close ||| บันทึกและปิด
+New Custom Runner ||| Runner แบบกำหนดเองใหม่
+{0}: settings ||| {0}: ตั้งค่า
+Add runner ||| เพิ่ม Runner
 Enter the GitHub URL of this Custom Runner first. ||| กรอก URL ของ GitHub สำหรับ Runner นี้ก่อน
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| ลบการตั้งค่าการเล่นด่วนหรือไม่? Runner ที่ติดตั้งและการตั้งค่าของ Runner จะยังคงอยู่
 Start a new setup? It replaces the current one. ||| เริ่มตั้งค่าใหม่หรือไม่? การตั้งค่าเดิมจะถูกแทนที่
@@ -241,7 +244,11 @@ Select Game Folder ||| เลือกโฟลเดอร์เกม
 Game Executable ||| ไฟล์เปิดเกม
 Select Game Exe ||| เลือกไฟล์เปิดเกม
 Custom Runners ||| Runner แบบกำหนดเอง
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| มี 3 ช่องสำหรับ Runner ของคุณเอง ป้อน URL ของ GitHub โดยไม่ต้องใส่ .git ต่อท้าย ตัวอย่าง: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runner ที่คุณเพิ่มจากรายการเปิดเกม ป้อน URL ของ GitHub โดยไม่ต้องใส่ .git ต่อท้าย ตัวอย่าง: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| ชื่อและ URL จะถูกล้าง ไฟล์ที่ติดตั้งแล้วจะยังคงอยู่
+GitHub repository URL ||| URL ของ GitHub repository
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| ตัวอย่าง: https://github.com/Marvisak/VIctory (ไม่ต้องใส่ .git ต่อท้าย)
+Progress and logs for {0} are on its page. ||| ความคืบหน้าและบันทึกของ {0} อยู่ในหน้าของมันเอง
 Recommended Settings & Launch Options ||| การตั้งค่าที่แนะนำและตัวเลือกการเปิดเกม
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| การตั้งค่าที่แต่ละโปรเจกต์แนะนำ (เลือก GPU ในหน้าเปิดเกม) รวมถึงอาร์กิวเมนต์และตัวแปรเพิ่มเติมของคุณ โดยค่าของคุณจะมีลำดับความสำคัญสูงกว่า
 Recommended settings ||| การตั้งค่าที่แนะนำ
@@ -1223,14 +1230,25 @@ Wait until the CNF runner has finished, then delete it. ||| รอจนกว�
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| เซฟปัจจุบันของคุณถูกเก็บไว้ในโฟลเดอร์สำรองชื่อ saves.old ข้างโฟลเดอร์ saves สำหรับ: 
 Your own extra arguments and environment variables for each runner. ||| อาร์กิวเมนต์เพิ่มเติมและตัวแปรสภาพแวดล้อมของคุณเองสำหรับแต่ละ runner
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe ต้องดาวน์โหลดไปยังโฟลเดอร์ที่มีไฟล์เกมและไฟล์ exe ของเกม 
-•  Adding OptiScaler will be available from the mod list. ||| •  การเพิ่ม OptiScaler จะพร้อมใช้งานจากรายการ mod
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  ตั้งค่าได้ง่ายขึ้น: จะเพิ่มคู่มือเริ่มต้นใช้งาน เพื่อให้ผู้ใช้ใหม่เริ่มได้เร็วขึ้น
+Adding OptiScaler will be available from the mod list. ||| การเพิ่ม OptiScaler จะพร้อมใช้งานจากรายการ mod
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| ตั้งค่าได้ง่ายขึ้น: จะเพิ่มคู่มือเริ่มต้นใช้งาน เพื่อให้ผู้ใช้ใหม่เริ่มได้เร็วขึ้น
 •  Larp-AMD in CNF ||| •  Larp-AMD ใน CNF
 •  Larpcity in CNF ||| •  Larpcity ใน CNF
 •  Original CNF in CNF ||| •  CNF ดั้งเดิมใน CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play จะมีประโยชน์และดูดีขึ้น
-•  The Mods section will be improved and its mod list expanded. ||| •  ส่วน Mods จะถูกปรับปรุงและขยายรายการ mod
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  จะเพิ่ม runner Vodka, Larp-dilih และ Gimzzy
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  อยากได้ภาษาใหม่ในลอนเชอร์หรือไม่? ส่งคำขอภาษาผ่านลิงก์คำถามและคำขอที่มุมล่างซ้าย
+Quick Play will be more useful and better looking. ||| Quick Play จะมีประโยชน์และดูดีขึ้น
+The Mods section will be improved and its mod list expanded. ||| ส่วน Mods จะถูกปรับปรุงและขยายรายการ mod
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| จะเพิ่ม runner Vodka, Larp-dilih และ Gimzzy
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| อยากได้ภาษาใหม่ในลอนเชอร์หรือไม่? ส่งคำขอภาษาผ่านลิงก์คำถามและคำขอที่มุมล่างซ้าย
+Add Custom Runner ||| เพิ่ม Runner แบบกำหนดเอง
+Add to favourites ||| เพิ่มในรายการโปรด
+Remove from favourites ||| นำออกจากรายการโปรด
+Remove this custom runner? ||| ลบ Runner แบบกำหนดเองนี้หรือไม่?
+Open page ||| เปิดหน้า
+Installed ||| ติดตั้งแล้ว
+Has its own page: Launch > {0} ||| มีหน้าของตัวเอง: เปิดเกม > {0}
+Settings on its own page ||| ตั้งค่าในหน้าของตัวเอง
+UI design by ||| ออกแบบ UI โดย
+Open its page: settings, updates and the log. ||| เปิดหน้าของมัน: การตั้งค่า การอัปเดต และบันทึก
+Game Settings ||| ตั้งค่าเกม
 """;
 }
