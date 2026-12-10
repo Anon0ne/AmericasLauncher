@@ -414,6 +414,7 @@ public sealed class RunnerService
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
+        if (p.Id == "vodka") VodkaShaderFix.Apply(dir, log);
         // Vodka's shader build needs a dxc that accepts -HV 2021. Name one for the build (unless DXC is already set).
         string? dxcLine = null;
         if (p.Id == "vodka" && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))

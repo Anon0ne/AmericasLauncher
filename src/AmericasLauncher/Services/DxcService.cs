@@ -97,3 +97,34 @@ public static class DxcService
         }
     }
 }
+
+/// <summary>
+/// Vodka's replacement shaders declare a variable named "matrix", which HLSL reserves as a type name, so dxc fails
+/// with "template specialization requires 'template<>'". Renames that variable in the local source before the build.
+/// The rename is only applied to the files that declare it, and "git reset" on Update Source restores the original.
+/// </summary>
+public static class VodkaShaderFix
+{
+    private static readonly System.Text.RegularExpressions.Regex Declaration =
+        new(@"ByteAddressBuffer\s+matrix\s*=", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex Name =
+        new(@"\bmatrix\b", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>Returns how many shader files were changed.</summary>
+    public static int Apply(string sourceDir, Action<string> log)
+    {
+        var replace = Path.Combine(sourceDir, "shaders", "replace");
+        if (!Directory.Exists(replace)) return 0;
+        var changed = 0;
+        foreach (var file in Directory.EnumerateFiles(replace, "*.hlsl"))
+        {
+            var text = File.ReadAllText(file);
+            if (!Declaration.IsMatch(text)) continue;
+            File.WriteAllText(file, Name.Replace(text, "mtx"));
+            changed++;
+        }
+        if (changed > 0)
+            log($"[..] Renamed the HLSL variable 'matrix' to 'mtx' in {changed} replacement shader(s) (HLSL reserves 'matrix').");
+        return changed;
+    }
+}
