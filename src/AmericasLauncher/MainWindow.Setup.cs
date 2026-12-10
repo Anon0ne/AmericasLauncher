@@ -130,7 +130,7 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>The game picture (xbs_logo_480.png in the Game Folder): shown above Quick Play once its setup is done.</summary>
+    /// <summary>The game picture (xbs_splash.png in the Game Folder): shown above Quick Play once its setup is done.</summary>
     private void UpdateQuickPlayImage()
     {
         if (QuickPlayImage == null) return;
@@ -143,8 +143,8 @@ public partial class MainWindow
             hint = "The game picture will show here after the Quick Play setup.";
         else
         {
-            file = Path.Combine(_config.GameFolder, "xbs_logo_480.png");
-            if (!File.Exists(file)) { file = null; hint = "xbs_logo_480.png was not found in the Game Folder."; }
+            file = Path.Combine(_config.GameFolder, "xbs_splash.png");
+            if (!File.Exists(file)) { file = null; hint = "xbs_splash.png was not found in the Game Folder."; }
             else hint = "";
         }
         if (file != null)
@@ -163,7 +163,7 @@ public partial class MainWindow
             }
             catch (Exception)
             {
-                hint = "xbs_logo_480.png could not be read.";
+                hint = "xbs_splash.png could not be read.";
             }
         }
         QuickPlayImage.Source = null;
@@ -184,6 +184,8 @@ public partial class MainWindow
         var cnf = OneClickCnf;
         var has = p != null || cnf != null;
         var nvidia = p != null && IsNvidiaProfile(p);
+        if (QuickPlayRunnerName != null)
+            QuickPlayRunnerName.Text = !has ? "" : cnf is { } rc ? QuickCnfName(rc) : p!.Name;
         OneClickInfoText.Text = has
             ? cnf is { } c
                 ? $"Runner: {QuickCnfName(c)}. Check Update, then Play Series S or Series X."

@@ -1281,7 +1281,6 @@
 
                 <!-- VIEW: HOME -->
                 <ScrollViewer x:Name="HomeView" Visibility="Visible" VerticalScrollBarVisibility="Auto">
-                    <Grid>
                     <StackPanel>
 
                             <!-- Home hero: 32pt size and Margin 0,6,150,8 are retained upstream layout (the margin clears the floating coffee button). -->
@@ -1289,118 +1288,120 @@
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
                             <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="13.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,20"/>
-                            <Grid>
+
+                            <!-- Game picture banner: xbs_splash.png from the Game Folder, shown 317 px high across the full width (centre cropped).
+                                 It is darkened from the left (50%) to the right (1%). Runner name top left, gear top right, Quick Play bottom right. -->
+                            <Border x:Name="QuickPlayImageCard" Height="317" Background="#FF0F1420" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+                                <Grid>
+                                    <Image x:Name="QuickPlayImage" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                           Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
+                                               Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                                    <!-- Darkening: 50% at the left edge fading to 1% at the right edge -->
+                                    <Rectangle IsHitTestVisible="False">
+                                        <Rectangle.Fill>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#80000000" Offset="0"/>
+                                                <GradientStop Color="#03000000" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+
+                                    <!-- Selected runner name: top left, blue -->
+                                    <TextBlock x:Name="QuickPlayRunnerName" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,16,0,0"
+                                               FontSize="26" FontWeight="Bold" Foreground="#3B82F6">
+                                        <TextBlock.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.9" Color="Black"/></TextBlock.Effect>
+                                    </TextBlock>
+
+                                    <!-- Gear: top right -->
+                                    <Button x:Name="OneClickGearButton" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0"
+                                            Style="{StaticResource SecondaryButton}" Padding="10,4" ToolTip="Quick Play settings" Click="OneClickGear_Click">
+                                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+                                    </Button>
+                                    <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
+                                           HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                        <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                            <StackPanel MinWidth="180">
+                                                <Button x:Name="OneClickChangeConsoleButton" Style="{StaticResource SecondaryButton}" Content="Change Console" Margin="0,0,0,6" Click="OneClickChangeConsole_Click"/>
+                                                <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
+                                                <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
+                                                <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
+
+                                    <!-- Quick Play: text and buttons, bottom right (no box) -->
+                                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,18" MaxWidth="560">
+                                        <StackPanel.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.9" Color="Black"/></StackPanel.Effect>
+                                        <TextBlock Text="Quick Play" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" HorizontalAlignment="Right"/>
+                                        <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Right" Margin="0,4,0,12"/>
+                                        <WrapPanel HorizontalAlignment="Right">
+                                            <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
+                                            <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
+                                            <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
+                                            <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
+                                        </WrapPanel>
+                                        <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" TextAlignment="Right"/>
+                                    </StackPanel>
+                                    <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
+                                           StaysOpen="False" AllowsTransparency="True">
+                                        <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="12">
+                                            <StackPanel MaxWidth="280">
+                                                <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card."
+                                                           FontSize="11.5" Foreground="#FACC15" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                                <Button x:Name="OneClickPlaySButton" Style="{StaticResource PatriotBlueButton}" Content="Series S" Margin="0,0,0,6" Click="OneClickPlayS_Click"/>
+                                                <Button x:Name="OneClickPlayXButton" Style="{StaticResource PatriotBlueButton}" Content="Series X" Click="OneClickPlayX_Click"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                            </Border>
+
+                            <!-- Below the picture: Recommended Runners (left), Planned / Future Updates (right) -->
+                            <Grid Margin="0,16,0,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="16"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid Grid.Column="0">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="*"/>
-                                        <RowDefinition Height="16"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
-                                    <!-- Game picture (xbs_logo_480.png from the Game Folder): a fixed slot above Quick Play -->
-                                    <Border x:Name="QuickPlayImageCard" Grid.Row="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="6">
-                                        <Grid MinHeight="320">
-                                            <Image x:Name="QuickPlayImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                            <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
-                                                       VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
-                                        </Grid>
-                                    </Border>
-                                    <!-- Quick Play: set up once, then check for updates, build and play -->
-                                    <Border Grid.Row="2" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock Text="Quick Play" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                                <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
-                                                <WrapPanel>
-                                                    <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
-                                                    <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
-                                                    <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
-                                                    <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
-                                                </WrapPanel>
-                                                <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap"/>
-                                            </StackPanel>
-                                            <Button x:Name="OneClickGearButton" Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
-                                                    Padding="10,4" ToolTip="Quick Play settings" Click="OneClickGear_Click">
-                                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
-                                            </Button>
-                                            <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
-                                                   StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="12">
-                                                    <StackPanel MaxWidth="280">
-                                                        <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play."
-                                                                   FontSize="11.5" Foreground="#FACC15" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                                                        <Button x:Name="OneClickPlaySButton" Style="{StaticResource PatriotBlueButton}" Content="Series S" Margin="0,0,0,6" Click="OneClickPlayS_Click"/>
-                                                        <Button x:Name="OneClickPlayXButton" Style="{StaticResource PatriotBlueButton}" Content="Series X" Click="OneClickPlayX_Click"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
-                                                   HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
-                                                    <StackPanel MinWidth="180">
-                                                        <Button x:Name="OneClickChangeConsoleButton" Style="{StaticResource SecondaryButton}" Content="Change Console" Margin="0,0,0,6" Click="OneClickChangeConsole_Click"/>
-                                                        <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
-                                                        <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
-                                                        <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                        </Grid>
-                                    </Border>
-                                </Grid>
-                                <Grid Grid.Column="2">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="16"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
-                                    <Border Grid.Row="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
-                                        <StackPanel>
-                                            <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                            <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Vodka (Inside of Launch page)"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in Larp-CNF"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF in Larp-CNF"/>
-                                            <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in Larp-CNF"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD in Larp-CNF"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Grid.Row="2" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
-                                        <StackPanel>
-                                            <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  The UI will be completely changed and moved to a more modern UI."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Easier setup: a getting-started guide will be added so new users can get going faster."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Larp-dilih and Gimzzy runners will be added."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  The Mods section will be improved and its mod list expanded."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Adding OptiScaler will be available from the mod list."/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
-                                                       Text="•  Quick Play will be more useful and better looking."/>
-</StackPanel>
-                                    </Border>
-                                </Grid>
+                                <Border Grid.Column="0" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Vodka (Inside of Launch page)"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in Larp-CNF"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF in Larp-CNF"/>
+                                        <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity in Larp-CNF"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD in Larp-CNF"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,10,0,6"
+                                                   Text="•  The UI will be completely changed and moved to a more modern UI."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Easier setup: a getting-started guide will be added so new users can get going faster."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Larp-dilih and Gimzzy runners will be added."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  The Mods section will be improved and its mod list expanded."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Adding OptiScaler will be available from the mod list."/>
+                                        <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap"
+                                                   Text="•  Quick Play will be more useful and better looking."/>
+                                    </StackPanel>
+                                </Border>
                             </Grid>
                     </StackPanel>
-                    </Grid>
                 </ScrollViewer>
 
-                <!-- VIEW: NVIDIA - VICTORY BASED (a sub-page of Launch; darner.exe runs here and logs to its own log) -->
+                
+<!-- VIEW: NVIDIA - VICTORY BASED (a sub-page of Launch; darner.exe runs here and logs to its own log) -->
                 <Grid x:Name="NvidiaView" Visibility="Collapsed">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
