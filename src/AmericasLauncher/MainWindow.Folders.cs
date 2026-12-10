@@ -99,26 +99,26 @@ public partial class MainWindow
     private void AddFolderSection(string title, string folder, string? info, Action add, Action move)
     {
         var exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
-        var card = new StackPanel();
-        card.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.Bold, Foreground = Hex("#F8FAFC") });
+        var card = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        card.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
 
-        var where = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
+        var where = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
         if (exists)
         {
             where.Text = "Folder: " + folder;
-            where.Foreground = Hex("#94A3B8");
+            where.Foreground = ThemeBrushes.Get("Text.Muted");
         }
         else
         {
             where.Text = "Folder not found";
-            where.Foreground = Hex("#FACC15");
+            where.Foreground = ThemeBrushes.Get("Status.Attention");
         }
         card.Children.Add(where);
 
         if (!string.IsNullOrEmpty(info))
-            card.Children.Add(new TextBlock { Text = info, FontSize = 12.5, Foreground = Hex("#CBD5E1"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
+            card.Children.Add(new TextBlock { Text = info, FontSize = 12, Foreground = ThemeBrushes.Get("Text.Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
 
-        var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+        var buttons = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(24, 0, 0, 0) };
         var addButton = new Button { Content = Localizer.T("Add local folder"), Style = (Style)FindResource("SecondaryButton"), Margin = new Thickness(0, 0, 8, 0) };
         addButton.Click += (_, _) => add();
         var moveButton = new Button { Content = Localizer.T("Move folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists, Margin = new Thickness(0, 0, 8, 0) };
@@ -128,13 +128,20 @@ public partial class MainWindow
         buttons.Children.Add(addButton);
         buttons.Children.Add(moveButton);
         buttons.Children.Add(openButton);
-        card.Children.Add(buttons);
+        // One row: the runner on the left, its actions on the right; a hairline above every row but the first.
+        var row = new Grid();
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(buttons, 1);
+        row.Children.Add(card);
+        row.Children.Add(buttons);
 
         FoldersPanel.Children.Add(new Border
         {
-            Background = Hex("#212838"), BorderBrush = Hex("#2E3A52"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12), Padding = new Thickness(14), Margin = new Thickness(0, 0, 10, 10),
-            Child = card
+            BorderBrush = ThemeBrushes.Get("Border.Divider"),
+            BorderThickness = new Thickness(0, FoldersPanel.Children.Count == 0 ? 0 : 1, 0, 0),
+            Padding = new Thickness(20, 16, 20, 16),
+            Child = row
         });
     }
 

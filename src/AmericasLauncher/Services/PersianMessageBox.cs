@@ -32,25 +32,25 @@ internal static class PersianMessageBox
             ResizeMode = ResizeMode.NoResize,
             ShowInTaskbar = false,
             FlowDirection = FlowDirection.RightToLeft,
-            Background = (Brush)new BrushConverter().ConvertFromString("#191E29")!,
-            Foreground = Brushes.White,
+            Background = ThemeBrushes.Get("Surface.Dialog"),
+            Foreground = ThemeBrushes.Get("Text.Primary"),
             FontFamily = new FontFamily("Segoe UI")
         };
 
         var content = new StackPanel { Margin = new Thickness(22) };
         var (label, color) = icon switch
         {
-            MessageBoxImage.Error => ("خطا", "#F87171"),
-            MessageBoxImage.Warning => ("هشدار", "#FBBF24"),
-            MessageBoxImage.Question => ("پرسش", "#93C5FD"),
-            MessageBoxImage.Information => ("توجه", "#93C5FD"),
-            _ => ("", "#FFFFFF")
+            MessageBoxImage.Error => ("خطا", "Status.Danger"),
+            MessageBoxImage.Warning => ("هشدار", "Accent.Gold"),
+            MessageBoxImage.Question => ("پرسش", "Status.InfoSoft"),
+            MessageBoxImage.Information => ("توجه", "Status.InfoSoft"),
+            _ => ("", "Text.Primary")
         };
         if (label.Length > 0)
             content.Children.Add(new TextBlock
             {
                 Text = label,
-                Foreground = (Brush)new BrushConverter().ConvertFromString(color)!,
+                Foreground = ThemeBrushes.Get(color),
                 FontWeight = FontWeights.Bold,
                 FontSize = 14,
                 Margin = new Thickness(0, 0, 0, 8)
