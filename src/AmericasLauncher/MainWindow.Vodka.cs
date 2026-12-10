@@ -79,11 +79,20 @@ public partial class MainWindow
         ShowVodkaRuntimeDialog(profile);
     }
 
-    /// <summary>The folder that holds vodka.exe (where the runtime files go), or null when it is not built yet.</summary>
+    /// <summary>
+    /// The folder where the runtime files go: the folder of vodka.exe, which is target\release. It is used even
+    /// before the build succeeds (cargo creates it), so a failed build does not block the Runtime downloads.
+    /// Null only when the source is not downloaded.
+    /// </summary>
     private static string? VodkaOutputDir(RunnerProfile profile)
     {
         var exe = RunnerService.ExePath(profile);
-        return File.Exists(exe) ? Path.GetDirectoryName(exe) : null;
+        if (File.Exists(exe)) return Path.GetDirectoryName(exe);
+        var source = RunnerService.SourceDir(profile);
+        if (!Directory.Exists(source)) return null;
+        var dir = Path.Combine(source, "target", "release");
+        Directory.CreateDirectory(dir);
+        return dir;
     }
 
     private void ShowVodkaRuntimeDialog(RunnerProfile profile)
@@ -199,7 +208,7 @@ public partial class MainWindow
         var dir = VodkaOutputDir(profile);
         if (dir == null)
         {
-            log("[!!] vodka.exe is not built yet. Click 'Build' first, then download the runtime files.");
+            log("[!!] Vodka's source is not downloaded. Click 'Install / Update source' first.");
             return false;
         }
 
