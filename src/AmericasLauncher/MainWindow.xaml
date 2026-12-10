@@ -728,7 +728,7 @@
                     Background="{DynamicResource Surface.Sidebar}"
                     BorderBrush="{DynamicResource Border.Subtle}"
                     BorderThickness="0,0,1,0"
-                    Padding="10,16">
+                    Padding="10,0,10,16">
                 <!-- Scrollable sidebar: at the minimum window height (or at high display scaling) the fixed
                      sections are taller than the sidebar, which squeezed the * row to nothing and clipped
                      Port Status / Settings out of view (#241). The MinHeight below keeps the pinned-to-bottom
@@ -737,7 +737,7 @@
                     <Grid MinHeight="{Binding RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}, Path=ViewportHeight}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="28"/>
+                        <RowDefinition Height="12"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
