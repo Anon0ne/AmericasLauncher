@@ -53,6 +53,7 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        _configService.SaveFailed += ConfigSaveFailed;
         CnfFolderOverride = _config.CnfFolder;
         CnfCommunityFolderOverride = _config.CnfCommunityFolder;
         CnfAmdFolderOverride = _config.CnfAmdFolder;
@@ -2136,8 +2137,45 @@ public partial class MainWindow : Window
     {
         var enabled = AutoUpdateToggle.IsChecked == true;
         AutoUpdateToggle.Content = enabled ? "Auto Update: ON" : "Auto Update: OFF";
+        if (_config.AutoUpdate == enabled) return;   // set at startup
         _config.AutoUpdate = enabled;
         _configService.Save(_config);
+    }
+
+    private const FileAttributes ConfigBlockingAttributes = FileAttributes.ReadOnly | FileAttributes.Hidden | FileAttributes.System;
+    private bool _configSaveWarned;
+
+    /// <summary>config.json could not be written: log every failure, explain it once per session and offer the fix.</summary>
+    private void ConfigSaveFailed(Exception error)
+    {
+        Log("[!!] Settings could not be saved: " + error.Message);
+        if (_configSaveWarned) return;
+        _configSaveWarned = true;
+        Dispatcher.BeginInvoke(() => ShowConfigSaveProblem(error));   // the constructor can save before the window is shown
+    }
+
+    private void ShowConfigSaveProblem(Exception error)
+    {
+        var file = new FileInfo(Paths.ConfigFile);
+        if (file.Exists && (file.Attributes & ConfigBlockingAttributes) != 0)
+        {
+            if (LocBox.Show(this,
+                    $"Americas Launcher cannot save your settings because this file is marked read-only, hidden or system:\n\n{file.FullName}\n\nClear those flags and save again?",
+                    "Settings not saved", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            try
+            {
+                file.Attributes &= ~ConfigBlockingAttributes;
+                _configSaveWarned = false;   // explain again if something else still blocks the file
+                _configService.Save(_config);
+                return;
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or IOException) { error = ex; }
+        }
+
+        if (LocBox.Show(this,
+                $"Americas Launcher cannot save your settings to:\n\n{Paths.ConfigFile}\n\n{error.Message}\n\nAnother program may be blocking the file: antivirus (Windows Security > Ransomware protection > Controlled folder access) or a sync tool. Allow AmericasLauncher.exe there, or make sure your account can edit that folder. Changes made now last until the launcher closes.\n\nOpen the folder?",
+                "Settings not saved", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            OpenFolder(Paths.Root);
     }
 
     private void DiscordRpc_Changed(object sender, RoutedEventArgs e)
