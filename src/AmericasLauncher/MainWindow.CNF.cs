@@ -228,7 +228,7 @@ public partial class MainWindow
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"{CnfSite}/api/v1/repos/{CnfRepo}/{path}");
+        using var resp = await ApiHttp.GetAsync($"{CnfSite}/api/v1/repos/{CnfRepo}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();

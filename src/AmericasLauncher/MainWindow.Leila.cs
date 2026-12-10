@@ -55,7 +55,7 @@ public partial class MainWindow
     private static async Task<List<(string Tag, string Label, string Url)>> LeilaReleasesAsync()
     {
         var list = new List<(string Tag, string Label, string Url)>();
-        using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{LeilaRepo}/releases?per_page=30");
+        using var resp = await ApiHttp.GetAsync($"https://api.github.com/repos/{LeilaRepo}/releases?per_page=30");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         foreach (var rel in doc.RootElement.EnumerateArray())
