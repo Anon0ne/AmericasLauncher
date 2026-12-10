@@ -91,6 +91,34 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     /// <summary>The three Custom Runner slots: their names can be changed on the Launch page.</summary>
     [JsonIgnore]
     public bool IsCustom => Id.StartsWith("custom", StringComparison.OrdinalIgnoreCase);
+    /// <summary>Starred on the Launch page (from AppConfig.FavoriteRunnerIds; set when the list is built).</summary>
+    private bool _isFavorite;
+
+    [JsonIgnore]
+    public bool IsFavorite
+    {
+        get => _isFavorite;
+        set
+        {
+            if (_isFavorite == value) return;
+            _isFavorite = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsFavorite)));
+        }
+    }
+
+    /// <summary>The "Add Custom Runner" entry at the end of the Launch list: not a runner, never selected.</summary>
+    public const string AddCustomItemId = "__add_custom";
+
+    [JsonIgnore] public bool IsAddItem => Id == AddCustomItemId;
+
+    /// <summary>
+    /// Darner, FoxHound and ReVIctory: listed on the Launch page too, but installed, started and set up by their own
+    /// pages (Launch > Darner / FoxHound / ReVIctory). The generic runner code (git, build, launch) skips them.
+    /// </summary>
+    [JsonIgnore] public bool IsPageRunner => Id.Equals("nvidia", StringComparison.OrdinalIgnoreCase)
+        || Id.Equals("foxhound", StringComparison.OrdinalIgnoreCase)
+        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase);
+
     [JsonPropertyName("gitUrl")] public string GitUrl { get; set; } = "";
     [JsonPropertyName("branch")] public string? Branch { get; set; }
     [JsonPropertyName("dependencies")] public List<Dependency> Dependencies { get; set; } = new();

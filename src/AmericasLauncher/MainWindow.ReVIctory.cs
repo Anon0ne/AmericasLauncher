@@ -47,6 +47,7 @@ public partial class MainWindow
         ReVIctoryCheckButton.IsEnabled = !_reviBusy && installed;
         ReVIctoryPlayButton.IsEnabled = !_reviBusy && !_reviRunning && installed;
         ReVIctoryStopButton.IsEnabled = _reviRunning;
+        SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 
     private static async Task<System.Text.Json.JsonElement> GetReVIctoryApiAsync(string path)
@@ -157,7 +158,7 @@ public partial class MainWindow
         }
         var scroll = new ScrollViewer { Content = list, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a ReVIctory release to download:", 14, "#F8FAFC"), scroll }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a ReVIctory release to download:", 14, "Text.Heading"), scroll }, close);
         win.ShowDialog();
     }
 

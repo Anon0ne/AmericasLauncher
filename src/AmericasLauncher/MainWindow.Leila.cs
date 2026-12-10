@@ -35,8 +35,9 @@ public partial class MainWindow
     private string LeilaExe => string.IsNullOrWhiteSpace(_config.LeilaFolder) ? "" : Path.Combine(_config.LeilaFolder, LeilaExeName);
     private bool LeilaInstalled => LeilaExe != "" && File.Exists(LeilaExe);
 
-    /// <summary>Installed: Leila by its leila.exe in the chosen folder; every other runner by its own check.</summary>
-    private bool RunnerInstalled(RunnerProfile p) => IsLeila(p) ? LeilaInstalled : _runners.IsInstalled(p);
+    /// <summary>Installed: Leila by its leila.exe in the chosen folder, Darner / FoxHound / ReVIctory by their page's check; every other runner by its own check.</summary>
+    private bool RunnerInstalled(RunnerProfile p) =>
+        IsLeila(p) ? LeilaInstalled : p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
 
     /// <summary>Leila shows Install last / Install old in place of Install / Update.</summary>
     private void UpdateLeilaButtons()
@@ -49,6 +50,7 @@ public partial class MainWindow
         var idle = !_leilaBusy && _launchCts == null;
         LeilaInstallLastButton.IsEnabled = idle;
         LeilaInstallOldButton.IsEnabled = idle;
+        UpdatePageRunnerUi();   // Darner, FoxHound and ReVIctory have their own set of buttons
     }
 
     /// <summary>Releases of Leila that have a leila.exe, newest first. Install last takes the first one.</summary>
@@ -128,7 +130,7 @@ public partial class MainWindow
         }
         var scroll = new ScrollViewer { Content = list, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a release of leila.exe to download:", 14, "#F8FAFC"), scroll }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a release of leila.exe to download:", 14, "Text.Heading"), scroll }, close);
         win.ShowDialog();
     }
 
