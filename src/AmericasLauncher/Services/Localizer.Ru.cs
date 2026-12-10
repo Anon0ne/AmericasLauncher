@@ -982,7 +982,7 @@ Could not read the MFG Unlocker releases: {0} ||| Не удалось прочи
 No MFG Unlocker release with a zip was found. ||| Не найден релиз MFG Unlocker с zip-архивом.
 Choose an MFG Unlocker version to download: ||| Выберите версию MFG Unlocker для загрузки:
 Install an older MFG Unlocker ||| Установить более раннюю версию MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| Удалить winmm.dll из: {0}? Другие моды не затрагиваются.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| Удалить MFGUnlocker.dll из: {0}? Другие моды не затрагиваются.
 Could not install MFG Unlocker: {0} ||| Не удалось установить MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| В zip-архиве нет MFGUnlocker.dll.
 (newest) ||| (новейшая)

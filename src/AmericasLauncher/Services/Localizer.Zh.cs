@@ -974,7 +974,7 @@ Could not read the MFG Unlocker releases: {0} ||| 无法读取 MFG Unlocker 的�
 No MFG Unlocker release with a zip was found. ||| 未找到带压缩包的 MFG Unlocker 版本。
 Choose an MFG Unlocker version to download: ||| 选择要下载的 MFG Unlocker 版本：
 Install an older MFG Unlocker ||| 安装较早的 MFG Unlocker 版本
-Delete winmm.dll from: {0}? Other mods are not touched. ||| 从 {0} 删除 winmm.dll？其他模组不会受影响。
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| 从 {0} 删除 MFGUnlocker.dll？其他模组不会受影响。
 Could not install MFG Unlocker: {0} ||| 无法安装 MFG Unlocker：{0}
 The zip has no MFGUnlocker.dll. ||| 压缩包中没有 MFGUnlocker.dll。
 (newest) ||| （最新）

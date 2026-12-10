@@ -962,7 +962,7 @@ Could not read the MFG Unlocker releases: {0} ||| No es van poder llegir les ver
 No MFG Unlocker release with a zip was found. ||| No es va trobar cap versió de MFG Unlocker amb zip.
 Choose an MFG Unlocker version to download: ||| Tria una versió de MFG Unlocker per a descarregar:
 Install an older MFG Unlocker ||| Instal·lar una versió anterior de MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| Eliminar winmm.dll de: {0}? Els altres mods no es toquen.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| Eliminar MFGUnlocker.dll de: {0}? Els altres mods no es toquen.
 Could not install MFG Unlocker: {0} ||| No es va poder instal·lar MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| El zip no té MFGUnlocker.dll.
 (newest) ||| (més recent)

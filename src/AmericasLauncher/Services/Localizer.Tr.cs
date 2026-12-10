@@ -972,7 +972,7 @@ Could not read the MFG Unlocker releases: {0} ||| MFG Unlocker sürümleri okuna
 No MFG Unlocker release with a zip was found. ||| Zip dosyası olan bir MFG Unlocker sürümü bulunamadı.
 Choose an MFG Unlocker version to download: ||| İndirmek için bir MFG Unlocker sürümü seçin:
 Install an older MFG Unlocker ||| Eski bir MFG Unlocker sürümü kur
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
 Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
 The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)

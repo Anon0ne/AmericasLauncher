@@ -1064,7 +1064,7 @@ Could not read the MFG Unlocker releases: {0} ||| خواندن انتشارها�
 No MFG Unlocker release with a zip was found. ||| هیچ انتشار MFG Unlocker با فایل zip پیدا نشد.
 Choose an MFG Unlocker version to download: ||| یک نسخهٔ MFG Unlocker برای دانلود انتخاب کنید:
 Install an older MFG Unlocker ||| نصب نسخهٔ قدیمی‌تر MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)

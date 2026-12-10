@@ -655,7 +655,7 @@ Could not read the MFG Unlocker releases: {0} ||| อ่านรุ่นขอ
 No MFG Unlocker release with a zip was found. ||| ไม่พบรุ่นของ MFG Unlocker ที่มีไฟล์ zip
 Choose an MFG Unlocker version to download: ||| เลือกเวอร์ชัน MFG Unlocker ที่ต้องการดาวน์โหลด:
 Install an older MFG Unlocker ||| ติดตั้ง MFG Unlocker รุ่นเก่า
-Delete winmm.dll from: {0}? Other mods are not touched. ||| ลบ winmm.dll จาก {0} ใช่ไหม? มอดอื่นจะไม่ถูกแตะต้อง
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| ลบ MFGUnlocker.dll จาก {0} ใช่ไหม? มอดอื่นจะไม่ถูกแตะต้อง
 Could not install MFG Unlocker: {0} ||| ติดตั้ง MFG Unlocker ไม่ได้: {0}
 The zip has no MFGUnlocker.dll. ||| ไฟล์ zip ไม่มี MFGUnlocker.dll
 (newest) ||| (ล่าสุด)
