@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.ComponentModel;
 using System.IO;
+using System.Net.Http;
 using AmericasLauncher.Models;
 
 namespace AmericasLauncher.Services;
