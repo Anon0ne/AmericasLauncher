@@ -866,7 +866,17 @@
                         <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
                                      Style="{StaticResource NavRadioStyle}" ToolTip="Coming soon">
                             <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="✏️" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Runtime" VerticalAlignment="Center"/>
+                                <TextBlock Text="Soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#94A3B8" Opacity="0.7"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <!-- Coming soon: not clickable yet -->
+                        <RadioButton x:Name="DownloadGameNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
+                                     Style="{StaticResource NavRadioStyle}" ToolTip="Coming soon">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⬇️" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Download game" VerticalAlignment="Center"/>
                                 <TextBlock Text="Soon" Margin="8,2,0,0" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#94A3B8" Opacity="0.7"/>
                             </StackPanel>
                         </RadioButton>
