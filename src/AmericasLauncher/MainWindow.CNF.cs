@@ -219,6 +219,15 @@ public partial class MainWindow
         else if (string.IsNullOrEmpty(CnfActiveTag)) CnfStatusText.Text = "Installed (manual install).";
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
+        // The pill above the name: a short state, its colour in the dot (as on Launch); the line above keeps the detail.
+        var (pill, dot) = _cnfRunning ? ("Running...", "Accent.Light")
+            : _cnfBusy ? ("Working...", "Accent.Light")
+            : !installed ? ("Not installed", "Text.StatusIdle")
+            : hasUpdate ? ("Installed", "Status.Attention")
+            : ("Installed", "Status.SuccessVivid");
+        CnfStatePill.Text = pill;
+        CnfStatusDot.Fill = CnfStatusLineDot.Fill = ThemeBrushes.Get(dot);
+
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfGitHubButton != null) CnfGitHubButton.ToolTip = CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage;
         // Larpcity keeps the same two actions under the names Select Build(All) and Stable Last.

@@ -67,9 +67,9 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     [JsonIgnore]
     public string StatusColor => HealthState switch
     {
-        RunnerHealthState.UpToDate => "#22C55E",        // Green
-        RunnerHealthState.Broken => "#EF4444",          // Red
-        RunnerHealthState.UpdateAvailable => "#EAB308", // Yellow
+        RunnerHealthState.UpToDate => "#4ADE80",        // Green: Color.Success in the theme
+        RunnerHealthState.Broken => "#F87171",          // Red: Color.Danger in the theme
+        RunnerHealthState.UpdateAvailable => "#F0C850", // Yellow: Color.Warning in the theme
         _ => "#0F172A"                                  // Black (Not Installed)
     };
     [JsonPropertyName("id")] public string Id { get; set; } = "";

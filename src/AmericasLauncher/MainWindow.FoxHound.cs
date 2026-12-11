@@ -40,6 +40,7 @@ public partial class MainWindow
         FoxHoundInstallButton.IsEnabled = !_foxBusy;
         FoxHoundCheckButton.IsEnabled = !_foxBusy && FoxHoundInstalled;
         FoxHoundOpenButton.IsEnabled = !_foxBusy && FoxHoundInstalled;
+        SetPagePill(FoxHoundPill, FoxHoundPillDot, FoxHoundLineDot, false, _foxBusy, FoxHoundInstalled);
         SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 

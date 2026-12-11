@@ -172,8 +172,11 @@ public partial class MainWindow : Window
 
     private void SetStatus(string text, Brush color)
     {
+        // The words stay neutral; the state's colour goes to the dot.
         StatusText.Text = text;
-        StatusText.Foreground = color;
+        StatusText.Foreground = ThemeBrushes.Get("Text.Heading");
+        StatusDot.Fill = color;
+        StatusDot.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void UpdateMissingPathsBanner()
@@ -501,6 +504,7 @@ public partial class MainWindow : Window
         NvidiaFramegenButton.IsEnabled = !_nvidiaBusy && !_nvidiaRunning && installed;
         NvidiaStopButton.IsEnabled = _nvidiaRunning;
         NvidiaPreloadButton.IsEnabled = !_nvidiaBusy && !_nvidiaRunning && installed;
+        SetPagePill(NvidiaPill, NvidiaPillDot, NvidiaLineDot, _nvidiaRunning, _nvidiaBusy, installed);
         SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 
@@ -1431,6 +1435,7 @@ public partial class MainWindow : Window
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
         UpdateTitleSection(sender as RadioButton);
+        Dispatcher.BeginInvoke(PlacePageConsoles);   // Darner's and ReVIctory's console: back on its page, or on Launch
         if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || FoldersView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

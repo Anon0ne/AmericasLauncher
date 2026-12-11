@@ -47,6 +47,7 @@ public partial class MainWindow
         ReVIctoryCheckButton.IsEnabled = !_reviBusy && installed;
         ReVIctoryPlayButton.IsEnabled = !_reviBusy && !_reviRunning && installed;
         ReVIctoryStopButton.IsEnabled = _reviRunning;
+        SetPagePill(ReVIctoryPill, ReVIctoryPillDot, ReVIctoryLineDot, _reviRunning, _reviBusy, installed);
         SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 

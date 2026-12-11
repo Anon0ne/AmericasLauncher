@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -241,12 +242,19 @@ public partial class MainWindow
         {
             UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
             InstallButton.Content = review ? "⚙  Build" : "Install / Update";
+            InstallButton.Tag = review ? "\uE90F" : "\uE896";   // wrench for Build, download for Install / Update
             InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
             RunnerGithubButton.Visibility = Visibility.Visible;
             PageRunnerOpenButton.Visibility = Visibility.Collapsed;
+            PageRunnerCheckButton.Visibility = Visibility.Collapsed;
+            PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
+            PageRunnerNoteText.Visibility = Visibility.Collapsed;
+            System.Windows.Data.BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
             PageRunnerEmptyState.Visibility = Visibility.Collapsed;   // the normal runners' log is back
+            PlacePageConsoles();
             VersionText.Visibility = Visibility.Visible;
             if (_launchCts == null) LaunchButton.Content = "▶  Launch Game";
+            SyncActionDock(LaunchActionDock);
             return;
         }
 
@@ -259,20 +267,34 @@ public partial class MainWindow
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
         PageRunnerOpenButton.Visibility = Visibility.Visible;
-        LaunchButton.Content = installed ? "▶  Launch Game" : "Install";
-        LaunchButton.IsEnabled = idle;
+        PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        PageRunnerCheckButton.IsEnabled = idle;
+        PageRunnerReleasesButton.Visibility = Visibility.Visible;
+        // One status line: its page's own (installed path and release, update checks, downloads), shown live.
+        PageRunnerNoteText.Visibility = Visibility.Collapsed;
+        // Darner and ReVIctory run inside the launcher: while one runs, the primary button stops it.
+        var stoppable = running && !SameId(page.Id, "foxhound");
+        LaunchButton.Content = stoppable ? "■  Stop Game" : installed ? "▶  Launch Game" : "Install";
+        LaunchButton.IsEnabled = idle || stoppable;
         InstallButton.Content = "Install / Update";
+        InstallButton.Tag = "\uE896";
         InstallButton.ToolTip = null;
         InstallButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
         InstallButton.IsEnabled = idle;
 
-        RunnerColorLegendText.Text = installed ? $"Installed: {exe}" : "Not installed yet. Click Install.";
+        // Its page fills that line in once the page has been shown; until then a short line of our own stands in.
+        RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text))
+        {
+            Source = PageRunnerStatusText(page),
+            Converter = new FallbackText(Localizer.T(installed ? "Installed: {0}" : "Not installed yet. Click Install.").Replace("{0}", exe))
+        });
         // Only a real version is worth a line; "not installed" is already said above and "unknown" says nothing.
         var hasVersion = installed && !string.IsNullOrWhiteSpace(tag);
         VersionText.Text = hasVersion ? "Emulator version: " + tag : "";
         VersionText.Visibility = hasVersion ? Visibility.Visible : Visibility.Collapsed;
         PageRunnerEmptyText.Text = string.Format(Localizer.T("Progress and logs for {0} are on its page."), page.Name);
-        PageRunnerEmptyState.Visibility = Visibility.Visible;
+        PlacePageConsoles();
+        SyncActionDock(LaunchActionDock);
         if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
         else if (busy) SetStatus("Working...", ThemeBrushes.Get("Accent.Light"));
         else if (installed) SetStatus("Installed", ThemeBrushes.Get("Status.SuccessVivid"));
@@ -288,7 +310,13 @@ public partial class MainWindow
     {
         if (!PageRunnerInstalled(p)) { PageRunnerInstall(p); return; }
         if (SameId(p.Id, "foxhound")) { FoxHoundOpen_Click(this, new RoutedEventArgs()); return; }
-        OpenPageRunnerPage(p);
+        // Darner and ReVIctory now show their console here, so the game starts (and stops) without leaving Launch.
+        if (PageRunnerRunning(p))
+        {
+            if (IsNvidiaProfile(p)) NvidiaStop_Click(this, new RoutedEventArgs());
+            else ReVIctoryStop_Click(this, new RoutedEventArgs());
+            return;
+        }
         if (IsNvidiaProfile(p)) NvidiaFramegen_Click(this, new RoutedEventArgs());
         else ReVIctoryPlay_Click(this, new RoutedEventArgs());
     }
@@ -308,6 +336,150 @@ public partial class MainWindow
     }
 
     private void OpenPageRunnerPage(RunnerProfile p) => PageRunnerNavButton(p).IsChecked = true;
+
+    /// <summary>Shows the bound text, or the fallback while that text is still empty.</summary>
+    private sealed class FallbackText(string fallback) : System.Windows.Data.IValueConverter
+    {
+        public object Convert(object value, Type t, object p, System.Globalization.CultureInfo c) =>
+            value is string s && s.Trim().Length > 0 ? s : fallback;
+        public object ConvertBack(object value, Type t, object p, System.Globalization.CultureInfo c) => System.Windows.Data.Binding.DoNothing;
+    }
+
+    private void NvidiaGameSettings_Click(object sender, RoutedEventArgs e)
+    {
+        LoadNvidiaSettings();
+        ShowSettingsDialog(NvSettingsExpander, "Darner", "Game Settings");
+    }
+
+    private void FoxHoundSettings_Click(object sender, RoutedEventArgs e)
+    {
+        LoadFoxSettings();
+        ShowSettingsDialog(FoxSettingsExpander, "FoxHound", "Settings");
+    }
+
+    /// <summary>Opens a page's settings in a pop-up, as CNF's Game Settings does: the expander's controls move into the
+    /// window while it is open and go back when it closes, so their handlers and saving stay the same.</summary>
+    private void ShowSettingsDialog(Expander host, string runner, string title)
+    {
+        if (host.Content is not UIElement content) return;
+        host.Content = null;
+        var scroller = new ScrollViewer
+        {
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Padding = new Thickness(0, 0, 8, 0), Content = content
+        };
+        var heading = new TextBlock
+        {
+            Text = title, FontFamily = (System.Windows.Media.FontFamily)FindResource("Font.Display"),
+            FontSize = (double)FindResource("Type.Subtitle"), FontWeight = FontWeights.SemiBold, Foreground = Themed("Text.Heading")
+        };
+        var subtitle = new TextBlock
+        {
+            Text = runner, FontSize = (double)FindResource("Type.Small"), Foreground = Themed("Text.Muted"), Margin = new Thickness(0, 2, 0, 16)
+        };
+        var close = new Button { Content = "Close", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsCancel = true };
+        var win = NewDialog($"{runner}: {Localizer.T(title)}", 980, 800);
+        win.MinWidth = 700;
+        win.MinHeight = 460;
+        var grid = new Grid { Margin = new Thickness(24, 20, 20, 20) };
+        for (var i = 0; i < 4; i++)
+            grid.RowDefinitions.Add(new RowDefinition { Height = i == 2 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
+        grid.Children.Add(heading);
+        Grid.SetRow(subtitle, 1); grid.Children.Add(subtitle);
+        Grid.SetRow(scroller, 2); grid.Children.Add(scroller);
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
+        bar.Children.Add(close);
+        Grid.SetRow(bar, 3); grid.Children.Add(bar);
+        win.Content = grid;
+        close.Click += (_, _) => win.Close();
+        win.Closed += (_, _) => { scroller.Content = null; host.Content = content; };
+        win.ShowDialog();
+    }
+
+    /// <summary>The state pill on a runner page's banner (as on Launch and CNF): a short state, its colour in the dot.</summary>
+    private static void SetPagePill(TextBlock pill, System.Windows.Shapes.Ellipse dot, System.Windows.Shapes.Ellipse lineDot,
+                                    bool running, bool busy, bool installed)
+    {
+        var (text, key) = running ? ("Running...", "Accent.Light")
+            : busy ? ("Working...", "Accent.Light")
+            : installed ? ("Installed", "Status.SuccessVivid")
+            : ("Not installed", "Text.StatusIdle");
+        pill.Text = text;
+        dot.Fill = lineDot.Fill = ThemeBrushes.Get(key);
+    }
+
+    /// <summary>A dock with none of its buttons showing would be an empty glass box: hide it then.</summary>
+    private static void SyncActionDock(Border dock)
+    {
+        var any = dock.Child is Panel panel && panel.Children.OfType<UIElement>().Any(c => c.Visibility == Visibility.Visible);
+        dock.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private TextBlock PageRunnerStatusText(RunnerProfile p) =>
+        IsNvidiaProfile(p) ? NvidiaStatusText : SameId(p.Id, "foxhound") ? FoxHoundStatusText : ReVIctoryStatusText;
+
+    /// <summary>Check for updates on Launch: its page's own check (the answer shows in the status line under the name).</summary>
+    private void PageRunnerCheck_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { IsPageRunner: true } p) return;
+        if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
+        else if (SameId(p.Id, "foxhound")) FoxHoundCheck_Click(sender, e);
+        else ReVIctoryCheck_Click(sender, e);
+    }
+
+    /// <summary>Releases page on Launch: the same page its own page links to.</summary>
+    private void PageRunnerReleases_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { IsPageRunner: true } p) return;
+        if (SameId(p.Id, "foxhound")) { FoxHoundReleases_Click(sender, e); return; }
+        if (!IsNvidiaProfile(p)) { ReVIctoryReleases_Click(sender, e); return; }
+        NvidiaReleases_Click(sender, e);
+    }
+
+    /// <summary>Darner's releases page, like FoxHound's and ReVIctory's own Releases page links.</summary>
+    private void NvidiaReleases_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo($"{NvidiaSite}/{NvidiaRepo}/releases") { UseShellExecute = true }); } catch { }
+    }
+
+    // ---- Page runner consoles on Launch --------------------------------------------------------------------------
+
+    private Border? _nvidiaConsoleHome, _reviConsoleHome;
+
+    /// <summary>
+    /// Darner's and ReVIctory's console (their log and input line) lives on their page. While one of them is selected on
+    /// Launch, the same console is moved into Launch's log area, and it goes back when the page itself is shown. It is the
+    /// same control either way, so nothing about the log or the input changes: only where it is drawn.
+    /// </summary>
+    private void PlacePageConsoles()
+    {
+        if (PageRunnerConsoleHost == null || NvidiaConsole == null || ReVIctoryConsole == null) return;
+        _nvidiaConsoleHome ??= NvidiaConsole.Parent as Border;
+        _reviConsoleHome ??= ReVIctoryConsole.Parent as Border;
+        if (_nvidiaConsoleHome == null || _reviConsoleHome == null) return;
+
+        var onLaunch = LaunchView.Visibility == Visibility.Visible;
+        var page = Selected is { IsPageRunner: true } sp ? sp : null;
+        Grid? wanted = !onLaunch || page == null || SameId(page.Id, "foxhound") ? null
+            : IsNvidiaProfile(page) ? NvidiaConsole : ReVIctoryConsole;
+
+        void Home(Grid console, Border home)
+        {
+            if (ReferenceEquals(console, wanted) || !ReferenceEquals(console.Parent, PageRunnerConsoleHost)) return;
+            PageRunnerConsoleHost.Child = null;
+            home.Child = console;
+        }
+        Home(NvidiaConsole, _nvidiaConsoleHome);
+        Home(ReVIctoryConsole, _reviConsoleHome);
+        if (wanted != null && !ReferenceEquals(wanted.Parent, PageRunnerConsoleHost))
+        {
+            ((Border)wanted.Parent).Child = null;
+            PageRunnerConsoleHost.Child = wanted;
+        }
+
+        PageRunnerConsoleHost.Visibility = wanted != null ? Visibility.Visible : Visibility.Collapsed;
+        PageRunnerEmptyState.Visibility = onLaunch && page != null && wanted == null ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     private void PageRunnerOpen_Click(object sender, RoutedEventArgs e)
     {

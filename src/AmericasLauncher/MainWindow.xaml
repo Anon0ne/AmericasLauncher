@@ -601,7 +601,7 @@
                                             <Grid Grid.Column="0" Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
                                                 <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
                                                 <Border CornerRadius="10" Background="{Binding StatusColor}" Opacity="0.28"/>
-                                                <TextBlock FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                                <TextBlock FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
@@ -662,7 +662,7 @@
                                                         ToolTip="Rename this runner"
                                                         AutomationProperties.Name="Rename runner"
                                                         Click="RenameRunner_Click">
-                                                    <TextBlock Text="&#xE70F;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Caption}"/>
+                                                    <TextBlock Text="&#xE70F;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"/>
                                                 </Button>
                                                 <Button Style="{StaticResource CardIconButton}"
                                                         HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0"
@@ -670,7 +670,7 @@
                                                         ToolTip="Launch options for this runner"
                                                         AutomationProperties.Name="Launch options"
                                                         Click="OpenRunnerSettings_Click">
-                                                    <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Caption}"/>
+                                                    <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"/>
                                                 </Button>
                                             </StackPanel>
                                             <!-- Favourite star: outline when off, gold and filled when on -->
@@ -688,7 +688,7 @@
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Button.Style>
-                                                <TextBlock FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Body}">
+                                                <TextBlock FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Text" Value="&#xE734;"/>
@@ -731,7 +731,7 @@
                             <Border.Background>
                                 <ImageBrush x:Name="LaunchBannerArt" Stretch="UniformToFill"/>
                             </Border.Background>
-                            <Border CornerRadius="16" Background="{DynamicResource Surface.BannerEdges}">
+                            <Border CornerRadius="16">
                             <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
                                 <Grid Margin="32,20,20,24">
                                     <Grid.RowDefinitions>
@@ -743,13 +743,18 @@
                                     <!-- Top: install state -->
                                     <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
                                             Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
-                                        <TextBlock x:Name="StatusText"
-                                                   FontSize="{StaticResource Type.Small}"
-                                                   FontWeight="SemiBold"
-                                                   Text=""/>
+                                        <!-- The state's colour sits in a small dot; the words stay neutral so the pill reads calm on the art -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse x:Name="StatusDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                            <TextBlock x:Name="StatusText"
+                                                       FontSize="{StaticResource Type.Small}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Text.Heading}"
+                                                       Text=""/>
+                                        </StackPanel>
                                     </Border>
 
-                                    <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="560">
+                                    <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
                                         <TextBlock Text="{Binding SelectedItem.Name, ElementName=RunnerBox}"
                                                    FontFamily="{DynamicResource Font.Display}"
                                                    FontSize="{StaticResource Type.Display}"
@@ -773,6 +778,20 @@
                                                    MaxHeight="36"
                                                    TextTrimming="CharacterEllipsis"
                                                    Margin="0,4,0,0"/>
+                                        <!-- Page runners: their page's status line (update checks, downloads), mirrored here -->
+                                        <TextBlock x:Name="PageRunnerNoteText" Visibility="Collapsed"
+                                                   FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Text.Heading}" TextWrapping="Wrap" Margin="0,8,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="Text" Value="">
+                                                            <Setter Property="Height" Value="0"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
 
                                         <!-- Launch is the primary action; the source actions sit beside it -->
                                         <WrapPanel Margin="0,20,0,0">
@@ -788,7 +807,7 @@
                                                 <Button.ContentTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <TextBlock FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" VerticalAlignment="Center" Margin="0,0,12,0"
+                                                            <TextBlock FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"
                                                                        Text="{Binding Converter={StaticResource LaunchContentConverter}, ConverterParameter=icon}">
                                                                 <TextBlock.Style>
                                                                     <Style TargetType="TextBlock">
@@ -805,43 +824,48 @@
                                                     </DataTemplate>
                                                 </Button.ContentTemplate>
                                             </Button>
-                                            <!-- Shown only with "Review Before Build" on (Settings) -->
-                                            <Button x:Name="UpdateSourceButton"
-                                                    Style="{StaticResource BannerButton}"
-                                                    Content="↻  Update Source"
-                                                    Padding="18,11"
-                                                    Margin="0,0,8,8"
-                                                    Visibility="Collapsed"
-                                                    ToolTip="Download or update the runner's source with git. Nothing is built or run."
-                                                    Click="UpdateSource_Click"/>
-                                            <Button x:Name="InstallButton"
-                                                    Style="{StaticResource BannerButton}"
-                                                    Content="Install / Update"
-                                                    Padding="18,11"
-                                                    Margin="0,0,8,8"
-                                                    Click="Install_Click"/>
-                                            <Button x:Name="LeilaInstallLastButton" Style="{StaticResource BannerButton}" Content="Install last"
-                                                    Padding="18,11" Margin="0,0,8,8"
-                                                    Visibility="Collapsed" ToolTip="Downloads the newest leila.exe into the folder you choose."
-                                                    Click="LeilaInstallLast_Click"/>
-                                            <Button x:Name="LeilaInstallOldButton" Style="{StaticResource BannerButton}" Content="Install old"
-                                                    Padding="18,11" Margin="0,0,8,8" Visibility="Collapsed" ToolTip="Pick an earlier release of leila.exe."
-                                                    Click="LeilaInstallOld_Click"/>
-                                            <Button x:Name="RunnerGithubButton" Style="{StaticResource BannerButton}" Content="GitHub"
-                                                    Padding="18,11" Margin="0,0,8,8"
-                                                    ToolTip="Open this runner's GitHub page in your browser."
-                                                    Click="RunnerGithub_Click"/>
-                                            <!-- Darner, FoxHound and ReVIctory only: their settings, updates and log are on their own page -->
-                                            <Button x:Name="PageRunnerOpenButton" Style="{StaticResource BannerButton}" Content="Open page"
-                                                    Padding="18,11" Margin="0,0,8,8" Visibility="Collapsed"
-                                                    ToolTip="Open its page: settings, updates and the log."
-                                                    Click="PageRunnerOpen_Click"/>
+                                            <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
+                                            <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!-- Shown only with "Review Before Build" on (Settings) -->
+                                                    <Button x:Name="UpdateSourceButton" Style="{StaticResource DockButton}" Tag="&#xE72C;"
+                                                            Content="↻  Update Source" Visibility="Collapsed"
+                                                            ToolTip="Download or update the runner's source with git. Nothing is built or run."
+                                                            Click="UpdateSource_Click"/>
+                                                    <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
+                                                            Content="Install / Update" Click="Install_Click"/>
+                                                    <Button x:Name="LeilaInstallLastButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install last"
+                                                            Visibility="Collapsed" ToolTip="Downloads the newest leila.exe into the folder you choose."
+                                                            Click="LeilaInstallLast_Click"/>
+                                                    <Button x:Name="LeilaInstallOldButton" Style="{StaticResource DockButton}" Tag="&#xE81C;" Content="Install old"
+                                                            Visibility="Collapsed" ToolTip="Pick an earlier release of leila.exe."
+                                                            Click="LeilaInstallOld_Click"/>
+                                                    <!-- Darner, FoxHound and ReVIctory only: their page's own Check for updates -->
+                                                    <Button x:Name="PageRunnerCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
+                                                            Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
+                                                </StackPanel>
+                                            </Border>
                                         </WrapPanel>
+                                        <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
+                                        <WrapPanel Margin="0,2,0,0">
                                         <TextBlock x:Name="VersionText"
                                                    FontSize="{StaticResource Type.Small}"
                                                    Foreground="{DynamicResource Text.BodyMuted}"
-                                                   Text="Emulator version: -"
+                                                   Text="Emulator version: -" VerticalAlignment="Center" Margin="0,0,18,0"
                                                    TextTrimming="CharacterEllipsis"/>
+                                        <!-- Links: out to the web (↗) or to the runner's own page (→) -->
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="-8,0,0,0">
+                                                <Button x:Name="RunnerGithubButton" Style="{StaticResource LinkAction}" Height="28" Padding="8,0" FontSize="{StaticResource Type.Small}" Content="GitHub"
+                                                        ToolTip="Open this runner's GitHub page in your browser."
+                                                        Click="RunnerGithub_Click"/>
+                                                <Button x:Name="PageRunnerReleasesButton" Style="{StaticResource LinkAction}" Height="28" Padding="8,0" FontSize="{StaticResource Type.Small}" Content="Releases page"
+                                                        Visibility="Collapsed" Click="PageRunnerReleases_Click"/>
+                                                <!-- Its page keeps the settings and the install menu -->
+                                                <Button x:Name="PageRunnerOpenButton" Style="{StaticResource LinkAction}" Height="28" Padding="8,0" FontSize="{StaticResource Type.Small}" Tag="Internal" Content="Open page"
+                                                        Visibility="Collapsed" ToolTip="Open its page: settings, updates and the log."
+                                                        Click="PageRunnerOpen_Click"/>
+                                            </StackPanel>
+                                        </WrapPanel>
                                     </StackPanel>
                                 </Grid>
                             </Border>
@@ -859,7 +883,7 @@
                                 Margin="0,12,0,0"
                                 Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" Foreground="{DynamicResource Status.DangerText}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.DangerText}" Margin="0,0,12,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Game Folder and Game Exe are not selected. Please select them in Settings."
                                            FontSize="{StaticResource Type.Body}"
                                            FontWeight="SemiBold"
@@ -907,7 +931,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Small}"
+                                    <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
                                                Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <TextBox x:Name="LogInputBox" FlowDirection="LeftToRight"
                                              Grid.Column="1"
@@ -928,11 +952,15 @@
                                             Margin="8,0,0,0"
                                             Click="LogInputSend_Click"/>
                                 </Grid>
-                                <!-- Page runners (Darner, FoxHound, ReVIctory): their progress and log are on their own page -->
+                                <!-- Darner and ReVIctory: their page's own console (log and input) is moved in here while the runner
+                                     is selected on Launch, and moved back when their page opens (MainWindow.RunnerList.cs) -->
+                                <Border x:Name="PageRunnerConsoleHost" Grid.RowSpan="4" Visibility="Collapsed"
+                                        Background="{DynamicResource Surface.Console}" CornerRadius="12" Padding="4,4,4,0"/>
+                                <!-- FoxHound: it runs in its own window, so there is no log to show here -->
                                 <Border x:Name="PageRunnerEmptyState" Grid.RowSpan="4" Visibility="Collapsed"
                                         Background="{DynamicResource Surface.Console}" CornerRadius="12">
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
-                                        <TextBlock Text="&#xE756;" FontFamily="{DynamicResource Font.Icon}" FontSize="28"
+                                        <TextBlock Text="&#xE756;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="24"
                                                    Foreground="{DynamicResource Text.Tertiary}" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="PageRunnerEmptyText" FontSize="{StaticResource Type.Body}"
                                                    Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0"/>
@@ -1195,63 +1223,116 @@
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">
-                                <!-- Header: the runner's name, with its overflow menu -->
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Style="{StaticResource SubPageTitle}">
-                                        <Run Text="Darner" FontSize="{StaticResource Type.TitleLarge}" FontWeight="Bold" Foreground="{DynamicResource Text.Heading}"/>
-                                        <Run Text="  by TrustNo1-Coder" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Muted}"/>
-                                    </TextBlock>
-                                    <Button x:Name="NvidiaGearButton" Grid.Column="1" Style="{StaticResource SubPageGearButton}"
-                                            ToolTip="More options" AutomationProperties.Name="Darner options" Click="NvidiaGear_Click">
-                                        <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"/>
-                                    </Button>
-                                </Grid>
+                                <!-- Key-art panel, as on CNF (one runner, so no list beside it): state, name, what Install does, then the actions -->
+                                <Border x:Name="NvidiaBanner" CornerRadius="16" MinHeight="300">
+                                    <Border.Background>
+                                        <ImageBrush x:Name="NvidiaBannerArt" Stretch="UniformToFill"/>
+                                    </Border.Background>
+                                    <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
+                                        <Grid Margin="32,20,20,24">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" MinHeight="36"/>
+                                                <RowDefinition Height="*" MinHeight="24"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <!-- Top: a short state, its colour in the dot; the full line sits under the name -->
+                                            <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                    Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="NvidiaPillDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="NvidiaPill" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource Text.Heading}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Button x:Name="NvidiaGearButton" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource GlassIconButton}"
+                                                    ToolTip="More options" AutomationProperties.Name="Darner options" Click="NvidiaGear_Click">
+                                                <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                                            </Button>
+                                            <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
+                                                <TextBlock FontFamily="{DynamicResource Font.Display}" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis">
+                                                    <Run Text="Darner" FontSize="{StaticResource Type.Display}" FontWeight="Bold"/>
+                                                    <Run Text="  by TrustNo1-Coder" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Secondary}"/>
+                                                </TextBlock>
+                                                <DockPanel Margin="0,6,0,0" HorizontalAlignment="Left" LastChildFill="False">
+                                                    <Ellipse x:Name="NvidiaLineDot" DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                             Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                                    <!-- Where the release comes from sits with the release: Releases page ↗ right after the state -->
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="24" Padding="8,0" Margin="6,0,0,0"
+                                                            FontSize="{StaticResource Type.Small}" VerticalAlignment="Center" Content="Releases page" Click="NvidiaReleases_Click"/>
+                                                    <TextBlock x:Name="NvidiaStatusText" Text="" MaxWidth="520" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+                                                <TextBlock MaxWidth="470" MaxHeight="36" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" FontSize="{StaticResource Type.Small}"
+                                                           Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18"
+                                                           Text="Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on git.gtahub.st; Play with Framegen starts it and shows its log below."/>
+                                                <!-- Play is the primary action; Stop appears beside it while the game runs -->
+                                                <WrapPanel Margin="0,22,0,0">
+                                                    <Button x:Name="NvidiaFramegenButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Padding="24,10" Margin="0,0,10,8" Content="Launch Game"
+                                                    ToolTip="Starts the downloaded darner.exe." Click="NvidiaFramegen_Click"/>
+                                                    <Button x:Name="NvidiaStopButton" Content="Stop" MinHeight="44" MinWidth="88" Padding="20,8" Margin="0,0,8,8" IsEnabled="False" Click="NvidiaStop_Click">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="IsEnabled" Value="False">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
+                                                </WrapPanel>
+                                                <!-- Getting the release (and, for Darner, preloading): one dock -->
+                                                <WrapPanel Margin="0,4,0,0">
+                                                    <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button x:Name="NvidiaInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it." Click="NvidiaInstall_Click"/>
+                                                            <Popup x:Name="NvidiaInstallMenu" PlacementTarget="{Binding ElementName=NvidiaInstallButton}" Placement="Bottom"
+                                                                   StaysOpen="False" AllowsTransparency="True">
+                                                                <Border Style="{StaticResource MenuSurface}">
+                                                                    <StackPanel MinWidth="170">
+                                                                        <Button x:Name="NvidiaInstallLastButton" Style="{StaticResource MenuItemButton}" Content="Install last"
+                                                                                ToolTip="Downloads the newest darner.exe." Click="NvidiaInstallLast_Click"/>
+                                                                        <Button x:Name="NvidiaInstallOldButton" Style="{StaticResource MenuItemButton}" Content="Install old"
+                                                                                ToolTip="Pick an earlier release of darner.exe, for when the newest one is broken." Click="NvidiaInstallOld_Click"/>
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </Popup>
+                                                            <Button x:Name="NvidiaCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" ToolTip="Checks whether the runner has a newer release." Click="NvidiaCheck_Click"/>
+                                                            <Button x:Name="NvidiaPreloadButton" Style="{StaticResource DockButton}" Tag="&#xE945;" Content="Preload shaders"
+                                                            ToolTip="Preloads the shaders once, for this start only, then launches the game." Click="NvidiaPreload_Click"/>
+                                                            <Button x:Name="NvidiaGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Click="NvidiaGameSettings_Click"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </Border>
                                 <Popup x:Name="NvidiaGearMenu" PlacementTarget="{Binding ElementName=NvidiaGearButton}" Placement="Left"
                                        HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                    <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <Border Style="{StaticResource MenuSurface}" Margin="0">
                                         <StackPanel MinWidth="200">
-                                            <Button Style="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Delete darner.exe in folder"
                                                     ToolTip="Deletes the darner.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
-                                            <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about darner" Margin="0,8,0,0"
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Delete everything about darner"
                                                     ToolTip="Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves)." Click="NvidiaDeleteAll_Click"/>
                                         </StackPanel>
                                     </Border>
                                 </Popup>
-                                <TextBlock Text="Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on git.gtahub.st; Play with Framegen starts it and shows its log below."
-                                           Style="{StaticResource SubPageIntro}"/>
-                                <!-- Get: state first, then the actions that change it -->
-                                <Border Style="{StaticResource SubPageCard}">
-                                    <StackPanel>
-                                        <TextBlock Text="1. Get the runner" Style="{StaticResource SubPageStepTitle}"/>
-                                        <TextBlock x:Name="NvidiaStatusText" Text="" Style="{StaticResource SubPageStatus}"/>
-                                        <WrapPanel>
-                                            <Button x:Name="NvidiaInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾"
-                                                    Margin="0,0,12,0" ToolTip="Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it." Click="NvidiaInstall_Click"/>
-                                            <Popup x:Name="NvidiaInstallMenu" PlacementTarget="{Binding ElementName=NvidiaInstallButton}" Placement="Bottom"
-                                                   StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
-                                                    <StackPanel MinWidth="170">
-                                                        <Button x:Name="NvidiaInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,8"
-                                                                ToolTip="Downloads the newest darner.exe." Click="NvidiaInstallLast_Click"/>
-                                                        <Button x:Name="NvidiaInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old"
-                                                                ToolTip="Pick an earlier release of darner.exe, for when the newest one is broken." Click="NvidiaInstallOld_Click"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Button x:Name="NvidiaCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates"
-                                                    Margin="0,0,12,0" ToolTip="Checks whether the runner has a newer release." Click="NvidiaCheck_Click"/>
-
-                                        </WrapPanel>
-                                    </StackPanel>
+                                <!-- The in-game tip, as a quiet note under the banner -->
+                                <Border Style="{StaticResource SubPageCard}" Padding="16,12" Margin="0,12,0,12">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="14"
+                                                   Foreground="{DynamicResource Text.Secondary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                        <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
+                                                   Text="Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more)."/>
+                                    </DockPanel>
                                 </Border>
-                                <Border Style="{StaticResource SubPageCard}">
+                                <Border Style="{StaticResource SubPageCard}" Visibility="Collapsed">
                                                             <Expander x:Name="NvSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False" Expanded="NvSettingsExpander_Expanded">
                                                                 <Expander.Header>
-                                                                    <TextBlock Text="2. Game Settings" Style="{StaticResource SubPageStepTitle}"/>
+                                                                    <TextBlock Text="Game Settings" Style="{StaticResource SubPageStepTitle}"/>
                                                                 </Expander.Header>
                                                                 <StackPanel Margin="0,8,0,0">
                                                                     <TextBlock Text="The same settings as the game's F1 menu, saved to darner-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start."
@@ -1459,23 +1540,28 @@
                                 <TextBlock Text="Log" Style="{StaticResource SubPageStepTitle}" Margin="0,12,0,12"/>
                             </StackPanel>
                             <Border MinHeight="280" Style="{StaticResource SubPageConsole}" Margin="0">
-                                <Grid>
+                                <Grid x:Name="NvidiaConsole">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <controls:AnsiLogBox x:Name="NvidiaLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.Body}" BorderThickness="0"
+                                    <controls:AnsiLogBox x:Name="NvidiaLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.BodyMuted}" BorderThickness="0"
                                              IsReadOnly="True" VerticalScrollBarVisibility="Auto"
-                                             FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="12"/>
-                                    <Grid Grid.Row="1" Margin="8,4,8,8">
+                                             FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" Padding="16,12,12,8"/>
+                                    <!-- Input line, as on Launch: a divider, a chevron prompt and a borderless field -->
+                                    <Border Grid.Row="1" Height="1" Background="{DynamicResource Border.Divider}" Margin="16,0" VerticalAlignment="Top"/>
+                                    <Grid Grid.Row="1" Margin="16,6,8,8">
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBox x:Name="NvidiaInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="{DynamicResource Surface.FieldAlt}" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Text.Heading}"
-                                                 BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="8,4"
+                                        <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
+                                                   Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox x:Name="NvidiaInputBox" FlowDirection="LeftToRight" Grid.Column="1" Background="Transparent" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Accent.Light}"
+                                                 BorderThickness="0" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" VerticalContentAlignment="Center" Padding="0,6"
                                                  KeyDown="NvidiaInputBox_KeyDown"/>
-                                        <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="12,4"
+                                        <Button Grid.Column="2" Content="Send" Style="{StaticResource SecondaryButton}" FontSize="{StaticResource Type.Small}" Padding="14,6"
                                                 Margin="8,0,0,0" Click="NvidiaInputSend_Click"/>
                                     </Grid>
                                 </Grid>
@@ -1483,29 +1569,6 @@
                         </DockPanel>
                     </ScrollViewer>
                     <!-- Play bar: pinned at the bottom, Launch always in the same place -->
-                    <Border Grid.Row="1" Style="{StaticResource SubPagePlayBar}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <DockPanel Margin="0,4,24,0">
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,3,8,0" VerticalAlignment="Top"/>
-                                    <TextBlock Style="{StaticResource SubPageBarNote}" Margin="0"
-                                               Text="Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more)."/>
-                                </DockPanel>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button x:Name="NvidiaPreloadButton" Style="{StaticResource SubPageBarButton}" Content="Preload shaders"
-                                        ToolTip="Preloads the shaders once, for this start only, then launches the game." Click="NvidiaPreload_Click"/>
-                                <Button x:Name="NvidiaStopButton" Style="{StaticResource SubPageBarButton}" Content="Stop"
-                                        IsEnabled="False" Click="NvidiaStop_Click"/>
-                                <Button x:Name="NvidiaFramegenButton" Style="{StaticResource SubPagePlayButton}" Content="Launch Game"
-                                        ToolTip="Starts the downloaded darner.exe." Click="NvidiaFramegen_Click"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
                 </Grid>
 
                 <!-- VIEW: RELEASE NOTES (moved here from the Home page) -->
@@ -1676,80 +1739,125 @@
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">
-                                <!-- Header: the runner's name, with its overflow menu -->
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Style="{StaticResource SubPageTitle}">
-                                        <Run Text="ReVIctory" FontSize="{StaticResource Type.TitleLarge}" FontWeight="Bold" Foreground="{DynamicResource Text.Heading}"/>
-                                        <Run Text="  by ReTerryDavis" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Muted}"/>
-                                    </TextBlock>
-                                    <Button x:Name="ReVIctoryGearButton" Grid.Column="1" Style="{StaticResource SubPageGearButton}"
-                                            ToolTip="More options" AutomationProperties.Name="ReVIctory options" Click="ReVIctoryGear_Click">
-                                        <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"/>
-                                    </Button>
-                                </Grid>
+                                <!-- Key-art panel, as on CNF (one runner, so no list beside it): state, name, what Install does, then the actions -->
+                                <Border x:Name="ReVIctoryBanner" CornerRadius="16" MinHeight="300">
+                                    <Border.Background>
+                                        <ImageBrush x:Name="ReVIctoryBannerArt" Stretch="UniformToFill"/>
+                                    </Border.Background>
+                                    <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
+                                        <Grid Margin="32,20,20,24">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" MinHeight="36"/>
+                                                <RowDefinition Height="*" MinHeight="24"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <!-- Top: a short state, its colour in the dot; the full line sits under the name -->
+                                            <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                    Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="ReVIctoryPillDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="ReVIctoryPill" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource Text.Heading}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Button x:Name="ReVIctoryGearButton" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource GlassIconButton}"
+                                                    ToolTip="More options" AutomationProperties.Name="ReVIctory options" Click="ReVIctoryGear_Click">
+                                                <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                                            </Button>
+                                            <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
+                                                <TextBlock FontFamily="{DynamicResource Font.Display}" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis">
+                                                    <Run Text="ReVIctory" FontSize="{StaticResource Type.Display}" FontWeight="Bold"/>
+                                                    <Run Text="  by ReTerryDavis" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Secondary}"/>
+                                                </TextBlock>
+                                                <DockPanel Margin="0,6,0,0" HorizontalAlignment="Left" LastChildFill="False">
+                                                    <Ellipse x:Name="ReVIctoryLineDot" DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                             Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                                    <!-- Where the release comes from sits with the release: Releases page ↗ right after the state -->
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="24" Padding="8,0" Margin="6,0,0,0"
+                                                            FontSize="{StaticResource Type.Small}" VerticalAlignment="Center" Content="Releases page" Click="ReVIctoryReleases_Click"/>
+                                                    <TextBlock x:Name="ReVIctoryStatusText" Text="" MaxWidth="520" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+                                                <TextBlock MaxWidth="470" MaxHeight="36" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" FontSize="{StaticResource Type.Small}"
+                                                           Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18"
+                                                           Text="Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it."/>
+                                                <!-- Play is the primary action; Stop appears beside it while the game runs -->
+                                                <WrapPanel Margin="0,22,0,0">
+                                                    <Button x:Name="ReVIctoryPlayButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Padding="24,10" Margin="0,0,10,8" Content="Launch ReVIctory"
+                                                    Click="ReVIctoryPlay_Click"/>
+                                                    <Button x:Name="ReVIctoryStopButton" Content="Stop" MinHeight="44" MinWidth="88" Padding="20,8" Margin="0,0,8,8" IsEnabled="False" Click="ReVIctoryStop_Click">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="IsEnabled" Value="False">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
+                                                </WrapPanel>
+                                                <!-- Getting the release (and, for Darner, preloading): one dock -->
+                                                <WrapPanel Margin="0,4,0,0">
+                                                    <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button x:Name="ReVIctoryInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest victory.exe. Install old lets you pick any release." Click="ReVIctoryInstall_Click"/>
+                                                            <Popup x:Name="ReVIctoryInstallMenu" PlacementTarget="{Binding ElementName=ReVIctoryInstallButton}" Placement="Bottom"
+                                                                   StaysOpen="False" AllowsTransparency="True">
+                                                                <Border Style="{StaticResource MenuSurface}">
+                                                                    <StackPanel MinWidth="170">
+                                                                        <Button Style="{StaticResource MenuItemButton}" Content="Install last"
+                                                                                ToolTip="Downloads the newest victory.exe." Click="ReVIctoryInstallLast_Click"/>
+                                                                        <Button Style="{StaticResource MenuItemButton}" Content="Install old"
+                                                                                ToolTip="Pick any ReVIctory release." Click="ReVIctoryInstallOld_Click"/>
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </Popup>
+                                                            <Button x:Name="ReVIctoryCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="ReVIctoryCheck_Click"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </Border>
                                 <Popup x:Name="ReVIctoryGearMenu" PlacementTarget="{Binding ElementName=ReVIctoryGearButton}" Placement="Left"
                                        HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                    <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <Border Style="{StaticResource MenuSurface}" Margin="0">
                                         <StackPanel MinWidth="200">
-                                            <Button Style="{StaticResource SecondaryButton}" Content="Delete victory.exe in folder"
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Delete victory.exe in folder"
                                                     ToolTip="Deletes the victory.exe in the game folder." Click="ReVIctoryDeleteExe_Click"/>
-                                            <Button Style="{StaticResource SecondaryButton}" Content="Delete everything about ReVIctory" Margin="0,8,0,0"
+                                            <Button Style="{StaticResource MenuItemButton}" Content="Delete everything about ReVIctory"
                                                     ToolTip="Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves)." Click="ReVIctoryDeleteAll_Click"/>
                                         </StackPanel>
                                     </Border>
                                 </Popup>
-                                <TextBlock Text="Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it."
-                                           Style="{StaticResource SubPageIntro}"/>
-                                <!-- Get: state first, then the actions that change it -->
-                                <Border Style="{StaticResource SubPageCard}">
-                                    <StackPanel>
-                                        <TextBlock Text="1. Get ReVIctory" Style="{StaticResource SubPageStepTitle}"/>
-                                        <TextBlock x:Name="ReVIctoryStatusText" Text="" Style="{StaticResource SubPageStatus}"/>
-                                        <WrapPanel>
-                                            <Button x:Name="ReVIctoryInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾"
-                                                    Margin="0,0,8,8" ToolTip="Install last downloads the newest victory.exe. Install old lets you pick any release." Click="ReVIctoryInstall_Click"/>
-                                            <Popup x:Name="ReVIctoryInstallMenu" PlacementTarget="{Binding ElementName=ReVIctoryInstallButton}" Placement="Bottom"
-                                                   StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
-                                                    <StackPanel MinWidth="170">
-                                                        <Button Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,8"
-                                                                ToolTip="Downloads the newest victory.exe." Click="ReVIctoryInstallLast_Click"/>
-                                                        <Button Style="{StaticResource SecondaryButton}" Content="Install old"
-                                                                ToolTip="Pick any ReVIctory release." Click="ReVIctoryInstallOld_Click"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Button x:Name="ReVIctoryCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates"
-                                                    Margin="0,0,8,8" Click="ReVIctoryCheck_Click"/>
-                                            <Button Style="{StaticResource SecondaryButton}" Content="Releases page"
-                                                    Margin="0,0,8,8" Click="ReVIctoryReleases_Click"/>
-
-                                        </WrapPanel>
-                                    </StackPanel>
-                                </Border>
+                                <Border Height="12"/>
                             </StackPanel>
                             <Border MinHeight="280" Style="{StaticResource SubPageConsole}">
-                                <Grid>
+                                <Grid x:Name="ReVIctoryConsole">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <controls:AnsiLogBox x:Name="ReVIctoryLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.Body}" BorderThickness="0"
+                                    <controls:AnsiLogBox x:Name="ReVIctoryLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.BodyMuted}" BorderThickness="0"
                                              IsReadOnly="True" VerticalScrollBarVisibility="Auto"
-                                             FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="12"/>
-                                    <Grid Grid.Row="1" Margin="8,4,8,8">
+                                             FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" Padding="16,12,12,8"/>
+                                    <!-- Input line, as on Launch: a divider, a chevron prompt and a borderless field -->
+                                    <Border Grid.Row="1" Height="1" Background="{DynamicResource Border.Divider}" Margin="16,0" VerticalAlignment="Top"/>
+                                    <Grid Grid.Row="1" Margin="16,6,8,8">
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBox x:Name="ReVIctoryInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="{DynamicResource Surface.FieldAlt}" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Text.Heading}"
-                                                 BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="8,4"
+                                        <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
+                                                   Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox x:Name="ReVIctoryInputBox" FlowDirection="LeftToRight" Grid.Column="1" Background="Transparent" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Accent.Light}"
+                                                 BorderThickness="0" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" VerticalContentAlignment="Center" Padding="0,6"
                                                  KeyDown="ReVIctoryInputBox_KeyDown"/>
-                                        <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="12,4"
+                                        <Button Grid.Column="2" Content="Send" Style="{StaticResource SecondaryButton}" FontSize="{StaticResource Type.Small}" Padding="14,6"
                                                 Margin="8,0,0,0" Click="ReVIctorySend_Click"/>
                                     </Grid>
                                 </Grid>
@@ -1757,23 +1865,6 @@
                         </DockPanel>
                     </ScrollViewer>
                     <!-- Play bar: pinned at the bottom, Launch always in the same place -->
-                    <Border Grid.Row="1" Style="{StaticResource SubPagePlayBar}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock Text="2. Play" Style="{StaticResource SubPageStepTitle}"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button x:Name="ReVIctoryStopButton" Style="{StaticResource SubPageBarButton}" Content="Stop"
-                                        IsEnabled="False" Click="ReVIctoryStop_Click"/>
-                                <Button x:Name="ReVIctoryPlayButton" Style="{StaticResource SubPagePlayButton}" Content="Launch ReVIctory"
-                                        Click="ReVIctoryPlay_Click"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
                 </Grid>
 
                 <!-- VIEW: CNF (a sub-page of Launch)
@@ -1799,7 +1890,7 @@
                                     <Grid Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
                                         <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
                                         <Border x:Name="CnfCardCommunityTint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
-                                        <TextBlock x:Name="CnfCardCommunityIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                        <TextBlock x:Name="CnfCardCommunityIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                    Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -1817,7 +1908,7 @@
                                     <Grid Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
                                         <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
                                         <Border x:Name="CnfCardAmdTint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
-                                        <TextBlock x:Name="CnfCardAmdIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                        <TextBlock x:Name="CnfCardAmdIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                    Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -1835,7 +1926,7 @@
                                     <Grid Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
                                         <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
                                         <Border x:Name="CnfCardOriginalTint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
-                                        <TextBlock x:Name="CnfCardOriginalIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                        <TextBlock x:Name="CnfCardOriginalIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                    Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -1857,7 +1948,7 @@
                                     <Border.Background>
                                         <ImageBrush x:Name="CnfBannerArt" Stretch="UniformToFill"/>
                                     </Border.Background>
-                                    <Border CornerRadius="16" Background="{DynamicResource Surface.BannerEdges}">
+                                    <Border CornerRadius="16">
                                     <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
                                         <Grid Margin="32,20,20,24">
                                             <Grid.RowDefinitions>
@@ -1867,44 +1958,53 @@
                                             </Grid.RowDefinitions>
                                             <Popup x:Name="CnfGearMenu" PlacementTarget="{Binding ElementName=CnfGearButton}" Placement="Left"
                                                    HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                              <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8">
+                                              <Border Style="{StaticResource MenuSurface}" Margin="0">
                                                 <StackPanel MinWidth="200">
-                                                  <Button x:Name="CnfSetDefaultFolderButton" Style="{StaticResource SecondaryButton}" Content="Set default folder" Margin="0,6,0,0" Visibility="Collapsed"
+                                                  <Button x:Name="CnfSetDefaultFolderButton" Style="{StaticResource MenuItemButton}" Content="Set default folder" Visibility="Collapsed"
                                                           ToolTip="Use the standard CNF-Larp folder in your AppData again. Files are not moved." Click="CnfSetDefaultFolder_Click"/>
                                                 </StackPanel>
                                               </Border>
                                             </Popup>
 
                                             <!-- Top: install state -->
-                                            <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" MaxWidth="560"
+                                            <!-- As on Launch: a short state with its colour in a dot; the full line sits under the name -->
+                                            <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
                                                     Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
-                                                <TextBlock x:Name="CnfStatusText" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource Text.Heading}" TextWrapping="Wrap"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="CnfStatusDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="CnfStatePill" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource Text.Heading}"/>
+                                                </StackPanel>
                                             </Border>
 
                                             <!-- The content keeps to the dark left column; the art's logo sits to its right -->
-                                                <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="560">
+                                                <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
                                                 <TextBlock x:Name="CnfBannerName" Text="CNF"
                                                            FontFamily="{DynamicResource Font.Display}"
                                                            FontSize="{StaticResource Type.Display}"
                                                            FontWeight="Bold"
                                                            Foreground="{DynamicResource Text.Heading}"
                                                            TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="CnfHeaderDescription" MaxWidth="480" HorizontalAlignment="Left" Text="Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd."
-                                                           FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"/>
+                                                <DockPanel Margin="0,6,0,0" HorizontalAlignment="Left" LastChildFill="False">
+                                                    <Ellipse x:Name="CnfStatusLineDot" DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                             Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                                    <!-- The version's source sits with the version: GitHub ↗ right after the state -->
+                                                    <Button x:Name="CnfGitHubButton" DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="24" Padding="8,0" Margin="6,0,0,0"
+                                                            FontSize="{StaticResource Type.Small}" VerticalAlignment="Center"
+                                                            Content="GitHub" ToolTip="https://git.gtahub.st/recklessfish/CNF-Larp/" Click="CnfGitHub_Click"/>
+                                                    <TextBlock x:Name="CnfStatusText" Text="" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center"
+                                                               Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+                                                <TextBlock x:Name="CnfHeaderDescription" MaxWidth="470" MaxHeight="36" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"
+                                                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Text="Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd."
+                                                           FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18" Margin="0,4,0,0"/>
                                                 <TextBlock x:Name="CnfManualHintText" FontSize="{StaticResource Type.Small}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
                                                 <TextBlock x:Name="CnfConfigureHintText" FontSize="{StaticResource Type.Body}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
 
                                                 <!-- Play is the primary action; Stop sits beside it -->
-                                                <WrapPanel Margin="0,20,0,0">
-                                                    <Button x:Name="CnfPlaySButton" Style="{StaticResource SubPagePlayButton}" Content="Play Series S" Padding="28,10" Margin="0,0,12,8" Click="CnfPlayS_Click"/>
-                                                    <Button x:Name="CnfPlayXButton" Style="{StaticResource SubPagePlayButton}" Content="Play Series X" Padding="28,10" Margin="0,0,12,8" Click="CnfPlayX_Click"/>
-                                                    <ComboBox x:Name="CnfPlatformBox" Style="{StaticResource ModernComboBox}" Width="150" Height="44" Margin="0,0,12,8" VerticalAlignment="Top" Visibility="Collapsed"
-                                                              SelectionChanged="CnfPlatform_SelectionChanged">
-                                                        <ComboBoxItem Content="Windows-Nvidia"/>
-                                                        <ComboBoxItem Content="Windows-AMD"/>
-                                                        <ComboBoxItem Content="Linux"/>
-                                                    </ComboBox>
+                                                <WrapPanel Margin="0,22,0,0">
+                                                    <Button x:Name="CnfPlaySButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Content="Play Series S" Padding="24,10" Margin="0,0,10,8" Click="CnfPlayS_Click"/>
+                                                    <Button x:Name="CnfPlayXButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Content="Play Series X" Padding="24,10" Margin="0,0,10,8" Click="CnfPlayX_Click"/>
                                                     <!-- Stop only appears while CNF runs; idle, a dimmed button would just be noise on the art -->
                                                     <Button x:Name="CnfStopButton" Content="Stop" MinHeight="44" MinWidth="88" Padding="20,8" Margin="0,0,8,8" IsEnabled="False" Click="CnfStop_Click">
                                                         <Button.Style>
@@ -1918,25 +2018,31 @@
                                                         </Button.Style>
                                                     </Button>
                                                 </WrapPanel>
-                                                <!-- Getting and setting up the version: one quieter, smaller row -->
-                                                <WrapPanel Margin="0,6,0,0">
-                                                    <Button x:Name="CnfInstallButton" Style="{StaticResource BannerButton}" Content="Install ▾" Padding="18,11" Margin="0,0,8,8" Click="CnfInstall_Click"/>
+                                                <!-- Getting and setting up the version: one dock, then the link out -->
+                                                <WrapPanel Margin="0,4,0,0">
+                                                    <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <!-- Which build Install fetches (Larpcity only); then a hairline before the actions -->
+                                                                <ComboBox x:Name="CnfPlatformBox" Style="{StaticResource DockComboBox}" Tag="&#xE7F4;" Visibility="Collapsed"
+                                                                          SelectionChanged="CnfPlatform_SelectionChanged">
+                                                                    <ComboBoxItem Content="Windows-Nvidia"/>
+                                                                    <ComboBoxItem Content="Windows-AMD"/>
+                                                                    <ComboBoxItem Content="Linux"/>
+                                                                </ComboBox>
+                                                            <Border Style="{StaticResource DockDivider}" Visibility="{Binding Visibility, ElementName=CnfPlatformBox}"/>
+                                                            <Button x:Name="CnfInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" Click="CnfInstall_Click"/>
+                                                            <Button x:Name="CnfCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="CnfCheck_Click"/>
+                                                            <Button x:Name="CnfGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Click="CnfGameSettings_Click"/>
+                                                        </StackPanel>
+                                                    </Border>
                                                     <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding ElementName=CnfInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
-                                                      <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                                      <Border Style="{StaticResource MenuSurface}">
                                                         <StackPanel MinWidth="170">
-                                                          <Button x:Name="CnfInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
-                                                          <Button x:Name="CnfInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
+                                                          <Button x:Name="CnfInstallLastButton" Style="{StaticResource MenuItemButton}" Content="Install last" ToolTip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                                          <Button x:Name="CnfInstallOldButton" Style="{StaticResource MenuItemButton}" Content="Install old" ToolTip="Pick any release." Click="CnfInstallOld_Click"/>
                                                         </StackPanel>
                                                       </Border>
                                                     </Popup>
-                                                    <Button x:Name="CnfCheckButton" Style="{StaticResource BannerButton}" Content="Check for updates" Padding="18,11" Margin="0,0,8,8" Click="CnfCheck_Click"/>
-                                                    <Button x:Name="CnfGameSettingsButton" Style="{StaticResource BannerButton}" Padding="18,11" Margin="0,0,8,8" Click="CnfGameSettings_Click">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                            <TextBlock Text="Game Settings" VerticalAlignment="Center"/>
-                                                        </StackPanel>
-                                                    </Button>
-                                                    <Button x:Name="CnfGitHubButton" Style="{StaticResource BannerButton}" Content="GitHub" Padding="18,11" Margin="0,0,8,8" ToolTip="https://git.gtahub.st/recklessfish/CNF-Larp/" Click="CnfGitHub_Click"/>
                                                 </WrapPanel>
                                             </StackPanel>
                                         </Grid>
@@ -1950,12 +2056,12 @@
                                         <TextBlock x:Name="CnfOriginalWarningText" Visibility="Collapsed" FontSize="{StaticResource Type.Body}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="0,0,0,12"
                                                    Text="The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually"/>
                                         <DockPanel>
-                                            <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                            <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
                                             <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
                                                        Text="First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
                                         </DockPanel>
                                         <DockPanel Margin="0,10,0,0">
-                                            <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" Foreground="{DynamicResource Text.Secondary}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                            <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Text.Secondary}" Margin="0,1,12,0" VerticalAlignment="Top"/>
                                             <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
                                                        Text="F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch."/>
                                         </DockPanel>
@@ -1990,18 +2096,25 @@
                                   <RowDefinition Height="Auto"/>
                                   <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <controls:AnsiLogBox x:Name="CnfLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.Body}" BorderThickness="0"
-                                                     IsReadOnly="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="12"/>
-                                <TextBlock x:Name="CnfPromptText" Grid.Row="1" FontFamily="Consolas" FontSize="{StaticResource Type.Body}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}"
-                                           TextWrapping="Wrap" Margin="12,2,12,0" Visibility="Collapsed"/>
-                                <Grid Grid.Row="2" Margin="8,4,8,8">
-                                  <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                  </Grid.ColumnDefinitions>
-                                  <TextBox x:Name="CnfInputBox" FlowDirection="LeftToRight" Grid.Column="0" Background="{DynamicResource Surface.FieldAlt}" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Text.Heading}"
-                                           BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" FontFamily="Consolas" FontSize="{StaticResource Type.Body}" Padding="8,4" KeyDown="CnfInputBox_KeyDown"/>
-                                  <Button Grid.Column="1" Content="Send" Style="{StaticResource PatriotBlueButton}" Padding="12,4" Margin="8,0,0,0" Click="CnfSend_Click"/>
+                                <controls:AnsiLogBox x:Name="CnfLogBox" FlowDirection="LeftToRight" Grid.Row="0" Background="Transparent" Foreground="{DynamicResource Text.BodyMuted}" BorderThickness="0"
+                                                     IsReadOnly="True" VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" Padding="16,12,12,8"/>
+                                <TextBlock x:Name="CnfPromptText" Grid.Row="1" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}"
+                                           TextWrapping="Wrap" Margin="16,2,12,4" Visibility="Collapsed"/>
+                                <!-- Input line, as on Launch: a divider, a chevron prompt and a borderless field -->
+                                <Border Grid.Row="2" Height="1" Background="{DynamicResource Border.Divider}" Margin="16,0" VerticalAlignment="Top"/>
+                                <Grid Grid.Row="2" Margin="16,6,8,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
+                                               Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="CnfInputBox" FlowDirection="LeftToRight" Grid.Column="1" Background="Transparent" Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Accent.Light}"
+                                             BorderThickness="0" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}" VerticalContentAlignment="Center" Padding="0,6"
+                                             KeyDown="CnfInputBox_KeyDown"/>
+                                    <Button Grid.Column="2" Content="Send" Style="{StaticResource SecondaryButton}" FontSize="{StaticResource Type.Small}" Padding="14,6"
+                                            Margin="8,0,0,0" Click="CnfSend_Click"/>
                                 </Grid>
                               </Grid>
                             </Border>
@@ -2017,51 +2130,89 @@
                     </Grid.RowDefinitions>
                     <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                         <StackPanel Margin="0,0,0,4">
-                            <!-- Header: the runner's name, with its overflow menu -->
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource SubPageTitle}">
-                                    <Run Text="FoxHound" FontSize="{StaticResource Type.TitleLarge}" FontWeight="Bold" Foreground="{DynamicResource Text.Heading}"/>
-                                    <Run Text="  by readmet3xt-lab" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Muted}"/>
-                                </TextBlock>
-                            </Grid>
-                            <TextBlock Text="Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."
-                                       Style="{StaticResource SubPageIntro}"/>
-                            <!-- Get: state first, then the actions that change it -->
-                            <Border Style="{StaticResource SubPageCard}">
-                                <StackPanel>
-                                    <TextBlock Text="1. Get FoxHound" Style="{StaticResource SubPageStepTitle}"/>
-                                    <TextBlock x:Name="FoxHoundStatusText" Text="" Style="{StaticResource SubPageStatus}"/>
-                                    <WrapPanel>
-                                        <Button x:Name="FoxHoundInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾"
-                                                Margin="0,0,8,8" ToolTip="Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included." Click="FoxHoundInstall_Click"/>
-                                        <Popup x:Name="FoxHoundInstallMenu" PlacementTarget="{Binding ElementName=FoxHoundInstallButton}" Placement="Bottom"
-                                               StaysOpen="False" AllowsTransparency="True">
-                                            <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
-                                                <StackPanel MinWidth="170">
-                                                    <Button x:Name="FoxHoundInstallLastButton" Style="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,8"
-                                                            ToolTip="Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used." Click="FoxHoundInstallLast_Click"/>
-                                                    <Button x:Name="FoxHoundInstallOldButton" Style="{StaticResource SecondaryButton}" Content="Install old"
-                                                            ToolTip="Pick any FoxHound release, including experimental ones." Click="FoxHoundInstallOld_Click"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </Popup>
-                                        <Button x:Name="FoxHoundCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates"
-                                                Margin="0,0,8,8" Click="FoxHoundCheck_Click"/>
-                                        <Button Style="{StaticResource SecondaryButton}" Content="Releases page"
-                                                Margin="0,0,8,8" Click="FoxHoundReleases_Click"/>
-
-                                    </WrapPanel>
-                                </StackPanel>
+                            <!-- Key-art panel, as on CNF (one runner, so no list beside it): state, name, what Install does, then the actions -->
+                            <Border x:Name="FoxHoundBanner" CornerRadius="16" MinHeight="300">
+                                <Border.Background>
+                                    <ImageBrush x:Name="FoxHoundBannerArt" Stretch="UniformToFill"/>
+                                </Border.Background>
+                                <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
+                                    <Grid Margin="32,20,20,24">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" MinHeight="36"/>
+                                            <RowDefinition Height="*" MinHeight="24"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <!-- Top: a short state, its colour in the dot; the full line sits under the name -->
+                                        <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="FoxHoundPillDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="FoxHoundPill" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Text.Heading}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
+                                            <TextBlock FontFamily="{DynamicResource Font.Display}" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis">
+                                                <Run Text="FoxHound" FontSize="{StaticResource Type.Display}" FontWeight="Bold"/>
+                                                <Run Text="  by readmet3xt-lab" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Secondary}"/>
+                                            </TextBlock>
+                                            <DockPanel Margin="0,6,0,0" HorizontalAlignment="Left" LastChildFill="False">
+                                                <Ellipse x:Name="FoxHoundLineDot" DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                         Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                                <!-- Where the release comes from sits with the release: Releases page ↗ right after the state -->
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="24" Padding="8,0" Margin="6,0,0,0"
+                                                        FontSize="{StaticResource Type.Small}" VerticalAlignment="Center" Content="Releases page" Click="FoxHoundReleases_Click"/>
+                                                <TextBlock x:Name="FoxHoundStatusText" Text="" MaxWidth="520" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                            </DockPanel>
+                                            <TextBlock MaxWidth="470" MaxHeight="36" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" FontSize="{StaticResource Type.Small}"
+                                                       Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18"
+                                                       Text="Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."/>
+                                            <!-- Play is the primary action; Stop appears beside it while the game runs -->
+                                            <WrapPanel Margin="0,22,0,0">
+                                                <Button x:Name="FoxHoundOpenButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Padding="24,10" Margin="0,0,10,8" Content="Open FoxHound"
+                                                ToolTip="Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." Click="FoxHoundOpen_Click"/>
+                                            </WrapPanel>
+                                            <!-- Getting the release (and, for Darner, preloading): one dock -->
+                                            <WrapPanel Margin="0,4,0,0">
+                                                <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button x:Name="FoxHoundInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included." Click="FoxHoundInstall_Click"/>
+                                                        <Popup x:Name="FoxHoundInstallMenu" PlacementTarget="{Binding ElementName=FoxHoundInstallButton}" Placement="Bottom"
+                                                               StaysOpen="False" AllowsTransparency="True">
+                                                            <Border Style="{StaticResource MenuSurface}">
+                                                                <StackPanel MinWidth="170">
+                                                                    <Button x:Name="FoxHoundInstallLastButton" Style="{StaticResource MenuItemButton}" Content="Install last"
+                                                                            ToolTip="Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used." Click="FoxHoundInstallLast_Click"/>
+                                                                    <Button x:Name="FoxHoundInstallOldButton" Style="{StaticResource MenuItemButton}" Content="Install old"
+                                                                            ToolTip="Pick any FoxHound release, including experimental ones." Click="FoxHoundInstallOld_Click"/>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </Popup>
+                                                        <Button x:Name="FoxHoundCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="FoxHoundCheck_Click"/>
+                                                        <Button x:Name="FoxHoundSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Settings" Click="FoxHoundSettings_Click"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Border>
+                            <!-- The in-game tip, as a quiet note under the banner -->
+                            <Border Style="{StaticResource SubPageCard}" Padding="16,12" Margin="0,12,0,12">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="14"
+                                               Foreground="{DynamicResource Text.Secondary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                    <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
+                                               Text="Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more)."/>
+                                </DockPanel>
                             </Border>
                             <!-- FoxHound settings: the same values as its launcher window, written to launcher.ini -->
-                            <Border Style="{StaticResource SubPageCard}">
+                            <Border Style="{StaticResource SubPageCard}" Visibility="Collapsed">
                                                         <Expander x:Name="FoxSettingsExpander" Style="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                                             <Expander.Header>
-                                                                <TextBlock Text="3. Settings" Style="{StaticResource SubPageStepTitle}"/>
+                                                                <TextBlock Text="Settings" Style="{StaticResource SubPageStepTitle}"/>
                                                             </Expander.Header>
                                                         <StackPanel Margin="0,8,0,0">
                                                             <TextBlock x:Name="FoxSettingsInfo" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" Margin="0,0,0,12"/>
@@ -2142,26 +2293,6 @@
                         </StackPanel>
                     </ScrollViewer>
                     <!-- Play bar: pinned at the bottom, Launch always in the same place -->
-                    <Border Grid.Row="1" Style="{StaticResource SubPagePlayBar}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock Text="2. Play" Style="{StaticResource SubPageStepTitle}"/>
-                                <DockPanel Margin="0,4,24,0">
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,3,8,0" VerticalAlignment="Top"/>
-                                    <TextBlock Style="{StaticResource SubPageBarNote}" Margin="0"
-                                               Text="Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more)."/>
-                                </DockPanel>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button x:Name="FoxHoundOpenButton" Style="{StaticResource SubPagePlayButton}" Content="Open FoxHound"
-                                        ToolTip="Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." Click="FoxHoundOpen_Click"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
                 </Grid>
 
                 <!-- VIEW: SAVE (Darner & Victory Based Runners in one page) -->

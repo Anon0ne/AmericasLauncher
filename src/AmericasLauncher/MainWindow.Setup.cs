@@ -174,6 +174,7 @@ public partial class MainWindow
             HomeBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             LaunchBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             CnfBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
+            foreach (var b in new Border[] { NvidiaBanner, FoxHoundBanner, ReVIctoryBanner }) b.SetResourceReference(BackgroundProperty, "Surface.Card");
             return;
         }
         HomeBanner.Background = HomeBannerArt;
@@ -181,15 +182,21 @@ public partial class MainWindow
         CnfBanner.Background = CnfBannerArt;
         // The splash's title sits dead centre, a little above the middle to clear the Quick Play strip.
         PinBannerArt(HomeBanner, HomeBannerArt, art, 1400, 0.5, -28);
-        // Launch and CNF carry text on the left, so their art is pushed right: the logo clears the content column.
-        PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, 0, 240);
-        PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, 0, 240);
+        // Launch, CNF and the runner pages show the whole splash the same way, a little higher so the VI sits mid-banner;
+        // Launch and CNF are narrower (their list sits beside them), so there it moves right to clear the text.
+        PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, -40, 160);
+        PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, -40, 160);
+        foreach (var (banner, brush) in new[] { (NvidiaBanner, NvidiaBannerArt), (FoxHoundBanner, FoxHoundBannerArt), (ReVIctoryBanner, ReVIctoryBannerArt) })
+        {
+            banner.Background = brush;
+            PinBannerArt(banner, brush, art, 1400, 0.5, -40);
+        }
     }
 
     /// <summary>Draws the art at a fixed width (in DIPs), centred in its banner, instead of stretching it to the banner:
     /// resizing the window then only shows more or less of its sides, and nothing zooms or drifts.</summary>
     private static void PinBannerArt(FrameworkElement host, System.Windows.Media.ImageBrush brush,
-                                     System.Windows.Media.ImageSource src, double width, double anchorY, double shiftY, double shiftX = 0,
+                                     System.Windows.Media.ImageSource src, double baseWidth, double anchorY, double shiftY, double shiftX = 0,
                                      Rect? crop = null)
     {
         var box = crop ?? new Rect(0, 0, 1, 1);   // the part of the picture to show, in 0..1 units
@@ -197,11 +204,16 @@ public partial class MainWindow
         brush.Viewbox = box;
         brush.Stretch = System.Windows.Media.Stretch.Fill;
         brush.ViewportUnits = System.Windows.Media.BrushMappingMode.Absolute;
-        var height = src.Width > 0 ? width * (src.Height * box.Height) / (src.Width * box.Width) : width * 9 / 16;
+        var ratio = src.Width > 0 ? (src.Height * box.Height) / (src.Width * box.Width) : 9.0 / 16;
         void Place()
         {
             var w = host.ActualWidth; var h = host.ActualHeight;
             if (w <= 0 || h <= 0) return;
+            // Fixed size, but always wide enough to run past both edges of the banner (shift included, plus a bleed
+            // that hides the splash's own dark outer frame), so the art never stops short of the card's edge.
+            const double bleed = 24;
+            var width = Math.Max(Math.Max(baseWidth, w + 2 * Math.Abs(shiftX) + 2 * bleed), (h + 2 * bleed) / ratio);
+            var height = width * ratio;
             // anchorY: 0 = top edge, 0.5 = centred, 1 = bottom edge
             brush.Viewport = new Rect((w - width) / 2 + shiftX, (h - height) * anchorY + shiftY, width, height);
         }
