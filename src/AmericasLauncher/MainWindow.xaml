@@ -175,6 +175,47 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- Release Notes timeline stop: a dot on the thread, the version beside it -->
+        <Style x:Key="ReleaseVersionItem" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+            <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Root" Margin="28,0,4,0" CornerRadius="8" Background="Transparent" Padding="10,0,10,0">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                            </Border>
+                            <!-- The stop on the thread: a small filled dot; the selected one is accent with a soft halo -->
+                            <Ellipse x:Name="Halo" Width="17" Height="17" HorizontalAlignment="Left" Margin="7,0,0,0"
+                                     Fill="{DynamicResource Accent.Light}" Opacity="0.18" Visibility="Collapsed"/>
+                            <Ellipse x:Name="Dot" Width="7" Height="7" HorizontalAlignment="Left" Margin="12,0,0,0"
+                                     Fill="{DynamicResource Border.Strong}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Hover}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource Text.Secondary}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Checked}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+                                <Setter TargetName="Halo" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource Accent.Light}"/>
+                                <Setter TargetName="Dot" Property="Width" Value="9"/>
+                                <Setter TargetName="Dot" Property="Height" Value="9"/>
+                                <Setter TargetName="Dot" Property="Margin" Value="11,0,0,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <!-- Sidebar category labels: small, quiet, sentence case -->
         <Style x:Key="NavCategoryLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="{StaticResource Type.Caption}"/>
@@ -1577,13 +1618,47 @@
                 </Grid>
 
                 <!-- VIEW: RELEASE NOTES (moved here from the Home page) -->
-                <ScrollViewer x:Name="ReleaseNotesView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <!-- A reading column: one card per release, newest first (built in LoadReleaseNotes) -->
-                    <StackPanel MaxWidth="760" HorizontalAlignment="Left" Margin="0,0,0,16">
-                        <TextBlock Text="Release Notes" Style="{StaticResource PageTitle}" Margin="0,0,0,24"/>
-                        <StackPanel x:Name="ReleaseNotesPanel" FlowDirection="LeftToRight"/>
-                    </StackPanel>
-                </ScrollViewer>
+                <!-- RELEASE NOTES: a version timeline on the left, the chosen release on the right.
+                     The notes are still the release-notes/*.md files; LoadReleaseNotes only reads them into
+                     areas (the "CNF:" before each line), links, bold and code, and draws them. -->
+                <Grid x:Name="ReleaseNotesView" Visibility="Collapsed" Margin="0,0,24,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Release Notes" Style="{StaticResource PageTitle}" Margin="0,0,0,20"/>
+                    <Grid x:Name="ReleaseNotesPanel" Grid.Row="1" FlowDirection="LeftToRight">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="216"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Timeline: one stop per version, newest first, with a thread running through the dots -->
+                        <Grid>
+                            <!-- Fade the list out at its top and bottom edges so it reads as scrolling, not cut off -->
+                            <Grid.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00000000" Offset="0"/>
+                                    <GradientStop Color="#FF000000" Offset="0.02"/>
+                                    <GradientStop Color="#FF000000" Offset="0.94"/>
+                                    <GradientStop Color="#00000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Grid.OpacityMask>
+                            <Border Width="1" HorizontalAlignment="Left" Margin="15,0,0,0" Background="{DynamicResource Border.Divider}"/>
+                            <ListBox x:Name="ReleaseVersionList" Background="Transparent" BorderThickness="0" Padding="0"
+                                     VirtualizingPanel.IsVirtualizing="False"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     SelectionChanged="ReleaseVersionList_SelectionChanged"
+                                     ItemContainerStyle="{StaticResource ReleaseVersionItem}"/>
+                        </Grid>
+                        <!-- Reading pane: the selected release -->
+                        <Border Grid.Column="2" Background="{DynamicResource Surface.Card}" CornerRadius="14" ClipToBounds="True">
+                            <ScrollViewer x:Name="ReleaseReader" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="ReleaseReaderContent" Margin="44,40,44,40" MaxWidth="840" HorizontalAlignment="Stretch"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
 
                 <!-- VIEW 2: PORT STATUS (the top 10 of "The race" on portwatch-vi.xyz) -->
                 <Grid x:Name="PortStatusView" Visibility="Collapsed">

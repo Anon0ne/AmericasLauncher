@@ -1364,73 +1364,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // ---- Home: every release note ---------------------------------------------------------------------------------
-
-    private bool _releaseNotesLoaded;
-
-    private void LoadReleaseNotes()
-    {
-        if (_releaseNotesLoaded) return;
-        _releaseNotesLoaded = true;
-        try
-        {
-            var asm = typeof(MainWindow).Assembly;
-            var notes = asm.GetManifestResourceNames()
-                .Where(n => n.StartsWith("relnotes/", StringComparison.Ordinal) && n.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
-                .Select(n =>
-                {
-                    var tag = Path.GetFileNameWithoutExtension(n["relnotes/".Length..]);
-                    Version.TryParse(tag.TrimStart('v', 'V'), out var v);
-                    return (Name: n, Tag: tag, Version: v ?? new Version(0, 0));
-                })
-                .OrderByDescending(n => n.Version)
-                .ToList();
-
-            foreach (var note in notes)
-            {
-                using var stream = asm.GetManifestResourceStream(note.Name);
-                if (stream == null) continue;
-                using var reader = new StreamReader(stream);
-                var lines = new List<string>();
-                foreach (var raw in reader.ReadToEnd().Split('\n'))
-                {
-                    var line = raw.TrimEnd('\r');
-                    if (line.StartsWith("Installation:", StringComparison.OrdinalIgnoreCase) ||
-                        line.StartsWith("Disclaimer:", StringComparison.OrdinalIgnoreCase) ||
-                        line.StartsWith("What's new", StringComparison.OrdinalIgnoreCase)) continue;
-                    line = line.Replace("**", "").Replace("`", "");
-                    var trimmed = line.TrimStart();
-                    if (trimmed.StartsWith("- "))
-                        line = new string(' ', line.Length - trimmed.Length) + "•  " + trimmed[2..];
-                    lines.Add(line);
-                }
-                var body = string.Join(Environment.NewLine, lines).Trim();
-
-                // One card per release: the version as its heading, then one paragraph per line with room between them.
-                var release = new StackPanel();
-                release.Children.Add(new System.Windows.Controls.TextBlock
-                {
-                    Text = note.Tag,
-                    FontSize = 18,
-                    FontWeight = FontWeights.SemiBold,
-                    Foreground = ThemeBrushes.Get("Text.Heading"),
-                    Margin = new Thickness(0, 0, 0, 12)
-                });
-                foreach (var paragraph in body.Split(Environment.NewLine).Where(p => p.Trim().Length > 0))
-                    release.Children.Add(new System.Windows.Controls.TextBlock
-                    {
-                        Text = paragraph,
-                        FontSize = 13,
-                        LineHeight = 20,
-                        TextWrapping = TextWrapping.Wrap,
-                        Foreground = ThemeBrushes.Get("Text.Body"),
-                        Margin = new Thickness(0, 0, 0, 8)
-                    });
-                ReleaseNotesPanel.Children.Add(new Border { Style = (Style)FindResource("SubPageCard"), Child = release });
-            }
-        }
-        catch { /* release notes are optional */ }
-    }
+    // Release Notes: see MainWindow.ReleaseNotes.cs
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
