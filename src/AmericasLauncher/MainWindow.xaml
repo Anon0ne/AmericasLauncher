@@ -2583,7 +2583,7 @@
                             <TextBlock Text="Folders" Style="{StaticResource PageTitle}" VerticalAlignment="Center"/>
                             <Button x:Name="FoldersRefreshButton" Grid.Column="1" Style="{StaticResource SubPageGearButton}"
                                     ToolTip="Refresh" Click="FoldersRefresh_Click">
-                                <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"/>
+                                <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
                             </Button>
                         </Grid>
                         <!-- One row per runner: name, build and folder on the left, its actions on the right (built in AddFolderSection) -->
