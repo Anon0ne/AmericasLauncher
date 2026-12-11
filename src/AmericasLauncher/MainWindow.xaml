@@ -2376,127 +2376,197 @@
                 </Grid>
 
                 <!-- VIEW: SAVE (Darner & Victory Based Runners in one page) -->
-                <ScrollViewer x:Name="SaveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <!-- At least as tall as the view, so the save list fills the height -->
-                    <Grid MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+                <ScrollViewer x:Name="SaveView" Visibility="Collapsed" Margin="0,0,24,0" VerticalScrollBarVisibility="Disabled">
+                    <!-- The page fills the window: two panels of the same height, each scrolls inside itself -->
+                    <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                        <StackPanel Grid.Row="0" Margin="0,0,0,20">
                             <TextBlock Text="Save" Style="{StaticResource PageTitle}"/>
                             <DockPanel Margin="0,6,0,0">
-                                <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,3,8,0" VerticalAlignment="Top"/>
+                                <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12" Foreground="{DynamicResource Text.Secondary}" Margin="0,3,8,0" VerticalAlignment="Top"/>
                                 <TextBlock Text="All Victory-based runners support this page." Style="{StaticResource PageNote}"/>
                             </DockPanel>
                         </StackPanel>
-                        <Grid Grid.Row="1">
+                        <Grid Grid.Row="1" Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*" MinWidth="420"/>
+                                <ColumnDefinition Width="16"/>
                                 <ColumnDefinition Width="400"/>
                             </Grid.ColumnDefinitions>
-                            <!-- The save library: actions on top, the list fills the card -->
-                            <Border Grid.Column="0" Style="{StaticResource SubPageCard}" Margin="0">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top">
-                                        <TextBlock Text="Auto Save" Style="{StaticResource SubPageStepTitle}"/>
-                                        <TextBlock Text="Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both."
-                                                   FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" Margin="0,4,0,16"/>
-                                        <WrapPanel Margin="0,0,0,4">
-                                            <Button x:Name="AutoSaveInstallButton" Style="{StaticResource PatriotRedButton}" Content="Install" Padding="24,8" Margin="0,0,8,8" Click="AutoSaveInstall_Click"/>
-                                            <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource SecondaryButton}" Content="Re-Save" IsEnabled="False" Margin="0,0,8,8" Click="AutoSaveReSave_Click"/>
-                                            <Button x:Name="AutoSaveExportImportButton" Style="{StaticResource SecondaryButton}" Content="Export/Import ▾"
-                                                    Margin="0,0,8,8" ToolTip="Export a save from this PC into a local zip, or import one back." Click="AutoSaveExportImport_Click"/>
-                                            <Popup x:Name="AutoSaveExportImportMenu" PlacementTarget="{Binding ElementName=AutoSaveExportImportButton}" Placement="Bottom"
-                                                   StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
-                                                    <StackPanel MinWidth="170">
-                                                        <Button Style="{StaticResource SecondaryButton}" Content="Export Save" Margin="0,0,0,8" Click="AutoSaveExport_Click"/>
-                                                        <Button Style="{StaticResource SecondaryButton}" Content="Import Save" Click="AutoSaveImport_Click"/>
+                            <!-- The save library: what it is, the actions, then the list in a sunken well -->
+                            <Border Grid.Column="0" Style="{StaticResource FolderListCard}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border Style="{StaticResource PanelHeader}">
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Margin="0,0,24,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="Auto Save" Style="{StaticResource PanelTitle}"/>
+                                                        <Border Style="{StaticResource CountPill}">
+                                                            <TextBlock Text="{Binding Items.Count, ElementName=AutoSaveListBox}" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Secondary}"/>
+                                                        </Border>
                                                     </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                            <Button x:Name="AutoSaveDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete"
-                                                    IsEnabled="False" Margin="0,0,8,8"
-                                                    ToolTip="Delete the selected local save. GitHub saves cannot be deleted." Click="AutoSaveDelete_Click"/>
-                                        </WrapPanel>
-                                        <TextBlock x:Name="AutoSaveInfoText" Style="{StaticResource SubPageStatus}" FontSize="{StaticResource Type.Small}" Margin="0,4,0,12"/>
-                                    </StackPanel>
-                                    <ListBox x:Name="AutoSaveListBox" Style="{StaticResource SaveListStyle}" ItemContainerStyle="{StaticResource SaveListItem}" MinHeight="240"
-                                             SelectionChanged="AutoSaveListBox_SelectionChanged">
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <DockPanel>
-                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding InstalledOn}" Foreground="{DynamicResource Status.SuccessText}" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0"/>
-                                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Text.Body}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                                                </DockPanel>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
-                                </DockPanel>
+                                                    <TextBlock Text="Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both."
+                                                               Style="{StaticResource PanelNote}"/>
+                                                </StackPanel>
+                                                <!-- Toolbar: quiet actions, then the one primary action at the end -->
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2,0,0">
+                                                    <Button x:Name="AutoSaveReSaveButton" Style="{StaticResource CompactDockButton}" Tag="&#xE74E;" Content="Re-Save" IsEnabled="False" Click="AutoSaveReSave_Click"/>
+                                                    <Button x:Name="AutoSaveExportImportButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8AB;" Content="Export/Import ▾"
+                                                            ToolTip="Export a save from this PC into a local zip, or import one back." Click="AutoSaveExportImport_Click"/>
+                                                    <Popup x:Name="AutoSaveExportImportMenu" PlacementTarget="{Binding ElementName=AutoSaveExportImportButton}" Placement="Bottom"
+                                                               StaysOpen="False" AllowsTransparency="True">
+                                                            <Border Style="{StaticResource MenuSurface}">
+                                                                <StackPanel MinWidth="170">
+                                                                    <Button Style="{StaticResource MenuItemButton}" Content="Export Save" Click="AutoSaveExport_Click"/>
+                                                                    <Button Style="{StaticResource MenuItemButton}" Content="Import Save" Click="AutoSaveImport_Click"/>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </Popup>
+                                                    <Button x:Name="AutoSaveDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" IsEnabled="False" Margin="2,0,0,0"
+                                                            ToolTip="Delete the selected local save. GitHub saves cannot be deleted." Click="AutoSaveDelete_Click"/>
+                                                    <Button x:Name="AutoSaveInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install" ContentTemplate="{StaticResource DownloadIconContent}"
+                                                            Height="34" Margin="12,0,0,0" Click="AutoSaveInstall_Click"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock x:Name="AutoSaveInfoText" Style="{StaticResource PanelStatus}" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="1" Style="{StaticResource PanelWell}" Margin="12,16,12,12" Padding="6">
+                                        <ListBox x:Name="AutoSaveListBox" Style="{StaticResource SaveListStyle}" ItemContainerStyle="{StaticResource SaveListItem}"
+                                                 SelectionChanged="AutoSaveListBox_SelectionChanged">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel>
+                                                        <Border x:Name="Tile" DockPanel.Dock="Left" Width="32" Height="32" CornerRadius="8" Background="{DynamicResource Surface.Card}" Margin="0,0,12,0">
+                                                            <TextBlock x:Name="TileIcon" Text="&#xE74E;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display"
+                                                                       FontSize="14" Foreground="{DynamicResource Text.Tertiary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <Border x:Name="Installed" DockPanel.Dock="Right" Background="{DynamicResource Status.SuccessSurface}" CornerRadius="10" Padding="9,2,9,3" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="&#xE73E;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="10"
+                                                                           Foreground="{DynamicResource Status.SuccessText}" VerticalAlignment="Center" Margin="0,1,6,0"/>
+                                                                <TextBlock Text="{Binding InstalledOn}" Foreground="{DynamicResource Status.SuccessText}" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Text.Body}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    </DockPanel>
+                                                    <DataTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding InstalledOn}" Value="">
+                                                            <Setter TargetName="Installed" Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding InstalledOn}" Value="{x:Null}">
+                                                            <Setter TargetName="Installed" Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                            <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Accent.BlueSoft}"/>
+                                                            <Setter TargetName="TileIcon" Property="Foreground" Value="{DynamicResource Accent.Light}"/>
+                                                        </DataTrigger>
+                                                    </DataTemplate.Triggers>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Border>
+                                </Grid>
                             </Border>
-                            <!-- Each runner's save folder, always open: one row each -->
-                            <Border Grid.Column="2" Style="{StaticResource FolderListCard}" VerticalAlignment="Top">
-                                <StackPanel>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Darner Save folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="SavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="SaveOpenButton" Content="Open save folder" Click="SaveOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="SaveRefresh_Click"/>
-                                            </WrapPanel>
-                                            <TextBlock x:Name="SaveInfoText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,10,0,0"/>
-                                        </StackPanel>
+                            <!-- Where each runner keeps its saves: one compact row each -->
+                            <Border Grid.Column="2" Style="{StaticResource FolderListCard}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border Style="{StaticResource PanelHeader}" Padding="20,20,20,12">
+                                        <TextBlock Text="Folders" Style="{StaticResource PanelTitle}"/>
                                     </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="VIctory Based Runners Save folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="SaveVicPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="SaveVicOpenButton" Content="Open save folder" Click="SaveVicOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="SaveVicRefresh_Click"/>
-                                            </WrapPanel>
-                                            <TextBlock x:Name="SaveVicInfoText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,10,0,0"/>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Original CNF save folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="CnfSavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="CnfSaveOpenButton" Content="Open save folder" Click="CnfSaveOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Larpcity (Community) save folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="CnfCommunitySavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="CnfCommunitySaveOpenButton" Content="Open save folder" Click="CnfCommunitySaveOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}" BorderThickness="0">
-                                        <StackPanel>
-                                            <TextBlock Text="Larp-AMD save folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="CnfAmdSavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="CnfAmdSaveOpenButton" Content="Open save folder" Click="CnfAmdSaveOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="0,0,0,8">
+                                        <Border Style="{StaticResource FolderRow}" BorderThickness="0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="SaveOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="SaveOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="SaveRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=SaveOpenButton}"/>
+                                                    <TextBlock Text="Darner Save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="SavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock x:Name="SaveInfoText" Style="{StaticResource FolderRowNote}" Foreground="{DynamicResource Status.Attention}" Margin="20,6,0,0" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="SaveVicOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="SaveVicOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="SaveVicRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=SaveVicOpenButton}"/>
+                                                    <TextBlock Text="VIctory Based Runners Save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="SaveVicPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock x:Name="SaveVicInfoText" Style="{StaticResource FolderRowNote}" Foreground="{DynamicResource Status.Attention}" Margin="20,6,0,0" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="CnfSaveOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="CnfSaveOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfSaveRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=CnfSaveOpenButton}"/>
+                                                    <TextBlock Text="Original CNF save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="CnfSavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="CnfCommunitySaveOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="CnfCommunitySaveOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfSaveRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=CnfCommunitySaveOpenButton}"/>
+                                                    <TextBlock Text="Larpcity (Community) save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="CnfCommunitySavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="CnfAmdSaveOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="CnfAmdSaveOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfSaveRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=CnfAmdSaveOpenButton}"/>
+                                                    <TextBlock Text="Larp-AMD save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="CnfAmdSavePathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                    </ScrollViewer>
+                                </Grid>
                             </Border>
                         </Grid>
                     </Grid>
@@ -2522,146 +2592,211 @@
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
-                <ScrollViewer x:Name="ModsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="ModsView" Visibility="Collapsed" Margin="0,0,24,0" VerticalScrollBarVisibility="Disabled">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                        <StackPanel Grid.Row="0" Margin="0,0,0,20">
                             <TextBlock Text="Mods" Style="{StaticResource PageTitle}"/>
                         </StackPanel>
-                        <Grid Grid.Row="1">
+                        <Grid Grid.Row="1" Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*" MinWidth="420"/>
+                                <ColumnDefinition Width="16"/>
                                 <ColumnDefinition Width="400"/>
                             </Grid.ColumnDefinitions>
-                            <!-- Auto Mod Installer: a list of mods (see MainWindow.WorldSmith.cs) -->
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="Auto Mod Installer" Style="{StaticResource SubPageStepTitle}" Margin="0,0,0,12"/>
-                                <!-- One notice covers every mod below: clear, not alarming -->
-                                <Border Background="{DynamicResource Status.DangerSurface}" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" Foreground="{DynamicResource Status.DangerText}" Margin="0,1,12,0" VerticalAlignment="Top"/>
-                                        <TextBlock FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" TextWrapping="Wrap" LineHeight="19"
-                                                   Text="WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it."/>
-                                    </DockPanel>
-                                </Border>
-                                <Border Style="{StaticResource SubPageCard}">
-                                    <StackPanel>
-                                        <TextBlock Text="World Smith Trainer VI" Style="{StaticResource SubPageStepTitle}"/>
-                                        <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included."
-                                                   FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                        <WrapPanel Margin="0,16,0,0">
-                                            <Button x:Name="WorldSmithInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,8,8" Click="WorldSmithInstallMenu_Click"/>
-                                            <Popup x:Name="WorldSmithInstallMenu" PlacementTarget="{Binding ElementName=WorldSmithInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
-                                              <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                            <!-- Auto Mod Installer: one notice for every mod, then a section per mod (see MainWindow.WorldSmith.cs) -->
+                            <Border Grid.Column="0" Style="{StaticResource FolderListCard}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border Style="{StaticResource PanelHeader}" Padding="24,22,24,6">
+                                        <StackPanel>
+                                            <TextBlock Text="Auto Mod Installer" Style="{StaticResource PanelTitle}"/>
+                                            <Border Background="{DynamicResource Status.DangerSurface}" CornerRadius="10" Padding="14,12" Margin="0,14,0,0">
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="15" Foreground="{DynamicResource Status.DangerText}" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                                                    <TextBlock FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" TextWrapping="Wrap" LineHeight="18"
+                                                               Text="WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it."/>
+                                                </DockPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <Border Padding="24,20,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0">
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Margin="0,0,24,0">
+                                                            <TextBlock Text="World Smith Trainer VI" Style="{StaticResource SubPageStepTitle}"/>
+                                                    <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included." Style="{StaticResource PanelNote}"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                                        <Button x:Name="WorldSmithCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="WorldSmithCheck_Click"/>
+                                                        <Button x:Name="WorldSmithGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="WorldSmithGitHub_Click"/>
+                                                        <Button x:Name="WorldSmithDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" Click="WorldSmithDelete_Click"/>
+                                                        <Button x:Name="WorldSmithInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install ▾" ContentTemplate="{StaticResource MenuLabelContent}"
+                                                                Height="34" Margin="12,0,0,0" Click="WorldSmithInstallMenu_Click"/>
+                                                        <Popup x:Name="WorldSmithInstallMenu" PlacementTarget="{Binding ElementName=WorldSmithInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                                              <Border Style="{StaticResource MenuSurface}">
                                                 <StackPanel MinWidth="170">
-                                                  <Button Style="{StaticResource SecondaryButton}" Content="Install" Margin="0,0,0,8" ToolTip="Downloads the newest worldsmith.dll." Click="WorldSmithInstallLatest_Click"/>
-                                                  <Button Style="{StaticResource SecondaryButton}" Content="Install old" ToolTip="Pick any release." Click="WorldSmithInstallOld_Click"/>
+                                                  <Button Style="{StaticResource MenuItemButton}" Content="Install" ToolTip="Downloads the newest worldsmith.dll." Click="WorldSmithInstallLatest_Click"/>
+                                                  <Button Style="{StaticResource MenuItemButton}" Content="Install old" ToolTip="Pick any release." Click="WorldSmithInstallOld_Click"/>
                                                 </StackPanel>
                                               </Border>
                                             </Popup>
-                                            <Button x:Name="WorldSmithCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,8,8" Click="WorldSmithCheck_Click"/>
-                                            <Button x:Name="WorldSmithGitHubButton" Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,8,8" Click="WorldSmithGitHub_Click"/>
-                                            <Button x:Name="WorldSmithDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete" Margin="0,0,8,8" Click="WorldSmithDelete_Click"/>
-                                        </WrapPanel>
-                                        <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,8,0,12"/>
-                                        <TextBlock x:Name="WorldSmithStatusText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
-                                        <TextBlock x:Name="WorldSmithRunnersText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,4,0,0" Text="Not installed for any runner."/>
-                                    </StackPanel>
-                                </Border>
-                                <Border Style="{StaticResource SubPageCard}">
-                                    <StackPanel>
-                                        <TextBlock Text="MFG Unlocker for Nvidia" Style="{StaticResource SubPageStepTitle}"/>
-                                        <TextBlock Text="Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards!"
-                                                   FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                        <WrapPanel Margin="0,16,0,0">
-                                            <Button x:Name="MfgInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,8,8" Click="MfgInstallMenu_Click"/>
-                                            <Popup x:Name="MfgInstallMenu" PlacementTarget="{Binding ElementName=MfgInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
-                                              <Border Background="{DynamicResource Surface.Tile}" BorderBrush="{DynamicResource Border.Card}" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                                    </StackPanel>
+                                                    </Grid>
+                                                    <DockPanel Margin="0,12,0,0">
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <StackPanel>
+                                                            <TextBlock x:Name="WorldSmithRunnersText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Text="Not installed for any runner."/>
+                                                            <TextBlock x:Name="WorldSmithStatusText" Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" Margin="0,4,0,0"/>
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Padding="24,20,24,22" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0,1,0,0">
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Margin="0,0,24,0">
+                                                            <TextBlock Text="MFG Unlocker for Nvidia" Style="{StaticResource SubPageStepTitle}"/>
+                                                    <TextBlock Text="Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards!" Style="{StaticResource PanelNote}"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                                        <Button x:Name="MfgCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="MfgCheck_Click"/>
+                                                        <Button x:Name="MfgGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" Click="MfgGitHub_Click"/>
+                                                        <Button x:Name="MfgDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Delete" Margin="2,0,0,0" Click="MfgDelete_Click"/>
+                                                        <Button x:Name="MfgInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install ▾" ContentTemplate="{StaticResource MenuLabelContent}"
+                                                                Height="34" Margin="12,0,0,0" Click="MfgInstallMenu_Click"/>
+                                                        <Popup x:Name="MfgInstallMenu" PlacementTarget="{Binding ElementName=MfgInstallButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                                              <Border Style="{StaticResource MenuSurface}">
                                                 <StackPanel MinWidth="170">
-                                                  <Button Style="{StaticResource SecondaryButton}" Content="Install" Margin="0,0,0,8" Click="MfgInstallLatest_Click"/>
-                                                  <Button Style="{StaticResource SecondaryButton}" Content="Install old" Click="MfgInstallOld_Click"/>
+                                                  <Button Style="{StaticResource MenuItemButton}" Content="Install" Click="MfgInstallLatest_Click"/>
+                                                  <Button Style="{StaticResource MenuItemButton}" Content="Install old" Click="MfgInstallOld_Click"/>
                                                 </StackPanel>
                                               </Border>
                                             </Popup>
-                                            <Button x:Name="MfgCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,8,8" Click="MfgCheck_Click"/>
-                                            <Button x:Name="MfgGitHubButton" Style="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,8,8" Click="MfgGitHub_Click"/>
-                                            <Button x:Name="MfgDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete" Margin="0,0,8,8" Click="MfgDelete_Click"/>
-                                        </WrapPanel>
-                                        <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,8,0,12"/>
-                                        <TextBlock x:Name="MfgStatusText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
-                                        <TextBlock x:Name="MfgRunnersText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,4,0,0" Text="Not installed for any runner."/>
+                                                    </StackPanel>
+                                                    </Grid>
+                                                    <DockPanel Margin="0,12,0,0">
+                                                        <TextBlock DockPanel.Dock="Left" Text="&#xE7B8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="13"
+                                                                   Foreground="{DynamicResource Text.Tertiary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                                        <StackPanel>
+                                                            <TextBlock x:Name="MfgRunnersText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Text="Not installed for any runner."/>
+                                                            <TextBlock x:Name="MfgStatusText" Style="{StaticResource PanelStatus}" Foreground="{DynamicResource Text.Muted}" Margin="0,4,0,0"/>
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+                            <!-- Where each runner loads mods from: one compact row each -->
+                            <Border Grid.Column="2" Style="{StaticResource FolderListCard}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border Style="{StaticResource PanelHeader}" Padding="20,20,20,12">
+                                        <TextBlock Text="Folders" Style="{StaticResource PanelTitle}"/>
+                                    </Border>
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="0,0,0,8">
+                                        <Border Style="{StaticResource FolderRow}" BorderThickness="0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsOpenButton}"/>
+                                                    <TextBlock Text="Darner Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsVicOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsVicOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsVicRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsVicClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsVicOpenButton}"/>
+                                                    <TextBlock Text="VIctory Based Runners Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsVicPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="CnfModsOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="CnfModsOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfModsRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="CnfModsClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=CnfModsOpenButton}"/>
+                                                    <TextBlock Text="Original CNF Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock Text="Mods for Original CNF do not work yet. This has not been tested." Style="{StaticResource FolderRowNote}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" Margin="20,6,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsCommunityOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsCommunityOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsCommunityRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsCommunityClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsCommunityOpenButton}"/>
+                                                    <TextBlock Text="Larpcity (Community) Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsCommunityPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="ModsAmdOpenButton" Tag="&#xE838;" ToolTip="Open mods folder" Click="ModsAmdOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="ModsAmdRefresh_Click"/>
+                                                        <Button Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Clear all mods" Click="ModsAmdClear_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=ModsAmdOpenButton}"/>
+                                                    <TextBlock Text="Larp-AMD Mods Folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="ModsAmdPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                            </StackPanel>
+                                        </Border>
                                     </StackPanel>
-                                </Border>
-                            </StackPanel>
-                            <!-- Each runner's mods folder, always open: one row each -->
-                            <Border Grid.Column="2" Style="{StaticResource FolderListCard}" VerticalAlignment="Top">
-                                <StackPanel>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Darner Mods Folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="ModsPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="ModsOpenButton" Content="Open mods folder" Click="ModsOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="ModsRefresh_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Clear all mods" Click="ModsClear_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="VIctory Based Runners Mods Folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="ModsVicPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="ModsVicOpenButton" Content="Open mods folder" Click="ModsVicOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="ModsVicRefresh_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Clear all mods" Click="ModsVicClear_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Original CNF Mods Folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBlock Text="Mods for Original CNF do not work yet. This has not been tested." FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Status.DangerText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                                            <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="CnfModsOpenButton" Content="Open mods folder" Click="CnfModsOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="CnfModsRefresh_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Clear all mods" Click="CnfModsClear_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}">
-                                        <StackPanel>
-                                            <TextBlock Text="Larpcity (Community) Mods Folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="ModsCommunityPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="ModsCommunityOpenButton" Content="Open mods folder" Click="ModsCommunityOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="ModsCommunityRefresh_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Clear all mods" Click="ModsCommunityClear_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource FolderRow}" BorderThickness="0">
-                                        <StackPanel>
-                                            <TextBlock Text="Larp-AMD Mods Folder" Style="{StaticResource FolderRowTitle}"/>
-                                            <TextBlock Text="The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here." Style="{StaticResource FolderRowNote}"/>
-                                            <TextBox x:Name="ModsAmdPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
-                                            <WrapPanel>
-                                                <Button Style="{StaticResource FolderRowButton}" x:Name="ModsAmdOpenButton" Content="Open mods folder" Click="ModsAmdOpen_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Refresh" Click="ModsAmdRefresh_Click"/>
-                                                <Button Style="{StaticResource FolderRowButton}" Content="Clear all mods" Click="ModsAmdClear_Click"/>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
+                                    </ScrollViewer>
+                                </Grid>
                             </Border>
                         </Grid>
                     </Grid>
