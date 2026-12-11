@@ -79,6 +79,7 @@ public partial class MainWindow : Window
         ApplyCustomRunnerNames();
         RunnerService.CustomRunnersRoot = _config.CustomRunnersDir;
         RunnerService.CustomCacheRoot = _config.CustomCacheDir;
+        RunnerService.VodkaRoot = _config.VodkaRoot;
 
         MigrateAddedCustomRunners();
         RebuildLaunchList();   // fills the Launch list and selects the saved runner

@@ -82,6 +82,8 @@ public sealed class AppConfig
     public string? PendingUpdateVersion { get; set; }
     public string CustomRunnersDir { get; set; } = "";
     public string CustomCacheDir { get; set; } = "";
+    /// <summary>Vodka's folder (data and cache). Empty = %LOCALAPPDATA%\larp.</summary>
+    public string VodkaRoot { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
     public string OneClickCnfConsole { get; set; } = "";
     public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";

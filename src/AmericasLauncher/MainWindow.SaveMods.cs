@@ -218,9 +218,9 @@ public partial class MainWindow
 
     private string? _vicSavesFolder;
 
-    /// <summary>Vodka's data folder: %LOCALAPPDATA%\larp\data (its saves are data\TITLE_ID\saves).</summary>
+    /// <summary>Vodka's data folder: <Vodka folder>\data (default %LOCALAPPDATA%\larp\data) (its saves are data\TITLE_ID\saves).</summary>
     private static string VodkaDataHome() =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp", "data");
+        Path.Combine(RunnerService.VodkaRootDirectory, "data");
 
     private string? _vodkaSavesFolder;
 

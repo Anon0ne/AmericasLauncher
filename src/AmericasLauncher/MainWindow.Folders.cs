@@ -41,6 +41,9 @@ public partial class MainWindow
             () => { NvidiaChangeFolder_Click(this, new RoutedEventArgs()); Refresh(); },
             () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", f => _config.NvidiaFolder = f));
 
+        // Vodka: its pipeline / shader cache (larp\cache). Add local folder is shown but not active yet.
+        AddFolderSection("Vodka pipeline / shader cache", VodkaCacheDir(), null, null, MoveVodkaCache, addEnabled: false);
+
         AddFolderSection("FoxHound", FoxHoundRoot, null,
             () =>
             {
@@ -96,7 +99,7 @@ public partial class MainWindow
         return "Build: " + (m.Success ? m.Value : "unknown");
     }
 
-    private void AddFolderSection(string title, string folder, string? info, Action add, Action move)
+    private void AddFolderSection(string title, string folder, string? info, Action? add, Action move, bool addEnabled = true)
     {
         var exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
 
@@ -128,14 +131,14 @@ public partial class MainWindow
         };
 
         // Right: the three actions as flat icon + label buttons (the runner pages' dock buttons, without the dock).
-        Button DockButton(string text, string glyph, bool enabled, Action onClick)
+        Button DockButton(string text, string glyph, bool enabled, Action? onClick)
         {
             var b = new Button { Content = Localizer.T(text), Tag = glyph, Style = (Style)FindResource("DockButton"), IsEnabled = enabled };
-            b.Click += (_, _) => onClick();
+            b.Click += (_, _) => onClick?.Invoke();
             return b;
         }
         var actions = new StackPanel { Orientation = Orientation.Horizontal };
-        actions.Children.Add(DockButton("Add local folder", "\uE8F4", true, add));
+        actions.Children.Add(DockButton("Add local folder", "\uE8F4", addEnabled, add));
         actions.Children.Add(DockButton("Move folder", "\uE8DE", exists, move));
         actions.Children.Add(DockButton("Open folder", "\uE838", exists, () =>
         {
@@ -210,6 +213,46 @@ public partial class MainWindow
         _configService.Save(_config);
         UpdateNvidiaState();
         UpdateReVIctoryState();
+        RefreshFoldersPage();
+    }
+
+    /// <summary>Vodka's pipeline / shader cache: the cache folder inside the Vodka folder.</summary>
+    private static string VodkaCacheDir() => Path.Combine(RunnerService.VodkaRootDirectory, "cache");
+
+    /// <summary>
+    /// Moves Vodka's cache folder to a folder the user picks and makes that folder the Vodka folder. Vodka's
+    /// data and cache then start from there (LARP_DATA_DIR / LARP_CACHE_DIR). Installed Vodka stays where it is.
+    /// </summary>
+    private void MoveVodkaCache()
+    {
+        var root = RunnerService.VodkaRootDirectory;
+        var source = Path.Combine(root, "cache");
+        var picked = PickFolder("Choose the new folder for the Vodka pipeline / shader cache", root);
+        if (picked == null || string.Equals(picked.TrimEnd('\\'), root.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return;
+        var target = Path.Combine(picked, "cache");
+        try
+        {
+            if (Directory.Exists(source))
+            {
+                if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
+                {
+                    LocBox.Show("The cache folder in that location is not empty. Pick another folder.", "Folders", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                Directory.CreateDirectory(picked);
+                if (Directory.Exists(target)) Directory.Delete(target);
+                Directory.Move(source, target);
+            }
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Could not move the cache: " + ex.Message, "Folders", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        _config.VodkaRoot = picked;
+        RunnerService.VodkaRoot = picked;
+        _configService.Save(_config);
+        RefreshVodkaSavePage();
         RefreshFoldersPage();
     }
 
