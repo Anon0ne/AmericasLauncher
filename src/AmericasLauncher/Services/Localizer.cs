@@ -444,16 +444,16 @@ public static partial class Localizer
     }
 }
 
-/// <summary>MessageBox with the text and title in the launcher language.</summary>
+/// <summary>A message box in the launcher's theme, with the text and title in the launcher language.</summary>
 public static class LocBox
 {
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon);
 
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
 }

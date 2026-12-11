@@ -2111,7 +2111,11 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Quit_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+    private void Quit_Click(object sender, RoutedEventArgs e)
+    {
+        if (LocBox.Show("Quit Americas Launcher?", "Quit", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        Application.Current.Shutdown();
+    }
 
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
