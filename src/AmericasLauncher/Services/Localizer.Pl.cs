@@ -1284,5 +1284,6 @@ Settings on its own page ||| Ustawienia na własnej stronie
 UI design by ||| Projekt interfejsu:
 Open its page: settings, updates and the log. ||| Otwiera jego stronę: ustawienia, aktualizacje i dziennik.
 Game Settings ||| Ustawienia gry
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Wybrana tutaj wersja konsoli zostanie zapisana, a kolejne uruchomienia będą bezpośrednio uruchamiać wybraną konsolę. Tę opcję możesz później zmienić w ustawieniach w prawym górnym rogu Quick Play.
 """;
 }

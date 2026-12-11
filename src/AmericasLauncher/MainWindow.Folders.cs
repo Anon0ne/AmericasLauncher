@@ -137,7 +137,17 @@ public partial class MainWindow
         var actions = new StackPanel { Orientation = Orientation.Horizontal };
         actions.Children.Add(DockButton("Add local folder", "\uE8F4", true, add));
         actions.Children.Add(DockButton("Move folder", "\uE8DE", exists, move));
-        actions.Children.Add(DockButton("Open folder", "\uE838", exists, () => Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true })));
+        actions.Children.Add(DockButton("Open folder", "\uE838", exists, () =>
+        {
+            // The folder may have been deleted since this page was drawn: check again, never start a missing path.
+            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
+            {
+                LocBox.Show("The folder is gone. Start the runner once, then reopen this page.", title, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            try { Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true }); }
+            catch (Exception ex) { LocBox.Show("Could not open the folder: " + ex.Message, title, MessageBoxButton.OK, MessageBoxImage.Warning); }
+        }));
         var buttons = new Border { Margin = new Thickness(24, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Child = actions };
 
         var row = new Grid();

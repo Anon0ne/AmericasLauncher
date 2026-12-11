@@ -53,7 +53,7 @@ public partial class MainWindow
 
     private static async Task<System.Text.Json.JsonElement> GetReVIctoryApiAsync(string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{ReVIctoryRepo}/{path}");
+        using var resp = await ApiHttp.GetAsync($"https://api.github.com/repos/{ReVIctoryRepo}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();

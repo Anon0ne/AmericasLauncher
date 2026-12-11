@@ -5,11 +5,13 @@ using System.Windows.Media;
 
 namespace AmericasLauncher.Services;
 
-/// <summary>Persian buttons for launcher messages, including on an English Windows installation.</summary>
+/// <summary>Right-to-left launcher messages with Persian or Arabic buttons, including on an English Windows installation.</summary>
 internal static class PersianMessageBox
 {
     public static MessageBoxResult Show(Window? owner, string text, string caption, MessageBoxButton buttons, MessageBoxImage icon)
     {
+        var arabic = Localizer.Language == Localizer.Arabic;
+        string Label(string persian, string arabicText) => arabic ? arabicText : persian;
         owner ??= Application.Current?.MainWindow;
         if (owner?.IsVisible != true) owner = null;
 
@@ -40,10 +42,10 @@ internal static class PersianMessageBox
         var content = new StackPanel { Margin = new Thickness(22) };
         var (label, color) = icon switch
         {
-            MessageBoxImage.Error => ("خطا", "Status.Danger"),
-            MessageBoxImage.Warning => ("هشدار", "Accent.Gold"),
-            MessageBoxImage.Question => ("پرسش", "Status.InfoSoft"),
-            MessageBoxImage.Information => ("توجه", "Status.InfoSoft"),
+            MessageBoxImage.Error => (Label("خطا", "خطأ"), "Status.Danger"),
+            MessageBoxImage.Warning => (Label("هشدار", "تحذير"), "Accent.Gold"),
+            MessageBoxImage.Question => (Label("پرسش", "سؤال"), "Status.InfoSoft"),
+            MessageBoxImage.Information => (Label("توجه", "تنبيه"), "Status.InfoSoft"),
             _ => ("", "Text.Primary")
         };
         if (label.Length > 0)
@@ -89,20 +91,20 @@ internal static class PersianMessageBox
         switch (buttons)
         {
             case MessageBoxButton.OK:
-                AddButton("تأیید", MessageBoxResult.OK, true, true);
+                AddButton(Label("تأیید", "موافق"), MessageBoxResult.OK, true, true);
                 break;
             case MessageBoxButton.OKCancel:
-                AddButton("تأیید", MessageBoxResult.OK, true, false);
-                AddButton("انصراف", MessageBoxResult.Cancel, false, true);
+                AddButton(Label("تأیید", "موافق"), MessageBoxResult.OK, true, false);
+                AddButton(Label("انصراف", "إلغاء"), MessageBoxResult.Cancel, false, true);
                 break;
             case MessageBoxButton.YesNo:
-                AddButton("بله", MessageBoxResult.Yes, true, false);
-                AddButton("خیر", MessageBoxResult.No, false, true);
+                AddButton(Label("بله", "نعم"), MessageBoxResult.Yes, true, false);
+                AddButton(Label("خیر", "لا"), MessageBoxResult.No, false, true);
                 break;
             case MessageBoxButton.YesNoCancel:
-                AddButton("بله", MessageBoxResult.Yes, true, false);
-                AddButton("خیر", MessageBoxResult.No, false, false);
-                AddButton("انصراف", MessageBoxResult.Cancel, false, true);
+                AddButton(Label("بله", "نعم"), MessageBoxResult.Yes, true, false);
+                AddButton(Label("خیر", "لا"), MessageBoxResult.No, false, false);
+                AddButton(Label("انصراف", "إلغاء"), MessageBoxResult.Cancel, false, true);
                 break;
         }
         content.Children.Add(bar);

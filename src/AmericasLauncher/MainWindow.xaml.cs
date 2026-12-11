@@ -39,6 +39,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        WireProgressSweep();
 
         // 1600x900 by default, but never larger than the usable area of a smaller screen.
         Width = Math.Min(1600, SystemParameters.WorkArea.Width);
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
         _config = _configService.Load();
         ApplySidebarState(animate: false);
         Loaded += (_, _) => StartSidebarGlow();
+        _configService.SaveFailed += ConfigSaveFailed;
         CnfFolderOverride = _config.CnfFolder;
         CnfCommunityFolderOverride = _config.CnfCommunityFolder;
         CnfAmdFolderOverride = _config.CnfAmdFolder;
@@ -205,12 +207,13 @@ public partial class MainWindow : Window
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         open.Click += (_, _) => { win.Close(); SettingsNavButton.IsChecked = true; };
         cancel.Click += (_, _) => win.Close();
-        win.Content = DialogLayout(new UIElement[] { Txt(msg, 14, "#F8FAFC") }, open, cancel);
+        win.Content = DialogLayout(new UIElement[] { Txt(msg, 14, "Text.Heading") }, open, cancel);
         win.ShowDialog();
         return false;
     }
 
-    private string SelectedGpu => "off";
+    // "both": a runner's recommended settings that name no graphics card (Vodka). "off" would skip them.
+    private string SelectedGpu => "both";
 
     private static readonly string[] CustomIds = { "custom", "custom2", "custom3" };
 
@@ -424,12 +427,17 @@ public partial class MainWindow : Window
         }
     }
 
-    private string SelectedConsoleMode => "off";
+    /// <summary>The console a launch uses: Vodka's own choice (Series S by default), other runners keep none.</summary>
+    private string ConsoleModeFor(RunnerProfile profile) =>
+        IsVodka(profile) ? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
 
     /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
+    private RadioButton? _titleNav;
+
     private void UpdateTitleSection(RadioButton? nav)
     {
         if (nav == null || TitleSectionText == null) return;
+        _titleNav = nav;
         // The label is the last TextBlock that is not a badge (Folders has a "New" badge after its name).
         // Launch's sub-pages (CNF, Darner, ...) hold a bare TextBlock instead of a StackPanel.
         // Launch's sub-pages hold their name plus a short monogram for the collapsed rail, in a Grid.
@@ -472,11 +480,18 @@ public partial class MainWindow : Window
         ("v2026.12.02.01", "https://fluxerusercontent.com/attachments/1577726860270252033/1577736132261576705/darner.exe?ex=6b11a4c6&is=6b105346&hm=9b58ddccadfeb75327e40f28155650c1e674093461dfc9018423ca5d6406398f"),
     };
 
-    private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateNvidiaHttp();
+    /// <summary>Downloads: a large zip or exe on a slow connection needs minutes.</summary>
+    private static readonly System.Net.Http.HttpClient NvidiaHttp = CreateHttp(TimeSpan.FromMinutes(15));
 
-    private static System.Net.Http.HttpClient CreateNvidiaHttp()
+    /// <summary>
+    /// Release and API checks: a small JSON answer. A server that stops answering fails within seconds instead of
+    /// leaving "Checking for updates..." and its disabled buttons on screen for the downloads' 15 minutes.
+    /// </summary>
+    private static readonly System.Net.Http.HttpClient ApiHttp = CreateHttp(TimeSpan.FromSeconds(20));
+
+    private static System.Net.Http.HttpClient CreateHttp(TimeSpan timeout)
     {
-        var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMinutes(15) };
+        var client = new System.Net.Http.HttpClient { Timeout = timeout };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("AmericasLauncher");
         return client;
     }
@@ -513,7 +528,7 @@ public partial class MainWindow : Window
     /// <summary>Reads a JSON answer of the Darner releases API (on the release host).</summary>
     private static async Task<System.Text.Json.JsonElement> GetNvidiaApiAsync(string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/{path}");
+        using var resp = await ApiHttp.GetAsync($"{NvidiaSite}/api/v1/repos/{NvidiaRepo}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();
@@ -1334,26 +1349,7 @@ public partial class MainWindow : Window
 
             wanted.AddRange(NvOtherWanted());
 
-            var path = NvSettingsPath();
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
-
-            foreach (var (key, value, def) in wanted)
-            {
-                var found = false;
-                for (var i = 0; i < lines.Count; i++)
-                {
-                    var eq = lines[i].IndexOf('=');
-                    if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
-                    lines[i] = key + "=" + value;
-                    found = true;
-                }
-                if (!found && value != def) lines.Add(key + "=" + value);
-            }
-            if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
-                lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
-
-            File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+            var path = NvWriteSettings(wanted);
             _nvDirty = false;
             NvSettingsStatus.Text = "Saved. Applies at the next start of darner.exe.";
             NvidiaLog("Settings saved to " + path);
@@ -1362,6 +1358,31 @@ public partial class MainWindow : Window
         {
             NvSettingsStatus.Text = "Could not save: " + ex.Message;
         }
+    }
+
+    private static string NvWriteSettings(IEnumerable<(string Key, string Value, string Default)> wanted)
+    {
+        var path = NvSettingsPath();
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
+
+        foreach (var (key, value, def) in wanted)
+        {
+            var found = false;
+            for (var i = 0; i < lines.Count; i++)
+            {
+                var eq = lines[i].IndexOf('=');
+                if (eq <= 0 || lines[i][..eq].Trim() != key) continue;
+                lines[i] = key + "=" + value;
+                found = true;
+            }
+            if (!found && value != def) lines.Add(key + "=" + value);
+        }
+        if (lines.Count == 0 || !lines.Any(l => l.Trim().Length > 0))
+            lines.Insert(0, "# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).");
+
+        File.WriteAllText(path, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
+        return path;
     }
 
     // Release Notes: see MainWindow.ReleaseNotes.cs
@@ -1377,7 +1398,7 @@ public partial class MainWindow : Window
         ReleaseNotesView.Visibility = ReleaseNotesNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (ReleaseNotesNavButton.IsChecked == true) LoadReleaseNotes();
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
+        if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); RefreshVodkaSavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         FoldersView.Visibility = FoldersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoldersNavButton.IsChecked == true) RefreshFoldersPage();
@@ -2083,6 +2104,8 @@ public partial class MainWindow : Window
         _config.Language = language;
         _configService.Save(_config);
         Localizer.SetLanguage(language);
+        // The page name after the title is a copy of the translated menu label: copy it again in the new language.
+        UpdateTitleSection(_titleNav);
         if (!CnfSaveOpenButton.IsEnabled)
         {
             CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
@@ -2094,8 +2117,45 @@ public partial class MainWindow : Window
     {
         var enabled = AutoUpdateToggle.IsChecked == true;
         AutoUpdateToggle.Content = enabled ? "Auto Update: ON" : "Auto Update: OFF";
+        if (_config.AutoUpdate == enabled) return;   // set at startup
         _config.AutoUpdate = enabled;
         _configService.Save(_config);
+    }
+
+    private const FileAttributes ConfigBlockingAttributes = FileAttributes.ReadOnly | FileAttributes.Hidden | FileAttributes.System;
+    private bool _configSaveWarned;
+
+    /// <summary>config.json could not be written: log every failure, explain it once per session and offer the fix.</summary>
+    private void ConfigSaveFailed(Exception error)
+    {
+        Log("[!!] Settings could not be saved: " + error.Message);
+        if (_configSaveWarned) return;
+        _configSaveWarned = true;
+        Dispatcher.BeginInvoke(() => ShowConfigSaveProblem(error));   // the constructor can save before the window is shown
+    }
+
+    private void ShowConfigSaveProblem(Exception error)
+    {
+        var file = new FileInfo(Paths.ConfigFile);
+        if (file.Exists && (file.Attributes & ConfigBlockingAttributes) != 0)
+        {
+            if (LocBox.Show(this,
+                    $"Americas Launcher cannot save your settings because this file is marked read-only, hidden or system:\n\n{file.FullName}\n\nClear those flags and save again?",
+                    "Settings not saved", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            try
+            {
+                file.Attributes &= ~ConfigBlockingAttributes;
+                _configSaveWarned = false;   // explain again if something else still blocks the file
+                _configService.Save(_config);
+                return;
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or IOException) { error = ex; }
+        }
+
+        if (LocBox.Show(this,
+                $"Americas Launcher cannot save your settings to:\n\n{Paths.ConfigFile}\n\n{error.Message}\n\nAnother program may be blocking the file: antivirus (Windows Security > Ransomware protection > Controlled folder access) or a sync tool. Allow AmericasLauncher.exe there, or make sure your account can edit that folder. Changes made now last until the launcher closes.\n\nOpen the folder?",
+                "Settings not saved", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            OpenFolder(Paths.Root);
     }
 
     private void DiscordRpc_Changed(object sender, RoutedEventArgs e)
@@ -2163,6 +2223,7 @@ public partial class MainWindow : Window
     {
         var review = _config.ReviewBeforeBuild;
         ReviewBeforeBuildToggle.Content = review ? "Review Before Build: ON" : "Review Before Build: OFF";
+        ApplyActionButtons(Selected);
         UpdateRunnerLegendAndButtons(Selected);   // Update Source and Build follow the switch (UpdatePageRunnerUi)
     }
 
@@ -2460,6 +2521,7 @@ public partial class MainWindow : Window
 
     private void UpdateRunnerLegendAndButtons(RunnerProfile? profile)
     {
+        ApplyActionButtons(profile);
         if (profile == null)
         {
             RunnerColorLegendText.Text = "Please select a runner";
@@ -2563,7 +2625,7 @@ public partial class MainWindow : Window
         SetBusy(true);
         try
         {
-            var ok = _config.ReviewBeforeBuild
+            var ok = _config.ReviewBeforeBuild || IsVodka(profile)
                 ? await _runners.BuildAsync(profile, _config, Log)
                 : await _runners.InstallOrUpdateAsync(profile, _config, Log);
             _config.SelectedRunnerId = profile.Id;
@@ -2665,7 +2727,8 @@ public partial class MainWindow : Window
 
         if (!RunnerInstalled(profile))
         {
-            Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
+            Log(IsVodka(profile) ? "Click 'Install / Update source', then 'Build' first."
+                : _config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe))
@@ -2719,7 +2782,8 @@ public partial class MainWindow : Window
                 },
                 ct: cts.Token,
                 options: options,
-                consoleMode: SelectedConsoleMode,
+                consoleMode: ConsoleModeFor(profile),
+                resolution: ResolutionFor(profile),
                 gpu: SelectedGpu,
                 useRecommended: _config.UseRecommended);
 

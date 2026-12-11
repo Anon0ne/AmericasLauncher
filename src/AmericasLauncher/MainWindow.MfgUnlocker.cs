@@ -74,7 +74,7 @@ public partial class MainWindow
     {
         try
         {
-            using var resp = await NvidiaHttp.GetAsync(MfgApi);
+            using var resp = await ApiHttp.GetAsync(MfgApi);
             resp.EnsureSuccessStatusCode();
             using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
             var (tag, url) = MfgReadRelease(doc.RootElement);
@@ -96,7 +96,7 @@ public partial class MainWindow
     private static async Task<List<(string Tag, string Url)>> MfgFetchReleasesAsync()
     {
         var list = new List<(string Tag, string Url)>();
-        using var resp = await NvidiaHttp.GetAsync(MfgReleasesApi);
+        using var resp = await ApiHttp.GetAsync(MfgReleasesApi);
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Array) return list;

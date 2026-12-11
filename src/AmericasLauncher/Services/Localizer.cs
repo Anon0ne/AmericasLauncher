@@ -23,6 +23,8 @@ public static partial class Localizer
     public const string English = "en";
     public const string Thai = "th";
     public const string Russian = "ru";
+    public const string Ukrainian = "uk";
+    public const string Romanian = "ro";
     public const string Spanish = "es";
     public const string Italian = "it";
     public const string French = "fr";
@@ -30,6 +32,7 @@ public static partial class Localizer
     public const string Polish = "pl";
     public const string Portuguese = "pt";
     public const string Persian = "fa";
+    public const string Arabic = "ar";
     public const string SimplifiedChinese = "zh-Hans";
     public const string TraditionalChinese = "zh-Hant";
     public const string Catalan = "ca";
@@ -41,7 +44,10 @@ public static partial class Localizer
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
 
-    public static bool RightToLeft => Language == Persian;
+    public static bool RightToLeft => Language is Persian or Arabic;
+
+    /// <summary>The language tag of the window while a right-to-left language is on (shaping, line breaking and fonts).</summary>
+    private static string RightToLeftTag => Language == Arabic ? "ar" : "fa-IR";
 
     public static string Language { get; private set; } = English;
 
@@ -65,12 +71,15 @@ public static partial class Localizer
         {
             Spanish => EsData,
             Thai => ThData,
+            Ukrainian => UkData,
+            Romanian => RoData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
             Polish => PlData,
             Portuguese => PtData,
             Persian => FaData,
+            Arabic => ArData,
             SimplifiedChinese => ZhData,
             TraditionalChinese => ZhHantData,
             Catalan => CaData,
@@ -89,7 +98,7 @@ public static partial class Localizer
         }
         // A shorter pattern such as "Installed: {0}" must not swallow a longer
         // message that also includes an update, a version, or a warning.
-        if (Language is Persian or Thai or TraditionalChinese or Catalan or Galician)
+        if (Language is Persian or Arabic or Thai or Ukrainian or Romanian or TraditionalChinese or Catalan or Galician)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
@@ -148,7 +157,7 @@ public static partial class Localizer
                 if (!g.Success) return p.Value;
                 var value = Translate(g.Value);
                 // Keep paths, version numbers and other inserted values in their own
-                // bidirectional context when they appear in Persian sentences.
+                // bidirectional context when they appear in right-to-left sentences.
                 return RightToLeft ? "\u2068" + value + "\u2069" : value;
             });
         }
@@ -200,6 +209,8 @@ public static partial class Localizer
         Language = language switch
         {
             Russian => Russian,
+            Ukrainian or "uk-UA" => Ukrainian,
+            Romanian or "ro-RO" => Romanian,
             Spanish => Spanish,
             Thai => Thai,
             Italian => Italian,
@@ -208,6 +219,7 @@ public static partial class Localizer
             Polish => Polish,
             Portuguese => Portuguese,
             Persian => Persian,
+            Arabic => Arabic,
             SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
             TraditionalChinese or "zh-TW" or "zh-HK" or "zh-MO" => TraditionalChinese,
             Catalan => Catalan,
@@ -291,9 +303,14 @@ public static partial class Localizer
             var direction = RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             if (window.FlowDirection != direction) window.SetCurrentValue(FrameworkElement.FlowDirectionProperty, direction);
             if (RightToLeft)
-                window.SetCurrentValue(FrameworkElement.LanguageProperty, System.Windows.Markup.XmlLanguage.GetLanguage("fa-IR"));
-            else if (window.Language.IetfLanguageTag == "fa-IR")
+                window.SetCurrentValue(FrameworkElement.LanguageProperty, System.Windows.Markup.XmlLanguage.GetLanguage(RightToLeftTag));
+            else if (window.Language.IetfLanguageTag is "fa-IR" or "ar")
                 window.ClearValue(FrameworkElement.LanguageProperty);
+            // Arabic keeps Western digits: otherwise dates, versions and sizes mix two kinds of digits.
+            if (Language == Arabic)
+                window.SetCurrentValue(NumberSubstitution.SubstitutionProperty, NumberSubstitutionMethod.European);
+            else if (NumberSubstitution.GetSubstitution(window) == NumberSubstitutionMethod.European)
+                window.ClearValue(NumberSubstitution.SubstitutionProperty);
         }
         try { Walk(root, new HashSet<DependencyObject>()); }
         catch { /* the interface must never break over a translation */ }
@@ -321,7 +338,7 @@ public static partial class Localizer
     private static void Handle(DependencyObject d)
     {
         // Text set by code or binding is set with SetCurrentValue, so a binding stays in place.
-        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || Language == Thai || Entries.TryGetValue(tb, out _)))
+        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || FromTemplate(tb) || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);
@@ -369,6 +386,14 @@ public static partial class Localizer
         }
     }
 
+    /// <summary>
+    /// Text written in a DataTemplate or ControlTemplate, such as the labels and bound values of the Port Status cards.
+    /// WPF stores it on the template, not on the TextBlock, so ReadLocalValue reports it as unset.
+    /// </summary>
+    private static bool FromTemplate(TextBlock tb) =>
+        DependencyPropertyHelper.GetValueSource(tb, TextBlock.TextProperty).BaseValueSource
+            is BaseValueSource.ParentTemplate or BaseValueSource.ParentTemplateTrigger;
+
     private static readonly MethodInfo? UpdateSelectionBoxItem =
         typeof(ComboBox).GetMethod("UpdateSelectionBoxItem", BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -391,7 +416,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
+            foreach (var data in new[] { RuData, UkData, RoData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');

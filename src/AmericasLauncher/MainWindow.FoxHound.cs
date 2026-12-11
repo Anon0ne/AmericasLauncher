@@ -47,7 +47,7 @@ public partial class MainWindow
     /// <summary>The newest release's tag and the download address of the Windows zip (empty when the release has none).</summary>
     private static async Task<(string Tag, string Url)> GetLatestFoxHoundAsync()
     {
-        using var resp = await NvidiaHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases/latest");
+        using var resp = await ApiHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases/latest");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         var root = doc.RootElement;
@@ -64,7 +64,7 @@ public partial class MainWindow
     private static async Task<List<(string Tag, string Url, bool Prerelease)>> FoxHoundReleasesAsync()
     {
         var list = new List<(string Tag, string Url, bool Prerelease)>();
-        using var resp = await NvidiaHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases?limit=30");
+        using var resp = await ApiHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases?limit=30");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         foreach (var rel in doc.RootElement.EnumerateArray())

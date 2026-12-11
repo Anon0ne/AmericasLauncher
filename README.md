@@ -2,11 +2,11 @@
 <p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
 <p align="center"><b><a href="docs/bnb-wallet.txt">BNB Smart Chain wallet (BEP-20)</a></b> (Only for AI membership purchases.)</p>
 
-**English** | [Türkçe](readme/README.tr.md) | [Русский](readme/README.ru.md) | [中文](readme/README.zh.md) | [Español](readme/README.es.md) | [Italiano](readme/README.it.md) | [Polski](readme/README.pl.md) | [Português (BR)](readme/README.pt-BR.md) | [हिन्दी](readme/README.hi.md) | [Українська](readme/README.uk.md) | [Français](readme/README.fr.md) | [ไทย](readme/README.th.md)
+**English** | [Türkçe](readme/README.tr.md) | [Русский](readme/README.ru.md) | [中文](readme/README.zh.md) | [Español](readme/README.es.md) | [Italiano](readme/README.it.md) | [Polski](readme/README.pl.md) | [Português (BR)](readme/README.pt-BR.md) | [हिन्दी](readme/README.hi.md) | [Українська](readme/README.uk.md) | [Français](readme/README.fr.md) | [ไทย](readme/README.th.md) | [العربية](readme/README.ar.md)
 
 **Windows Build:** ✅ Working &nbsp;·&nbsp;
 
-**Linux Build:** 🚧 Work in progress &nbsp;·&nbsp; Source: [AmericasLauncher-linux](https://github.com/isaac-btw/AmericasLauncher-linux), open for pull requests &nbsp;·&nbsp;
+**Linux Build:** ✅ Working &nbsp;·&nbsp; Source: [AmericasLauncher-linux](https://github.com/isaac-btw/AmericasLauncher-linux)
 
 **Mac Build:** ✅ Supported, maintained by [JzM1ckey](https://github.com/JzM1ckey): [AmericasLauncher-MacOS](https://github.com/JzM1ckey/AmericasLauncher-MacOS)
 
@@ -48,7 +48,7 @@ Americas Launcher is a Windows launcher for the game. It sets up and updates the
 - **Settings:** Game folder, updates, runner links, Custom Runners, recommended settings, storage and cache. See [Settings](#settings).
 - **Integrated log:** Runner output shows in the log box inside the launcher. No separate console window pops up.
 - **Update notice:** On startup the launcher checks for updates and shows "New Update available" next to the title. An optional **Auto Update** switch installs new versions as soon as the launcher opens.
-- **Language:** English, Russian (Русский), Spanish (Español), French (Français), Turkish (Türkçe), Polish (Polski), Portuguese (Português BR), Simplified Chinese (简体中文), Traditional Chinese (繁體中文), Catalan (Català), Galician (Galego), Italian (Italiano), Persian (فارسی) and Thai (ไทย). Pick it with the box at the bottom of the sidebar. Persian uses a right-to-left layout. Logs and release notes stay in English.
+- **Language:** English, Russian (Русский), Ukrainian (Українська), Spanish (Español), French (Français), Turkish (Türkçe), Polish (Polski), Portuguese (Português BR), Simplified Chinese (简体中文), Traditional Chinese (繁體中文), Catalan (Català), Galician (Galego), Italian (Italiano), Persian (فارسی), Arabic (العربية) and Thai (ไทย). Pick it with the box at the bottom of the sidebar. Persian and Arabic use a right-to-left layout. Logs and release notes stay in English.
 
 ## How to Use
 

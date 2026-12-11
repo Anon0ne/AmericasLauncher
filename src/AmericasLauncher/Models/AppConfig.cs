@@ -70,7 +70,7 @@ public sealed class AppConfig
     /// <summary>Xbox (XInput) controller moves focus and clicks in the launcher. Paused while a game runs.</summary>
     public bool EnableControllerNavigation { get; set; } = true;
 
-    /// <summary>Launcher language code, including "fa" for Persian.</summary>
+    /// <summary>Launcher language code, including "fa" for Persian, "ar" for Arabic and "uk" for Ukrainian and "ro" for Romanian.</summary>
     public string Language { get; set; } = "en";
 
     /// <summary>
@@ -93,6 +93,9 @@ public sealed class AppConfig
 
     /// <summary>Runner id -> "x", "s", or "off" (default "x").</summary>
     public Dictionary<string, string> ConsoleMode { get; set; } = new();
+
+    /// <summary>Runner id -> the LARP_RESOLUTION to start with ("default" or a size such as "1920x1080").</summary>
+    public Dictionary<string, string> Resolution { get; set; } = new();
 
     /// <summary>Runner id -> "amd", "nvidia", or "off": the graphics card whose recommended settings are used.</summary>
     public Dictionary<string, string> RunnerGpu { get; set; } = new();

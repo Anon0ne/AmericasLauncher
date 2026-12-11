@@ -106,7 +106,9 @@ public partial class MainWindow
 
     private void SaveOpen_Click(object sender, RoutedEventArgs e)
     {
+        RefreshSavePage();
         if (_savesFolder != null && Directory.Exists(_savesFolder)) OpenFolder(_savesFolder);
+        else LocBox.Show("The save folder is gone. Start the runner once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private string? _modsFolder;
@@ -116,18 +118,10 @@ public partial class MainWindow
         if (ModsPathBox == null) return;
         RefreshWorldSmithPanel();
         RefreshMfgPanel();
+        // The mods folder is never created here: it appears only when the runner makes it (or on install).
         _modsFolder = Path.Combine(VictoryHome(), "mods");
-        try { Directory.CreateDirectory(_modsFolder); }
-        catch (Exception)
-        {
-            ModsOpenButton.IsEnabled = false;
-            ModsPathBox.Text = _modsFolder;
-        }
-        if (Directory.Exists(_modsFolder))
-        {
-            ModsOpenButton.IsEnabled = true;
-            ModsPathBox.Text = _modsFolder;
-        }
+        ModsPathBox.Text = _modsFolder;
+        ModsOpenButton.IsEnabled = Directory.Exists(_modsFolder);
         RefreshVictoryModsPage();
         RefreshCnfModsBoxes();
     }
@@ -135,7 +129,7 @@ public partial class MainWindow
     private static string CnfCommunityModsPath => Path.Combine(CnfCommunityFolder, "mods");
     private static string CnfAmdModsPath => Path.Combine(CnfAmdFolder, "mods");
 
-    /// <summary>Shows one mods folder in its box and creates it when missing. Open is disabled if that fails.</summary>
+    /// <summary>Shows one mods folder in its box. It is not created here; Open is enabled only when the folder exists.</summary>
     private static void SetModsBox(TextBox? box, Button? open, string folder, bool onlyWhenInstalled = false)
     {
         if (box == null || open == null) return;
@@ -146,15 +140,8 @@ public partial class MainWindow
             open.IsEnabled = Directory.Exists(folder);
             return;
         }
-        try
-        {
-            Directory.CreateDirectory(folder);
-            open.IsEnabled = true;
-        }
-        catch (Exception)
-        {
-            open.IsEnabled = false;
-        }
+        // Never created here: a mods folder that is not there yet stays missing until the runner makes it.
+        open.IsEnabled = Directory.Exists(folder);
     }
 
     /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp and Larp-AMD.</summary>
@@ -172,8 +159,7 @@ public partial class MainWindow
 
     private void ModsCommunityOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfCommunityModsPath);
-        OpenFolder(CnfCommunityModsPath);
+        if (Directory.Exists(CnfCommunityModsPath)) OpenFolder(CnfCommunityModsPath);
     }
 
     private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
@@ -183,8 +169,7 @@ public partial class MainWindow
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfAmdModsPath);
-        OpenFolder(CnfAmdModsPath);
+        if (Directory.Exists(CnfAmdModsPath)) OpenFolder(CnfAmdModsPath);
     }
 
     private void ModsAmdRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
@@ -233,6 +218,38 @@ public partial class MainWindow
 
     private string? _vicSavesFolder;
 
+    /// <summary>Vodka's data folder: %LOCALAPPDATA%\larp\data (its saves are data\TITLE_ID\saves).</summary>
+    private static string VodkaDataHome() =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp", "data");
+
+    private string? _vodkaSavesFolder;
+
+    private void RefreshVodkaSavePage()
+    {
+        if (SaveVodkaPathBox == null) return;
+        var data = VodkaDataHome();
+        _vodkaSavesFolder = FindSavesFolderIn(data);
+        SaveVodkaOpenButton.IsEnabled = _vodkaSavesFolder != null;
+        if (_vodkaSavesFolder == null)
+        {
+            SaveVodkaPathBox.Text = Path.Combine(data, "<TITLE_ID>", "saves");
+            SaveVodkaInfoText.Text = "Not found yet. Start Vodka once so its data\\TITLE_ID\\saves folder is created, then press Refresh.";
+            SaveVodkaInfoText.Visibility = Visibility.Visible;
+            return;
+        }
+        SaveVodkaPathBox.Text = _vodkaSavesFolder;
+        SaveVodkaInfoText.Visibility = Visibility.Collapsed;
+    }
+
+    private void SaveVodkaRefresh_Click(object sender, RoutedEventArgs e) => RefreshVodkaSavePage();
+
+    private void SaveVodkaOpen_Click(object sender, RoutedEventArgs e)
+    {
+        RefreshVodkaSavePage();
+        if (_vodkaSavesFolder != null && Directory.Exists(_vodkaSavesFolder)) OpenFolder(_vodkaSavesFolder);
+        else LocBox.Show("The save folder is gone. Start Vodka once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
     private void RefreshVictorySavePage()
     {
         if (SaveVicPathBox == null) return;
@@ -254,7 +271,9 @@ public partial class MainWindow
 
     private void SaveVicOpen_Click(object sender, RoutedEventArgs e)
     {
+        RefreshVictorySavePage();
         if (_vicSavesFolder != null && Directory.Exists(_vicSavesFolder)) OpenFolder(_vicSavesFolder);
+        else LocBox.Show("The save folder is gone. Start a Victory based runner once, then press Refresh.", "Open save folder", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private string? _vicModsFolder;
@@ -263,15 +282,9 @@ public partial class MainWindow
     {
         if (ModsVicPathBox == null) return;
         _vicModsFolder = Path.Combine(VictoryBasedHome(), "mods");
-        try { Directory.CreateDirectory(_vicModsFolder); }
-        catch (Exception ex)
-        {
-            ModsVicOpenButton.IsEnabled = false;
-            ModsVicPathBox.Text = _vicModsFolder;
-            return;
-        }
-        ModsVicOpenButton.IsEnabled = true;
+        // Never created here: the folder appears only when the runner makes it (or on install).
         ModsVicPathBox.Text = _vicModsFolder;
+        ModsVicOpenButton.IsEnabled = Directory.Exists(_vicModsFolder);
     }
 
     private void ModsVicRefresh_Click(object sender, RoutedEventArgs e) => RefreshVictoryModsPage();

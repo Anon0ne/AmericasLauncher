@@ -202,7 +202,7 @@ public partial class MainWindow
             CnfManualHintText.Visibility = unreachable ? Visibility.Visible : Visibility.Collapsed;
             if (unreachable && CnfManualHintText.Inlines.Count == 0)
             {
-                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually and set it up by choosing the CNF folder with the gear icon at the top right."))
+                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("To add a CNF folder you downloaded yourself, open the Folders page in the left sidebar, find the CNF section, and click Add local folder."))
                     { Foreground = Themed("Status.Attention") });
                 CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(" " + Localizer.T("(please extract the file from the zip)"))
                     { Foreground = Themed("Text.Muted") });
@@ -241,11 +241,13 @@ public partial class MainWindow
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
         UpdateCnfCards(hasUpdate);
+        // The error guide is for LarpCity only (the Community runner).
+        CnfErrorFixButton.Visibility = CnfActive == CnfRunner.Community ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
     {
-        using var resp = await NvidiaHttp.GetAsync($"{CnfSite}/api/v1/repos/{CnfRepo}/{path}");
+        using var resp = await ApiHttp.GetAsync($"{CnfSite}/api/v1/repos/{CnfRepo}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.Clone();
@@ -393,7 +395,7 @@ public partial class MainWindow
         CnfBannerName.Text = Localizer.T(CnfDisplayName(runner));
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
-            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.gtahub.st/gamingwithhomie69/larpcity, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.larpcity.xyz/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
         });
@@ -999,6 +1001,9 @@ public partial class MainWindow
             || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase);
     }
 
+    private void CnfErrorFix_Click(object sender, RoutedEventArgs e) =>
+        Process.Start(new ProcessStartInfo("https://larpcity.xyz/wiki/errors.html") { UseShellExecute = true });
+
     private void CnfPlayS_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-s.cmd");
 
     private void CnfPlayX_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-x.cmd");
@@ -1027,16 +1032,18 @@ public partial class MainWindow
         // never reach the log. This wrapper replaces Read-Host with one that writes the question to the output and reads
         // the answer from the input the log box sends to. The CNF scripts themselves are not changed.
         var wrapper = Path.Combine(Path.GetTempPath(), "AmericasLauncher-configure.ps1");
-        var quotedPs1 = ps1.Replace("'", "''");
+        // Keep the script ASCII for Windows PowerShell 5.1. Pass the Unicode path as a command-line argument.
         File.WriteAllText(wrapper,
-            "param([string]$GameDir)\r\n" +
+            "param([string]$ConfigurePath, [string]$GameDir)\r\n" +
+            "$ErrorActionPreference = 'Stop'\r\n" +
             "function Read-Host {\r\n" +
             "    param([Parameter(Position = 0)][string]$Prompt, [switch]$AsSecureString)\r\n" +
             "    Write-Host -NoNewline \"$Prompt \"\r\n" +
             "    return [Console]::In.ReadLine()\r\n" +
             "}\r\n" +
-            $"& '{quotedPs1}' -GameDir $GameDir\r\n");
-        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -GameDir \"{gameDir}\"";
+            "& $ConfigurePath -GameDir $GameDir\r\n" +
+            "if (-not $?) { exit 1 }\r\n");
+        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -ConfigurePath \"{ps1}\" -GameDir \"{gameDir}\"";
         var cts = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
@@ -1213,8 +1220,7 @@ public partial class MainWindow
 
     private void CnfModsOpen_Click(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(CnfModsPath);
-        OpenFolder(CnfModsPath);
+        if (Directory.Exists(CnfModsPath)) OpenFolder(CnfModsPath);
     }
 
 

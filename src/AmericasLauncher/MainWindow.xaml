@@ -442,11 +442,16 @@
                         <Grid>
                             <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
                                          Style="{StaticResource NavRadioStyle}"
+                                         HorizontalContentAlignment="Stretch"
                                          Checked="Nav_Checked">
-                                <StackPanel Orientation="Horizontal">
+                                <DockPanel>
                                     <TextBlock Style="{StaticResource NavIcon}" Text="&#xE768;"/>
                                     <TextBlock Text="Launch" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                    <!-- Same "New" pill as Folders; the right margin clears the fold chevron -->
+                                    <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,34,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                    </Border>
+                                </DockPanel>
                             </RadioButton>
                             <Button x:Name="LaunchGroupToggle" Style="{StaticResource SidebarIconButton}" Width="28" Height="28"
                                     HorizontalAlignment="Right" Margin="0,0,3,0" Click="LaunchGroupToggle_Click"
@@ -463,7 +468,7 @@
                                          Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
                                 <Grid>
-                                    <TextBlock Text="CNF" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Larp-CNF" VerticalAlignment="Center"/>
                                     <TextBlock Text="CNF" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
                                                FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
                                 </Grid>
@@ -528,6 +533,28 @@
                                 <TextBlock Text="Folders" VerticalAlignment="Center"/>
                                 <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                                     <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                </Border>
+                            </DockPanel>
+                        </RadioButton>
+                        <!-- Coming soon: not clickable yet -->
+                        <RadioButton x:Name="RuntimeNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
+                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch" ToolTip="Coming soon">
+                            <DockPanel>
+                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xE70F;"/>
+                                <TextBlock Text="Runtime" VerticalAlignment="Center"/>
+                                <Border Background="{DynamicResource Surface.Elevated}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
+                                </Border>
+                            </DockPanel>
+                        </RadioButton>
+                        <!-- Coming soon: not clickable yet -->
+                        <RadioButton x:Name="DownloadGameNavButton" GroupName="Nav" IsEnabled="False" Focusable="False"
+                                     Style="{StaticResource NavRadioStyle}" HorizontalContentAlignment="Stretch" ToolTip="Coming soon">
+                            <DockPanel>
+                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xE896;"/>
+                                <TextBlock Text="Game" VerticalAlignment="Center"/>
+                                <Border Background="{DynamicResource Surface.Elevated}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="Soon" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Muted}"/>
                                 </Border>
                             </DockPanel>
                         </RadioButton>
@@ -667,11 +694,26 @@
                                                 </TextBlock>
                                             </Grid>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Name}"
-                                                           FontSize="{StaticResource Type.BodyStrong}"
-                                                           FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource Text.Heading}"
-                                                           TextTrimming="CharacterEllipsis"/>
+                                                <DockPanel>
+                                                    <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsNew}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontSize="{StaticResource Type.BodyStrong}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource Text.Heading}"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </DockPanel>
                                                 <TextBlock Text="{Binding Notes}"
                                                            FontSize="{StaticResource Type.Caption}"
                                                            Foreground="{DynamicResource Text.Muted}"
@@ -834,6 +876,45 @@
                                             </TextBlock.Style>
                                         </TextBlock>
 
+                                        <!-- Vodka only: the console and resolution it starts with -->
+                                        <StackPanel x:Name="VodkaConsolePanel" Visibility="Collapsed" Orientation="Horizontal" Margin="0,14,0,0">
+                                            <StackPanel Margin="0,0,20,0">
+                                                <TextBlock Text="Console" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.BodyMuted}" Margin="0,0,0,6"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <RadioButton x:Name="VodkaSeriesSButton" GroupName="VodkaConsole" Content="Series S" Style="{StaticResource SettingsJumpPill}" Click="VodkaConsole_Click"/>
+                                                    <RadioButton x:Name="VodkaSeriesXButton" GroupName="VodkaConsole" Content="Series X" Style="{StaticResource SettingsJumpPill}" Click="VodkaConsole_Click"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel>
+                                                <TextBlock Text="Resolution" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Text.BodyMuted}" Margin="0,0,0,6"/>
+                                                <ComboBox x:Name="VodkaResolutionBox" Style="{StaticResource ModernComboBox}" HorizontalAlignment="Left" Width="270" SelectionChanged="VodkaResolution_Changed">
+                                                    <ComboBoxItem Content="Default (the game's saved setting)" Tag="default"/>
+                                                    <ComboBoxItem Content="3840x2160" Tag="3840x2160"/>
+                                                    <ComboBoxItem Content="2560x1440" Tag="2560x1440"/>
+                                                    <ComboBoxItem Content="1920x1080" Tag="1920x1080"/>
+                                                    <ComboBoxItem Content="1664x936" Tag="1664x936"/>
+                                                    <ComboBoxItem Content="1280x720" Tag="1280x720"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <!-- Vodka only: two short notes -->
+                                        <Border x:Name="VodkaNoteBorder" Visibility="Collapsed" Margin="0,14,0,0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
+                                                               Foreground="{DynamicResource Text.Muted}" Margin="0,2,8,0" VerticalAlignment="Top"/>
+                                                    <TextBlock Text="Game settings: to change the game's settings, press F10 in the game."
+                                                               FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+                                                <DockPanel Margin="0,4,0,0">
+                                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
+                                                               Foreground="{DynamicResource Text.Muted}" Margin="0,2,8,0" VerticalAlignment="Top"/>
+                                                    <TextBlock Text="Before you start the game, press Runtime and download the required files."
+                                                               FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                </DockPanel>
+                                            </StackPanel>
+                                        </Border>
+
                                         <!-- Launch is the primary action; the source actions sit beside it -->
                                         <WrapPanel Margin="0,20,0,0">
                                             <Button x:Name="LaunchButton"
@@ -886,6 +967,9 @@
                                                             Visibility="Collapsed" ToolTip="Checks whether the runner has a newer release." Click="PageRunnerCheck_Click"/>
                                                 </StackPanel>
                                             </Border>
+                                            <Button x:Name="RuntimeButton" Style="{StaticResource SecondaryButton}" Content="Runtime" Margin="0,0,10,8"
+                                                    Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
+                                                    Click="Runtime_Click"/>
                                         </WrapPanel>
                                         <!-- Meta row: the version, then the links (out to the web ↗, or to the runner's own page →) -->
                                         <WrapPanel Margin="0,2,0,0">
@@ -1022,11 +1106,11 @@
                     <StackPanel>
 
                         <!-- Banner: the game's own splash (from the Game Folder) at a fixed size, centred (resizing shows more or less of its edges); a scrim rising from the bottom carries the Quick Play strip -->
-                        <Border x:Name="HomeBanner" CornerRadius="16" Height="400">
-                            <Border.Background>
-                                <ImageBrush x:Name="HomeBannerArt" Stretch="UniformToFill"/>
-                            </Border.Background>
+                        <Border x:Name="HomeBanner" CornerRadius="16" Height="400" Background="{DynamicResource Surface.Card}">
                             <Grid>
+                            <!-- The game picture: xbs_splash.png, cut from its centre (MainWindow.Setup.cs), once Quick Play is set up -->
+                            <Rectangle x:Name="QuickPlayImage" RadiusX="16" RadiusY="16" Stretch="Fill" Visibility="Collapsed"
+                                       IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
                             <Border CornerRadius="16" Background="{DynamicResource Surface.BannerEdges}">
                             <Border CornerRadius="16" Background="{DynamicResource Surface.HeroScrimBottom}">
                                 <Grid Margin="28,20,24,24">
@@ -1035,6 +1119,12 @@
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
 
+                                    <!-- Top left: the selected runner -->
+                                    <TextBlock x:Name="QuickPlayRunnerName" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,64,0"
+                                               FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.Title}" FontWeight="Bold"
+                                               Foreground="{DynamicResource Accent.Light}" TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.7" Color="Black"/></TextBlock.Effect>
+                                    </TextBlock>
                                     <!-- Top-right control: Quick Play settings -->
                                     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
                                         <Button x:Name="OneClickGearButton" Style="{StaticResource GlassIconButton}"
@@ -1050,23 +1140,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <!-- Game picture (xbs_logo_480.png from the Game Folder); a game glyph shows until it loads -->
-                                        <Border x:Name="QuickPlayImageCard" Grid.Column="0" Width="72" Height="72" CornerRadius="12" Margin="0,0,16,0"
-                                                Background="{DynamicResource Surface.Elevated}" VerticalAlignment="Center">
-                                            <Grid>
-                                                <Grid.OpacityMask>
-                                                    <VisualBrush>
-                                                        <VisualBrush.Visual>
-                                                            <Border Width="72" Height="72" CornerRadius="12" Background="Black"/>
-                                                        </VisualBrush.Visual>
-                                                    </VisualBrush>
-                                                </Grid.OpacityMask>
-                                                <TextBlock Text="&#xE7FC;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="24" Foreground="{DynamicResource Text.Muted}"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                <Image x:Name="QuickPlayImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                            </Grid>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <StackPanel Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="0,0,24,0">
                                             <TextBlock Text="Quick Play" FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.TitleLarge}" FontWeight="Bold" Foreground="{DynamicResource Text.Heading}"/>
                                             <TextBlock x:Name="OneClickInfoText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}"
                                                        TextWrapping="Wrap" Margin="0,2,0,0"/>
@@ -1094,7 +1168,7 @@
                                            VerticalOffset="6" StaysOpen="False" AllowsTransparency="True">
                                         <Border Style="{StaticResource MenuSurface}" Margin="0">
                                             <StackPanel MaxWidth="280">
-                                                <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play."
+                                                <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card."
                                                            FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="12,8,12,6"/>
                                                 <Button x:Name="OneClickPlaySButton" Style="{StaticResource MenuItemButton}" Content="Series S" Click="OneClickPlayS_Click"/>
                                                 <Button x:Name="OneClickPlayXButton" Style="{StaticResource MenuItemButton}" Content="Series X" Click="OneClickPlayX_Click"/>
@@ -1146,9 +1220,9 @@
                                             <TextBlock Text="NVIDIA" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in CNF"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in CNF"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Darner"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Vodka (Inside of Launch page)"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp-CNF"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Original CNF in Larp-CNF"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                     <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,16,0,0"/>
@@ -1162,9 +1236,9 @@
                                             <TextBlock Text="AMD" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in CNF"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in Larp-CNF"/></Border>
+                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larp-AMD in Larp-CNF"/></Border>
                                             <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="ReVIctory"/></Border>
-                                            <Border Style="{StaticResource HomeRunnerChip}"><TextBlock Text="Larpcity in CNF"/></Border>
                                         </WrapPanel>
                                     </Grid>
                                 </StackPanel>
@@ -1176,6 +1250,18 @@
                                 <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,12,0">
                                 <StackPanel>
                                     <Grid Margin="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
+                                            <TextBlock Text="&#xE790;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
+                                                       Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
+                                                   Text="The UI will be completely changed and moved to a more modern UI."/>
+                                    </Grid>
+                                    <Grid Margin="0,16,0,0">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
@@ -1197,7 +1283,7 @@
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
-                                                   Text="Vodka, Larp-dilih and Gimzzy runners will be added."/>
+                                                   Text="Larp-dilih and Gimzzy runners will be added."/>
                                     </Grid>
                                     <Grid Margin="0,16,0,0">
                                         <Grid.ColumnDefinitions>
@@ -2128,6 +2214,8 @@
                                                             </Style>
                                                         </Button.Style>
                                                     </Button>
+                                                    <Button x:Name="CnfErrorFixButton" Style="{StaticResource SecondaryButton}" Content="Error fix" MinHeight="44" Padding="20,8" Margin="0,0,8,8"
+                                                            Visibility="Collapsed" ToolTip="Open the LarpCity error guide" Click="CnfErrorFix_Click"/>
                                                 </WrapPanel>
                                                 <!-- Getting and setting up the version: one dock, then the link out -->
                                                 <WrapPanel Margin="0,4,0,0">
@@ -2557,6 +2645,21 @@
                                             <StackPanel>
                                                 <DockPanel>
                                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Style="{StaticResource FolderRowButton}" x:Name="SaveVodkaOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="SaveVodkaOpen_Click"/>
+                                                        <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="SaveVodkaRefresh_Click"/>
+                                                    </StackPanel>
+                                                    <Ellipse Style="{StaticResource FolderDot}" Tag="{Binding IsEnabled, ElementName=SaveVodkaOpenButton}"/>
+                                                    <TextBlock Text="Vodka Save folder" Style="{StaticResource FolderRowTitle}"/>
+                                                    <TextBlock Style="{StaticResource FolderRowInfo}" ToolTip="Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."/>
+                                                </DockPanel>
+                                                <TextBox x:Name="SaveVodkaPathBox" FlowDirection="LeftToRight" Style="{StaticResource FolderPathBox}"/>
+                                                <TextBlock x:Name="SaveVodkaInfoText" Style="{StaticResource FolderRowNote}" Foreground="{DynamicResource Status.Attention}" Margin="20,6,0,0" Visibility="Collapsed"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource FolderRow}">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                                         <Button Style="{StaticResource FolderRowButton}" x:Name="CnfSaveOpenButton" Tag="&#xE838;" ToolTip="Open save folder" Click="CnfSaveOpen_Click"/>
                                                         <Button Style="{StaticResource FolderRowButton}" Tag="&#xE72C;" ToolTip="Refresh" Click="CnfSaveRefresh_Click"/>
                                                     </StackPanel>
@@ -2669,6 +2772,7 @@
                                                         <StackPanel Margin="0,0,24,0">
                                                             <TextBlock Text="World Smith Trainer VI" Style="{StaticResource SubPageStepTitle}"/>
                                                     <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included." Style="{StaticResource PanelNote}"/>
+                                                    <TextBlock Text="For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8." Style="{StaticResource PanelNote}" Margin="0,4,0,0"/>
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
                                                         <Button x:Name="WorldSmithCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Click="WorldSmithCheck_Click"/>
@@ -3460,6 +3564,8 @@
                                                   SelectedValuePath="Tag" SelectedIndex="0" ToolTip="Language" SelectionChanged="Language_Changed">
                                             <ComboBoxItem Tag="en" Content="English"/>
                                             <ComboBoxItem Tag="ru" Content="Русский"/>
+                                            <ComboBoxItem Tag="uk" Content="Українська"/>
+                                            <ComboBoxItem Tag="ro" Content="Română"/>
                                             <ComboBoxItem Tag="es" Content="Español"/>
                                             <ComboBoxItem Tag="fr" Content="Français"/>
                                             <ComboBoxItem Tag="tr" Content="Türkçe"/>
@@ -3473,6 +3579,7 @@
                                             <ComboBoxItem Tag="nl" Content="Nederlands"/>
                                             <ComboBoxItem Tag="it" Content="Italiano"/>
                                             <ComboBoxItem Tag="fa" Content="فارسی"/>
+                                            <ComboBoxItem Tag="ar" Content="العربية"/>
                                             <ComboBoxItem Tag="th" Content="ไทย"/>
                                         </ComboBox></Grid>
                                             </Grid>

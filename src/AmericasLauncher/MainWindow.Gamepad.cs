@@ -27,6 +27,7 @@ public partial class MainWindow
         _gamepad.Back += ControllerBack;
         _gamepad.PreviousTab += () => { if (ActiveControllerDialog() is { } d) CycleDialogTab(d, -1); else CycleNavPage(-1); };
         _gamepad.NextTab += () => { if (ActiveControllerDialog() is { } d) CycleDialogTab(d, 1); else CycleNavPage(1); };
+        _gamepad.StartPressed += ControllerStart;
         _gamepad.Start();
         Closed += (_, _) => _gamepad?.Dispose();
     }
@@ -98,6 +99,13 @@ public partial class MainWindow
             invoke.Invoke();
         else
             button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+    }
+
+    // Start plays Quick Play, the same as pressing its Play button (only when that button is shown and enabled).
+    private void ControllerStart()
+    {
+        if (OneClickPlayButton is not { IsEnabled: true, IsVisible: true }) return;
+        OneClickPlay_Click(OneClickPlayButton, new RoutedEventArgs());
     }
 
     private void ControllerBack()

@@ -158,11 +158,11 @@ public partial class MainWindow
         catch (Exception) { return null; }
     }
 
-    /// <summary>Home, Launch and CNF show the game's own splash (xbs_splash.png in the Game Folder). Without it the
+    /// <summary>Launch, CNF and the runner pages show the game's own splash (xbs_splash.png in the Game Folder). Without it the
     /// banners are a plain dark surface.</summary>
     private void UpdateBannerArt()
     {
-        if (HomeBannerArt == null || LaunchBannerArt == null || CnfBannerArt == null) return;
+        if (LaunchBannerArt == null || CnfBannerArt == null) return;
         string? file = string.IsNullOrEmpty(_config.GameFolder) ? null : Path.Combine(_config.GameFolder, "xbs_splash.png");
         if (_bannerArtApplied && file == _bannerArtFile) return;
         _bannerArtApplied = true;
@@ -171,17 +171,13 @@ public partial class MainWindow
         var art = LoadGameImage("xbs_splash.png");
         if (art == null)
         {
-            HomeBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             LaunchBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             CnfBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             foreach (var b in new Border[] { NvidiaBanner, FoxHoundBanner, ReVIctoryBanner }) b.SetResourceReference(BackgroundProperty, "Surface.Card");
             return;
         }
-        HomeBanner.Background = HomeBannerArt;
         LaunchBanner.Background = LaunchBannerArt;
         CnfBanner.Background = CnfBannerArt;
-        // The splash's title sits dead centre, a little above the middle to clear the Quick Play strip.
-        PinBannerArt(HomeBanner, HomeBannerArt, art, 1400, 0.5, -28);
         // Launch, CNF and the runner pages show the whole splash the same way, a little higher so the VI sits mid-banner;
         // Launch and CNF are narrower (their list sits beside them), so there it moves right to clear the text.
         PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, -40, 160);
@@ -228,7 +224,7 @@ public partial class MainWindow
         Place();
     }
 
-    /// <summary>The game picture (xbs_logo_480.png in the Game Folder): shown above Quick Play once its setup is done.</summary>
+    /// <summary>The game picture (xbs_splash.png in the Game Folder): fills the Home banner once Quick Play is set up.</summary>
     private void UpdateQuickPlayImage()
     {
         UpdateBannerArt();
@@ -242,23 +238,27 @@ public partial class MainWindow
             hint = "The game picture will show here after the Quick Play setup.";
         else
         {
-            file = Path.Combine(_config.GameFolder, "xbs_logo_480.png");
-            if (!File.Exists(file)) { file = null; hint = "xbs_logo_480.png was not found in the Game Folder."; }
+            file = Path.Combine(_config.GameFolder, "xbs_splash.png");
+            if (!File.Exists(file)) { file = null; hint = "xbs_splash.png was not found in the Game Folder."; }
             else hint = "";
         }
         if (file != null)
         {
-            var bmp = LoadGameImage("xbs_logo_480.png");
+            var bmp = LoadGameImage("xbs_splash.png");
             if (bmp != null)
             {
-                QuickPlayImage.Source = bmp;
+                // Cut from the picture's exact centre (ApplyQuickPlayCrop), not from the top left.
+                QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp);
+                QuickPlayImage.SizeChanged -= QuickPlayImage_SizeChanged;
+                QuickPlayImage.SizeChanged += QuickPlayImage_SizeChanged;
+                ApplyQuickPlayCrop();
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
                 return;
             }
-            hint = "xbs_logo_480.png could not be read.";
+            hint = "xbs_splash.png could not be read.";
         }
-        QuickPlayImage.Source = null;
+        QuickPlayImage.Fill = null;
         QuickPlayImage.Visibility = Visibility.Collapsed;
         QuickPlayImageHint.Text = hint;
         QuickPlayImageHint.Visibility = Visibility.Visible;
@@ -276,6 +276,8 @@ public partial class MainWindow
         var cnf = OneClickCnf;
         var has = p != null || cnf != null;
         var nvidia = p != null && IsNvidiaProfile(p);
+        if (QuickPlayRunnerName != null)
+            QuickPlayRunnerName.Text = !has ? "" : cnf is { } rc ? QuickCnfName(rc) : p!.Name;
         OneClickInfoText.Text = has
             ? cnf is { } c
                 ? $"Runner: {QuickCnfName(c)}. Check Update, then Play Series S or Series X."
@@ -742,5 +744,33 @@ public partial class MainWindow
         OpenCnfSection(r);
         if (seriesS) CnfPlayS_Click(this, new RoutedEventArgs());
         else CnfPlayX_Click(this, new RoutedEventArgs());
+    }
+
+    private const double QuickPlayShiftDown = 0;   // 0 = exactly centred
+
+    private void QuickPlayImage_SizeChanged(object sender, SizeChangedEventArgs e) => ApplyQuickPlayCrop();
+
+    /// <summary>
+    /// Centre-crops the picture like UniformToFill (equal space left/right and top/bottom), then shifts the
+    /// visible part so the picture sits QuickPlayShiftDown pixels lower. The crop is clamped to the picture,
+    /// so no empty band appears at the top.
+    /// </summary>
+    private void ApplyQuickPlayCrop()
+    {
+        if (QuickPlayImage.Fill is not System.Windows.Media.ImageBrush brush || brush.ImageSource is not System.Windows.Media.Imaging.BitmapSource bmp)
+            return;
+        double w = QuickPlayImage.ActualWidth, h = QuickPlayImage.ActualHeight;
+        if (w <= 0 || h <= 0) return;
+
+        double imgW = bmp.PixelWidth, imgH = bmp.PixelHeight;
+        double scale = Math.Max(w / imgW, h / imgH);          // UniformToFill scale, in DIPs per picture pixel
+        double visW = w / scale, visH = h / scale;             // the part of the picture that is visible
+        double x = (imgW - visW) / 2;
+        double y = (imgH - visH) / 2 - QuickPlayShiftDown / scale;
+        y = Math.Clamp(y, 0, Math.Max(0, imgH - visH));
+
+        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute;
+        brush.Viewbox = new Rect(x, y, visW, visH);
+        brush.Stretch = System.Windows.Media.Stretch.Fill;
     }
 }
