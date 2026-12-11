@@ -959,6 +959,20 @@
                                                             Content="↻  Update Source" Visibility="Collapsed"
                                                             ToolTip="Download or update the runner's source with git. Nothing is built or run."
                                                             Click="UpdateSource_Click"/>
+                                                    <!-- Vodka only: Install / Update opens this menu -->
+                                                    <Popup x:Name="VodkaSourceMenu" PlacementTarget="{Binding ElementName=UpdateSourceButton}" Placement="Bottom"
+                                                           StaysOpen="False" AllowsTransparency="True">
+                                                        <Border Style="{StaticResource MenuSurface}">
+                                                            <StackPanel MinWidth="220">
+                                                                <Button x:Name="VodkaSourceStableButton" Style="{StaticResource MenuItemButton}"
+                                                                        Content="Install Stable" Click="VodkaSource_Click"
+                                                                        ToolTip="The commit of the latest GitHub release (recommended)."/>
+                                                                <Button x:Name="VodkaSourceExperimentalButton" Style="{StaticResource MenuItemButton}"
+                                                                        Content="Install Experimental" Click="VodkaSource_Click"
+                                                                        ToolTip="The latest commit of the development branch. May be unstable."/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Popup>
                                                     <Button x:Name="InstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;"
                                                             Content="Install / Update" Click="Install_Click"/>
                                                     <Button x:Name="LeilaInstallLastButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install last"

@@ -51,11 +51,15 @@ public partial class MainWindow
                 ?? VodkaResolutionBox.Items[0];
             RuntimeButton.Visibility = Visibility.Visible;
             VodkaNoteBorder.Visibility = Visibility.Visible;
-            UpdateSourceButton.Visibility = Visibility.Visible;
-            UpdateSourceButton.Content = "↻  Install / Update source";
-            UpdateSourceButton.ToolTip = "Download or update Vodka's source with git. Nothing is built or run.";
-            InstallButton.Content = "⚙  Build";
-            InstallButton.ToolTip = "Build the downloaded Vodka source (vodka.exe).";
+            ApplyVodkaSourceButtons(profile!);
+            return;
+        }
+
+        if (RunnerService.IsChannelRunner(profile))
+        {
+            RuntimeButton.Visibility = Visibility.Collapsed;
+            VodkaNoteBorder.Visibility = Visibility.Collapsed;
+            ApplyVodkaSourceButtons(profile!);
             return;
         }
 
@@ -66,7 +70,83 @@ public partial class MainWindow
         UpdateSourceButton.Content = "↻  Update Source";
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
         InstallButton.Content = review ? "⚙  Build" : "Install / Update";
+        InstallButton.ClearValue(OpacityProperty);   // Vodka greys it out when there is nothing to build
         InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
+    }
+
+    /// <summary>
+    /// Vodka: "Install" (no source yet) or "Update" opens the Stable / Experimental menu. Build is grey when there is
+    /// nothing new to build, and green with a yellow dot once a source is downloaded or updated and not built yet.
+    /// </summary>
+    private void ApplyVodkaSourceButtons(RunnerProfile profile)
+    {
+        var dir = RunnerService.SourceDir(profile);
+        var has = RunnerService.HasSource(profile);
+        var state = VodkaSource.ReadState(dir);
+        var pending = VodkaBuildPending(profile);
+
+        UpdateSourceButton.Visibility = Visibility.Visible;
+        UpdateSourceButton.Content = has ? "Update ▾" : "Install ▾";
+        UpdateSourceButton.ToolTip = has
+            ? (state.Channel == VodkaSource.Experimental
+                ? "Installed: Experimental (latest commit). Update to the latest Stable or Experimental."
+                : $"Installed: Stable {state.Tag}. Update to the latest Stable or Experimental.")
+            : "Download the source: Stable (latest release) or Experimental (latest commit). Nothing is built.";
+        VodkaSourceStableButton.Content = has ? "Update Stable" : "Install Stable";
+        VodkaSourceExperimentalButton.Content = has ? "Update Experimental" : "Install Experimental";
+
+        var label = new StackPanel { Orientation = Orientation.Horizontal };
+        label.Children.Add(new TextBlock { Text = "⚙  Build", VerticalAlignment = VerticalAlignment.Center,
+            Foreground = pending ? Themed("Status.Success") : Themed("Text.BodyMuted") });   // green when there is something to build
+        if (pending)
+        {
+            label.Children.Add(new TextBlock
+            {
+                Text = "●", Foreground = Themed("Status.Attention"), FontSize = 14,
+                Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center
+            });
+        }
+        InstallButton.Content = label;
+        InstallButton.ToolTip = !has ? "Install the source first."
+            : pending ? "New source is downloaded. Build it to get vodka.exe."
+            : "Already built. Update the source to build a newer version.";
+        InstallButton.Opacity = pending ? 1 : 0.6;
+    }
+
+    /// <summary>True when the downloaded Vodka source has not been built yet.</summary>
+    private static bool VodkaBuildPending(RunnerProfile profile)
+    {
+        if (!RunnerService.HasSource(profile)) return false;
+        var state = VodkaSource.ReadState(RunnerService.SourceDir(profile));
+        return state.Head != "" && state.Head != state.Built;
+    }
+
+    /// <summary>Vodka's Stable / Experimental menu buttons: download or update the source, nothing is built.</summary>
+    private async void VodkaSource_Click(object sender, RoutedEventArgs e)
+    {
+        VodkaSourceMenu.IsOpen = false;
+        if (Selected is not { } profile) return;
+        var channel = ReferenceEquals(sender, VodkaSourceStableButton) ? VodkaSource.Stable : VodkaSource.Experimental;
+        SetBusy(true);
+        try
+        {
+            var ok = await _runners.UpdateVodkaSourceAsync(profile, channel, Log);
+            _config.SelectedRunnerId = profile.Id;
+            _configService.Save(_config);
+            if (!ok) Log("Source update did not finish. Check the messages above.");
+
+            await RefreshVersionAsync();
+            await CheckAllRunnersHealthAsync();
+        }
+        catch (Exception ex)
+        {
+            Log("ERROR: " + ex.Message);
+        }
+        finally
+        {
+            SetBusy(false);
+            ApplyActionButtons(profile);
+        }
     }
 
     /// <summary>The LARP_RESOLUTION Vodka starts with: "default" leaves the game's own saved size.</summary>

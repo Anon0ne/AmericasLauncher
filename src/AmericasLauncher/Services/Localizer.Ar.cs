@@ -1520,5 +1520,9 @@ Error fix ||| إصلاح الأخطاء
 Open the LarpCity error guide ||| فتح دليل أخطاء LarpCity
 Română ||| Română
 codepanda347 ||| codepanda347
+Install Stable ||| تثبيت الإصدار المستقر
+Install Experimental ||| تثبيت الإصدار التجريبي
+The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
+The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
 """;
 }

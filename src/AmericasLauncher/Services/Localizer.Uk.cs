@@ -1521,5 +1521,9 @@ Error fix ||| Виправлення помилок
 Open the LarpCity error guide ||| Відкрити посібник з помилок LarpCity
 Română ||| Română
 codepanda347 ||| codepanda347
+Install Stable ||| Встановити стабільну
+Install Experimental ||| Встановити експериментальну
+The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
+The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
 """;
 }
