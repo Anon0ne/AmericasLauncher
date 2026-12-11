@@ -332,7 +332,7 @@ public static partial class Localizer
     private static void Handle(DependencyObject d)
     {
         // Text set by code or binding is set with SetCurrentValue, so a binding stays in place.
-        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || Language == Thai || Entries.TryGetValue(tb, out _)))
+        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || FromTemplate(tb) || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);
@@ -379,6 +379,14 @@ public static partial class Localizer
             if (t != null) fe.SetCurrentValue(FrameworkElement.ToolTipProperty, t);
         }
     }
+
+    /// <summary>
+    /// Text written in a DataTemplate or ControlTemplate, such as the labels and bound values of the Port Status cards.
+    /// WPF stores it on the template, not on the TextBlock, so ReadLocalValue reports it as unset.
+    /// </summary>
+    private static bool FromTemplate(TextBlock tb) =>
+        DependencyPropertyHelper.GetValueSource(tb, TextBlock.TextProperty).BaseValueSource
+            is BaseValueSource.ParentTemplate or BaseValueSource.ParentTemplateTrigger;
 
     private static readonly MethodInfo? UpdateSelectionBoxItem =
         typeof(ComboBox).GetMethod("UpdateSelectionBoxItem", BindingFlags.Instance | BindingFlags.NonPublic);
