@@ -1124,8 +1124,8 @@
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
 
-                                    <!-- Top left: the selected runner -->
-                                    <TextBlock x:Name="QuickPlayRunnerName" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,64,0"
+                                    <!-- The selected runner's name (set by code); hidden, since the Quick Play line already names the runner -->
+                                    <TextBlock x:Name="QuickPlayRunnerName" Grid.Row="0" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,64,0"
                                                FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.Title}" FontWeight="Bold"
                                                Foreground="{DynamicResource Accent.Light}" TextTrimming="CharacterEllipsis">
                                         <TextBlock.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.7" Color="Black"/></TextBlock.Effect>

@@ -747,6 +747,7 @@ public partial class MainWindow
     }
 
     private const double QuickPlayShiftDown = 34;   // 34 px down from centre
+    private const double QuickPlayFrame = 40;       // the splash's dark frame, in pixels of a 1920-wide picture
 
     private void QuickPlayImage_SizeChanged(object sender, SizeChangedEventArgs e) => ApplyQuickPlayCrop();
 
@@ -762,12 +763,14 @@ public partial class MainWindow
         double w = QuickPlayImage.ActualWidth, h = QuickPlayImage.ActualHeight;
         if (w <= 0 || h <= 0) return;
 
-        double imgW = bmp.PixelWidth, imgH = bmp.PixelHeight;
+        // The splash has a dark frame of about 36 px (at 1920 wide) on every side: crop inside it so it never shows as a strip.
+        double frame = QuickPlayFrame * bmp.PixelWidth / 1920.0;
+        double imgW = bmp.PixelWidth - 2 * frame, imgH = bmp.PixelHeight - 2 * frame;
         double scale = Math.Max(w / imgW, h / imgH);          // UniformToFill scale, in DIPs per picture pixel
         double visW = w / scale, visH = h / scale;             // the part of the picture that is visible
-        double x = (imgW - visW) / 2;
+        double x = frame + (imgW - visW) / 2;
         double y = (imgH - visH) / 2 - QuickPlayShiftDown / scale;
-        y = Math.Clamp(y, 0, Math.Max(0, imgH - visH));
+        y = frame + Math.Clamp(y, 0, Math.Max(0, imgH - visH));
 
         brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute;
         brush.Viewbox = new Rect(x, y, visW, visH);
