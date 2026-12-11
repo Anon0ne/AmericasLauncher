@@ -156,14 +156,11 @@ public partial class MainWindow
                 bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
                 bmp.UriSource = new Uri(file, UriKind.Absolute);
                 bmp.EndInit();
-                // The banner shows the whole picture, cropped from the TOP: the bottom of the image is kept and the top is cut.
-                // Left and right stay equally cropped (centred).
-                QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp)
-                {
-                    Stretch = System.Windows.Media.Stretch.UniformToFill,
-                    AlignmentX = System.Windows.Media.AlignmentX.Center,
-                    AlignmentY = System.Windows.Media.AlignmentY.Bottom
-                };
+                // The picture is centred (equal crop left/right and top/bottom), then moved 34 px down.
+                QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp);
+                QuickPlayImage.SizeChanged -= QuickPlayImage_SizeChanged;
+                QuickPlayImage.SizeChanged += QuickPlayImage_SizeChanged;
+                ApplyQuickPlayCrop();
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
                 return;
@@ -570,5 +567,33 @@ public partial class MainWindow
         OpenCnfSection(r);
         if (seriesS) CnfPlayS_Click(this, new RoutedEventArgs());
         else CnfPlayX_Click(this, new RoutedEventArgs());
+    }
+
+    private const double QuickPlayShiftDown = 34;
+
+    private void QuickPlayImage_SizeChanged(object sender, SizeChangedEventArgs e) => ApplyQuickPlayCrop();
+
+    /// <summary>
+    /// Centre-crops the picture like UniformToFill (equal space left/right and top/bottom), then shifts the
+    /// visible part so the picture sits QuickPlayShiftDown pixels lower. The crop is clamped to the picture,
+    /// so no empty band appears at the top.
+    /// </summary>
+    private void ApplyQuickPlayCrop()
+    {
+        if (QuickPlayImage.Fill is not System.Windows.Media.ImageBrush brush || brush.ImageSource is not System.Windows.Media.Imaging.BitmapSource bmp)
+            return;
+        double w = QuickPlayImage.ActualWidth, h = QuickPlayImage.ActualHeight;
+        if (w <= 0 || h <= 0) return;
+
+        double imgW = bmp.PixelWidth, imgH = bmp.PixelHeight;
+        double scale = Math.Max(w / imgW, h / imgH);          // UniformToFill scale, in DIPs per picture pixel
+        double visW = w / scale, visH = h / scale;             // the part of the picture that is visible
+        double x = (imgW - visW) / 2;
+        double y = (imgH - visH) / 2 - QuickPlayShiftDown / scale;
+        y = Math.Clamp(y, 0, Math.Max(0, imgH - visH));
+
+        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute;
+        brush.Viewbox = new Rect(x, y, visW, visH);
+        brush.Stretch = System.Windows.Media.Stretch.Fill;
     }
 }
