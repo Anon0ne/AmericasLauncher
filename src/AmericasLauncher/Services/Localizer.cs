@@ -24,6 +24,7 @@ public static partial class Localizer
     public const string Thai = "th";
     public const string Russian = "ru";
     public const string Ukrainian = "uk";
+    public const string Romanian = "ro";
     public const string Spanish = "es";
     public const string Italian = "it";
     public const string French = "fr";
@@ -71,6 +72,7 @@ public static partial class Localizer
             Spanish => EsData,
             Thai => ThData,
             Ukrainian => UkData,
+            Romanian => RoData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
@@ -96,7 +98,7 @@ public static partial class Localizer
         }
         // A shorter pattern such as "Installed: {0}" must not swallow a longer
         // message that also includes an update, a version, or a warning.
-        if (Language is Persian or Arabic or Thai or Ukrainian or TraditionalChinese or Catalan or Galician)
+        if (Language is Persian or Arabic or Thai or Ukrainian or Romanian or TraditionalChinese or Catalan or Galician)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
@@ -208,6 +210,7 @@ public static partial class Localizer
         {
             Russian => Russian,
             Ukrainian or "uk-UA" => Ukrainian,
+            Romanian or "ro-RO" => Romanian,
             Spanish => Spanish,
             Thai => Thai,
             Italian => Italian,
@@ -413,7 +416,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, UkData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
+            foreach (var data in new[] { RuData, UkData, RoData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
