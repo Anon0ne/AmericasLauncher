@@ -156,12 +156,13 @@ public partial class MainWindow
                 bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
                 bmp.UriSource = new Uri(file, UriKind.Absolute);
                 bmp.EndInit();
-                // The banner shows the whole picture, centre-cropped: equal space on the top and bottom, and on the left and right.
+                // The banner shows the whole picture, cropped from the TOP: the bottom of the image is kept and the top is cut.
+                // Left and right stay equally cropped (centred).
                 QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp)
                 {
                     Stretch = System.Windows.Media.Stretch.UniformToFill,
                     AlignmentX = System.Windows.Media.AlignmentX.Center,
-                    AlignmentY = System.Windows.Media.AlignmentY.Center
+                    AlignmentY = System.Windows.Media.AlignmentY.Bottom
                 };
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
