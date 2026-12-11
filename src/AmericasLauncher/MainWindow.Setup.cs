@@ -569,7 +569,7 @@ public partial class MainWindow
         else CnfPlayX_Click(this, new RoutedEventArgs());
     }
 
-    private const double QuickPlayShiftDown = 0;   // 0 = exactly centred
+    private const double QuickPlayShiftDown = 34;   // 34 px down from centre
 
     private void QuickPlayImage_SizeChanged(object sender, SizeChangedEventArgs e) => ApplyQuickPlayCrop();
 
