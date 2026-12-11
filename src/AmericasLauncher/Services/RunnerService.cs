@@ -190,6 +190,12 @@ public sealed class RunnerService
     /// <summary>Compares the installed revision with the remote default branch (needs internet).</summary>
     public async Task<UpdateStatus> CheckForUpdateAsync(RunnerProfile p, CancellationToken ct = default, bool sourceOnly = false)
     {
+        if (p.Id == "vodka")
+        {
+            try { return await CheckVodkaAsync(p, ct); }
+            catch (Exception ex) when (ex is not OperationCanceledException) { return UpdateStatus.Unknown; }
+        }
+
         // sourceOnly: runners without a built exe (Nvidia page) count as installed when the git clone exists.
         if (sourceOnly ? !HasSource(p) : !IsInstalled(p)) return UpdateStatus.NotInstalled;
         try
@@ -242,6 +248,14 @@ public sealed class RunnerService
             if (!IsInstalled(p))
                 return RunnerHealthState.NotInstalled;
 
+            if (p.Id == "vodka")
+            {
+                var vodkaStatus = await CheckVodkaAsync(p, cts.Token);
+                return vodkaStatus == UpdateStatus.UpdateAvailable
+                    ? RunnerHealthState.UpdateAvailable
+                    : RunnerHealthState.UpToDate;
+            }
+
             var local = await GetHeadAsync(SourceDir(p), cts.Token, full: true);
             string remote;
             lock (lines)
@@ -259,6 +273,110 @@ public sealed class RunnerService
         {
             return IsInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
         }
+    }
+
+    /// <summary>
+    /// Vodka: the update rule follows the channel. Stable: a new release is an update. Experimental: the build is
+    /// meant to be ahead of the release, so only a release that appeared after it was downloaded counts.
+    /// </summary>
+    private async Task<UpdateStatus> CheckVodkaAsync(RunnerProfile p, CancellationToken ct)
+    {
+        if (!HasSource(p)) return UpdateStatus.NotInstalled;
+        var state = VodkaSource.ReadState(SourceDir(p));
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(TimeSpan.FromSeconds(20));
+        var latest = await VodkaSource.LatestReleaseTagAsync(p.GitUrl, cts.Token);
+        if (string.IsNullOrEmpty(latest)) return UpdateStatus.UpToDate;   // no release published yet
+        var seen = state.Channel == VodkaSource.Stable ? state.Tag : state.StableSeen;
+        return string.Equals(seen, latest, StringComparison.OrdinalIgnoreCase)
+            ? UpdateStatus.UpToDate
+            : UpdateStatus.UpdateAvailable;
+    }
+
+    /// <summary>
+    /// Vodka: installs or updates the source on the Stable (commit of the latest release) or Experimental
+    /// (main) channel. Nothing is built. Returns true when the source is there and on the chosen commit.
+    /// </summary>
+    public async Task<bool> UpdateVodkaSourceAsync(
+        RunnerProfile p, string channel, Action<string> log, CancellationToken ct = default)
+    {
+        log($"=== {p.Name}: checking git ===");
+        foreach (var dependency in p.Dependencies.Where(d =>
+                     string.Equals(d.Check, "command:git", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (!await _dependencies.EnsureAsync(dependency, log, ct)) return false;
+        }
+
+        var dir = SourceDir(p);
+        var previous = VodkaSource.ReadState(dir);   // read before anything is deleted
+
+        string? latest;
+        try
+        {
+            latest = await VodkaSource.LatestReleaseTagAsync(p.GitUrl, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            log("[!!] Could not read the latest release from GitHub: " + ex.Message);
+            return false;
+        }
+
+        string? tag = null;
+        if (channel == VodkaSource.Stable)
+        {
+            if (string.IsNullOrEmpty(latest))
+            {
+                log("[!!] Vodka has no published release yet. Use Experimental instead.");
+                return false;
+            }
+            tag = latest;
+            log($"=== Downloading Vodka release {tag} (Stable) ===");
+        }
+        else
+        {
+            log("=== Downloading Vodka main (Experimental) ===");
+        }
+
+        var before = HasSource(p) ? await GetHeadAsync(dir, ct, full: true) : "";
+        if (HasSource(p))
+        {
+            if (await ProcessRunner.RunAsync("git", "fetch --tags --force --prune origin", dir, log, ct) != 0)
+            {
+                log("[!!] git fetch failed.");
+                return false;
+            }
+            var target = channel == VodkaSource.Stable ? $"refs/tags/{tag}" : "origin/HEAD";
+            if (await ProcessRunner.RunAsync("git", $"reset --hard {target}", dir, log, ct) != 0)
+            {
+                log("[!!] git reset failed.");
+                return false;
+            }
+        }
+        else
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);   // leftover from a failed clone
+            Directory.CreateDirectory(Path.GetDirectoryName(dir)!);
+            var branchArg = channel == VodkaSource.Stable ? $"--branch \"{tag}\" " : "";
+            if (await ProcessRunner.RunAsync("git", $"clone --depth 1 {branchArg}\"{p.GitUrl}\" \"{dir}\"", null, log, ct) != 0)
+            {
+                log("[!!] git clone failed.");
+                return false;
+            }
+        }
+
+        var after = await GetHeadAsync(dir, ct, full: true);
+        VodkaSource.WriteState(dir, new VodkaSource.State(
+            Channel: channel,
+            Tag: tag ?? "",
+            StableSeen: latest ?? "",
+            Head: after,
+            Built: previous.Built));
+
+        var shortAfter = after.Length > 7 ? after[..7] : after;
+        log(string.Equals(before, after, StringComparison.OrdinalIgnoreCase)
+            ? $"[ok] Vodka source is already at {shortAfter}. Nothing new was downloaded."
+            : $"[ok] Vodka source is at {shortAfter} ({(channel == VodkaSource.Stable ? "Stable " + tag : "Experimental")}). Nothing was built. Click Build.");
+        return true;
     }
 
     public static bool HasSource(RunnerProfile p) => Directory.Exists(Path.Combine(SourceDir(p), ".git"));

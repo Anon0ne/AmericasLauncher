@@ -2623,6 +2623,7 @@ public partial class MainWindow : Window
     private async void UpdateSource_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } profile) return;
+        if (IsVodka(profile)) { VodkaSourceMenu.IsOpen = true; return; }   // Stable / Experimental menu
         SetBusy(true);
         try
         {
@@ -2650,6 +2651,7 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         if (!RequireGamePaths()) return;
         if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
+        if (IsVodka(profile) && !VodkaBuildPending(profile)) return;   // grey Build button: nothing new to build
         SetBusy(true);
         try
         {
@@ -2658,6 +2660,7 @@ public partial class MainWindow : Window
                 : await _runners.InstallOrUpdateAsync(profile, _config, Log);
             _config.SelectedRunnerId = profile.Id;
             _configService.Save(_config);
+            if (ok && IsVodka(profile)) VodkaSource.MarkBuilt(RunnerService.SourceDir(profile));
 
             if (ok)
             {

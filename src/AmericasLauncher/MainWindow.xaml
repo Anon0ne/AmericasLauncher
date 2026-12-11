@@ -1153,6 +1153,20 @@
                                     Visibility="Collapsed"
                                     ToolTip="Download or update the runner's source with git. Nothing is built or run."
                                     Click="UpdateSource_Click"/>
+                            <!-- Vodka only: Install / Update opens this menu -->
+                            <Popup x:Name="VodkaSourceMenu" PlacementTarget="{Binding ElementName=UpdateSourceButton}" Placement="Bottom"
+                                   StaysOpen="False" AllowsTransparency="True">
+                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <StackPanel MinWidth="220">
+                                        <Button x:Name="VodkaSourceStableButton" Style="{StaticResource PatriotBlueButton}" Margin="0,0,0,6"
+                                                Content="Install Stable" Click="VodkaSource_Click"
+                                                ToolTip="The commit of the latest GitHub release (recommended)."/>
+                                        <Button x:Name="VodkaSourceExperimentalButton" Style="{StaticResource SecondaryButton}"
+                                                Content="Install Experimental" Click="VodkaSource_Click"
+                                                ToolTip="The latest commit on main. May be unstable."/>
+                                    </StackPanel>
+                                </Border>
+                            </Popup>
                             <Button x:Name="InstallButton"
                                     Style="{StaticResource PatriotBlueButton}"
                                     Content="Install / Update"
