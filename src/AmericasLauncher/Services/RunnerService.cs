@@ -414,10 +414,11 @@ public sealed class RunnerService
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
-        if (p.Id == "vodka") VodkaShaderFix.Apply(dir, log);
+        var isVodka = p.Id == "vodka";
+        if (isVodka) VodkaShaderFix.Apply(dir, log);
         // Vodka's shader build needs a dxc that accepts -HV 2021. Name one for the build (unless DXC is already set).
         string? dxcLine = null;
-        if (p.Id == "vodka" && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))
+        if (isVodka && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))
         {
             var dxc = await DxcService.FindCompatibleAsync(log, ct);
             // Always named, also when it is "dxc" from PATH: build.rs would otherwise pick the newest Windows Kits dxc,
@@ -447,6 +448,8 @@ public sealed class RunnerService
             lines.Add("set \"AL_CARGO_BIN=%USERPROFILE%\\.cargo\\bin\"");
             lines.Add("if defined CARGO_HOME set \"AL_CARGO_BIN=%CARGO_HOME%\\bin\"");
             lines.Add("if exist \"%AL_CARGO_BIN%\\rustup.exe\" set \"PATH=%AL_CARGO_BIN%;%PATH%\"");
+            // libmimalloc-sys writes a UTF-8 #include with an absolute Cargo registry path and no BOM.
+            if (isVodka) lines.Add("set \"CL=%CL% /source-charset:utf-8\"");
             lines.Add(command);
             lines.Add("exit /b %ERRORLEVEL%");
             await File.WriteAllLinesAsync(buildScript, lines, new System.Text.UTF8Encoding(false), ct);
