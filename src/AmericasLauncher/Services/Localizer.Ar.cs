@@ -1460,5 +1460,7 @@ Vodka Save folder ||| مجلد حفظ Vodka
 For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| في Darner، فعّل المودات عندما يُطلب منك ذلك أثناء التثبيت. يمكنك أيضًا تغيير «تحميل المودات» من إعدادات اللعبة ← إعدادات أخرى ← الأدوات. أعد تشغيل اللعبة، ثم اضغط F8.
 Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Show Runners Name: OFF ||| عرض اسم المشغّل: إيقاف
+xbs_splash.png was not found in the Game Folder. ||| لم يُعثر على xbs_splash.png في مجلد اللعبة.
 """;
 }
