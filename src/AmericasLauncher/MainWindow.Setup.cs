@@ -769,11 +769,13 @@ public partial class MainWindow
         double scale = Math.Max(w / imgW, h / imgH);          // UniformToFill scale, in DIPs per picture pixel
         double visW = w / scale, visH = h / scale;             // the part of the picture that is visible
         double x = frame + (imgW - visW) / 2;
-        double y = (imgH - visH) / 2 - QuickPlayShiftDown / scale;
+        // Shift relative to a 1024x576 reference height so 1080p/4K/576p all frame identically
+        double y = (imgH - visH) / 2 + bmp.PixelHeight * (QuickPlayShiftDown / 576.0);
         y = frame + Math.Clamp(y, 0, Math.Max(0, imgH - visH));
 
-        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute;
-        brush.Viewbox = new Rect(x, y, visW, visH);
+        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.RelativeToBoundingBox;
+        double fullW = bmp.PixelWidth, fullH = bmp.PixelHeight;   // the Viewbox is relative to the whole picture
+        brush.Viewbox = new Rect(x / fullW, y / fullH, visW / fullW, visH / fullH);
         brush.Stretch = System.Windows.Media.Stretch.Fill;
     }
 }
