@@ -104,6 +104,119 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- Buy me a coffee: a gold-tinted card with a soft border; brighter on hover -->
+        <Style x:Key="SidebarCoffeeButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+            <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="7,0,10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" CornerRadius="8" BorderThickness="1" Padding="{TemplateBinding Padding}"
+                                Background="#10F0C850" BorderBrush="#26F0C850">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Accent.GoldSoft}"/>
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#59F0C850"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#40F0C850"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Launch sub-pages: the highlight starts right of the guide line, and the selected page lights up
+             its segment of that line. In the collapsed rail (Tag="Rail") it is a plain centred tile. -->
+        <Style x:Key="NavSubRadioStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+            <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Root" Background="Transparent" CornerRadius="7" Margin="26,0,0,0" Padding="12,0">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                            </Border>
+                            <Border x:Name="Indicator" Width="3" CornerRadius="1.5" Background="Transparent"
+                                    HorizontalAlignment="Left" Margin="15,5,0,5"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Hover}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Checked}"/>
+                                <Setter TargetName="Indicator" Property="Background" Value="{DynamicResource Accent.Light}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Rail">
+                                <Setter TargetName="Root" Property="Margin" Value="0"/>
+                                <Setter TargetName="Root" Property="Padding" Value="6,0"/>
+                                <Setter TargetName="Indicator" Property="Margin" Value="0,8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Sidebar category labels: small, quiet, sentence case -->
+        <Style x:Key="NavCategoryLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{StaticResource Type.Caption}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text.Tertiary}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- Sidebar toolbar / toggle: icon-only, a soft tile on hover, a quiet red for Quit -->
+        <Style x:Key="SidebarIconButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="Transparent" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Hover}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Checked}"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="Tag" Value="Danger"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Status.DangerSurface}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Status.DangerText}"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid x:Name="RootGrid">
@@ -123,8 +236,8 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <!-- Title centered over the sidebar column, then the current page in grey -->
-                <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Title centred on the whole window, then the current page in grey -->
+                <StackPanel Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Image Source="/assets/logo.png" FlowDirection="LeftToRight" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0"/>
                     <TextBlock x:Name="TitleBarText"
                                Text="Americas Launcher"
@@ -138,16 +251,23 @@
                                Foreground="{DynamicResource Text.Muted}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
-                <!-- Update notice: left-most in the rest of the title bar, yellow -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="12,0,0,0">
-                    <TextBlock x:Name="TitleUpdateText"
-                               Text="Update Available"
-                               Visibility="Collapsed"
-                               FontSize="{StaticResource Type.Body}"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource Status.AttentionStrong}"
-                               VerticalAlignment="Center"/>
-                </StackPanel>
+                <!-- Update notice: gold icon and text at the left of the title bar. It shows and hides with
+                     TitleUpdateText, which code-behind toggles. -->
+                <Border Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0"
+                        Visibility="{Binding Visibility, ElementName=TitleUpdateText}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal"
+                                   TextOptions.TextFormattingMode="Display" FontSize="12"
+                                   Foreground="{DynamicResource Accent.Gold}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="TitleUpdateText"
+                                   Text="Update Available"
+                                   Visibility="Collapsed"
+                                   FontSize="{StaticResource Type.Small}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Accent.Gold}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
                     <Button Style="{StaticResource CaptionButtonStyle}" Click="Minimize_Click" ToolTip="Minimize" AutomationProperties.Name="Minimize">
                         <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -187,19 +307,25 @@
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <!-- Background picture: slightly transparent, behind everything -->
             <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" FlowDirection="LeftToRight" Stretch="UniformToFill" Opacity="0.18" IsHitTestVisible="False" Visibility="Collapsed"/>
 
+            <!-- Sidebar backdrop: the sidebar surface with soft, shifting colour glows (sunset pink and violet,
+                 built in MainWindow.Sidebar.cs) that hug the edges. The Canvas has no size of its own, so the glows never widen the column. -->
+            <Grid Grid.Column="0" Background="{DynamicResource Surface.Sidebar}" ClipToBounds="True" IsHitTestVisible="False">
+                <Canvas x:Name="SidebarGlowCanvas"/>
+            </Grid>
+
             <!-- LEFT SIDEBAR -->
-            <Border Grid.Column="0"
-                    Background="{DynamicResource Surface.Sidebar}"
+            <Border x:Name="SidebarPanel" Grid.Column="0" Width="256"
+                    Background="Transparent"
                     BorderBrush="{DynamicResource Border.Subtle}"
                     BorderThickness="0,0,1,0"
-                    Padding="10,16">
+                    Padding="14,16">
                 <!-- Scrollable sidebar: at the minimum window height (or at high display scaling) the fixed
                      sections are taller than the sidebar, which squeezed the * row to nothing and clipped
                      Port Status / Settings out of view (#241). The MinHeight below keeps the pinned-to-bottom
@@ -214,53 +340,42 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Brand: a compact row, logo beside the name, the GitHub link under it -->
-                    <Grid Grid.Row="0" Margin="6,4,6,0">
+                    <!-- Header: one quiet row. The logo, the name with the version under it, and the menu button.
+                         Collapsed, only the menu button stays. -->
+                    <Grid x:Name="SidebarBrand" Grid.Row="0" Margin="8,0,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Border Width="44" Height="44" CornerRadius="10" Background="{DynamicResource Surface.Card}" VerticalAlignment="Center">
-                            <Image Source="/assets/logo.png" FlowDirection="LeftToRight"
-                                   Width="34"
-                                   Height="34"
-                                   Stretch="Uniform"
-                                   RenderOptions.BitmapScalingMode="HighQuality"/>
-                        </Border>
-                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="AMERICAS LAUNCHER"
+                        <Image x:Name="SidebarLogo" Source="/assets/logo.png" FlowDirection="LeftToRight" Width="28" Height="28"
+                               Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                        <StackPanel x:Name="SidebarBrandText" Grid.Column="1" Margin="10,0,4,0" VerticalAlignment="Center">
+                            <TextBlock Text="Americas Launcher"
                                        FontFamily="{DynamicResource Font.Display}"
-                                       FontSize="{StaticResource Type.Body}"
-                                       FontWeight="Bold"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
                                        Foreground="{DynamicResource Text.Heading}"
                                        TextTrimming="CharacterEllipsis"/>
-                            <!-- Upstream's GithubPageButton (a Button, so keyboard and controller reach it), drawn as a quiet link -->
-                            <Button x:Name="GithubPageButton" Content="Github Page" HorizontalAlignment="Left" Margin="0,2,0,0"
-                                    Cursor="Hand" Click="GithubPageButton_Click"
-                                    ToolTip="https://github.com/isaac-btw/AmericasLauncher">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <TextBlock x:Name="Label" Text="{TemplateBinding Content}" FontSize="{StaticResource Type.Small}"
-                                                   Foreground="{DynamicResource Text.Secondary}"/>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Text.Link}"/>
-                                            </Trigger>
-                                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Text.Link}"/>
-                                                <Setter TargetName="Label" Property="TextDecorations" Value="Underline"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                            </Button>
+                            <TextBlock x:Name="SidebarVersionText" Text=""
+                                       FontSize="{StaticResource Type.Caption}"
+                                       Foreground="{DynamicResource Text.Tertiary}"
+                                       Margin="0,1,0,0"/>
                         </StackPanel>
+                        <Button x:Name="SidebarToggleButton" Grid.Column="2" Style="{StaticResource SidebarIconButton}"
+                                Click="SidebarToggle_Click" ToolTip="Collapse menu" AutomationProperties.Name="Collapse menu">
+                            <TextBlock Text="&#xE700;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                        </Button>
                     </Grid>
 
                     <Border Grid.Row="1" Height="1" Background="{DynamicResource Border.Divider}" VerticalAlignment="Center"/>
 
                     <!-- Menu: groups are separated by lines. The bottom group is pinned to the bottom. -->
                     <StackPanel Grid.Row="2">
+                        <DockPanel x:Name="NavGeneralLabel" Margin="4,2,4,4">
+                            <TextBlock Text="General" Style="{StaticResource NavCategoryLabel}"/>
+                            <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
                         <RadioButton x:Name="HomeNavButton" GroupName="Nav" IsChecked="True"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
@@ -277,50 +392,76 @@
                                 <TextBlock Text="Release Notes" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6"/>
-                        <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
-                                     Style="{StaticResource NavRadioStyle}"
-                                     Checked="Nav_Checked">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xE768;"/>
-                                <TextBlock Text="Launch" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </RadioButton>
-                        <!-- Launch's sub-pages: labels aligned under "Launch", a hairline under its icon ties them to it -->
+                        <Border x:Name="NavPlayDivider" Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6" Visibility="Collapsed"/>
+                        <DockPanel x:Name="NavPlayLabel" Margin="4,16,4,4">
+                            <TextBlock Text="Play" Style="{StaticResource NavCategoryLabel}"/>
+                            <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <!-- Launch, with a chevron on its trailing edge that folds its runner pages away -->
                         <Grid>
+                            <RadioButton x:Name="LaunchNavButton" GroupName="Nav"
+                                         Style="{StaticResource NavRadioStyle}"
+                                         Checked="Nav_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource NavIcon}" Text="&#xE768;"/>
+                                    <TextBlock Text="Launch" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <Button x:Name="LaunchGroupToggle" Style="{StaticResource SidebarIconButton}" Width="28" Height="28"
+                                    HorizontalAlignment="Right" Margin="0,0,3,0" Click="LaunchGroupToggle_Click"
+                                    ToolTip="Hide runner pages" AutomationProperties.Name="Hide runner pages">
+                                <TextBlock Text="&#xE70D;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12" RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform><RotateTransform x:Name="LaunchGroupChevron" Angle="180"/></TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Button>
+                        </Grid>
+                        <!-- Launch's sub-pages: labels aligned under "Launch", a hairline under its icon ties them to it -->
+                        <Grid x:Name="LaunchSubItems" ClipToBounds="True">
                             <StackPanel>
                             <RadioButton x:Name="CnfNavButton" GroupName="Nav"
-                                         Style="{StaticResource NavRadioStyle}"
-                                         Height="30"
-                                         FontSize="{StaticResource Type.Body}"
+                                         Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
-                                <TextBlock Text="CNF" VerticalAlignment="Center" Margin="32,0,0,0"/>
+                                <Grid>
+                                    <TextBlock Text="CNF" VerticalAlignment="Center"/>
+                                    <TextBlock Text="CNF" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
+                                               FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
+                                </Grid>
                             </RadioButton>
                             <RadioButton x:Name="NvidiaNavButton" GroupName="Nav"
-                                         Style="{StaticResource NavRadioStyle}"
-                                         Height="30"
-                                         FontSize="{StaticResource Type.Body}"
+                                         Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
-                                <TextBlock Text="Darner" VerticalAlignment="Center" Margin="32,0,0,0"/>
+                                <Grid>
+                                    <TextBlock Text="Darner" VerticalAlignment="Center"/>
+                                    <TextBlock Text="DN" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
+                                               FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
+                                </Grid>
                             </RadioButton>
                             <RadioButton x:Name="FoxHoundNavButton" GroupName="Nav"
-                                         Style="{StaticResource NavRadioStyle}"
-                                         Height="30"
-                                         FontSize="{StaticResource Type.Body}"
+                                         Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
-                                <TextBlock Text="FoxHound" VerticalAlignment="Center" Margin="32,0,0,0"/>
+                                <Grid>
+                                    <TextBlock Text="FoxHound" VerticalAlignment="Center"/>
+                                    <TextBlock Text="FH" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
+                                               FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
+                                </Grid>
                             </RadioButton>
                             <RadioButton x:Name="ReVIctoryNavButton" GroupName="Nav"
-                                         Style="{StaticResource NavRadioStyle}"
-                                         Height="30"
-                                         FontSize="{StaticResource Type.Body}"
+                                         Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
-                                <TextBlock Text="ReVIctory" VerticalAlignment="Center" Margin="32,0,0,0"/>
+                                <Grid>
+                                    <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
+                                    <TextBlock Text="RV" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
+                                               FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
+                                </Grid>
                             </RadioButton>
                             </StackPanel>
-                            <Border Width="1" Background="{DynamicResource Border.Strong}" HorizontalAlignment="Left" Margin="16,4,0,4" IsHitTestVisible="False"/>
+                            <Border x:Name="LaunchSubLine" Width="1" Background="{DynamicResource Border.Strong}" HorizontalAlignment="Left" Margin="16,4,0,4" IsHitTestVisible="False"/>
                         </Grid>
-                        <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6"/>
+                        <Border x:Name="NavLibraryDivider" Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6" Visibility="Collapsed"/>
+                        <DockPanel x:Name="NavLibraryLabel" Margin="4,16,4,4">
+                            <TextBlock Text="Library" Style="{StaticResource NavCategoryLabel}"/>
+                            <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
                         <RadioButton x:Name="SaveNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
@@ -339,19 +480,24 @@
                         </RadioButton>
                         <RadioButton x:Name="FoldersNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
+                                     HorizontalContentAlignment="Stretch"
                                      Checked="Nav_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <TextBlock Style="{StaticResource NavIcon}" Text="&#xE8B7;"/>
                                 <TextBlock Text="Folders" VerticalAlignment="Center"/>
-                                <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                                     <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                 </Border>
-                            </StackPanel>
+                            </DockPanel>
                         </RadioButton>
                     </StackPanel>
 
                     <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Margin="0,0,0,12">
-                        <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6"/>
+                        <Border x:Name="NavMoreDivider" Height="1" Background="{DynamicResource Border.Divider}" Margin="6,6" Visibility="Collapsed"/>
+                        <DockPanel x:Name="NavMoreLabel" Margin="4,16,4,4">
+                            <TextBlock Text="More" Style="{StaticResource NavCategoryLabel}"/>
+                            <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
                         <RadioButton x:Name="PortStatusNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
                                      Checked="Nav_Checked">
@@ -360,48 +506,59 @@
                                 <TextBlock Text="Port Status" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <Button x:Name="CoffeeButton" Style="{StaticResource SidebarActionStyle}" Click="Coffee_Click"
-                                ToolTip="https://buymeacoffee.com/americaslauncher">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xEB51;" Foreground="{DynamicResource Accent.Gold}"/>
-                                <TextBlock Text="Buy me a coffee" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
                         <RadioButton x:Name="SettingsNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
+                                     HorizontalContentAlignment="Stretch"
                                      Checked="Nav_Checked">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xE713;"/>
+                            <DockPanel>
+                                <Grid>
+                                    <TextBlock Style="{StaticResource NavIcon}" Text="&#xE713;"/>
+                                    <!-- The update dot on the icon's corner, shown only in the collapsed rail -->
+                                    <Ellipse x:Name="SettingsRailDot" Width="8" Height="8" Fill="{DynamicResource Status.AttentionStrong}"
+                                             HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14,4,0,0"
+                                             IsHitTestVisible="False" Visibility="Collapsed"/>
+                                </Grid>
                                 <TextBlock x:Name="SettingsNavLabel" Text="Settings" VerticalAlignment="Center"/>
-                                <Ellipse x:Name="SettingsUpdateDot" Width="9" Height="9" Fill="{DynamicResource Status.AttentionStrong}"
-                                         Margin="8,1,0,0" VerticalAlignment="Center" Visibility="Collapsed"
-                                         ToolTip="A new launcher update is available" AutomationProperties.Name="A new launcher update is available"/>
-                            </StackPanel>
+                                <!-- Update badge: the same pill as "New", but just the download arrow, so it stays small in every language -->
+                                <Border x:Name="SettingsUpdateDot" Background="{DynamicResource Badge.AttentionSurface}" CornerRadius="4" Padding="7,3" Margin="8,0,4,0"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed"
+                                        ToolTip="A new launcher update is available" AutomationProperties.Name="A new launcher update is available">
+                                    <TextBlock Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontSize="11" Foreground="{DynamicResource Status.AttentionStrong}"/>
+                                </Border>
+                            </DockPanel>
                         </RadioButton>
-                        <Button x:Name="QuitButton" Style="{StaticResource SidebarActionStyle}" Click="Quit_Click">
+                        <!-- Support: a compact gold-tinted button under the More group -->
+                        <Button x:Name="CoffeeButton" Style="{StaticResource SidebarCoffeeButton}" Click="Coffee_Click"
+                                ToolTip="https://buymeacoffee.com/americaslauncher" Margin="0,8,0,0">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource NavIcon}" Text="&#xE7E8;"/>
-                                <TextBlock Text="Quit" VerticalAlignment="Center"/>
+                                <!-- Coffee cup, drawn in the same thin outline as the icon font -->
+                                <Path Width="16" Height="16" Stretch="None" Margin="2,0,12,0" VerticalAlignment="Center"
+                                      Stroke="{DynamicResource Accent.Gold}" StrokeThickness="1.2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M2.5,7 H11 V10 A3.5,3.5 0 0 1 7.5,13.5 H6 A3.5,3.5 0 0 1 2.5,10 Z M11,8 H12.25 A1.75,1.75 0 0 1 12.25,11.5 H10.6 M5.5,2.5 V4.5 M8,2.5 V4.5"/>
+                                <TextBlock Text="Buy me a coffee" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
 
-                    <!-- Footer: the help button gets the full width; the version sits on its own line under it -->
-                    <Border Grid.Row="4" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0,1,0,0" Padding="0,10,6,0">
-                        <StackPanel>
-                            <Button Style="{StaticResource SidebarActionStyle}" Click="Discussions_Click"
-                                    ToolTip="https://github.com/isaac-btw/AmericasLauncher/discussions">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource NavIcon}" Text="&#xE897;"/>
-                                    <TextBlock Text="Questions &amp; Requests?" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
+                    <!-- Footer toolbar: links on the leading side, Quit on the trailing side. Collapsed, it stacks. -->
+                    <Border Grid.Row="4" BorderBrush="{DynamicResource Border.Divider}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                        <DockPanel x:Name="SidebarToolbar" LastChildFill="False">
+                            <Button x:Name="GithubPageButton" DockPanel.Dock="Left" Style="{StaticResource SidebarIconButton}"
+                                    Click="GithubPageButton_Click" ToolTip="Github Page" AutomationProperties.Name="Github Page">
+                                <Path Width="16" Height="16" Stretch="Uniform"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      Data="M8,0 C3.58,0 0,3.58 0,8 C0,11.54 2.29,14.53 5.47,15.59 C5.87,15.66 6.02,15.42 6.02,15.21 C6.02,15.02 6.01,14.39 6.01,13.72 C4,14.09 3.48,13.23 3.32,12.78 C3.23,12.55 2.84,11.84 2.5,11.65 C2.22,11.5 1.82,11.13 2.49,11.12 C3.12,11.11 3.57,11.7 3.72,11.94 C4.44,13.15 5.59,12.81 6.05,12.6 C6.12,12.08 6.33,11.73 6.56,11.53 C4.78,11.33 2.92,10.64 2.92,7.58 C2.92,6.71 3.23,5.99 3.74,5.43 C3.66,5.23 3.38,4.41 3.82,3.31 C3.82,3.31 4.49,3.1 6.02,4.13 C6.66,3.95 7.34,3.86 8.02,3.86 C8.7,3.86 9.38,3.95 10.02,4.13 C11.55,3.09 12.22,3.31 12.22,3.31 C12.66,4.41 12.38,5.23 12.3,5.43 C12.81,5.99 13.12,6.7 13.12,7.58 C13.12,10.65 11.25,11.33 9.47,11.53 C9.76,11.78 10.01,12.26 10.01,13.01 C10.01,14.08 10,14.94 10,15.21 C10,15.42 10.15,15.67 10.55,15.59 A8.013,8.013 0 0 0 16,8 C16,3.58 12.42,0 8,0 Z"/>
                             </Button>
-                            <TextBlock x:Name="SidebarVersionText"
-                                       Text=""
-                                       FontSize="{StaticResource Type.Caption}"
-                                       Foreground="{DynamicResource Text.Tertiary}"
-                                       Margin="12,2,0,0"/>
-                        </StackPanel>
+                            <Button DockPanel.Dock="Left" Style="{StaticResource SidebarIconButton}" Click="Discussions_Click"
+                                    ToolTip="Questions &amp; Requests?" AutomationProperties.Name="Questions &amp; Requests?">
+                                <TextBlock Text="&#xE8F2;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                            </Button>
+                            <Button x:Name="QuitButton" DockPanel.Dock="Right" Style="{StaticResource SidebarIconButton}" Tag="Danger"
+                                    Click="Quit_Click" ToolTip="Quit" AutomationProperties.Name="Quit">
+                                <TextBlock Text="&#xE7E8;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
+                            </Button>
+                        </DockPanel>
                     </Border>
                     </Grid>
                 </ScrollViewer>

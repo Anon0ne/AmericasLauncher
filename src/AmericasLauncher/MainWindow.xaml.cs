@@ -53,6 +53,8 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        ApplySidebarState(animate: false);
+        Loaded += (_, _) => StartSidebarGlow();
         CnfFolderOverride = _config.CnfFolder;
         CnfCommunityFolderOverride = _config.CnfCommunityFolder;
         CnfAmdFolderOverride = _config.CnfAmdFolder;
@@ -427,9 +429,14 @@ public partial class MainWindow : Window
         if (nav == null || TitleSectionText == null) return;
         // The label is the last TextBlock that is not a badge (Folders has a "New" badge after its name).
         // Launch's sub-pages (CNF, Darner, ...) hold a bare TextBlock instead of a StackPanel.
-        var label = nav.Content is TextBlock only
-            ? only.Text
-            : (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault(t => t.Text != "New")?.Text;
+        // Launch's sub-pages hold their name plus a short monogram for the collapsed rail, in a Grid.
+        var label = nav.Content switch
+        {
+            TextBlock only => only.Text,
+            Grid sub => sub.Children.OfType<TextBlock>().FirstOrDefault(t => !Equals(t.Tag, "Monogram"))?.Text,
+            Panel row => row.Children.OfType<TextBlock>().LastOrDefault(t => t.Text != "New")?.Text,
+            _ => null
+        };
         TitleSectionText.Text = string.IsNullOrWhiteSpace(label) ? "" : " - " + label;
     }
 

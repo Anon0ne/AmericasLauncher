@@ -23,6 +23,12 @@ public sealed class AppConfig
     public string CnfAmdFolder { get; set; } = "";
     /// <summary>The CNF version the CNF page showed last (Original, Community or Amd); empty = Community.</summary>
     public string CnfSelected { get; set; } = "";
+
+    /// <summary>Sidebar shown as an icon rail instead of the full menu.</summary>
+    public bool SidebarCollapsed { get; set; }
+
+    /// <summary>Sidebar: the runner pages under Launch are folded away.</summary>
+    public bool LaunchMenuCollapsed { get; set; }
     public string ReVIctoryFolder { get; set; } = "";
     public string FoxHoundFolder { get; set; } = "";
 
