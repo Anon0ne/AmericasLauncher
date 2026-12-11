@@ -589,11 +589,11 @@ public partial class MainWindow
         double scale = Math.Max(w / imgW, h / imgH);          // UniformToFill scale, in DIPs per picture pixel
         double visW = w / scale, visH = h / scale;             // the part of the picture that is visible
         double x = (imgW - visW) / 2;
-        double y = (imgH - visH) / 2 - QuickPlayShiftDown / scale;
+        double y = (imgH - visH) / 2 + QuickPlayShiftDown / scale;
         y = Math.Clamp(y, 0, Math.Max(0, imgH - visH));
 
-        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute;
-        brush.Viewbox = new Rect(x, y, visW, visH);
+        brush.ViewboxUnits = System.Windows.Media.BrushMappingMode.RelativeToBoundingBox;
+        brush.Viewbox = new Rect(x / imgW, y / imgH, visW / imgW, visH / imgH);
         brush.Stretch = System.Windows.Media.Stretch.Fill;
     }
 }
