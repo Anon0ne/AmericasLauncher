@@ -256,7 +256,17 @@ public partial class MainWindow
         var components = string.Join(",", keys.Select(Q));
         var command = $"& {Q(script)} -Destination {Q(dir)} -Components {components}";
         var args = $"-NoProfile -ExecutionPolicy Bypass -Command \"{command}\"";
-        var code = await ProcessRunner.RunAsync("powershell.exe", args, source, line => { Log(line); log(line); }, CancellationToken.None);
+        // Windows' curl (schannel) fails on PCs that cannot reach the certificate revocation servers
+        // ("the revocation function was unable to check revocation"). Approved for these downloads only:
+        // revocation checking is off for this one curl run, via a config file in CURL_HOME. Every file
+        // is still checked against its pinned SHA-256 by the script, and nothing else is changed.
+        var curlHome = Path.Combine(Path.GetTempPath(), "AmericasLauncher-curl");
+        Directory.CreateDirectory(curlHome);
+        await File.WriteAllTextAsync(Path.Combine(curlHome, "_curlrc"), "ssl-no-revoke\n", CancellationToken.None);
+        var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome };
+
+        var code = await ProcessRunner.RunAsync("powershell.exe", args, source,
+            line => { Log(line); log(line); }, CancellationToken.None, env);
         if (code != 0)
         {
             log($"[!!] The runtime download did not finish (exit code {code}). Check the messages above.");
