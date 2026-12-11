@@ -930,16 +930,18 @@ public partial class MainWindow
         // never reach the log. This wrapper replaces Read-Host with one that writes the question to the output and reads
         // the answer from the input the log box sends to. The CNF scripts themselves are not changed.
         var wrapper = Path.Combine(Path.GetTempPath(), "AmericasLauncher-configure.ps1");
-        var quotedPs1 = ps1.Replace("'", "''");
+        // Keep the script ASCII for Windows PowerShell 5.1. Pass the Unicode path as a command-line argument.
         File.WriteAllText(wrapper,
-            "param([string]$GameDir)\r\n" +
+            "param([string]$ConfigurePath, [string]$GameDir)\r\n" +
+            "$ErrorActionPreference = 'Stop'\r\n" +
             "function Read-Host {\r\n" +
             "    param([Parameter(Position = 0)][string]$Prompt, [switch]$AsSecureString)\r\n" +
             "    Write-Host -NoNewline \"$Prompt \"\r\n" +
             "    return [Console]::In.ReadLine()\r\n" +
             "}\r\n" +
-            $"& '{quotedPs1}' -GameDir $GameDir\r\n");
-        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -GameDir \"{gameDir}\"";
+            "& $ConfigurePath -GameDir $GameDir\r\n" +
+            "if (-not $?) { exit 1 }\r\n");
+        var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -ConfigurePath \"{ps1}\" -GameDir \"{gameDir}\"";
         var cts = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
