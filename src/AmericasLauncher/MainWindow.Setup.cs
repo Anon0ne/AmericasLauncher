@@ -156,11 +156,17 @@ public partial class MainWindow
                 bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the file is not locked
                 bmp.UriSource = new Uri(file, UriKind.Absolute);
                 bmp.EndInit();
+                // The banner shows the picture from 316 px down (of the 1920x1080 original), full width, cut to the
+                // banner's shape. Top aligned, so the crop starts exactly at that row.
+                const double startRow = 316;
+                var top = Math.Min(startRow, Math.Max(0, bmp.PixelHeight - 1));
                 QuickPlayImage.Fill = new System.Windows.Media.ImageBrush(bmp)
                 {
+                    ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute,
+                    Viewbox = new Rect(0, top, bmp.PixelWidth, bmp.PixelHeight - top),
                     Stretch = System.Windows.Media.Stretch.UniformToFill,
-                    AlignmentX = System.Windows.Media.AlignmentX.Center,   // centre crop
-                    AlignmentY = System.Windows.Media.AlignmentY.Center
+                    AlignmentX = System.Windows.Media.AlignmentX.Center,
+                    AlignmentY = System.Windows.Media.AlignmentY.Top
                 };
                 QuickPlayImage.Visibility = Visibility.Visible;
                 QuickPlayImageHint.Visibility = Visibility.Collapsed;
