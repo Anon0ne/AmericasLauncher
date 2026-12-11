@@ -190,7 +190,7 @@ public sealed class RunnerService
     /// <summary>Compares the installed revision with the remote default branch (needs internet).</summary>
     public async Task<UpdateStatus> CheckForUpdateAsync(RunnerProfile p, CancellationToken ct = default, bool sourceOnly = false)
     {
-        if (p.Id == "vodka")
+        if (IsChannelRunner(p))
         {
             try { return await CheckVodkaAsync(p, ct); }
             catch (Exception ex) when (ex is not OperationCanceledException) { return UpdateStatus.Unknown; }
@@ -248,7 +248,7 @@ public sealed class RunnerService
             if (!IsInstalled(p))
                 return RunnerHealthState.NotInstalled;
 
-            if (p.Id == "vodka")
+            if (IsChannelRunner(p))
             {
                 var vodkaStatus = await CheckVodkaAsync(p, cts.Token);
                 return vodkaStatus == UpdateStatus.UpdateAvailable
@@ -345,7 +345,8 @@ public sealed class RunnerService
                 log("[!!] git fetch failed.");
                 return false;
             }
-            var target = channel == VodkaSource.Stable ? $"refs/tags/{tag}" : "origin/HEAD";
+            var target = channel == VodkaSource.Stable ? $"refs/tags/{tag}"
+                : string.IsNullOrWhiteSpace(p.Branch) ? "origin/HEAD" : $"origin/{p.Branch}";
             if (await ProcessRunner.RunAsync("git", $"reset --hard {target}", dir, log, ct) != 0)
             {
                 log("[!!] git reset failed.");
@@ -356,7 +357,8 @@ public sealed class RunnerService
         {
             if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);   // leftover from a failed clone
             Directory.CreateDirectory(Path.GetDirectoryName(dir)!);
-            var branchArg = channel == VodkaSource.Stable ? $"--branch \"{tag}\" " : "";
+            var branch = channel == VodkaSource.Stable ? tag : p.Branch;
+            var branchArg = string.IsNullOrWhiteSpace(branch) ? "" : $"--branch \"{branch}\" ";
             if (await ProcessRunner.RunAsync("git", $"clone --depth 1 {branchArg}\"{p.GitUrl}\" \"{dir}\"", null, log, ct) != 0)
             {
                 log("[!!] git clone failed.");
@@ -378,6 +380,9 @@ public sealed class RunnerService
             : $"[ok] Vodka source is at {shortAfter} ({(channel == VodkaSource.Stable ? "Stable " + tag : "Experimental")}). Nothing was built. Click Build.");
         return true;
     }
+
+    /// <summary>Runners that use the Stable / Experimental source channels (Vodka and VIctory-Bogdy).</summary>
+    public static bool IsChannelRunner(RunnerProfile? p) => p?.Id is "vodka" or "victory-bogdy";
 
     public static bool HasSource(RunnerProfile p) => Directory.Exists(Path.Combine(SourceDir(p), ".git"));
 

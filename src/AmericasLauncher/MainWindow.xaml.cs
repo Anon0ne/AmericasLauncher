@@ -2623,7 +2623,7 @@ public partial class MainWindow : Window
     private async void UpdateSource_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } profile) return;
-        if (IsVodka(profile)) { VodkaSourceMenu.IsOpen = true; return; }   // Stable / Experimental menu
+        if (RunnerService.IsChannelRunner(profile)) { VodkaSourceMenu.IsOpen = true; return; }   // Stable / Experimental menu
         SetBusy(true);
         try
         {
@@ -2651,16 +2651,16 @@ public partial class MainWindow : Window
         if (Selected is not { } profile) return;
         if (!RequireGamePaths()) return;
         if (IsLeila(profile)) { await LeilaInstallAsync(null, null); return; }   // prebuilt: nothing is built
-        if (IsVodka(profile) && !VodkaBuildPending(profile)) return;   // grey Build button: nothing new to build
+        if (RunnerService.IsChannelRunner(profile) && !VodkaBuildPending(profile)) return;   // grey Build button: nothing new to build
         SetBusy(true);
         try
         {
-            var ok = _config.ReviewBeforeBuild || IsVodka(profile)
+            var ok = _config.ReviewBeforeBuild || RunnerService.IsChannelRunner(profile)
                 ? await _runners.BuildAsync(profile, _config, Log)
                 : await _runners.InstallOrUpdateAsync(profile, _config, Log);
             _config.SelectedRunnerId = profile.Id;
             _configService.Save(_config);
-            if (ok && IsVodka(profile)) VodkaSource.MarkBuilt(RunnerService.SourceDir(profile));
+            if (ok && RunnerService.IsChannelRunner(profile)) VodkaSource.MarkBuilt(RunnerService.SourceDir(profile));
 
             if (ok)
             {
@@ -2682,7 +2682,7 @@ public partial class MainWindow : Window
         finally
         {
             SetBusy(false);
-            if (IsVodka(profile)) ApplyActionButtons(profile);   // Build turns grey again once built
+            if (RunnerService.IsChannelRunner(profile)) ApplyActionButtons(profile);   // Build turns grey again once built
         }
     }
 

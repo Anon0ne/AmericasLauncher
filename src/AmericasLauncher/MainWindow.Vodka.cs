@@ -55,6 +55,14 @@ public partial class MainWindow
             return;
         }
 
+        if (RunnerService.IsChannelRunner(profile))
+        {
+            RuntimeButton.Visibility = Visibility.Collapsed;
+            VodkaNoteBorder.Visibility = Visibility.Collapsed;
+            ApplyVodkaSourceButtons(profile!);
+            return;
+        }
+
         var review = _config.ReviewBeforeBuild;
         RuntimeButton.Visibility = Visibility.Collapsed;
         VodkaNoteBorder.Visibility = Visibility.Collapsed;
@@ -80,9 +88,9 @@ public partial class MainWindow
         UpdateSourceButton.Content = has ? "Update ▾" : "Install ▾";
         UpdateSourceButton.ToolTip = has
             ? (state.Channel == VodkaSource.Experimental
-                ? "Installed: Experimental (main). Update to the latest Stable or Experimental."
+                ? "Installed: Experimental (latest commit). Update to the latest Stable or Experimental."
                 : $"Installed: Stable {state.Tag}. Update to the latest Stable or Experimental.")
-            : "Download Vodka's source: Stable (latest release) or Experimental (main). Nothing is built.";
+            : "Download the source: Stable (latest release) or Experimental (latest commit). Nothing is built.";
         VodkaSourceStableButton.Content = has ? "Update Stable" : "Install Stable";
         VodkaSourceExperimentalButton.Content = has ? "Update Experimental" : "Install Experimental";
 
@@ -98,7 +106,7 @@ public partial class MainWindow
         }
         InstallButton.Content = label;
         InstallButton.Background = pending ? Hex("#16A34A") : Hex("#475569");
-        InstallButton.ToolTip = !has ? "Install Vodka's source first."
+        InstallButton.ToolTip = !has ? "Install the source first."
             : pending ? "New source is downloaded. Build it to get vodka.exe."
             : "Already built. Update the source to build a newer version.";
         InstallButton.Opacity = pending ? 1 : 0.6;

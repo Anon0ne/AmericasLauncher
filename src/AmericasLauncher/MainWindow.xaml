@@ -1163,7 +1163,7 @@
                                                 ToolTip="The commit of the latest GitHub release (recommended)."/>
                                         <Button x:Name="VodkaSourceExperimentalButton" Style="{StaticResource SecondaryButton}"
                                                 Content="Install Experimental" Click="VodkaSource_Click"
-                                                ToolTip="The latest commit on main. May be unstable."/>
+                                                ToolTip="The latest commit of the development branch. May be unstable."/>
                                     </StackPanel>
                                 </Border>
                             </Popup>
