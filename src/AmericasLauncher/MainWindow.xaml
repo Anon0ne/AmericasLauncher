@@ -998,7 +998,7 @@
                                     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
                                         <Button x:Name="OneClickGearButton" Style="{StaticResource GlassIconButton}"
                                                 ToolTip="Quick Play settings" AutomationProperties.Name="Quick Play settings" Click="OneClickGear_Click">
-                                            <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"/>
+                                            <TextBlock Text="&#xE713;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"/>
                                         </Button>
                                     </StackPanel>
 
@@ -1020,7 +1020,7 @@
                                                         </VisualBrush.Visual>
                                                     </VisualBrush>
                                                 </Grid.OpacityMask>
-                                                <TextBlock Text="&#xE7FC;" FontFamily="{DynamicResource Font.Icon}" FontSize="24" Foreground="{DynamicResource Text.Muted}"
+                                                <TextBlock Text="&#xE7FC;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="24" Foreground="{DynamicResource Text.Muted}"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 <Image x:Name="QuickPlayImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
                                             </Grid>
@@ -1040,7 +1040,7 @@
                                             <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" FontSize="{StaticResource Type.Subtitle}"
                                                     Padding="32,12" MinWidth="160" Click="OneClickPlay_Click">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="&#xE768;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="&#xE768;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                     <TextBlock Text="Play" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
@@ -1051,23 +1051,23 @@
 
                                     <Popup x:Name="OneClickPlayMenu" PlacementTarget="{Binding ElementName=OneClickPlayButton}" Placement="Bottom"
                                            VerticalOffset="6" StaysOpen="False" AllowsTransparency="True">
-                                        <Border Background="{DynamicResource Surface.Tile}" CornerRadius="12" Padding="8">
+                                        <Border Style="{StaticResource MenuSurface}" Margin="0">
                                             <StackPanel MaxWidth="280">
                                                 <TextBlock Text="The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play."
-                                                           FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="4,4,4,12"/>
-                                                <Button x:Name="OneClickPlaySButton" Style="{StaticResource SecondaryButton}" Content="Series S" Margin="0,0,0,8" Click="OneClickPlayS_Click"/>
-                                                <Button x:Name="OneClickPlayXButton" Style="{StaticResource SecondaryButton}" Content="Series X" Click="OneClickPlayX_Click"/>
+                                                           FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="12,8,12,6"/>
+                                                <Button x:Name="OneClickPlaySButton" Style="{StaticResource MenuItemButton}" Content="Series S" Click="OneClickPlayS_Click"/>
+                                                <Button x:Name="OneClickPlayXButton" Style="{StaticResource MenuItemButton}" Content="Series X" Click="OneClickPlayX_Click"/>
                                             </StackPanel>
                                         </Border>
                                     </Popup>
                                     <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Bottom"
                                            VerticalOffset="6" StaysOpen="False" AllowsTransparency="True">
-                                        <Border Background="{DynamicResource Surface.Tile}" CornerRadius="12" Padding="8">
+                                        <Border Style="{StaticResource MenuSurface}" Margin="0">
                                             <StackPanel MinWidth="180">
-                                                <Button x:Name="OneClickChangeConsoleButton" Style="{StaticResource SecondaryButton}" Content="Change Console" Margin="0,0,0,8" Click="OneClickChangeConsole_Click"/>
-                                                <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,8" Click="OneClickChange_Click"/>
-                                                <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,8" Click="OneClickNewSetup_Click"/>
-                                                <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
+                                                <Button x:Name="OneClickChangeConsoleButton" Style="{StaticResource MenuItemButton}" Content="Change Console" Click="OneClickChangeConsole_Click"/>
+                                                <Button x:Name="OneClickChangeButton" Style="{StaticResource MenuItemButton}" Content="Change Settings" Click="OneClickChange_Click"/>
+                                                <Button x:Name="OneClickNewButton" Style="{StaticResource MenuItemButton}" Content="New Setup" Click="OneClickNewSetup_Click"/>
+                                                <Button x:Name="OneClickDeleteButton" Style="{StaticResource MenuItemButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
                                             </StackPanel>
                                         </Border>
                                     </Popup>
@@ -1130,7 +1130,9 @@
                             </Border>
 
                             <!-- Roadmap: one icon per item -->
-                            <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource HomeTile}">
+                            <!-- Capped at six items' height: more items scroll inside the card, not the page -->
+                            <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource HomeTile}" VerticalAlignment="Top" Padding="20,20,8,20">
+                                <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,12,0">
                                 <StackPanel>
                                     <Grid Margin="0">
                                         <Grid.ColumnDefinitions>
@@ -1138,7 +1140,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE82D;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE82D;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
@@ -1150,7 +1152,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE710;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE710;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
@@ -1162,7 +1164,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE774;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE774;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
@@ -1174,7 +1176,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE8FD;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE8FD;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
@@ -1186,7 +1188,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE945;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE945;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
@@ -1198,18 +1200,21 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Style="{StaticResource HomeRoadmapIcon}">
-                                            <TextBlock Text="&#xE768;" FontFamily="{DynamicResource Font.Icon}" FontSize="{StaticResource Type.BodyStrong}"
+                                            <TextBlock Text="&#xE768;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
                                                        Foreground="{DynamicResource Text.Heading}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" Style="{StaticResource HomeRoadmapItem}" Margin="0" VerticalAlignment="Center"
                                                    Text="Quick Play will be more useful and better looking."/>
                                     </Grid>
                                 </StackPanel>
+                                </ScrollViewer>
                             </Border>
-                        </Grid>
 
-                        <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
-                                   FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap" Margin="0,24,0,0"/>
+                            <!-- The free-forever note sits under the runners, on the same baseline as the bottom of the roadmap card -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Bottom" Margin="0,16,0,0"
+                                       Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
+                                       FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Muted}" TextWrapping="Wrap"/>
+                        </Grid>
                     </StackPanel>
                 </ScrollViewer>
 
