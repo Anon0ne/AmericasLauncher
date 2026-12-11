@@ -606,12 +606,12 @@
             </Border>
 
             <!-- RIGHT CONTENT AREA -->
-            <Grid Grid.Column="1" Margin="24,20">
+            <Grid Grid.Column="1" Margin="24,20,0,20">
 
                 <!-- VIEW 1: LAUNCH
                      Library layout: the runners are a list on the left; the selected runner fills a key-art panel
                      on the right with its name, state and the single primary action; the log sits underneath. -->
-                <Grid x:Name="LaunchView" Visibility="Collapsed">
+                <Grid x:Name="LaunchView" Visibility="Collapsed" Margin="0,0,24,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="272"/>
                         <ColumnDefinition Width="20"/>
@@ -1018,8 +1018,8 @@
                 <!-- VIEW: HOME
                      Category-standard launcher home: one key-art banner carrying Quick Play and the single
                      primary action, then a header row over three borderless cards, then a quiet footer line. -->
-                <ScrollViewer x:Name="HomeView" Visibility="Visible" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="0,0,4,24">
+                <ScrollViewer x:Name="HomeView" Visibility="Visible" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
 
                         <!-- Banner: the game's own splash (from the Game Folder) at a fixed size, centred (resizing shows more or less of its edges); a scrim rising from the bottom carries the Quick Play strip -->
                         <Border x:Name="HomeBanner" CornerRadius="16" Height="400">
@@ -1265,7 +1265,7 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="0" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">
@@ -1661,7 +1661,7 @@
                 </Grid>
 
                 <!-- VIEW 2: PORT STATUS (the top 10 of "The race" on portwatch-vi.xyz) -->
-                <Grid x:Name="PortStatusView" Visibility="Collapsed">
+                <Grid x:Name="PortStatusView" Visibility="Collapsed" Margin="0,0,24,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -1846,7 +1846,7 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="0" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">
@@ -2050,7 +2050,7 @@
                     </ScrollViewer>
 
                     <!-- Selected version -->
-                    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer Grid.Column="2" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <!-- At least as tall as the view, so the log fills whatever space is left -->
                         <DockPanel x:Name="CnfDetailPanel" MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
                             <StackPanel DockPanel.Dock="Top">
@@ -2239,7 +2239,7 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="0" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                         <StackPanel Margin="0,0,0,4">
                             <!-- Key-art panel, as on CNF (one runner, so no list beside it): state, name, what Install does, then the actions -->
                             <Border x:Name="FoxHoundBanner" CornerRadius="16" MinHeight="300">
@@ -2604,7 +2604,7 @@
                 </ScrollViewer>
 
 <!-- VIEW: MODS (Darner & Victory Based Runners in one page) -->
-                <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="FoldersView" Visibility="Collapsed" Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,0,16">
                         <Grid Margin="0,0,0,24">
                             <Grid.ColumnDefinitions>
