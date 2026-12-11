@@ -2682,6 +2682,7 @@ public partial class MainWindow : Window
         finally
         {
             SetBusy(false);
+            if (IsVodka(profile)) ApplyActionButtons(profile);   // Build turns grey again once built
         }
     }
 
