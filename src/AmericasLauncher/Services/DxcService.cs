@@ -11,8 +11,8 @@ namespace AmericasLauncher.Services;
 /// </summary>
 public static class DxcService
 {
-    private static readonly string KitsBin = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10", "bin");
+    /// <summary>The bin folder of the installed Windows SDK (see DependencyService.WindowsKitsRoot).</summary>
+    private static string KitsBin => Path.Combine(DependencyService.WindowsKitsRoot(), "bin");
 
     /// <summary>The dxc to use for the build (a full path, or "dxc" from PATH), or null when none accepts HLSL 2021.</summary>
     public static async Task<string?> FindCompatibleAsync(Action<string> log, CancellationToken ct)
