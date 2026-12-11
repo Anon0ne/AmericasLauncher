@@ -1304,7 +1304,7 @@
                             <Border x:Name="QuickPlayImageCard" Height="356" Background="#FF0F1420" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
                                 <Grid>
                                     <!-- An ImageBrush is used (not an Image) so the picture is cut from its exact centre, not from the top left. -->
-                                    <Rectangle x:Name="QuickPlayImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                    <Rectangle x:Name="QuickPlayImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0,34,0,0"
                                                Visibility="Collapsed" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock x:Name="QuickPlayImageHint" FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" TextAlignment="Center"
                                                Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"/>
@@ -1321,6 +1321,24 @@
                                     <Rectangle IsHitTestVisible="False" Stretch="Fill">
                                         <Rectangle.Fill>
                                             <RadialGradientBrush GradientOrigin="0,1" Center="0,1" RadiusX="0.6" RadiusY="1.1">
+                                                <GradientStop Color="#FF000000" Offset="0"/>
+                                                <GradientStop Color="#03000000" Offset="1"/>
+                                            </RadialGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+
+                                    <!-- Darkening from the right corners: 100% at the top-right and bottom-right, fading to 1% towards the centre. -->
+                                    <Rectangle IsHitTestVisible="False" Stretch="Fill">
+                                        <Rectangle.Fill>
+                                            <RadialGradientBrush GradientOrigin="1,0" Center="1,0" RadiusX="0.6" RadiusY="1.1">
+                                                <GradientStop Color="#FF000000" Offset="0"/>
+                                                <GradientStop Color="#03000000" Offset="1"/>
+                                            </RadialGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <Rectangle IsHitTestVisible="False" Stretch="Fill">
+                                        <Rectangle.Fill>
+                                            <RadialGradientBrush GradientOrigin="1,1" Center="1,1" RadiusX="0.6" RadiusY="1.1">
                                                 <GradientStop Color="#FF000000" Offset="0"/>
                                                 <GradientStop Color="#03000000" Offset="1"/>
                                             </RadialGradientBrush>
