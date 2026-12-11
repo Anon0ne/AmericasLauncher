@@ -569,7 +569,7 @@ public partial class MainWindow
         else CnfPlayX_Click(this, new RoutedEventArgs());
     }
 
-    private const double QuickPlayShiftDown = 34;
+    private const double QuickPlayShiftDown = -34;   // negative = up
 
     private void QuickPlayImage_SizeChanged(object sender, SizeChangedEventArgs e) => ApplyQuickPlayCrop();
 
