@@ -99,32 +99,45 @@ public partial class MainWindow
     private void AddFolderSection(string title, string folder, string? info, Action add, Action move)
     {
         var exists = !string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder);
-        var card = new StackPanel();
-        card.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.Bold, Foreground = Hex("#F8FAFC") });
 
-        var where = new TextBlock { FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0) };
-        if (exists)
-        {
-            where.Text = "Folder: " + folder;
-            where.Foreground = Hex("#94A3B8");
-        }
-        else
-        {
-            where.Text = "Folder not found";
-            where.Foreground = Hex("#FACC15");
-        }
-        card.Children.Add(where);
-
+        // Left: a status dot, the runner and its build, then the folder path (mono, selectable) or "Folder not found".
+        var head = new StackPanel { Orientation = Orientation.Horizontal };
+        head.Children.Add(new TextBlock { Text = title, Style = (Style)FindResource("FolderRowTitle"), FontSize = 14 });
         if (!string.IsNullOrEmpty(info))
-            card.Children.Add(new TextBlock { Text = info, FontSize = 12.5, Foreground = Hex("#CBD5E1"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
+            head.Children.Add(new Border
+            {
+                Background = ThemeBrushes.Get("Surface.Elevated"),
+                CornerRadius = new CornerRadius(6),
+                Padding = new Thickness(7, 1, 7, 2),
+                Margin = new Thickness(10, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock { Text = info, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Secondary") }
+            });
 
-        var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-        var addButton = new Button { Content = Localizer.T("Add local folder"), Style = (Style)FindResource("SecondaryButton"), Margin = new Thickness(0, 0, 8, 0) };
-        addButton.Click += (_, _) => add();
-        var moveButton = new Button { Content = Localizer.T("Move folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists, Margin = new Thickness(0, 0, 8, 0) };
-        moveButton.Click += (_, _) => move();
-        var openButton = new Button { Content = Localizer.T("Open folder"), Style = (Style)FindResource("SecondaryButton"), IsEnabled = exists };
-        openButton.Click += (_, _) =>
+        var card = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        card.Children.Add(head);
+        if (exists)
+            card.Children.Add(new TextBox { Text = folder, FlowDirection = FlowDirection.LeftToRight, Style = (Style)FindResource("FolderPathBox"), Margin = new Thickness(0, 4, 0, 0) });
+        else
+            card.Children.Add(new TextBlock { Text = "Folder not found", FontSize = 12, Foreground = ThemeBrushes.Get("Status.Attention"), Margin = new Thickness(0, 4, 0, 0) });
+
+        var dot = new System.Windows.Shapes.Ellipse
+        {
+            Width = 8, Height = 8, Margin = new Thickness(0, 6, 14, 0), VerticalAlignment = VerticalAlignment.Top,
+            Fill = ThemeBrushes.Get(exists ? "Status.SuccessVivid" : "Status.Attention")
+        };
+
+        // Right: the three actions as flat icon + label buttons (the runner pages' dock buttons, without the dock).
+        Button DockButton(string text, string glyph, bool enabled, Action onClick)
+        {
+            var b = new Button { Content = Localizer.T(text), Tag = glyph, Style = (Style)FindResource("DockButton"), IsEnabled = enabled };
+            b.Click += (_, _) => onClick();
+            return b;
+        }
+        var actions = new StackPanel { Orientation = Orientation.Horizontal };
+        actions.Children.Add(DockButton("Add local folder", "\uE8F4", true, add));
+        actions.Children.Add(DockButton("Move folder", "\uE8DE", exists, move));
+        actions.Children.Add(DockButton("Open folder", "\uE838", exists, () =>
         {
             // The folder may have been deleted since this page was drawn: check again, never start a missing path.
             if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
@@ -134,17 +147,26 @@ public partial class MainWindow
             }
             try { Process.Start(new ProcessStartInfo { FileName = folder, UseShellExecute = true }); }
             catch (Exception ex) { LocBox.Show("Could not open the folder: " + ex.Message, title, MessageBoxButton.OK, MessageBoxImage.Warning); }
-        };
-        buttons.Children.Add(addButton);
-        buttons.Children.Add(moveButton);
-        buttons.Children.Add(openButton);
-        card.Children.Add(buttons);
+        }));
+        var buttons = new Border { Margin = new Thickness(24, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Child = actions };
 
+        var row = new Grid();
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(card, 1);
+        Grid.SetColumn(buttons, 2);
+        row.Children.Add(dot);
+        row.Children.Add(card);
+        row.Children.Add(buttons);
+
+        // A hairline above every row but the first.
         FoldersPanel.Children.Add(new Border
         {
-            Background = Hex("#212838"), BorderBrush = Hex("#2E3A52"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12), Padding = new Thickness(14), Margin = new Thickness(0, 0, 10, 10),
-            Child = card
+            BorderBrush = ThemeBrushes.Get("Border.Divider"),
+            BorderThickness = new Thickness(0, FoldersPanel.Children.Count == 0 ? 0 : 1, 0, 0),
+            Padding = new Thickness(22, 16, 16, 16),
+            Child = row
         });
     }
 

@@ -21,6 +21,25 @@ Settings ||| Настройки
 Language ||| Язык
 A new launcher update is available ||| Доступно обновление лаунчера
 Questions & Requests? ||| Вопросы и предложения?
+Collapse menu ||| Свернуть меню
+Expand menu ||| Развернуть меню
+General ||| Общее
+Library ||| Библиотека
+More ||| Ещё
+Show runner pages ||| Показать страницы раннеров
+Hide runner pages ||| Скрыть страницы раннеров
+Latest ||| Последняя
+Contributors ||| Участники
+release ||| версия
+releases ||| версий
+Newer ||| Новее
+Older ||| Старее
+change ||| изменение
+changes ||| изменений
+areas ||| разделов
+fix ||| исправление
+fixes ||| исправлений
+Fix ||| Исправление
 Click here ||| Нажмите здесь
 # ---- launch page
 Rename this runner ||| Переименовать этот раннер
@@ -110,6 +129,9 @@ Darner: DLSS settings ||| Darner: настройки DLSS
 {0}: Recommended settings & Launch options ||| {0}: рекомендуемые настройки и параметры запуска
 Save and finish setup ||| Сохранить и завершить настройку
 Save and close ||| Сохранить и закрыть
+New Custom Runner ||| Новый Custom Runner
+{0}: settings ||| {0}: настройки
+Add runner ||| Добавить runner
 Enter the GitHub URL of this Custom Runner first. ||| Сначала введите URL GitHub для этого Custom Runner.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Удалить настройку быстрой игры? Установленные раннеры и их настройки сохранятся.
 Start a new setup? It replaces the current one. ||| Начать новую настройку? Она заменит текущую.
@@ -250,7 +272,11 @@ Select Game Folder ||| Выбрать папку игры
 Game Executable ||| Исполняемый файл игры
 Select Game Exe ||| Выбрать exe игры
 Custom Runners ||| Свои раннеры
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Три слота для ваших раннеров. Введите URL репозитория GitHub без «.git» в конце. Пример: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Раннеры, которые вы добавили из списка запуска. Введите URL репозитория GitHub без «.git» в конце. Пример: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Его имя и URL будут удалены. Установленные файлы сохранятся.
+GitHub repository URL ||| URL репозитория GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Пример: https://github.com/Marvisak/VIctory (без «.git» в конце)
+Progress and logs for {0} are on its page. ||| Ход выполнения и журналы {0} находятся на его странице.
 Recommended Settings & Launch Options ||| Рекомендуемые настройки и параметры запуска
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Что рекомендует проект каждого раннера (выберите свой GPU на экране запуска), а также ваши дополнительные аргументы и переменные. Ваши значения имеют приоритет над рекомендуемыми.
 Recommended settings ||| Рекомендуемые настройки
@@ -997,6 +1023,12 @@ Delete this local save? This cannot be undone. ||| Удалить это лок�
 Could not delete the save: {0} ||| Не удалось удалить сохранение: {0}
 Deleted {0}. ||| Удалено: {0}.
 Quit ||| Выход
+Quit Americas Launcher? ||| Закрыть Americas Launcher?
+Game ||| Игра
+Runners & Storage ||| Раннеры и хранилище
+Launcher updates ||| Обновления лаунчера
+Yes ||| Да
+No ||| Нет
 Folders ||| Папки
 soon ||| скоро
 Update Available ||| Доступно обновление
@@ -1232,14 +1264,26 @@ Wait until the CNF runner has finished, then delete it. ||| Дождитесь �
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Ваше текущее сохранение оставлено в резервной папке saves.old рядом с папкой saves для: 
 Your own extra arguments and environment variables for each runner. ||| Ваши собственные дополнительные аргументы и переменные окружения для каждого раннера.
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe нужно скачать в папку, где находятся файлы игры и exe игры 
-•  Adding OptiScaler will be available from the mod list. ||| •  Добавление OptiScaler будет доступно из списка модов.
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Упрощение настройки: будет добавлено руководство для начала работы, чтобы новые пользователи быстрее освоились.
+Adding OptiScaler will be available from the mod list. ||| Добавление OptiScaler будет доступно из списка модов.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Упрощение настройки: будет добавлено руководство для начала работы, чтобы новые пользователи быстрее освоились.
 •  Larp-AMD in CNF ||| •  Larp-AMD в CNF
 •  Larpcity in CNF ||| •  Larpcity в CNF
 •  Original CNF in CNF ||| •  Оригинальный CNF в CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play станет полезнее и красивее.
-•  The Mods section will be improved and its mod list expanded. ||| •  Раздел модов будет улучшен, а список модов расширен.
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Будут добавлены раннеры Vodka, Larp-dilih и Gimzzy.
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Хотите новый язык в лаунчере? Отправьте запрос по ссылке «Вопросы и запросы» в левом нижнем углу.
+Quick Play will be more useful and better looking. ||| Quick Play станет полезнее и красивее.
+The Mods section will be improved and its mod list expanded. ||| Раздел модов будет улучшен, а список модов расширен.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Будут добавлены раннеры Vodka, Larp-dilih и Gimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Хотите новый язык в лаунчере? Отправьте запрос по ссылке «Вопросы и запросы» в левом нижнем углу.
+Add Custom Runner ||| Добавить Custom Runner
+Add to favourites ||| Добавить в избранное
+Remove from favourites ||| Убрать из избранного
+Remove this custom runner? ||| Удалить этот Custom Runner?
+Open page ||| Открыть страницу
+Installed ||| Установлен
+Has its own page: Launch > {0} ||| Есть своя страница: Запуск > {0}
+Settings on its own page ||| Настройки на своей странице
+UI design by ||| Дизайн интерфейса:
+Open its page: settings, updates and the log. ||| Открывает его страницу: настройки, обновления и журнал.
+Game Settings ||| Настройки игры
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Выбранная здесь версия консоли будет сохранена, и последующие запуски будут сразу открывать выбранную консоль. Эту настройку можно изменить позже в параметрах в правом верхнем углу Quick Play.
 """;
 }

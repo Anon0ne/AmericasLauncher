@@ -1463,5 +1463,67 @@ Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title 
 # Text no other language translates yet
 Show Runners Name: OFF ||| Назва ранера: ВИМК.
 xbs_splash.png was not found in the Game Folder. ||| xbs_splash.png не знайдено в папці гри.
+Collapse menu ||| Згорнути меню
+Expand menu ||| Розгорнути меню
+General ||| Загальне
+Library ||| Бібліотека
+More ||| Ще
+Show runner pages ||| Показати сторінки ранерів
+Hide runner pages ||| Сховати сторінки ранерів
+Latest ||| Найновіша
+Contributors ||| Учасники
+release ||| реліз
+releases ||| релізів
+Newer ||| Новіші
+Older ||| Старіші
+change ||| зміна
+changes ||| змін
+areas ||| розділів
+fix ||| Виправлення
+fixes ||| виправлень
+New Custom Runner ||| Новий власний ранер
+{0}: settings ||| {0}: налаштування
+Add runner ||| Додати ранер
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Ранери, які ви додали зі списку запуску. Введіть URL репозиторію GitHub без «.git» у кінці. Приклад: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Його назву й URL буде очищено. Встановлені файли збережуться.
+GitHub repository URL ||| URL репозиторію GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Приклад: https://github.com/Marvisak/VIctory (без «.git» у кінці)
+Progress and logs for {0} are on its page. ||| Перебіг і журнали {0} — на його сторінці.
+Quit Americas Launcher? ||| Закрити Americas Launcher?
+Runners & Storage ||| Ранери та сховище
+Launcher updates ||| Оновлення лаунчера
+Yes ||| Так
+No ||| Ні
+Adding OptiScaler will be available from the mod list. ||| Додавання OptiScaler стане доступним зі списку модів.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Простіше налаштування: з'явиться посібник для початку роботи, щоб нові користувачі швидше освоїлися.
+Quick Play will be more useful and better looking. ||| Швидка гра стане кориснішою та гарнішою.
+The Mods section will be improved and its mod list expanded. ||| Розділ модів буде покращено, а список модів розширено.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Буде додано ранери Vodka, Larp-dilih і Gimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Хочете нову мову в лаунчері? Надішліть запит через посилання «Питання та запити» внизу ліворуч.
+Add Custom Runner ||| Додати власний ранер
+Add to favourites ||| Додати в обране
+Remove from favourites ||| Прибрати з обраного
+Remove this custom runner? ||| Видалити цей власний ранер?
+Open page ||| Відкрити сторінку
+Installed ||| Встановлено
+Has its own page: Launch > {0} ||| Має власну сторінку: Запуск > {0}
+Settings on its own page ||| Налаштування на власній сторінці
+UI design by ||| Дизайн інтерфейсу:
+Open its page: settings, updates and the log. ||| Відкриває його сторінку: налаштування, оновлення та журнал.
+Game Settings ||| Налаштування гри
+Vodka (Inside of Launch page) ||| Vodka (на сторінці Запуск)
+Larpcity in Larp-CNF ||| Larpcity у Larp-CNF
+Original CNF in Larp-CNF ||| Original CNF у Larp-CNF
+Larp-AMD in Larp-CNF ||| Larp-AMD у Larp-CNF
+The UI will be completely changed and moved to a more modern UI. ||| Інтерфейс буде повністю змінено на сучасніший.
+Larp-dilih and Gimzzy runners will be added. ||| Буде додано ранери Larp-dilih і Gimzzy.
+Error fix ||| Виправлення помилок
+Open the LarpCity error guide ||| Відкрити посібник з помилок LarpCity
+Română ||| Română
+codepanda347 ||| codepanda347
+Install Stable ||| Встановити стабільну
+Install Experimental ||| Встановити експериментальну
+The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
+The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
 """;
 }

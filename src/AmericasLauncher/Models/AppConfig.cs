@@ -21,6 +21,14 @@ public sealed class AppConfig
     public string CnfCommunityFolder { get; set; } = "";
     /// <summary>The Larp-AMD folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp-AMD.</summary>
     public string CnfAmdFolder { get; set; } = "";
+    /// <summary>The CNF version the CNF page showed last (Original, Community or Amd); empty = Community.</summary>
+    public string CnfSelected { get; set; } = "";
+
+    /// <summary>Sidebar shown as an icon rail instead of the full menu.</summary>
+    public bool SidebarCollapsed { get; set; }
+
+    /// <summary>Sidebar: the runner pages under Launch are folded away.</summary>
+    public bool LaunchMenuCollapsed { get; set; }
     public string ReVIctoryFolder { get; set; } = "";
     public string FoxHoundFolder { get; set; } = "";
 
@@ -35,6 +43,12 @@ public sealed class AppConfig
 
     /// <summary>Custom Runner id -> the name the user gave it (Launch page, pencil on the card).</summary>
     public Dictionary<string, string> CustomRunnerNames { get; set; } = new();
+
+    /// <summary>The Custom Runner slot ids ("custom", "custom2", "custom3") shown on the Launch page, in the order they were added.</summary>
+    public List<string> AddedCustomRunners { get; set; } = new();
+
+    /// <summary>Runner ids starred on the Launch page. Starred runners are listed first.</summary>
+    public List<string> FavoriteRunnerIds { get; set; } = new();
 
     /// <summary>Home > Quick Play: the runner of the finished setup ("" = no setup).</summary>
     public string OneClickRunnerId { get; set; } = "";

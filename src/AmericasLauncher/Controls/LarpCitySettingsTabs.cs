@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
+using AmericasLauncher.Services;
 
 namespace AmericasLauncher.Controls;
 
@@ -84,7 +85,7 @@ internal sealed class LarpCitySettingsTabs(bool bindingsExpanded, Action<bool> r
         if (rows.Children.Count == 0) return;
         var header = new TextBlock
         {
-            Text = title, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White,
+            Text = title, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Primary"),
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6)
         };
         AutomationProperties.SetHeadingLevel(header, level);
@@ -109,11 +110,11 @@ internal sealed class LarpCitySettingsTabs(bool bindingsExpanded, Action<bool> r
             foreach (var editor in controls.Values) rows.Children.Add(editor);
             AddSection(content, "Other controls", rows, AutomationHeadingLevel.Level3);
         }
-        var header = new TextBlock { Text = "Bindings", FontWeight = FontWeights.SemiBold, Foreground = Brushes.White };
+        var header = new TextBlock { Text = "Bindings", FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Primary") };
         AutomationProperties.SetHeadingLevel(header, AutomationHeadingLevel.Level2);
         var expander = new Expander
         {
-            Header = header, Content = content, Foreground = Brushes.White,
+            Header = header, Content = content, Foreground = ThemeBrushes.Get("Text.Primary"),
             IsExpanded = bindingsExpanded, Margin = new Thickness(0, 10, 0, 6)
         };
         AutomationProperties.SetLabeledBy(expander, header);

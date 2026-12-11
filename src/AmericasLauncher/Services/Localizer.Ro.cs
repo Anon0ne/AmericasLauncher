@@ -1463,5 +1463,67 @@ Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title 
 # Text no other language translates yet
 Show Runners Name: OFF ||| Afișează numele runnerului: DEZACTIVAT
 xbs_splash.png was not found in the Game Folder. ||| xbs_splash.png nu a fost găsit în Folderul jocului.
+Collapse menu ||| Restrânge meniul
+Expand menu ||| Extinde meniul
+General ||| General
+Library ||| Bibliotecă
+More ||| Mai mult
+Show runner pages ||| Arată paginile runnerelor
+Hide runner pages ||| Ascunde paginile runnerelor
+Latest ||| Cea mai nouă
+Contributors ||| Contribuitori
+release ||| versiune
+releases ||| versiuni
+Newer ||| Mai noi
+Older ||| Mai vechi
+change ||| modificare
+changes ||| modificări
+areas ||| secțiuni
+fix ||| Remediere
+fixes ||| remedieri
+New Custom Runner ||| Runner personalizat nou
+{0}: settings ||| {0}: setări
+Add runner ||| Adaugă runner
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runnerele pe care le-ai adăugat din lista Lansare. Introdu URL-ul depozitului GitHub fără „.git” la final. Exemplu: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Numele și URL-ul lui sunt șterse. Fișierele instalate se păstrează.
+GitHub repository URL ||| URL-ul depozitului GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Exemplu: https://github.com/Marvisak/VIctory (fără „.git” la final)
+Progress and logs for {0} are on its page. ||| Progresul și jurnalele pentru {0} sunt pe pagina sa.
+Quit Americas Launcher? ||| Închizi Americas Launcher?
+Runners & Storage ||| Runnere și stocare
+Launcher updates ||| Actualizări ale launcherului
+Yes ||| Da
+No ||| Nu
+Adding OptiScaler will be available from the mod list. ||| Adăugarea OptiScaler va fi disponibilă din lista de moduri.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Configurare mai ușoară: va fi adăugat un ghid de început, ca utilizatorii noi să pornească mai repede.
+Quick Play will be more useful and better looking. ||| Quick Play va fi mai util și va arăta mai bine.
+The Mods section will be improved and its mod list expanded. ||| Secțiunea Moduri va fi îmbunătățită, iar lista de moduri extinsă.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Vor fi adăugate runnerele Vodka, Larp-dilih și Gimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Vrei o limbă nouă în launcher? Trimite cererea prin linkul de întrebări și solicitări din stânga jos.
+Add Custom Runner ||| Adaugă runner personalizat
+Add to favourites ||| Adaugă la favorite
+Remove from favourites ||| Elimină din favorite
+Remove this custom runner? ||| Elimini acest runner personalizat?
+Open page ||| Deschide pagina
+Installed ||| Instalat
+Has its own page: Launch > {0} ||| Are propria pagină: Lansare > {0}
+Settings on its own page ||| Setările sunt pe propria pagină
+UI design by ||| Design UI de
+Open its page: settings, updates and the log. ||| Deschide pagina sa: setări, actualizări și jurnal.
+Game Settings ||| Setările jocului
+Vodka (Inside of Launch page) ||| Vodka (în pagina Lansare)
+Larpcity in Larp-CNF ||| Larpcity în Larp-CNF
+Original CNF in Larp-CNF ||| Original CNF în Larp-CNF
+Larp-AMD in Larp-CNF ||| Larp-AMD în Larp-CNF
+The UI will be completely changed and moved to a more modern UI. ||| Interfața va fi schimbată complet, într-una mai modernă.
+Larp-dilih and Gimzzy runners will be added. ||| Vor fi adăugate runnerele Larp-dilih și Gimzzy.
+Error fix ||| Remediere erori
+Open the LarpCity error guide ||| Deschide ghidul de erori LarpCity
+Română ||| Română
+codepanda347 ||| codepanda347
+Install Stable ||| Instalează Stable
+Install Experimental ||| Instalează Experimental
+The commit of the latest GitHub release (recommended). ||| Commit-ul ultimei versiuni de pe GitHub (recomandat).
+The latest commit of the development branch. May be unstable. ||| Ultimul commit al ramurii de dezvoltare. Poate fi instabil.
 """;
 }

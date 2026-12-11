@@ -70,6 +70,7 @@ public partial class MainWindow
         UpdateSourceButton.Content = "↻  Update Source";
         UpdateSourceButton.ToolTip = "Download or update the runner's source with git. Nothing is built or run.";
         InstallButton.Content = review ? "⚙  Build" : "Install / Update";
+        InstallButton.ClearValue(OpacityProperty);   // Vodka greys it out when there is nothing to build
         InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
     }
 
@@ -95,17 +96,17 @@ public partial class MainWindow
         VodkaSourceExperimentalButton.Content = has ? "Update Experimental" : "Install Experimental";
 
         var label = new StackPanel { Orientation = Orientation.Horizontal };
-        label.Children.Add(new TextBlock { Text = "⚙  Build", VerticalAlignment = VerticalAlignment.Center });
+        label.Children.Add(new TextBlock { Text = "⚙  Build", VerticalAlignment = VerticalAlignment.Center,
+            Foreground = pending ? Themed("Status.Success") : Themed("Text.BodyMuted") });   // green when there is something to build
         if (pending)
         {
             label.Children.Add(new TextBlock
             {
-                Text = "●", Foreground = Hex("#FACC15"), FontSize = 14,
+                Text = "●", Foreground = Themed("Status.Attention"), FontSize = 14,
                 Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center
             });
         }
         InstallButton.Content = label;
-        InstallButton.Background = pending ? Hex("#16A34A") : Hex("#475569");
         InstallButton.ToolTip = !has ? "Install the source first."
             : pending ? "New source is downloaded. Build it to get vodka.exe."
             : "Already built. Update the source to build a newer version.";
@@ -172,7 +173,7 @@ public partial class MainWindow
         Log($"Vodka console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
     }
 
-    /// <summary>Yellow while no runtime file is downloaded yet, the normal grey once at least one is.</summary>
+    /// <summary>Gold while no runtime file is downloaded yet, the normal grey once at least one is.</summary>
     private void UpdateRuntimeButtonColor(RunnerProfile? profile)
     {
         var dir = profile != null && IsVodka(profile) ? VodkaOutputDir(profile) : null;
@@ -184,9 +185,9 @@ public partial class MainWindow
             RuntimeButton.ClearValue(Control.BorderBrushProperty);
             return;
         }
-        RuntimeButton.Background = Hex("#FACC15");
-        RuntimeButton.Foreground = Hex("#1F2937");
-        RuntimeButton.BorderBrush = Hex("#EAB308");
+        RuntimeButton.Background = Themed("Badge.AttentionSurface");
+        RuntimeButton.Foreground = Themed("Status.AttentionStrong");
+        RuntimeButton.BorderBrush = Themed("Accent.Gold");
     }
 
     private void Runtime_Click(object sender, RoutedEventArgs e)
@@ -215,7 +216,7 @@ public partial class MainWindow
     {
         var win = NewDialog("Runtime - Vodka", 580, 600);
         var rows = new StackPanel();
-        var status = Txt("", 12, "#94A3B8");
+        var status = Txt("", 12, "Text.BodyMuted");
         var busy = false;
 
         var downloadAll = new Button
@@ -268,13 +269,13 @@ public partial class MainWindow
 
                 grid.Children.Add(new TextBlock
                 {
-                    Text = runtime.Label, FontSize = 12.5, Foreground = Hex("#CBD5E1"),
+                    Text = runtime.Label, FontSize = 12.5, Foreground = Themed("Text.Body"),
                     TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center
                 });
                 var state = new TextBlock
                 {
                     Text = installed ? "Installed" : "Missing", FontSize = 12, FontWeight = FontWeights.SemiBold,
-                    Foreground = Hex(installed ? "#4ADE80" : "#FBBF24"),
+                    Foreground = Themed(installed ? "Status.Success" : "Status.Attention"),
                     VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 10, 0)
                 };
                 Grid.SetColumn(state, 1);
@@ -302,7 +303,7 @@ public partial class MainWindow
         win.Content = DialogLayout(new UIElement[]
         {
             Txt("Download the runtime files that Vodka uses. \"Download all\" puts every file next to vodka.exe. " +
-                "Each file is checked against its SHA-256 before it is kept.", 13, "#F8FAFC"),
+                "Each file is checked against its SHA-256 before it is kept.", 13, "Text.Heading"),
             downloadAll,
             new ScrollViewer { Content = rows, Height = 380, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
             status

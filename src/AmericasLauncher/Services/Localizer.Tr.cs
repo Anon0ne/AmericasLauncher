@@ -20,6 +20,25 @@ Settings ||| Ayarlar
 Language ||| Dil
 A new launcher update is available ||| Yeni bir launcher güncellemesi mevcut
 Questions & Requests? ||| Sorular ve istekler?
+Collapse menu ||| Menüyü daralt
+Expand menu ||| Menüyü genişlet
+General ||| Genel
+Library ||| Kütüphane
+More ||| Daha fazla
+Show runner pages ||| Runner sayfalarını göster
+Hide runner pages ||| Runner sayfalarını gizle
+Latest ||| En yeni
+Contributors ||| Katkıda bulunanlar
+release ||| sürüm
+releases ||| sürüm
+Newer ||| Daha yeni
+Older ||| Daha eski
+change ||| değişiklik
+changes ||| değişiklik
+areas ||| alan
+fix ||| düzeltme
+fixes ||| düzeltme
+Fix ||| Düzeltme
 Click here ||| Buraya tıkla
 Rename this runner ||| Bu runner'ı yeniden adlandır
 Launch options for this runner ||| Bu runner için başlatma seçenekleri
@@ -107,6 +126,9 @@ Darner: DLSS settings ||| Darner: DLSS ayarları
 {0}: Recommended settings & Launch options ||| {0}: Önerilen ayarlar ve başlatma seçenekleri
 Save and finish setup ||| Kaydet ve kurulumu bitir
 Save and close ||| Kaydet ve kapat
+New Custom Runner ||| Yeni Özel Runner
+{0}: settings ||| {0}: ayarlar
+Add runner ||| Runner ekle
 Enter the GitHub URL of this Custom Runner first. ||| Önce bu Özel Runner'ın GitHub adresini girin.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Hızlı oyun kurulumu silinsin mi? Kurulu runner'lar ve ayarları korunur.
 Start a new setup? It replaces the current one. ||| Yeni bir kurulum başlatılsın mı? Mevcut kurulumun yerini alır.
@@ -242,7 +264,11 @@ Select Game Folder ||| Oyun klasörünü seç
 Game Executable ||| Oyun exe'si
 Select Game Exe ||| Oyun exe'sini seç
 Custom Runners ||| Özel runner'lar
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Kendi runner'larınız için üç yuva. GitHub deposunun adresini sonunda .git olmadan girin. Örnek: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Başlat listesinden eklediğiniz runner'lar. GitHub deposunun adresini sonunda .git olmadan girin. Örnek: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Adı ve adresi silinir. Kurulu dosyalar korunur.
+GitHub repository URL ||| GitHub deposu adresi
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Örnek: https://github.com/Marvisak/VIctory (sonunda .git olmadan)
+Progress and logs for {0} are on its page. ||| {0} için ilerleme ve günlükler kendi sayfasındadır.
 Recommended Settings & Launch Options ||| Önerilen ayarlar ve başlatma seçenekleri
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Her runner projesinin önerdikleri (Başlat ekranında ekran kartınızı seçin) ve buna ait kendi ek argümanlarınız ve değişkenleriniz. Sizinkiler önerilenlerin yerine geçer.
 Recommended settings ||| Önerilen ayarlar
@@ -987,6 +1013,12 @@ Delete this local save? This cannot be undone. ||| Bu yerel kayıt silinsin mi? 
 Could not delete the save: {0} ||| Kayıt silinemedi: {0}
 Deleted {0}. ||| {0} silindi.
 Quit ||| Çıkış
+Quit Americas Launcher? ||| Americas Launcher kapatılsın mı?
+Game ||| Oyun
+Runners & Storage ||| Runner'lar ve Depolama
+Launcher updates ||| Başlatıcı güncellemeleri
+Yes ||| Evet
+No ||| Hayır
 Folders ||| Klasörler
 soon ||| yakında
 Update Available ||| Güncelleme mevcut
@@ -1222,14 +1254,26 @@ Wait until the CNF runner has finished, then delete it. ||| CNF runner'ı tamaml
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Mevcut kaydınız, saves klasörünün yanındaki saves.old adlı bir yedek klasöre alındı: 
 Your own extra arguments and environment variables for each runner. ||| Her runner için kendi ek argümanlarınız ve ortam değişkenleriniz.
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe, oyun dosyalarınızın ve oyunun exe dosyasının bulunduğu klasöre indirilmelidir 
-•  Adding OptiScaler will be available from the mod list. ||| •  OptiScaler ekleme, mod listesinden kullanılabilir olacak.
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Daha kolay kurulum: yeni kullanıcıların hızlı başlaması için bir başlangıç rehberi eklenecek.
+Adding OptiScaler will be available from the mod list. ||| OptiScaler ekleme, mod listesinden kullanılabilir olacak.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Daha kolay kurulum: yeni kullanıcıların hızlı başlaması için bir başlangıç rehberi eklenecek.
 •  Larp-AMD in CNF ||| •  CNF içinde Larp-AMD
 •  Larpcity in CNF ||| •  CNF içinde Larpcity
 •  Original CNF in CNF ||| •  CNF içinde orijinal CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play daha kullanışlı ve daha güzel olacak.
-•  The Mods section will be improved and its mod list expanded. ||| •  Mods bölümü geliştirilecek ve mod listesi genişletilecek.
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Vodka, Larp-dilih ve Gimzzy runner'ları eklenecek.
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Launcher'da yeni bir dil mi istiyorsunuz? Sol alttaki Sorular ve İstekler bağlantısından dil talebinizi gönderin.
+Quick Play will be more useful and better looking. ||| Quick Play daha kullanışlı ve daha güzel olacak.
+The Mods section will be improved and its mod list expanded. ||| Mods bölümü geliştirilecek ve mod listesi genişletilecek.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Vodka, Larp-dilih ve Gimzzy runner'ları eklenecek.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Launcher'da yeni bir dil mi istiyorsunuz? Sol alttaki Sorular ve İstekler bağlantısından dil talebinizi gönderin.
+Add Custom Runner ||| Özel Runner ekle
+Add to favourites ||| Favorilere ekle
+Remove from favourites ||| Favorilerden çıkar
+Remove this custom runner? ||| Bu Özel Runner kaldırılsın mı?
+Open page ||| Sayfayı aç
+Installed ||| Kurulu
+Has its own page: Launch > {0} ||| Kendi sayfası var: Başlat > {0}
+Settings on its own page ||| Ayarlar kendi sayfasında
+UI design by ||| Arayüz tasarımı:
+Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
+Game Settings ||| Oyun ayarları
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
 """;
 }

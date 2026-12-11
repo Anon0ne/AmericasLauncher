@@ -452,7 +452,8 @@ public static partial class Localizer
             if (Entries.TryGetValue(owner, out var back) && back.Slots[slot].Original is { } original)
                 return original == current ? null : original;
             var english = ToEnglish(current);
-            return english == current ? null : english;
+            // A word that is the same in English and its translation (Gamma) is not a change: keep a label's own letter case.
+            return string.Equals(english, current, StringComparison.OrdinalIgnoreCase) ? null : english;
         }
         if (!Entries.TryGetValue(owner, out var entry))
         {
@@ -468,16 +469,16 @@ public static partial class Localizer
     }
 }
 
-/// <summary>MessageBox with the text and title in the launcher language.</summary>
+/// <summary>A message box in the launcher's theme, with the text and title in the launcher language.</summary>
 public static class LocBox
 {
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon);
 
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
 }

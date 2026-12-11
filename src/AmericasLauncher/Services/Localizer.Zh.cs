@@ -20,6 +20,25 @@ Settings ||| 设置
 Language ||| 语言
 A new launcher update is available ||| 启动器有新版本可用
 Questions & Requests? ||| 有问题与建议？
+Collapse menu ||| 收起菜单
+Expand menu ||| 展开菜单
+General ||| 常规
+Library ||| 库
+More ||| 更多
+Show runner pages ||| 显示运行器页面
+Hide runner pages ||| 隐藏运行器页面
+Latest ||| 最新
+Contributors ||| 贡献者
+release ||| 个版本
+releases ||| 个版本
+Newer ||| 较新
+Older ||| 较旧
+change ||| 项更改
+changes ||| 项更改
+areas ||| 个方面
+fix ||| 项修复
+fixes ||| 项修复
+Fix ||| 修复
 Click here ||| 点击这里
 Rename this runner ||| 重命名此运行器
 Launch options for this runner ||| 此运行器的启动选项
@@ -107,6 +126,9 @@ Darner: DLSS settings ||| Darner：DLSS 设置
 {0}: Recommended settings & Launch options ||| {0}：推荐设置与启动选项
 Save and finish setup ||| 保存并完成配置
 Save and close ||| 保存并关闭
+New Custom Runner ||| 新建自定义运行器
+{0}: settings ||| {0}：设置
+Add runner ||| 添加运行器
 Enter the GitHub URL of this Custom Runner first. ||| 请先输入此自定义运行器的 GitHub 网址。
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| 删除快速开始配置？已安装的运行器及其设置会保留。
 Start a new setup? It replaces the current one. ||| 开始新的配置？它将替换当前配置。
@@ -240,7 +262,11 @@ Select Game Folder ||| 选择游戏文件夹
 Game Executable ||| 游戏可执行文件
 Select Game Exe ||| 选择游戏可执行文件
 Custom Runners ||| 自定义运行器
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| 三个自定义运行器槽位。输入 GitHub 仓库网址，末尾不要带 .git。示例：https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| 你从“启动”列表中添加的运行器。输入 GitHub 仓库网址，末尾不要带 .git。示例：https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| 其名称和网址将被清除。已安装的文件会保留。
+GitHub repository URL ||| GitHub 仓库网址
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| 示例：https://github.com/Marvisak/VIctory（末尾不带 .git）
+Progress and logs for {0} are on its page. ||| {0} 的进度和日志在其页面上。
 Recommended Settings & Launch Options ||| 推荐设置与启动选项
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| 各运行器项目推荐的设置（在启动页面选择你的 GPU），以及你自己为其添加的额外参数和变量。你的设置优先于推荐设置。
 Recommended settings ||| 推荐设置
@@ -989,6 +1015,12 @@ Delete this local save? This cannot be undone. ||| 删除此本地存档？此�
 Could not delete the save: {0} ||| 无法删除存档：{0}
 Deleted {0}. ||| 已删除 {0}。
 Quit ||| 退出
+Quit Americas Launcher? ||| 退出 Americas Launcher？
+Game ||| 游戏
+Runners & Storage ||| 运行器与存储
+Launcher updates ||| 启动器更新
+Yes ||| 是
+No ||| 否
 Folders ||| 文件夹
 soon ||| 即将推出
 Update Available ||| 有可用更新
@@ -1223,14 +1255,26 @@ Wait until the CNF runner has finished, then delete it. ||| 请等待 CNF 运行
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| 您当前的存档已保留在与 saves 文件夹相邻的 saves.old 备份文件夹中，用于： 
 Your own extra arguments and environment variables for each runner. ||| 每个运行器的额外参数和环境变量。
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe 必须下载到存放游戏文件和游戏 exe 的文件夹中 
-•  Adding OptiScaler will be available from the mod list. ||| •  添加 OptiScaler 的功能将在 mod 列表中提供。
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  更简单的设置：将添加入门指南，帮助新用户更快上手。
+Adding OptiScaler will be available from the mod list. ||| 添加 OptiScaler 的功能将在 mod 列表中提供。
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| 更简单的设置：将添加入门指南，帮助新用户更快上手。
 •  Larp-AMD in CNF ||| •  CNF 中的 Larp-AMD
 •  Larpcity in CNF ||| •  CNF 中的 Larpcity
 •  Original CNF in CNF ||| •  CNF 中的原版 CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play 将更实用，外观也更好看。
-•  The Mods section will be improved and its mod list expanded. ||| •  Mods 板块将得到改进，mod 列表也将扩展。
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  将添加 Vodka、Larp-dilih 和 Gimzzy 运行器。
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  想在启动器中使用新语言？请通过左下角的问题与请求链接提交您的语言请求。
+Quick Play will be more useful and better looking. ||| Quick Play 将更实用，外观也更好看。
+The Mods section will be improved and its mod list expanded. ||| Mods 板块将得到改进，mod 列表也将扩展。
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| 将添加 Vodka、Larp-dilih 和 Gimzzy 运行器。
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| 想在启动器中使用新语言？请通过左下角的问题与请求链接提交您的语言请求。
+Add Custom Runner ||| 添加自定义运行器
+Add to favourites ||| 添加到收藏
+Remove from favourites ||| 从收藏中移除
+Remove this custom runner? ||| 要移除此自定义运行器吗？
+Open page ||| 打开页面
+Installed ||| 已安装
+Has its own page: Launch > {0} ||| 有自己的页面：启动 > {0}
+Settings on its own page ||| 设置在其专属页面
+UI design by ||| 界面设计：
+Open its page: settings, updates and the log. ||| 打开它的页面：设置、更新和日志。
+Game Settings ||| 游戏设置
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此选择的主机版本会被保存，之后启动时将直接启动所选主机。您可以稍后在 Quick Play 右上角的设置中更改此选项。
 """;
 }

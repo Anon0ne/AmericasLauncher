@@ -21,6 +21,25 @@ Settings ||| Ustawienia
 Language ||| Język
 A new launcher update is available ||| Dostępna jest nowa aktualizacja launchera
 Questions & Requests? ||| Pytania i prośby?
+Collapse menu ||| Zwiń menu
+Expand menu ||| Rozwiń menu
+General ||| Ogólne
+Library ||| Biblioteka
+More ||| Więcej
+Show runner pages ||| Pokaż strony runnerów
+Hide runner pages ||| Ukryj strony runnerów
+Latest ||| Najnowsza
+Contributors ||| Współtwórcy
+release ||| wersja
+releases ||| wersji
+Newer ||| Nowsza
+Older ||| Starsza
+change ||| zmiana
+changes ||| zmian
+areas ||| obszarów
+fix ||| poprawka
+fixes ||| poprawek
+Fix ||| Poprawka
 Click here ||| Kliknij tutaj
 # ---- launch page
 Rename this runner ||| Zmień nazwę tego runnera
@@ -114,6 +133,9 @@ Darner: DLSS settings ||| Darner: ustawienia DLSS
 {0}: Recommended settings & Launch options ||| {0}: zalecane ustawienia i opcje uruchamiania
 Save and finish setup ||| Zapisz i zakończ konfigurację
 Save and close ||| Zapisz i zamknij
+New Custom Runner ||| Nowy własny runner
+{0}: settings ||| {0}: ustawienia
+Add runner ||| Dodaj runner
 Enter the GitHub URL of this Custom Runner first. ||| Najpierw wprowadź adres URL GitHub tego własnego runnera.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Usunąć konfigurację szybkiej gry? Zainstalowane runnery i ich ustawienia zostaną zachowane.
 Start a new setup? It replaces the current one. ||| Rozpocząć nową konfigurację? Zastąpi ona obecną.
@@ -251,7 +273,11 @@ Select Game Folder ||| Wybierz folder gry
 Game Executable ||| Plik wykonywalny gry
 Select Game Exe ||| Wybierz exe gry
 Custom Runners ||| Własne runnery
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Trzy sloty na własne runnery. Wprowadź adres URL repozytorium GitHub bez „.git” na końcu. Przykład: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runnery dodane z listy Uruchom. Wprowadź adres URL repozytorium GitHub bez „.git” na końcu. Przykład: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Jego nazwa i adres URL zostaną usunięte. Zainstalowane pliki zostaną zachowane.
+GitHub repository URL ||| Adres URL repozytorium GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Przykład: https://github.com/Marvisak/VIctory (bez „.git” na końcu)
+Progress and logs for {0} are on its page. ||| Postęp i logi {0} są na jego stronie.
 Recommended Settings & Launch Options ||| Zalecane ustawienia i opcje uruchamiania
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| To, co zaleca projekt każdego runnera (wybierz GPU na ekranie uruchamiania) oraz Twoje dodatkowe argumenty i zmienne. Twoje mają pierwszeństwo przed zalecanymi.
 Recommended settings ||| Zalecane ustawienia
@@ -986,6 +1012,12 @@ Delete this local save? This cannot be undone. ||| Usunąć ten zapis lokalny? T
 Could not delete the save: {0} ||| Nie udało się usunąć zapisu: {0}
 Deleted {0}. ||| Usunięto {0}.
 Quit ||| Zakończ
+Quit Americas Launcher? ||| Zamknąć Americas Launcher?
+Game ||| Gra
+Runners & Storage ||| Runnery i pamięć
+Launcher updates ||| Aktualizacje launchera
+Yes ||| Tak
+No ||| Nie
 Folders ||| Foldery
 soon ||| wkrótce
 Update Available ||| Dostępna aktualizacja
@@ -1232,14 +1264,26 @@ Top 10 of The race, from  ||| Top 10 wyścigu z
 Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Twój bieżący zapis został zachowany w folderze kopii zapasowej o nazwie saves.old, obok folderu saves, dla: 
 Your own extra arguments and environment variables for each runner. ||| Twoje własne dodatkowe argumenty i zmienne środowiskowe dla każdego runnera.
 darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe należy pobrać do folderu, w którym znajdują się pliki gry i exe gry 
-•  Adding OptiScaler will be available from the mod list. ||| •  Dodawanie OptiScaler będzie dostępne z listy modów.
-•  Easier setup: a getting-started guide will be added so new users can get going faster. ||| •  Łatwiejsza konfiguracja: zostanie dodany przewodnik dla początkujących, aby nowi użytkownicy szybciej zaczęli.
+Adding OptiScaler will be available from the mod list. ||| Dodawanie OptiScaler będzie dostępne z listy modów.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Łatwiejsza konfiguracja: zostanie dodany przewodnik dla początkujących, aby nowi użytkownicy szybciej zaczęli.
 •  Larp-AMD in CNF ||| •  Larp-AMD w CNF
 •  Larpcity in CNF ||| •  Larpcity w CNF
 •  Original CNF in CNF ||| •  Oryginalny CNF w CNF
-•  Quick Play will be more useful and better looking. ||| •  Quick Play będzie bardziej przydatny i ładniejszy.
-•  The Mods section will be improved and its mod list expanded. ||| •  Sekcja Mody zostanie ulepszona, a lista modów rozszerzona.
-•  Vodka, Larp-dilih and Gimzzy runners will be added. ||| •  Zostaną dodane runnery Vodka, Larp-dilih i Gimzzy.
-•  Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| •  Chcesz nowy język w launcherze? Wyślij prośbę przez link Pytania i prośby w lewym dolnym rogu.
+Quick Play will be more useful and better looking. ||| Quick Play będzie bardziej przydatny i ładniejszy.
+The Mods section will be improved and its mod list expanded. ||| Sekcja Mody zostanie ulepszona, a lista modów rozszerzona.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Zostaną dodane runnery Vodka, Larp-dilih i Gimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Chcesz nowy język w launcherze? Wyślij prośbę przez link Pytania i prośby w lewym dolnym rogu.
+Add Custom Runner ||| Dodaj własny runner
+Add to favourites ||| Dodaj do ulubionych
+Remove from favourites ||| Usuń z ulubionych
+Remove this custom runner? ||| Usunąć ten własny runner?
+Open page ||| Otwórz stronę
+Installed ||| Zainstalowano
+Has its own page: Launch > {0} ||| Ma własną stronę: Uruchamianie > {0}
+Settings on its own page ||| Ustawienia na własnej stronie
+UI design by ||| Projekt interfejsu:
+Open its page: settings, updates and the log. ||| Otwiera jego stronę: ustawienia, aktualizacje i dziennik.
+Game Settings ||| Ustawienia gry
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Wybrana tutaj wersja konsoli zostanie zapisana, a kolejne uruchomienia będą bezpośrednio uruchamiać wybraną konsolę. Tę opcję możesz później zmienić w ustawieniach w prawym górnym rogu Quick Play.
 """;
 }

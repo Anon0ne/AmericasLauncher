@@ -156,7 +156,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "#FACC15")
+            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "Status.Attention")
         }, choose, cancel);
         win.ShowDialog();
         if (!proceed) return;
