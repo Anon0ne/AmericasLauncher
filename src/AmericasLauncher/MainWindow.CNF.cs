@@ -195,7 +195,7 @@ public partial class MainWindow
             CnfManualHintText.Visibility = unreachable ? Visibility.Visible : Visibility.Collapsed;
             if (unreachable && CnfManualHintText.Inlines.Count == 0)
             {
-                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually, then add the CNF folder on the Folders page (left sidebar) with Add local folder."))
+                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("To add a CNF folder you downloaded yourself, open the Folders page in the left sidebar, find the CNF section, and click Add local folder."))
                     { Foreground = Hex("#FACC15") });
                 CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(" " + Localizer.T("(please extract the file from the zip)"))
                     { Foreground = Hex("#94A3B8") });
@@ -224,6 +224,8 @@ public partial class MainWindow
         CnfPlaySButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfPlayXButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         CnfStopButton.IsEnabled = _cnfRunning;
+        // The error guide is for LarpCity only (the Community runner).
+        CnfErrorFixButton.Visibility = CnfActive == CnfRunner.Community ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private static async Task<System.Text.Json.JsonElement> GetCnfApiAsync(string path)
@@ -901,6 +903,9 @@ public partial class MainWindow
         return r.StartsWith("data/", StringComparison.OrdinalIgnoreCase)
             || r.StartsWith("mods/", StringComparison.OrdinalIgnoreCase);
     }
+
+    private void CnfErrorFix_Click(object sender, RoutedEventArgs e) =>
+        Process.Start(new ProcessStartInfo("https://larpcity.xyz/wiki/errors.html") { UseShellExecute = true });
 
     private void CnfPlayS_Click(object sender, RoutedEventArgs e) => _ = CnfRunAsync("series-s.cmd");
 
