@@ -854,12 +854,17 @@
                                                        Foreground="{DynamicResource Text.BodyMuted}"
                                                        TextWrapping="Wrap"/>
                                         </DockPanel>
+                                        <!-- Kept to the banner's darker left side (as on CNF) so it never runs over the bright art; the full text is the tooltip -->
                                         <TextBlock Text="{Binding SelectedItem.Notes, ElementName=RunnerBox}"
+                                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                    FontSize="{StaticResource Type.Small}"
                                                    Foreground="{DynamicResource Text.BodyMuted}"
                                                    TextWrapping="Wrap"
-                                                   MaxHeight="36"
+                                                   MaxWidth="470"
+                                                   LineHeight="18"
+                                                   MaxHeight="54"
                                                    TextTrimming="CharacterEllipsis"
+                                                   HorizontalAlignment="Left"
                                                    Margin="0,4,0,0"/>
                                         <!-- Page runners: their page's status line (update checks, downloads), mirrored here -->
                                         <TextBlock x:Name="PageRunnerNoteText" Visibility="Collapsed"
@@ -898,7 +903,7 @@
                                             </StackPanel>
                                         </StackPanel>
                                         <!-- Vodka only: two short notes -->
-                                        <Border x:Name="VodkaNoteBorder" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border x:Name="VodkaNoteBorder" Visibility="Collapsed" MaxWidth="470" HorizontalAlignment="Left" Margin="0,14,0,0">
                                             <StackPanel>
                                                 <DockPanel>
                                                     <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="12"
