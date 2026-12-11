@@ -3380,6 +3380,38 @@
                                             </Grid>
                                         </Border>
 
+                                        <!-- Vodka Pipeline / Shared Cache Row: %LOCALAPPDATA%\larp\cache (or the folder Vodka was moved to) -->
+                                        <Border Background="{DynamicResource Surface.Tile}" BorderThickness="0"
+                                                CornerRadius="8"
+                                                Padding="12,12"
+                                                Margin="0,0,0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                    <TextBlock Text="Pipeline / shared cache for Vodka" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
+                                                    <TextBlock x:Name="VodkaCachePathText" Text="%LocalAppData%\larp\cache" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}"/>
+                                                </StackPanel>
+                                                <TextBlock x:Name="VodkaCacheSizeText"
+                                                           Grid.Column="1"
+                                                           Text="0 B"
+                                                           FontSize="{StaticResource Type.Body}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Text.BodyMuted}"
+                                                           VerticalAlignment="Center"
+                                                           Margin="16,0"/>
+                                                <Button x:Name="DeleteVodkaCacheButton"
+                                                        Grid.Column="2"
+                                                        Style="{StaticResource DangerButton}"
+                                                        Content="Delete Cache"
+                                                        Padding="12,8"
+                                                        Click="DeleteVodkaCache_Click"/>
+                                            </Grid>
+                                        </Border>
+
                                         <!-- Darner Cache Row -->
                                         <Border Background="{DynamicResource Surface.Tile}" BorderThickness="0"
                                                 CornerRadius="8"

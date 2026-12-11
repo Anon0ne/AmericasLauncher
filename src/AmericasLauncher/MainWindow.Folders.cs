@@ -41,8 +41,8 @@ public partial class MainWindow
             () => { NvidiaChangeFolder_Click(this, new RoutedEventArgs()); Refresh(); },
             () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", f => _config.NvidiaFolder = f));
 
-        // Vodka: its pipeline / shader cache (larp\cache). Add local folder is shown but not active yet.
-        AddFolderSection("Vodka pipeline / shader cache", VodkaCacheDir(), null, null, MoveVodkaCache, addEnabled: false);
+        // Vodka: its folder (%LOCALAPPDATA%\larp by default). Add local folder is shown but not active yet.
+        AddFolderSection("Vodka", RunnerService.VodkaRootDirectory, null, null, MoveVodkaCache, addEnabled: false);
 
         AddFolderSection("FoxHound", FoxHoundRoot, null,
             () =>

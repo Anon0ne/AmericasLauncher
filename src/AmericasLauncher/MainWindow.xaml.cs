@@ -1767,6 +1767,12 @@ public partial class MainWindow : Window
         PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
         DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
         PipelineCacheLoadingText.Visibility = Visibility.Collapsed;
+
+        var vodkaCache = VodkaCacheDir();
+        var vodkaCacheBytes = await Task.Run(() => RunnerService.GetDirectorySize(vodkaCache));
+        VodkaCachePathText.Text = vodkaCache;
+        VodkaCacheSizeText.Text = Directory.Exists(vodkaCache) ? RunnerService.FormatBytes(vodkaCacheBytes) : "0 B";
+        DeleteVodkaCacheButton.IsEnabled = Directory.Exists(vodkaCache);
         RunnerStorageList.ItemsSource = items;
         RunnerStorageLoadingText.Visibility = Visibility.Collapsed;
 
@@ -1840,6 +1846,19 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             LocBox.Show("Failed to delete Darner cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private async void DeleteVodkaCache_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(VodkaCacheDir()));
+            await RefreshStorageAsync();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Failed to delete Vodka cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
