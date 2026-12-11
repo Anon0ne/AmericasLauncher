@@ -20,6 +20,25 @@ Settings ||| 设置
 Language ||| 语言
 A new launcher update is available ||| 启动器有新版本可用
 Questions & Requests? ||| 有问题与建议？
+Collapse menu ||| 收起菜单
+Expand menu ||| 展开菜单
+General ||| 常规
+Library ||| 库
+More ||| 更多
+Show runner pages ||| 显示运行器页面
+Hide runner pages ||| 隐藏运行器页面
+Latest ||| 最新
+Contributors ||| 贡献者
+release ||| 个版本
+releases ||| 个版本
+Newer ||| 较新
+Older ||| 较旧
+change ||| 项更改
+changes ||| 项更改
+areas ||| 个方面
+fix ||| 项修复
+fixes ||| 项修复
+Fix ||| 修复
 Click here ||| 点击这里
 Rename this runner ||| 重命名此运行器
 Launch options for this runner ||| 此运行器的启动选项
@@ -996,6 +1015,12 @@ Delete this local save? This cannot be undone. ||| 删除此本地存档？此�
 Could not delete the save: {0} ||| 无法删除存档：{0}
 Deleted {0}. ||| 已删除 {0}。
 Quit ||| 退出
+Quit Americas Launcher? ||| 退出 Americas Launcher？
+Game ||| 游戏
+Runners & Storage ||| 运行器与存储
+Launcher updates ||| 启动器更新
+Yes ||| 是
+No ||| 否
 Folders ||| 文件夹
 soon ||| 即将推出
 Update Available ||| 有可用更新

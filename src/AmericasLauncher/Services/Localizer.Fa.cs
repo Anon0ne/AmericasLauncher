@@ -21,6 +21,25 @@ Settings ||| تنظیمات
 Language ||| زبان
 A new launcher update is available ||| به‌روزرسانی جدیدی برای لانچر در دسترس است
 Questions & Requests? ||| پرسش یا درخواستی دارید؟
+Collapse menu ||| جمع کردن منو
+Expand menu ||| باز کردن منو
+General ||| عمومی
+Library ||| کتابخانه
+More ||| بیشتر
+Show runner pages ||| نمایش صفحه‌های رانرها
+Hide runner pages ||| پنهان کردن صفحه‌های رانرها
+Latest ||| جدیدترین
+Contributors ||| مشارکت‌کنندگان
+release ||| نسخه
+releases ||| نسخه
+Newer ||| جدیدتر
+Older ||| قدیمی‌تر
+change ||| تغییر
+changes ||| تغییر
+areas ||| بخش
+fix ||| رفع اشکال
+fixes ||| رفع اشکال
+Fix ||| رفع اشکال
 Click here ||| اینجا کلیک کنید
 Rename this runner ||| تغییر نام این اجراکننده
 Launch options for this runner ||| گزینه‌های اجرای این اجراکننده
@@ -1086,6 +1105,12 @@ Delete this local save? This cannot be undone. ||| این ذخیره محلی ح
 Could not delete the save: {0} ||| حذف ذخیره انجام نشد: {0}
 Deleted {0}. ||| {0} حذف شد.
 Quit ||| خروج
+Quit Americas Launcher? ||| از Americas Launcher خارج می‌شوید؟
+Game ||| بازی
+Runners & Storage ||| رانرها و فضای ذخیره‌سازی
+Launcher updates ||| به‌روزرسانی‌های لانچر
+Yes ||| بله
+No ||| خیر
 Folders ||| پوشه‌ها
 soon ||| به‌زودی
 Update Available ||| به‌روزرسانی موجود است

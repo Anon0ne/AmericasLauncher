@@ -20,6 +20,25 @@ Settings ||| ตั้งค่า
 Language ||| ภาษา
 A new launcher update is available ||| มีอัปเดต Launcher ใหม่
 Questions & Requests? ||| คำถามและข้อเสนอแนะ?
+Collapse menu ||| ย่อเมนู
+Expand menu ||| ขยายเมนู
+General ||| ทั่วไป
+Library ||| คลัง
+More ||| เพิ่มเติม
+Show runner pages ||| แสดงหน้ารันเนอร์
+Hide runner pages ||| ซ่อนหน้ารันเนอร์
+Latest ||| ล่าสุด
+Contributors ||| ผู้ร่วมพัฒนา
+release ||| รุ่น
+releases ||| รุ่น
+Newer ||| ใหม่กว่า
+Older ||| เก่ากว่า
+change ||| การเปลี่ยนแปลง
+changes ||| การเปลี่ยนแปลง
+areas ||| ส่วน
+fix ||| การแก้ไข
+fixes ||| การแก้ไข
+Fix ||| แก้ไข
 Click here ||| คลิกที่นี่
 Rename this runner ||| เปลี่ยนชื่อ Runner
 Launch options for this runner ||| ตัวเลือกการเปิดเกมของ Runner
@@ -677,6 +696,12 @@ Delete this local save? This cannot be undone. ||| ลบเซฟในเค�
 Could not delete the save: {0} ||| ลบเซฟไม่สำเร็จ: {0}
 Deleted {0}. ||| ลบ {0} แล้ว
 Quit ||| ออก
+Quit Americas Launcher? ||| ออกจาก Americas Launcher หรือไม่?
+Game ||| เกม
+Runners & Storage ||| รันเนอร์และพื้นที่จัดเก็บ
+Launcher updates ||| การอัปเดตตัวเปิดเกม
+Yes ||| ใช่
+No ||| ไม่
 Folders ||| โฟลเดอร์
 soon ||| เร็วๆ นี้
 Update Available ||| มีการอัปเดตใหม่

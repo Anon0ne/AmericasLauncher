@@ -20,6 +20,25 @@ Settings ||| Configuració
 Language ||| Idioma
 A new launcher update is available ||| Hi ha una versió nova del llançador
 Questions & Requests? ||| Preguntes o suggeriments?
+Collapse menu ||| Redueix el menú
+Expand menu ||| Amplia el menú
+General ||| General
+Library ||| Biblioteca
+More ||| Més
+Show runner pages ||| Mostra les pàgines dels runners
+Hide runner pages ||| Amaga les pàgines dels runners
+Latest ||| Darrera
+Contributors ||| Col·laboradors
+release ||| versió
+releases ||| versions
+Newer ||| Més recent
+Older ||| Més antiga
+change ||| canvi
+changes ||| canvis
+areas ||| àrees
+fix ||| correcció
+fixes ||| correccions
+Fix ||| Correcció
 Click here ||| Fes clic aquí
 Rename this runner ||| Canvia el nom de l’executor
 Launch options for this runner ||| Opcions d’inici de l’executor
@@ -1215,6 +1234,12 @@ Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, th
 Only local saves can be deleted. Saves from GitHub are not affected. ||| Només es poden eliminar les partides desades locals. Les partides de GitHub no es veuen afectades.
 Open this runner's GitHub page in your browser. ||| Obre la pàgina de GitHub d'aquest runner al navegador.
 Quit ||| Surt
+Quit Americas Launcher? ||| Vols sortir d'Americas Launcher?
+Game ||| Joc
+Runners & Storage ||| Executors i emmagatzematge
+Launcher updates ||| Actualitzacions del llançador
+Yes ||| Sí
+No ||| No
 Re-Save brings back the saves from before Install for:  ||| Re-Save recupera les partides desades d'abans de la instal·lació de: 
 Re-Save failed:  ||| Ha fallat Re-Save: 
 Select Build(All) ||| Selecciona Build(All)

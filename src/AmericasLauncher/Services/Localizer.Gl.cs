@@ -20,6 +20,25 @@ Settings ||| Configuración
 Language ||| Idioma
 A new launcher update is available ||| Hai unha nova versión do iniciador
 Questions & Requests? ||| Preguntas ou suxestións?
+Collapse menu ||| Contraer o menú
+Expand menu ||| Expandir o menú
+General ||| Xeral
+Library ||| Biblioteca
+More ||| Máis
+Show runner pages ||| Amosar as páxinas dos runners
+Hide runner pages ||| Agochar as páxinas dos runners
+Latest ||| Última
+Contributors ||| Colaboradores
+release ||| versión
+releases ||| versións
+Newer ||| Máis recente
+Older ||| Máis antiga
+change ||| cambio
+changes ||| cambios
+areas ||| áreas
+fix ||| corrección
+fixes ||| correccións
+Fix ||| Corrección
 Click here ||| Feixe clic aquí
 Rename this runner ||| Cambiar o nome do executor
 Launch options for this runner ||| Opcións de inicio do executor
@@ -1215,6 +1234,12 @@ Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, th
 Only local saves can be deleted. Saves from GitHub are not affected. ||| Só se poden eliminar os gardados locais. Os gardados de GitHub non se ven afectados.
 Open this runner's GitHub page in your browser. ||| Abre a páxina de GitHub deste runner no navegador.
 Quit ||| Sair
+Quit Americas Launcher? ||| Queres saír de Americas Launcher?
+Game ||| Xogo
+Runners & Storage ||| Runners e almacenamento
+Launcher updates ||| Actualizacións do launcher
+Yes ||| Si
+No ||| Non
 Re-Save brings back the saves from before Install for:  ||| Re-Save recupera os gardados de antes da instalación de: 
 Re-Save failed:  ||| Fallou Re-Save: 
 Select Build(All) ||| Seleccionar Build(All)

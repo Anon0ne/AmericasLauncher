@@ -21,6 +21,25 @@ Settings ||| Настройки
 Language ||| Язык
 A new launcher update is available ||| Доступно обновление лаунчера
 Questions & Requests? ||| Вопросы и предложения?
+Collapse menu ||| Свернуть меню
+Expand menu ||| Развернуть меню
+General ||| Общее
+Library ||| Библиотека
+More ||| Ещё
+Show runner pages ||| Показать страницы раннеров
+Hide runner pages ||| Скрыть страницы раннеров
+Latest ||| Последняя
+Contributors ||| Участники
+release ||| версия
+releases ||| версий
+Newer ||| Новее
+Older ||| Старее
+change ||| изменение
+changes ||| изменений
+areas ||| разделов
+fix ||| исправление
+fixes ||| исправлений
+Fix ||| Исправление
 Click here ||| Нажмите здесь
 # ---- launch page
 Rename this runner ||| Переименовать этот раннер
@@ -1004,6 +1023,12 @@ Delete this local save? This cannot be undone. ||| Удалить это лок�
 Could not delete the save: {0} ||| Не удалось удалить сохранение: {0}
 Deleted {0}. ||| Удалено: {0}.
 Quit ||| Выход
+Quit Americas Launcher? ||| Закрыть Americas Launcher?
+Game ||| Игра
+Runners & Storage ||| Раннеры и хранилище
+Launcher updates ||| Обновления лаунчера
+Yes ||| Да
+No ||| Нет
 Folders ||| Папки
 soon ||| скоро
 Update Available ||| Доступно обновление

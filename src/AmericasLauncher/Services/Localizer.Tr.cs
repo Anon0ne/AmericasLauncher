@@ -20,6 +20,25 @@ Settings ||| Ayarlar
 Language ||| Dil
 A new launcher update is available ||| Yeni bir launcher güncellemesi mevcut
 Questions & Requests? ||| Sorular ve istekler?
+Collapse menu ||| Menüyü daralt
+Expand menu ||| Menüyü genişlet
+General ||| Genel
+Library ||| Kütüphane
+More ||| Daha fazla
+Show runner pages ||| Runner sayfalarını göster
+Hide runner pages ||| Runner sayfalarını gizle
+Latest ||| En yeni
+Contributors ||| Katkıda bulunanlar
+release ||| sürüm
+releases ||| sürüm
+Newer ||| Daha yeni
+Older ||| Daha eski
+change ||| değişiklik
+changes ||| değişiklik
+areas ||| alan
+fix ||| düzeltme
+fixes ||| düzeltme
+Fix ||| Düzeltme
 Click here ||| Buraya tıkla
 Rename this runner ||| Bu runner'ı yeniden adlandır
 Launch options for this runner ||| Bu runner için başlatma seçenekleri
@@ -994,6 +1013,12 @@ Delete this local save? This cannot be undone. ||| Bu yerel kayıt silinsin mi? 
 Could not delete the save: {0} ||| Kayıt silinemedi: {0}
 Deleted {0}. ||| {0} silindi.
 Quit ||| Çıkış
+Quit Americas Launcher? ||| Americas Launcher kapatılsın mı?
+Game ||| Oyun
+Runners & Storage ||| Runner'lar ve Depolama
+Launcher updates ||| Başlatıcı güncellemeleri
+Yes ||| Evet
+No ||| Hayır
 Folders ||| Klasörler
 soon ||| yakında
 Update Available ||| Güncelleme mevcut

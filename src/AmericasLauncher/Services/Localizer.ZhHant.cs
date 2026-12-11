@@ -20,6 +20,25 @@ Settings ||| 設定
 Language ||| 語言
 A new launcher update is available ||| 啟動器有新版本可用
 Questions & Requests? ||| 有問題或建議嗎？
+Collapse menu ||| 收合選單
+Expand menu ||| 展開選單
+General ||| 一般
+Library ||| 媒體庫
+More ||| 更多
+Show runner pages ||| 顯示執行器頁面
+Hide runner pages ||| 隱藏執行器頁面
+Latest ||| 最新
+Contributors ||| 貢獻者
+release ||| 個版本
+releases ||| 個版本
+Newer ||| 較新
+Older ||| 較舊
+change ||| 項變更
+changes ||| 項變更
+areas ||| 個方面
+fix ||| 項修正
+fixes ||| 項修正
+Fix ||| 修正
 Click here ||| 按一下這裡
 Rename this runner ||| 重新命名這個執行器
 Launch options for this runner ||| 這個執行器的啟動選項
@@ -1215,6 +1234,12 @@ Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, th
 Only local saves can be deleted. Saves from GitHub are not affected. ||| 只能刪除本機存檔。GitHub 存檔不受影響。
 Open this runner's GitHub page in your browser. ||| 在瀏覽器中開啟此執行器的 GitHub 頁面。
 Quit ||| 結束
+Quit Americas Launcher? ||| 要結束 Americas Launcher 嗎？
+Game ||| 遊戲
+Runners & Storage ||| 執行器與儲存空間
+Launcher updates ||| 啟動器更新
+Yes ||| 是
+No ||| 否
 Re-Save brings back the saves from before Install for:  ||| Re-Save 會還原安裝前的以下存檔： 
 Re-Save failed:  ||| Re-Save 失敗： 
 Select Build(All) ||| 選取 Build(All)

@@ -21,6 +21,25 @@ Settings ||| Paramètres
 Language ||| Langue
 A new launcher update is available ||| Une nouvelle mise à jour du launcher est disponible
 Questions & Requests? ||| Questions et suggestions ?
+Collapse menu ||| Réduire le menu
+Expand menu ||| Développer le menu
+General ||| Général
+Library ||| Bibliothèque
+More ||| Plus
+Show runner pages ||| Afficher les pages des runners
+Hide runner pages ||| Masquer les pages des runners
+Latest ||| Dernière
+Contributors ||| Contributeurs
+release ||| version
+releases ||| versions
+Newer ||| Plus récente
+Older ||| Plus ancienne
+change ||| modification
+changes ||| modifications
+areas ||| sections
+fix ||| correctif
+fixes ||| correctifs
+Fix ||| Correctif
 Click here ||| Cliquez ici
 # ---- launch page
 Rename this runner ||| Renommer ce runner
@@ -1004,6 +1023,12 @@ Delete this local save? This cannot be undone. ||| Supprimer cette sauvegarde lo
 Could not delete the save: {0} ||| Impossible de supprimer la sauvegarde : {0}
 Deleted {0}. ||| {0} supprimé.
 Quit ||| Quitter
+Quit Americas Launcher? ||| Quitter Americas Launcher ?
+Game ||| Jeu
+Runners & Storage ||| Runners et stockage
+Launcher updates ||| Mises à jour du launcher
+Yes ||| Oui
+No ||| Non
 Folders ||| Dossiers
 soon ||| bientôt
 Update Available ||| Mise à jour disponible

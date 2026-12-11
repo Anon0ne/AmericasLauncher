@@ -20,6 +20,26 @@ Settings ||| Instellingen
 Language ||| Taal
 A new launcher update is available ||| Er is een nieuwe launcher-update beschikbaar
 Questions & Requests? ||| Vragen & verzoeken?
+Collapse menu ||| Menu inklappen
+Expand menu ||| Menu uitklappen
+General ||| Algemeen
+Library ||| Bibliotheek
+More ||| Meer
+Show runner pages ||| Runnerpagina’s tonen
+Hide runner pages ||| Runnerpagina’s verbergen
+Latest ||| Nieuwste
+Contributors ||| Bijdragers
+release ||| versie
+releases ||| versies
+Newer ||| Nieuwer
+Older ||| Ouder
+change ||| wijziging
+changes ||| wijzigingen
+areas ||| onderdelen
+fix ||| oplossing
+fixes ||| oplossingen
+Fix ||| Oplossing
+New ||| Nieuw
 Click here ||| Klik hier
 Rename this runner ||| Deze runner hernoemen
 Launch options for this runner ||| Startopties voor deze runner
@@ -994,6 +1014,12 @@ Delete this local save? This cannot be undone. ||| Deze lokale opslag verwijdere
 Could not delete the save: {0} ||| Kon de opslag niet verwijderen: {0}
 Deleted {0}. ||| {0} verwijderd.
 Quit ||| Afsluiten
+Quit Americas Launcher? ||| Americas Launcher afsluiten?
+Game ||| Game
+Runners & Storage ||| Runners & opslag
+Launcher updates ||| Launcher-updates
+Yes ||| Ja
+No ||| Nee
 Folders ||| Mappen
 soon ||| binnenkort
 Update Available ||| Update beschikbaar
