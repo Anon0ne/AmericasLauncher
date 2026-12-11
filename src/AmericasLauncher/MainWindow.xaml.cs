@@ -437,9 +437,12 @@ public partial class MainWindow : Window
         IsVodka(profile) ? (_config.ConsoleMode.GetValueOrDefault("vodka") == "x" ? "x" : "s") : "off";
 
     /// <summary>Shows the current page after the title, e.g. "Americas Launcher - CNF".</summary>
+    private RadioButton? _titleNav;
+
     private void UpdateTitleSection(RadioButton? nav)
     {
         if (nav == null || TitleSectionText == null) return;
+        _titleNav = nav;
         // The label is the last TextBlock that is not a badge (Folders has a "New" badge after its name).
         var label = (nav.Content as StackPanel)?.Children.OfType<TextBlock>().LastOrDefault(t => t.Text != "New")?.Text;
         TitleSectionText.Text = string.IsNullOrWhiteSpace(label) ? "" : " - " + label;
@@ -2142,6 +2145,8 @@ public partial class MainWindow : Window
         _config.Language = language;
         _configService.Save(_config);
         Localizer.SetLanguage(language);
+        // The page name after the title is a copy of the translated menu label: copy it again in the new language.
+        UpdateTitleSection(_titleNav);
         if (!CnfSaveOpenButton.IsEnabled)
         {
             CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
