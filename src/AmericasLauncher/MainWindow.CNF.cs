@@ -195,7 +195,7 @@ public partial class MainWindow
             CnfManualHintText.Visibility = unreachable ? Visibility.Visible : Visibility.Collapsed;
             if (unreachable && CnfManualHintText.Inlines.Count == 0)
             {
-                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually and set it up by choosing the CNF folder with the gear icon at the top right."))
+                CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(Localizer.T("Download it manually, then add the CNF folder on the Folders page (left sidebar) with Add local folder."))
                     { Foreground = Hex("#FACC15") });
                 CnfManualHintText.Inlines.Add(new System.Windows.Documents.Run(" " + Localizer.T("(please extract the file from the zip)"))
                     { Foreground = Hex("#94A3B8") });
