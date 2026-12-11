@@ -1439,5 +1439,26 @@ Unsaved binding discarded. ||| تم تجاهل التعيين غير المحف�
 Press a key or mouse button. Esc cancels. ||| اضغط زرًا من لوحة المفاتيح أو الفأرة. Esc للإلغاء.
 Press input… ||| اضغط على زر…
 HDR10 output ||| إخراج HDR10
+# Launcher 2.7.0
+Load mods ||| تحميل المودات
+Loads all DLLs in Darner's mods folder the next time the game starts. Only keep mods you trust in that folder. ||| يحمّل كل ملفات DLL الموجودة في مجلد مودات Darner عند تشغيل اللعبة في المرة القادمة. لا تضع في هذا المجلد إلا المودات التي تثق بها.
+Coming soon ||| قادم قريبًا
+Runtime ||| ملفات التشغيل
+Game ||| اللعبة
+Game settings: to change the game's settings, press F10 in the game. ||| إعدادات اللعبة: لتغيير إعدادات اللعبة، اضغط F10 داخل اللعبة.
+Before you start the game, press Runtime and download the required files. ||| قبل تشغيل اللعبة، اضغط «ملفات التشغيل» ونزّل الملفات المطلوبة.
+Default (the game's saved setting) ||| الافتراضي (الإعداد المحفوظ في اللعبة)
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| نزّل ملفات التشغيل (DLSS وStreamline وFSR...) بجانب vodka.exe.
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| سيُحفظ إصدار الجهاز الذي تختاره هنا، وستبدأ مرات التشغيل القادمة بالجهاز المختار مباشرةً. يمكنك تغيير هذا الخيار لاحقًا من الإعدادات (أيقونة الترس) في أعلى بطاقة اللعب السريع.
+•  Vodka (Inside of Launch page) ||| •  Vodka (داخل صفحة التشغيل)
+•  Larpcity in Larp-CNF ||| •  Larpcity ضمن Larp-CNF
+•  Original CNF in Larp-CNF ||| •  CNF الأصلي ضمن Larp-CNF
+•  Larp-AMD in Larp-CNF ||| •  Larp-AMD ضمن Larp-CNF
+•  The UI will be completely changed and moved to a more modern UI. ||| •  ستتغيّر الواجهة بالكامل إلى تصميم أحدث.
+•  Larp-dilih and Gimzzy runners will be added. ||| •  ستُضاف مشغّلات Larp-dilih وGimzzy.
+Vodka Save folder ||| مجلد حفظ Vodka
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| في Darner، فعّل المودات عندما يُطلب منك ذلك أثناء التثبيت. يمكنك أيضًا تغيير «تحميل المودات» من إعدادات اللعبة ← إعدادات أخرى ← الأدوات. أعد تشغيل اللعبة، ثم اضغط F8.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 """;
 }
