@@ -48,7 +48,7 @@ Americas Launcher is a Windows launcher for the game. It sets up and updates the
 - **Settings:** Game folder, updates, runner links, Custom Runners, recommended settings, storage and cache. See [Settings](#settings).
 - **Integrated log:** Runner output shows in the log box inside the launcher. No separate console window pops up.
 - **Update notice:** On startup the launcher checks for updates and shows "New Update available" next to the title. An optional **Auto Update** switch installs new versions as soon as the launcher opens.
-- **Language:** English, Russian (Русский), Spanish (Español), French (Français), Turkish (Türkçe), Polish (Polski), Portuguese (Português BR), Simplified Chinese (简体中文), Traditional Chinese (繁體中文), Catalan (Català), Galician (Galego), Italian (Italiano), Persian (فارسی), Arabic (العربية) and Thai (ไทย). Pick it with the box at the bottom of the sidebar. Persian and Arabic use a right-to-left layout. Logs and release notes stay in English.
+- **Language:** English, Russian (Русский), Ukrainian (Українська), Spanish (Español), French (Français), Turkish (Türkçe), Polish (Polski), Portuguese (Português BR), Simplified Chinese (简体中文), Traditional Chinese (繁體中文), Catalan (Català), Galician (Galego), Italian (Italiano), Persian (فارسی), Arabic (العربية) and Thai (ไทย). Pick it with the box at the bottom of the sidebar. Persian and Arabic use a right-to-left layout. Logs and release notes stay in English.
 
 ## How to Use
 

@@ -56,7 +56,7 @@ public sealed class AppConfig
     /// <summary>Xbox (XInput) controller moves focus and clicks in the launcher. Paused while a game runs.</summary>
     public bool EnableControllerNavigation { get; set; } = true;
 
-    /// <summary>Launcher language code, including "fa" for Persian and "ar" for Arabic.</summary>
+    /// <summary>Launcher language code, including "fa" for Persian, "ar" for Arabic and "uk" for Ukrainian.</summary>
     public string Language { get; set; } = "en";
 
     /// <summary>
