@@ -126,7 +126,7 @@ public partial class MainWindow
 
     private void AddHdrSettings(LarpCitySettingsTabs tabs)
     {
-        var status = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
+        var status = new TextBlock { Foreground = ThemeBrushes.Get("Text.Primary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
         var panel = new WrapPanel();
         var group = new StackPanel();
         group.Children.Add(status);
@@ -358,8 +358,8 @@ public partial class MainWindow
     private static (StackPanel Row, TextBlock Caption) CnfLabel(Panel parent, string label, string hint)
     {
         var row = new StackPanel { Width = 270, Margin = new Thickness(0, 0, 24, 12), ToolTip = hint };
-        var caption = new TextBlock { Text = label.ToUpperInvariant(), FontSize = 11.5, FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+        var caption = new TextBlock { Text = label.ToUpperInvariant(), FontSize = 12, FontWeight = FontWeights.SemiBold,
+            Foreground = ThemeBrushes.Get("Text.Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
         row.Children.Add(caption);
         parent.Children.Add(row);
         return (row, caption);

@@ -30,6 +30,9 @@ jobs:
           $v = "${{ github.ref_name }}".TrimStart('v', 'V')
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
+      - name: Test launcher settings, Local Builds and save backups
+        run: dotnet run --project tests/CnfSettings/CnfSettings.csproj -c Release
+
       - name: Restore dependencies
         run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
 
@@ -88,7 +91,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: Americas Launcher ${{ github.ref_name }}
+          name: Americas Launcher Local Builds ${{ github.ref_name }}
           body_path: notes.md
           files: |
             AmericasLauncher-${{ github.ref_name }}-win-x64.zip

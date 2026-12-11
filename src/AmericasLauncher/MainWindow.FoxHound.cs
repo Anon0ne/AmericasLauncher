@@ -40,6 +40,8 @@ public partial class MainWindow
         FoxHoundInstallButton.IsEnabled = !_foxBusy;
         FoxHoundCheckButton.IsEnabled = !_foxBusy && FoxHoundInstalled;
         FoxHoundOpenButton.IsEnabled = !_foxBusy && FoxHoundInstalled;
+        SetPagePill(FoxHoundPill, FoxHoundPillDot, FoxHoundLineDot, false, _foxBusy, FoxHoundInstalled);
+        SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 
     /// <summary>The newest release's tag and the download address of the Windows zip (empty when the release has none).</summary>
@@ -147,7 +149,7 @@ public partial class MainWindow
         }
         var scroll = new ScrollViewer { Content = list, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt("Choose a FoxHound release to download:", 14, "#F8FAFC"), scroll }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a FoxHound release to download:", 14, "Text.Heading"), scroll }, close);
         win.ShowDialog();
     }
 

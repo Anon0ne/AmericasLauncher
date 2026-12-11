@@ -21,6 +21,14 @@ public sealed class AppConfig
     public string CnfCommunityFolder { get; set; } = "";
     /// <summary>The Larp-AMD folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp-AMD.</summary>
     public string CnfAmdFolder { get; set; } = "";
+    /// <summary>The CNF version the CNF page showed last (Original, Community or Amd); empty = Community.</summary>
+    public string CnfSelected { get; set; } = "";
+
+    /// <summary>Sidebar shown as an icon rail instead of the full menu.</summary>
+    public bool SidebarCollapsed { get; set; }
+
+    /// <summary>Sidebar: the runner pages under Launch are folded away.</summary>
+    public bool LaunchMenuCollapsed { get; set; }
     public string ReVIctoryFolder { get; set; } = "";
     public string FoxHoundFolder { get; set; } = "";
 
@@ -35,6 +43,12 @@ public sealed class AppConfig
 
     /// <summary>Custom Runner id -> the name the user gave it (Launch page, pencil on the card).</summary>
     public Dictionary<string, string> CustomRunnerNames { get; set; } = new();
+
+    /// <summary>The Custom Runner slot ids ("custom", "custom2", "custom3") shown on the Launch page, in the order they were added.</summary>
+    public List<string> AddedCustomRunners { get; set; } = new();
+
+    /// <summary>Runner ids starred on the Launch page. Starred runners are listed first.</summary>
+    public List<string> FavoriteRunnerIds { get; set; } = new();
 
     /// <summary>Home > Quick Play: the runner of the finished setup ("" = no setup).</summary>
     public string OneClickRunnerId { get; set; } = "";
@@ -56,7 +70,7 @@ public sealed class AppConfig
     /// <summary>Xbox (XInput) controller moves focus and clicks in the launcher. Paused while a game runs.</summary>
     public bool EnableControllerNavigation { get; set; } = true;
 
-    /// <summary>Launcher language code, including "fa" for Persian and "ar" for Arabic.</summary>
+    /// <summary>Launcher language code, including "fa" for Persian, "ar" for Arabic and "uk" for Ukrainian and "ro" for Romanian.</summary>
     public string Language { get; set; } = "en";
 
     /// <summary>
@@ -68,6 +82,8 @@ public sealed class AppConfig
     public string? PendingUpdateVersion { get; set; }
     public string CustomRunnersDir { get; set; } = "";
     public string CustomCacheDir { get; set; } = "";
+    /// <summary>Vodka's folder (data and cache). Empty = %LOCALAPPDATA%\larp.</summary>
+    public string VodkaRoot { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
     public string OneClickCnfConsole { get; set; } = "";
     public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";
@@ -79,6 +95,9 @@ public sealed class AppConfig
 
     /// <summary>Runner id -> "x", "s", or "off" (default "x").</summary>
     public Dictionary<string, string> ConsoleMode { get; set; } = new();
+
+    /// <summary>Runner id -> the LARP_RESOLUTION to start with ("default" or a size such as "1920x1080").</summary>
+    public Dictionary<string, string> Resolution { get; set; } = new();
 
     /// <summary>Runner id -> "amd", "nvidia", or "off": the graphics card whose recommended settings are used.</summary>
     public Dictionary<string, string> RunnerGpu { get; set; } = new();

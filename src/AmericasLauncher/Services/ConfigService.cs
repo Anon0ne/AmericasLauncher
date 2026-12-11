@@ -28,10 +28,20 @@ public sealed class ConfigService
         return new AppConfig();
     }
 
+    /// <summary>Raised when config.json cannot be written. The settings stay in memory for this session.</summary>
+    public event Action<Exception>? SaveFailed;
+
     public void Save(AppConfig config)
     {
-        Directory.CreateDirectory(Paths.Root);
-        File.WriteAllText(Paths.ConfigFile, JsonSerializer.Serialize(config, Options));
+        try
+        {
+            Directory.CreateDirectory(Paths.Root);
+            File.WriteAllText(Paths.ConfigFile, JsonSerializer.Serialize(config, Options));
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            SaveFailed?.Invoke(ex);
+        }
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using Microsoft.Win32;
 using System.ComponentModel;
 using System.IO;
 using System.Net.Http;
@@ -156,6 +157,32 @@ public sealed class DependencyService
     }
 
     /// <summary>
+    /// Root of the Windows 10/11 SDK, the folder that holds Lib, Include and bin. The Windows SDK is installed into
+    /// the registered KitsRoot10, which is not always "Windows Kits\10": some PCs have "Windows Kits\10-2" or a folder
+    /// on another drive. That value is used when it is there, else the default folder.
+    /// </summary>
+    public static string WindowsKitsRoot()
+    {
+        // Same lookups, in the same order, as VsDevCmd's winsdk.bat, which sets the SDK paths for vcvars64.bat:
+        // the launcher and the build then agree on where the SDK is.
+        var lookups = new[]
+        {
+            (RegistryHive.LocalMachine, RegistryView.Registry32),
+            (RegistryHive.CurrentUser, RegistryView.Registry32),
+            (RegistryHive.LocalMachine, RegistryView.Registry64),
+            (RegistryHive.CurrentUser, RegistryView.Registry64)
+        };
+        foreach (var (hive, view) in lookups)
+        {
+            using var baseKey = RegistryKey.OpenBaseKey(hive, view);
+            using var roots = baseKey.OpenSubKey(@"SOFTWARE\Microsoft\Windows Kits\Installed Roots");
+            if (roots?.GetValue("KitsRoot10") is string root && Directory.Exists(root))
+                return root.TrimEnd('\\');
+        }
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10");
+    }
+
+    /// <summary>
     /// True when a Windows 10/11 SDK with the x64 libraries (kernel32.lib) is installed. Without it the Rust
     /// linker fails with "link.exe failed: exit code: 1181" (LNK1181: cannot open input file 'kernel32.lib').
     /// </summary>
@@ -163,7 +190,7 @@ public sealed class DependencyService
     {
         try
         {
-            var kits = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10", "Lib");
+            var kits = Path.Combine(WindowsKitsRoot(), "Lib");
             return Directory.Exists(kits) && Directory.EnumerateDirectories(kits)
                 .Any(v => File.Exists(Path.Combine(v, "um", "x64", "kernel32.lib")));
         }
@@ -239,7 +266,7 @@ public sealed class DependencyService
             }
             if (msvc == null) return null;
 
-            var kits = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10");
+            var kits = WindowsKitsRoot();
             var sdk = Directory.Exists(Path.Combine(kits, "Lib"))
                 ? Directory.EnumerateDirectories(Path.Combine(kits, "Lib"))
                     .Where(v => File.Exists(Path.Combine(v, "um", "x64", "kernel32.lib")))

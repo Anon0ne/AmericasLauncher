@@ -72,6 +72,7 @@ public partial class MainWindow
         {
             ["Darner"] = string.IsNullOrWhiteSpace(directory) ? Path.Combine(VictoryHome(), "data") : directory,
             ["Victory"] = Path.Combine(VictoryBasedHome(), "data"),
+            ["Vodka"] = VodkaDataHome(),
             ["CNF"] = Path.Combine(CnfOriginalFolder, "data"),
             ["LarpCity"] = Path.Combine(CnfCommunityFolder, "data"),
             ["Larp-AMD"] = Path.Combine(CnfAmdFolder, "data"),
@@ -98,7 +99,7 @@ public partial class MainWindow
             return processes.Any(process =>
                 process.ProcessName.Equals("larp", StringComparison.OrdinalIgnoreCase) ||
                 process.ProcessName.StartsWith("larp-", StringComparison.OrdinalIgnoreCase) ||
-                new[] { "darner", "victory", "revictory", "leila", "foxhound" }
+                new[] { "darner", "victory", "revictory", "leila", "foxhound", "vodka" }
                     .Contains(process.ProcessName, StringComparer.OrdinalIgnoreCase));
         }
         finally
@@ -242,7 +243,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "#FACC15")
+            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "Status.Attention")
         }, choose, cancel);
         win.ShowDialog();
         if (!proceed) return;

@@ -20,6 +20,26 @@ Settings ||| Einstellungen
 Language ||| Sprache
 A new launcher update is available ||| Ein neues Launcher-Update ist verfügbar
 Questions & Requests? ||| Fragen & Anregungen?
+Collapse menu ||| Menü einklappen
+Expand menu ||| Menü ausklappen
+General ||| Allgemein
+Library ||| Bibliothek
+More ||| Mehr
+Show runner pages ||| Runner-Seiten anzeigen
+Hide runner pages ||| Runner-Seiten ausblenden
+Latest ||| Neueste
+Contributors ||| Mitwirkende
+release ||| Version
+releases ||| Versionen
+Newer ||| Neuer
+Older ||| Älter
+change ||| Änderung
+changes ||| Änderungen
+areas ||| Bereiche
+fix ||| Korrektur
+fixes ||| Korrekturen
+Fix ||| Korrektur
+New ||| Neu
 Click here ||| Hier klicken
 Rename this runner ||| Diesen Runner umbenennen
 Launch options for this runner ||| Startoptionen für diesen Runner
@@ -107,6 +127,9 @@ Darner: DLSS settings ||| Darner: DLSS-Einstellungen
 {0}: Recommended settings & Launch options ||| {0}: Empfohlene Einstellungen & Startoptionen
 Save and finish setup ||| Speichern und Einrichtung abschließen
 Save and close ||| Speichern und schließen
+New Custom Runner ||| Neuer eigener Runner
+{0}: settings ||| {0}: Einstellungen
+Add runner ||| Runner hinzufügen
 Enter the GitHub URL of this Custom Runner first. ||| Bitte zuerst die GitHub-URL dieses eigenen Runners eingeben.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Quick-Play-Einrichtung löschen? Installierte Runner und ihre Einstellungen bleiben erhalten.
 Start a new setup? It replaces the current one. ||| Neue Einrichtung starten? Sie ersetzt die aktuelle.
@@ -242,7 +265,11 @@ Select Game Folder ||| Spielordner auswählen
 Game Executable ||| Spiel-EXE
 Select Game Exe ||| Spiel-EXE auswählen
 Custom Runners ||| Eigene Runner
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Drei Plätze für eigene Runner. GitHub-Repository-URL ohne .git am Ende eingeben. Beispiel: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runner, die du aus der Start-Liste hinzugefügt hast. GitHub-Repository-URL ohne .git am Ende eingeben. Beispiel: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Name und URL werden gelöscht. Installierte Dateien bleiben erhalten.
+GitHub repository URL ||| GitHub-Repository-URL
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Beispiel: https://github.com/Marvisak/VIctory (ohne .git am Ende)
+Progress and logs for {0} are on its page. ||| Fortschritt und Protokolle von {0} findest du auf der zugehörigen Seite.
 Recommended Settings & Launch Options ||| Empfohlene Einstellungen & Startoptionen
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Was das Projekt jedes Runners empfiehlt (Grafikkarte auf dem Startbildschirm wählen), sowie deine eigenen zusätzlichen Argumente und Variablen dafür. Deine Einstellungen haben Vorrang vor den empfohlenen.
 Recommended settings ||| Empfohlene Einstellungen
@@ -987,6 +1014,12 @@ Delete this local save? This cannot be undone. ||| Diesen lokalen Speicherstand 
 Could not delete the save: {0} ||| Speicherstand konnte nicht gelöscht werden: {0}
 Deleted {0}. ||| {0} gelöscht.
 Quit ||| Beenden
+Quit Americas Launcher? ||| Americas Launcher beenden?
+Game ||| Spiel
+Runners & Storage ||| Runner & Speicher
+Launcher updates ||| Launcher-Updates
+Yes ||| Ja
+No ||| Nein
 Folders ||| Ordner
 soon ||| bald
 Update Available ||| Update verfügbar
@@ -1157,5 +1190,16 @@ Preparing the move... ||| Verschieben wird vorbereitet...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp wird verschoben: {0} % ({1} von {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gefunden im Ordner CNF-Larp: data\<TITLE_ID>\saves. Die Title-ID ist auf jedem Computer anders, daher sucht der Launcher sie für dich. Der Ordner kann hier nicht geändert werden.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Der Mods-Ordner im CNF-Larp-Ordner. Der Launcher erstellt ihn, falls er fehlt. Der Ordner kann hier nicht geändert werden.
+Add Custom Runner ||| Eigenen Runner hinzufügen
+Add to favourites ||| Zu Favoriten hinzufügen
+Remove from favourites ||| Aus Favoriten entfernen
+Remove this custom runner? ||| Diesen eigenen Runner entfernen?
+Open page ||| Seite öffnen
+Installed ||| Installiert
+Has its own page: Launch > {0} ||| Hat eine eigene Seite: Starten > {0}
+Settings on its own page ||| Einstellungen auf eigener Seite
+UI design by ||| UI-Design von
+Open its page: settings, updates and the log. ||| Öffnet die eigene Seite: Einstellungen, Updates und das Log.
+Game Settings ||| Spieleinstellungen
 """;
 }

@@ -15,6 +15,12 @@ public sealed class RunnerService
     public static string CustomRunnersRoot { get; set; } = "";
     public static string CustomCacheRoot { get; set; } = "";
 
+    /// <summary>Vodka's folder: the chosen one, or %LOCALAPPDATA%\larp. Its cache is root\cache, its data root\data.</summary>
+    public static string VodkaRoot { get; set; } = "";
+    public static string VodkaRootDirectory => string.IsNullOrWhiteSpace(VodkaRoot)
+        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp")
+        : VodkaRoot;
+
     public static string EffectiveRunnersRoot =>
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 
@@ -190,6 +196,12 @@ public sealed class RunnerService
     /// <summary>Compares the installed revision with the remote default branch (needs internet).</summary>
     public async Task<UpdateStatus> CheckForUpdateAsync(RunnerProfile p, CancellationToken ct = default, bool sourceOnly = false)
     {
+        if (IsChannelRunner(p))
+        {
+            try { return await CheckVodkaAsync(p, ct); }
+            catch (Exception ex) when (ex is not OperationCanceledException) { return UpdateStatus.Unknown; }
+        }
+
         // sourceOnly: runners without a built exe (Nvidia page) count as installed when the git clone exists.
         if (sourceOnly ? !HasSource(p) : !IsInstalled(p)) return UpdateStatus.NotInstalled;
         try
@@ -242,6 +254,14 @@ public sealed class RunnerService
             if (!IsInstalled(p))
                 return RunnerHealthState.NotInstalled;
 
+            if (IsChannelRunner(p))
+            {
+                var vodkaStatus = await CheckVodkaAsync(p, cts.Token);
+                return vodkaStatus == UpdateStatus.UpdateAvailable
+                    ? RunnerHealthState.UpdateAvailable
+                    : RunnerHealthState.UpToDate;
+            }
+
             var local = await GetHeadAsync(SourceDir(p), cts.Token, full: true);
             string remote;
             lock (lines)
@@ -260,6 +280,115 @@ public sealed class RunnerService
             return IsInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
         }
     }
+
+    /// <summary>
+    /// Vodka: the update rule follows the channel. Stable: a new release is an update. Experimental: the build is
+    /// meant to be ahead of the release, so only a release that appeared after it was downloaded counts.
+    /// </summary>
+    private async Task<UpdateStatus> CheckVodkaAsync(RunnerProfile p, CancellationToken ct)
+    {
+        if (!HasSource(p)) return UpdateStatus.NotInstalled;
+        var state = VodkaSource.ReadState(SourceDir(p));
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(TimeSpan.FromSeconds(20));
+        var latest = await VodkaSource.LatestReleaseTagAsync(p.GitUrl, cts.Token);
+        if (string.IsNullOrEmpty(latest)) return UpdateStatus.UpToDate;   // no release published yet
+        var seen = state.Channel == VodkaSource.Stable ? state.Tag : state.StableSeen;
+        return string.Equals(seen, latest, StringComparison.OrdinalIgnoreCase)
+            ? UpdateStatus.UpToDate
+            : UpdateStatus.UpdateAvailable;
+    }
+
+    /// <summary>
+    /// Vodka: installs or updates the source on the Stable (commit of the latest release) or Experimental
+    /// (main) channel. Nothing is built. Returns true when the source is there and on the chosen commit.
+    /// </summary>
+    public async Task<bool> UpdateVodkaSourceAsync(
+        RunnerProfile p, string channel, Action<string> log, CancellationToken ct = default)
+    {
+        log($"=== {p.Name}: checking git ===");
+        foreach (var dependency in p.Dependencies.Where(d =>
+                     string.Equals(d.Check, "command:git", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (!await _dependencies.EnsureAsync(dependency, log, ct)) return false;
+        }
+
+        var dir = SourceDir(p);
+        var previous = VodkaSource.ReadState(dir);   // read before anything is deleted
+
+        string? latest;
+        try
+        {
+            latest = await VodkaSource.LatestReleaseTagAsync(p.GitUrl, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            log("[!!] Could not read the latest release from GitHub: " + ex.Message);
+            return false;
+        }
+
+        string? tag = null;
+        if (channel == VodkaSource.Stable)
+        {
+            if (string.IsNullOrEmpty(latest))
+            {
+                log("[!!] Vodka has no published release yet. Use Experimental instead.");
+                return false;
+            }
+            tag = latest;
+            log($"=== Downloading Vodka release {tag} (Stable) ===");
+        }
+        else
+        {
+            log("=== Downloading Vodka main (Experimental) ===");
+        }
+
+        var before = HasSource(p) ? await GetHeadAsync(dir, ct, full: true) : "";
+        if (HasSource(p))
+        {
+            if (await ProcessRunner.RunAsync("git", "fetch --tags --force --prune origin", dir, log, ct) != 0)
+            {
+                log("[!!] git fetch failed.");
+                return false;
+            }
+            var target = channel == VodkaSource.Stable ? $"refs/tags/{tag}"
+                : string.IsNullOrWhiteSpace(p.Branch) ? "origin/HEAD" : $"origin/{p.Branch}";
+            if (await ProcessRunner.RunAsync("git", $"reset --hard {target}", dir, log, ct) != 0)
+            {
+                log("[!!] git reset failed.");
+                return false;
+            }
+        }
+        else
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);   // leftover from a failed clone
+            Directory.CreateDirectory(Path.GetDirectoryName(dir)!);
+            var branch = channel == VodkaSource.Stable ? tag : p.Branch;
+            var branchArg = string.IsNullOrWhiteSpace(branch) ? "" : $"--branch \"{branch}\" ";
+            if (await ProcessRunner.RunAsync("git", $"clone --depth 1 {branchArg}\"{p.GitUrl}\" \"{dir}\"", null, log, ct) != 0)
+            {
+                log("[!!] git clone failed.");
+                return false;
+            }
+        }
+
+        var after = await GetHeadAsync(dir, ct, full: true);
+        VodkaSource.WriteState(dir, new VodkaSource.State(
+            Channel: channel,
+            Tag: tag ?? "",
+            StableSeen: latest ?? "",
+            Head: after,
+            Built: previous.Built));
+
+        var shortAfter = after.Length > 7 ? after[..7] : after;
+        log(string.Equals(before, after, StringComparison.OrdinalIgnoreCase)
+            ? $"[ok] Vodka source is already at {shortAfter}. Nothing new was downloaded."
+            : $"[ok] Vodka source is at {shortAfter} ({(channel == VodkaSource.Stable ? "Stable " + tag : "Experimental")}). Nothing was built. Click Build.");
+        return true;
+    }
+
+    /// <summary>Runners that use the Stable / Experimental source channels (Vodka and VIctory-Bogdy).</summary>
+    public static bool IsChannelRunner(RunnerProfile? p) => p?.Id is "vodka" or "victory-bogdy";
 
     public static bool HasSource(RunnerProfile p) => Directory.Exists(Path.Combine(SourceDir(p), ".git"));
 
@@ -414,12 +543,24 @@ public sealed class RunnerService
         else if (manualEnv != null)
             log("[..] vcvars64.bat was not found: using the MSVC and Windows SDK folders directly.");
         var buildScript = Path.Combine(Path.GetTempPath(), "AmericasLauncher-build.cmd");
+        var isVodka = p.Id == "vodka";
+        if (isVodka) VodkaShaderFix.Apply(dir, log);
+        // Vodka's shader build needs a dxc that accepts -HV 2021. Name one for the build (unless DXC is already set).
+        string? dxcLine = null;
+        if (isVodka && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DXC")))
+        {
+            var dxc = await DxcService.FindCompatibleAsync(log, ct);
+            // Always named, also when it is "dxc" from PATH: build.rs would otherwise pick the newest Windows Kits dxc,
+            // which may not accept -HV 2021.
+            if (dxc != null) dxcLine = $"set \"DXC={dxc}\"";
+        }
         foreach (var command in p.BuildCommands)
         {
             log($"> {command}");
             // Run through a script file instead of one long "cmd /c" line: no quoting surprises with "(x86)" paths,
             // vcvars' own noise ("The system cannot find the file specified.") is hidden, and a missing LIB is reported.
             var lines = new List<string> { "@echo off", "chcp 65001 >NUL" };
+            if (dxcLine != null) lines.Add(dxcLine);
             if (vcvars != null)
             {
                 lines.Add("set \"VSCMD_SKIP_SENDTELEMETRY=1\"");
@@ -436,6 +577,8 @@ public sealed class RunnerService
             lines.Add("set \"AL_CARGO_BIN=%USERPROFILE%\\.cargo\\bin\"");
             lines.Add("if defined CARGO_HOME set \"AL_CARGO_BIN=%CARGO_HOME%\\bin\"");
             lines.Add("if exist \"%AL_CARGO_BIN%\\rustup.exe\" set \"PATH=%AL_CARGO_BIN%;%PATH%\"");
+            // libmimalloc-sys writes a UTF-8 #include with an absolute Cargo registry path and no BOM.
+            if (isVodka) lines.Add("set \"CL=%CL% /source-charset:utf-8\"");
             lines.Add(command);
             lines.Add("exit /b %ERRORLEVEL%");
             await File.WriteAllLinesAsync(buildScript, lines, new System.Text.UTF8Encoding(false), ct);

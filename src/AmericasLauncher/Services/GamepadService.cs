@@ -18,6 +18,7 @@ public sealed class GamepadService : IDisposable
     public event Action? Back;      // B
     public event Action? PreviousTab;   // LB
     public event Action? NextTab;       // RB
+    public event Action? StartPressed;  // Start (Quick Play)
 
     private const ushort ButtonDpadUp = 0x0001;
     private const ushort ButtonDpadDown = 0x0002;
@@ -27,6 +28,7 @@ public sealed class GamepadService : IDisposable
     private const ushort ButtonRightShoulder = 0x0200;
     private const ushort ButtonA = 0x1000;
     private const ushort ButtonB = 0x2000;
+    private const ushort ButtonStart = 0x0010;
 
     private const uint ErrorSuccess = 0;
     private const short StickDeadzone = 7849;   // XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE
@@ -109,6 +111,7 @@ public sealed class GamepadService : IDisposable
             if ((pressed & ButtonB) != 0) Back?.Invoke();
             if ((pressed & ButtonLeftShoulder) != 0) PreviousTab?.Invoke();
             if ((pressed & ButtonRightShoulder) != 0) NextTab?.Invoke();
+            if ((pressed & ButtonStart) != 0) StartPressed?.Invoke();
         }
         catch (Exception ex)
         {

@@ -5,6 +5,8 @@ namespace AmericasLauncher.Services;
 public static partial class Localizer
 {
     private const string ArData = """
+Pipeline / shared cache for Vodka ||| ذاكرة التخزين المؤقت المشتركة وخطوط الأنابيب لـ Vodka
+%LocalAppData%\larp\cache ||| %LocalAppData%\larp\cache
 - New Update available ||| - يتوفر تحديث جديد
 Minimize ||| تصغير
 Maximize / Restore ||| تكبير / استعادة
@@ -1443,5 +1445,90 @@ Unsaved binding discarded. ||| تم تجاهل التعيين غير المحف�
 Press a key or mouse button. Esc cancels. ||| اضغط زرًا من لوحة المفاتيح أو الفأرة. Esc للإلغاء.
 Press input… ||| اضغط على زر…
 HDR10 output ||| إخراج HDR10
+# Launcher 2.7.0
+Load mods ||| تحميل المودات
+Loads all DLLs in Darner's mods folder the next time the game starts. Only keep mods you trust in that folder. ||| يحمّل كل ملفات DLL الموجودة في مجلد مودات Darner عند تشغيل اللعبة في المرة القادمة. لا تضع في هذا المجلد إلا المودات التي تثق بها.
+Coming soon ||| قادم قريبًا
+Runtime ||| ملفات التشغيل
+Game ||| اللعبة
+Game settings: to change the game's settings, press F10 in the game. ||| إعدادات اللعبة: لتغيير إعدادات اللعبة، اضغط F10 داخل اللعبة.
+Before you start the game, press Runtime and download the required files. ||| قبل تشغيل اللعبة، اضغط «ملفات التشغيل» ونزّل الملفات المطلوبة.
+Default (the game's saved setting) ||| الافتراضي (الإعداد المحفوظ في اللعبة)
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| نزّل ملفات التشغيل (DLSS وStreamline وFSR...) بجانب vodka.exe.
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| سيُحفظ إصدار الجهاز الذي تختاره هنا، وستبدأ مرات التشغيل القادمة بالجهاز المختار مباشرةً. يمكنك تغيير هذا الخيار لاحقًا من الإعدادات (أيقونة الترس) في أعلى بطاقة اللعب السريع.
+•  Vodka (Inside of Launch page) ||| •  Vodka (داخل صفحة التشغيل)
+•  Larpcity in Larp-CNF ||| •  Larpcity ضمن Larp-CNF
+•  Original CNF in Larp-CNF ||| •  CNF الأصلي ضمن Larp-CNF
+•  Larp-AMD in Larp-CNF ||| •  Larp-AMD ضمن Larp-CNF
+•  The UI will be completely changed and moved to a more modern UI. ||| •  ستتغيّر الواجهة بالكامل إلى تصميم أحدث.
+•  Larp-dilih and Gimzzy runners will be added. ||| •  ستُضاف مشغّلات Larp-dilih وGimzzy.
+Vodka Save folder ||| مجلد حفظ Vodka
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| في Darner، فعّل المودات عندما يُطلب منك ذلك أثناء التثبيت. يمكنك أيضًا تغيير «تحميل المودات» من إعدادات اللعبة ← إعدادات أخرى ← الأدوات. أعد تشغيل اللعبة، ثم اضغط F8.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Found automatically: %LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\larp\data\&lt;TITLE_ID&gt;\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
+Show Runners Name: OFF ||| عرض اسم المشغّل: إيقاف
+xbs_splash.png was not found in the Game Folder. ||| لم يُعثر على xbs_splash.png في مجلد اللعبة.
+Collapse menu ||| طي القائمة
+Expand menu ||| توسيع القائمة
+General ||| عام
+Library ||| المكتبة
+More ||| المزيد
+Show runner pages ||| إظهار صفحات المشغّلات
+Hide runner pages ||| إخفاء صفحات المشغّلات
+Latest ||| الأحدث
+Contributors ||| المساهمون
+release ||| إصدار
+releases ||| إصدارات
+Newer ||| أحدث
+Older ||| أقدم
+change ||| تغيير
+changes ||| تغييرات
+areas ||| أقسام
+fix ||| إصلاح
+fixes ||| إصلاحات
+New Custom Runner ||| مشغّل مخصص جديد
+{0}: settings ||| {0}: الإعدادات
+Add runner ||| إضافة مشغّل
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| المشغّلات التي أضفتها من قائمة التشغيل. أدخل رابط مستودع GitHub بدون ‎.git في النهاية. مثال: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| سيُمسح اسمه ورابطه. تبقى الملفات المثبتة.
+GitHub repository URL ||| رابط مستودع GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| مثال: https://github.com/Marvisak/VIctory (بدون ‎.git في النهاية)
+Progress and logs for {0} are on its page. ||| التقدم والسجلات الخاصة بـ {0} موجودة في صفحته.
+Quit Americas Launcher? ||| إغلاق Americas Launcher؟
+Runners & Storage ||| المشغّلات والتخزين
+Launcher updates ||| تحديثات اللانشر
+Yes ||| نعم
+No ||| لا
+Adding OptiScaler will be available from the mod list. ||| ستتوفر إضافة OptiScaler من قائمة المودات.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| إعداد أسهل: سيُضاف دليل للبدء ليتمكن المستخدمون الجدد من الانطلاق بسرعة أكبر.
+Quick Play will be more useful and better looking. ||| سيصبح اللعب السريع أكثر فائدة وأجمل شكلاً.
+The Mods section will be improved and its mod list expanded. ||| سيُحسَّن قسم المودات وتُوسَّع قائمته.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| ستُضاف مشغّلات Vodka وLarp-dilih وGimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| تريد لغة جديدة في اللانشر؟ أرسل طلبك عبر رابط الأسئلة والطلبات في أسفل اليسار.
+Add Custom Runner ||| إضافة مشغّل مخصص
+Add to favourites ||| إضافة إلى المفضلة
+Remove from favourites ||| إزالة من المفضلة
+Remove this custom runner? ||| هل تريد إزالة هذا المشغّل المخصص؟
+Open page ||| فتح الصفحة
+Installed ||| مثبّت
+Has its own page: Launch > {0} ||| له صفحة خاصة: التشغيل > {0}
+Settings on its own page ||| الإعدادات في صفحته الخاصة
+UI design by ||| تصميم الواجهة:
+Open its page: settings, updates and the log. ||| يفتح صفحته: الإعدادات والتحديثات والسجل.
+Game Settings ||| إعدادات اللعبة
+Vodka (Inside of Launch page) ||| Vodka (داخل صفحة التشغيل)
+Larpcity in Larp-CNF ||| Larpcity في Larp-CNF
+Original CNF in Larp-CNF ||| Original CNF في Larp-CNF
+Larp-AMD in Larp-CNF ||| Larp-AMD في Larp-CNF
+The UI will be completely changed and moved to a more modern UI. ||| ستتغير الواجهة بالكامل إلى واجهة أكثر حداثة.
+Larp-dilih and Gimzzy runners will be added. ||| ستُضاف مشغّلات Larp-dilih وGimzzy.
+Error fix ||| إصلاح الأخطاء
+Open the LarpCity error guide ||| فتح دليل أخطاء LarpCity
+Română ||| Română
+codepanda347 ||| codepanda347
+Install Stable ||| تثبيت الإصدار المستقر
+Install Experimental ||| تثبيت الإصدار التجريبي
+The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
+The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
 """;
 }

@@ -15,7 +15,8 @@ public sealed class LaunchService
     public async Task<Process> Launch(
         RunnerProfile p, string gameFolder, string gameExe, Action<string> log,
         Action? onExited = null, CancellationToken ct = default,
-        RunnerLaunchOptions? options = null, string consoleMode = "x", string gpu = "amd", bool useRecommended = true)
+        RunnerLaunchOptions? options = null, string consoleMode = "x", string gpu = "amd", bool useRecommended = true,
+        string resolution = "default")
     {
         var exe = RunnerService.ExePath(p);
         if (!File.Exists(exe)) throw new FileNotFoundException($"{p.Name} is not installed yet.", exe);
@@ -54,8 +55,17 @@ public sealed class LaunchService
         options = merged;
 
         var env = LaunchOptionsService.ResolveEnv(options, RunnerService.SourceDir(p), gameFolder, gameExe, log);
+        // Vodka's output size, chosen in the Runner Status panel. LARP_RESOLUTION takes a size from the game's list.
+        if (p.Id == "vodka" && resolution != "default" && !env.ContainsKey("LARP_RESOLUTION"))
+            env["LARP_RESOLUTION"] = resolution;
         if (!env.ContainsKey("VICTORY_NO_WATCHDOG"))
             env["VICTORY_NO_WATCHDOG"] = "1";
+        // Vodka: data and cache follow the folder chosen on the Folders page (LARP_DATA_DIR / LARP_CACHE_DIR).
+        if (p.Id == "vodka" && !string.IsNullOrWhiteSpace(RunnerService.VodkaRoot))
+        {
+            if (!env.ContainsKey("LARP_CACHE_DIR")) env["LARP_CACHE_DIR"] = Path.Combine(RunnerService.VodkaRoot, "cache");
+            if (!env.ContainsKey("LARP_DATA_DIR")) env["LARP_DATA_DIR"] = Path.Combine(RunnerService.VodkaRoot, "data");
+        }
         if (!string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot) && !env.ContainsKey("VICTORY_CACHE_DIR"))
             env["VICTORY_CACHE_DIR"] = RunnerService.CustomCacheRoot;
         if (preset != null)

@@ -158,7 +158,7 @@ public partial class MainWindow
             IsChecked = preselected.Contains(key),
             Margin = new Thickness(0, 0, 0, 8),
             FontSize = 13,
-            Foreground = System.Windows.Media.Brushes.White
+            Foreground = ThemeBrushes.Get("Text.Primary")
         };
         var darnerBox = RunnerBox("Darner", WorldSmithKeyDarner);
         var victoryBox = RunnerBox("VIctory Based Runners", WorldSmithKeyVictory);
@@ -179,7 +179,7 @@ public partial class MainWindow
         };
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Install MFG Unlocker into:", 14, "#F8FAFC"),
+            Txt("Install MFG Unlocker into:", 14, "Text.Heading"),
             darnerBox,
             victoryBox,
             communityBox
@@ -276,7 +276,7 @@ public partial class MainWindow
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Choose an MFG Unlocker version to download:", 14, "#F8FAFC"),
+            Txt("Choose an MFG Unlocker version to download:", 14, "Text.Heading"),
             new ScrollViewer { Content = stack, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }
         }, close);
         win.ShowDialog();

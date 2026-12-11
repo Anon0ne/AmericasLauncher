@@ -23,6 +23,8 @@ public static partial class Localizer
     public const string English = "en";
     public const string Thai = "th";
     public const string Russian = "ru";
+    public const string Ukrainian = "uk";
+    public const string Romanian = "ro";
     public const string Spanish = "es";
     public const string Italian = "it";
     public const string French = "fr";
@@ -69,6 +71,8 @@ public static partial class Localizer
         {
             Spanish => EsData,
             Thai => ThData,
+            Ukrainian => UkData,
+            Romanian => RoData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
@@ -94,7 +98,7 @@ public static partial class Localizer
         }
         // A shorter pattern such as "Installed: {0}" must not swallow a longer
         // message that also includes an update, a version, or a warning.
-        if (Language is Persian or Arabic or Thai or TraditionalChinese or Catalan or Galician)
+        if (Language is Persian or Arabic or Thai or Ukrainian or Romanian or TraditionalChinese or Catalan or Galician)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
@@ -205,6 +209,8 @@ public static partial class Localizer
         Language = language switch
         {
             Russian => Russian,
+            Ukrainian or "uk-UA" => Ukrainian,
+            Romanian or "ro-RO" => Romanian,
             Spanish => Spanish,
             Thai => Thai,
             Italian => Italian,
@@ -332,7 +338,7 @@ public static partial class Localizer
     private static void Handle(DependencyObject d)
     {
         // Text set by code or binding is set with SetCurrentValue, so a binding stays in place.
-        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || Language == Thai || Entries.TryGetValue(tb, out _)))
+        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || FromTemplate(tb) || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);
@@ -380,6 +386,14 @@ public static partial class Localizer
         }
     }
 
+    /// <summary>
+    /// Text written in a DataTemplate or ControlTemplate, such as the labels and bound values of the Port Status cards.
+    /// WPF stores it on the template, not on the TextBlock, so ReadLocalValue reports it as unset.
+    /// </summary>
+    private static bool FromTemplate(TextBlock tb) =>
+        DependencyPropertyHelper.GetValueSource(tb, TextBlock.TextProperty).BaseValueSource
+            is BaseValueSource.ParentTemplate or BaseValueSource.ParentTemplateTrigger;
+
     private static readonly MethodInfo? UpdateSelectionBoxItem =
         typeof(ComboBox).GetMethod("UpdateSelectionBoxItem", BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -402,7 +416,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
+            foreach (var data in new[] { RuData, UkData, RoData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');
@@ -438,7 +452,8 @@ public static partial class Localizer
             if (Entries.TryGetValue(owner, out var back) && back.Slots[slot].Original is { } original)
                 return original == current ? null : original;
             var english = ToEnglish(current);
-            return english == current ? null : english;
+            // A word that is the same in English and its translation (Gamma) is not a change: keep a label's own letter case.
+            return string.Equals(english, current, StringComparison.OrdinalIgnoreCase) ? null : english;
         }
         if (!Entries.TryGetValue(owner, out var entry))
         {
@@ -454,16 +469,16 @@ public static partial class Localizer
     }
 }
 
-/// <summary>MessageBox with the text and title in the launcher language.</summary>
+/// <summary>A message box in the launcher's theme, with the text and title in the launcher language.</summary>
 public static class LocBox
 {
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon);
 
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
         Localizer.RightToLeft
             ? PersianMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon)
-            : MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
+            : ThemedMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
 }
